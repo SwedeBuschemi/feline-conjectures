@@ -1,0 +1,336 @@
+{
+  "date_evaluated": "2026-11-25",
+  "preregistered_date": "2026-10-22",
+  "preregistered_spec": "docs/fla-transfer-gate.md",
+  "result": "FAIL",
+  "fla_total_in_file": 432,
+  "fla_qualifying": 411,
+  "fla_excluded_count": 21,
+  "fla_full_34_of_34": 410,
+  "fla_partial_31_to_33": 1,
+  "fla_unique_pseudosequences": 108,
+  "hla_valid_alleles": 10481,
+  "hla_unique_pseudosequences": 3593,
+  "hla_null_exact_all_unique": true,
+  "identity": {
+    "d_hla": {
+      "n": 3593,
+      "min": 0.5882,
+      "p10": 0.9706,
+      "q1": 0.9706,
+      "median": 0.9706,
+      "mean": 0.9678,
+      "q3": 0.9706,
+      "p90": 0.9706,
+      "max": 0.9706
+    },
+    "d_fla_unique": {
+      "n": 108,
+      "min": 0.5,
+      "p10": 0.5882,
+      "q1": 0.6176,
+      "median": 0.6618,
+      "mean": 0.6623,
+      "q3": 0.7059,
+      "p90": 0.7353,
+      "max": 0.7941
+    },
+    "d_fla_all_qualifying": {
+      "n": 411,
+      "min": 0.5,
+      "p10": 0.5,
+      "q1": 0.5882,
+      "median": 0.6471,
+      "mean": 0.6339,
+      "q3": 0.6765,
+      "p90": 0.7059,
+      "max": 0.7941
+    },
+    "gate_pass": false,
+    "fla_in_hla_iqr": 0,
+    "fla_at_or_above_hla_p10": 0,
+    "fla_at_or_above_hla_min": 104
+  },
+  "blosum62": {
+    "d_hla": {
+      "n": 3593,
+      "min": 0.5501,
+      "p10": 0.9514,
+      "q1": 0.9662,
+      "median": 0.9733,
+      "mean": 0.971,
+      "q3": 0.9811,
+      "p90": 0.9848,
+      "max": 0.9952
+    },
+    "d_fla_unique": {
+      "n": 108,
+      "min": 0.5468,
+      "p10": 0.6127,
+      "q1": 0.6329,
+      "median": 0.6633,
+      "mean": 0.6659,
+      "q3": 0.7005,
+      "p90": 0.7339,
+      "max": 0.7742
+    },
+    "gate_pass": false
+  },
+  "by_locus": {
+    "FLA-E": {
+      "n_alleles": 124,
+      "n_unique_pseudosequences": 59,
+      "mean_nn_identity_all": 0.6561,
+      "median_nn_identity_unique": 0.6471,
+      "max_nn_identity": 0.7941,
+      "stdev_all": 0.0485
+    },
+    "FLA-H": {
+      "n_alleles": 90,
+      "n_unique_pseudosequences": 22,
+      "mean_nn_identity_all": 0.6552,
+      "median_nn_identity_unique": 0.6471,
+      "max_nn_identity": 0.7353,
+      "stdev_all": 0.0448
+    },
+    "FLA-J": {
+      "n_alleles": 77,
+      "n_unique_pseudosequences": 3,
+      "mean_nn_identity_all": 0.5076,
+      "median_nn_identity_unique": 0.5294,
+      "max_nn_identity": 0.5588,
+      "stdev_all": 0.0193
+    },
+    "FLA-K": {
+      "n_alleles": 56,
+      "n_unique_pseudosequences": 25,
+      "mean_nn_identity_all": 0.7096,
+      "median_nn_identity_unique": 0.7059,
+      "max_nn_identity": 0.7941,
+      "stdev_all": 0.0463
+    },
+    "FLA-L": {
+      "n_alleles": 64,
+      "n_unique_pseudosequences": 2,
+      "mean_nn_identity_all": 0.6465,
+      "median_nn_identity_unique": 0.63,
+      "max_nn_identity": 0.6471,
+      "stdev_all": 0.0043
+    }
+  },
+  "closest_pairs": [
+    {
+      "fla": "FLAI-E*01801",
+      "hla": "HLA-A*34:01",
+      "identity": 0.7941,
+      "identical_positions": 27,
+      "compared_positions": 34
+    },
+    {
+      "fla": "FLA-K*012:01:01:01",
+      "hla": "HLA-A*31:123",
+      "identity": 0.7941,
+      "identical_positions": 27,
+      "compared_positions": 34
+    },
+    {
+      "fla": "FLA-K*020:01:01:01",
+      "hla": "HLA-A*68:04",
+      "identity": 0.7941,
+      "identical_positions": 27,
+      "compared_positions": 34
+    },
+    {
+      "fla": "FLA-K*019:01:01:01",
+      "hla": "HLA-A*31:123",
+      "identity": 0.7941,
+      "identical_positions": 27,
+      "compared_positions": 34
+    },
+    {
+      "fla": "FLA-E*018:01:01:01",
+      "hla": "HLA-A*31:123",
+      "identity": 0.7647,
+      "identical_positions": 26,
+      "compared_positions": 34
+    }
+  ],
+  "farthest_pairs": [
+    {
+      "fla": "FLA-K*010:01:01:01",
+      "hla": "HLA-B*15:42",
+      "identity": 0.5882,
+      "identical_positions": 20,
+      "compared_positions": 34
+    },
+    {
+      "fla": "FLA-E*037:01:01:03",
+      "hla": "HLA-A*02:662",
+      "identity": 0.5588,
+      "identical_positions": 19,
+      "compared_positions": 34
+    },
+    {
+      "fla": "FLA-J*01:32:01:01",
+      "hla": "HLA-A*11:61",
+      "identity": 0.5588,
+      "identical_positions": 19,
+      "compared_positions": 34
+    },
+    {
+      "fla": "FLA-J*01:27:01:01",
+      "hla": "HLA-A*31:61",
+      "identity": 0.5294,
+      "identical_positions": 18,
+      "compared_positions": 34
+    },
+    {
+      "fla": "FLAI-E*01601",
+      "hla": "HLA-A*11:133",
+      "identity": 0.5,
+      "identical_positions": 17,
+      "compared_positions": 34
+    }
+  ],
+  "non_gating_sensitivity": {
+    "leave_one_2digit_hla_group_out": {
+      "description": "Non-gating sensitivity check: for each unique HLA pseudosequence, nearest neighbour after excluding all alleles in the same 2-digit family (e.g. excluding all HLA-A*02:* for A*02:01). Removes IMGT 4-digit clinical subtype density.",
+      "d_hla_lo2g_identity": {
+        "n": 3593,
+        "min": 0.5882,
+        "p10": 0.8529,
+        "q1": 0.8824,
+        "median": 0.9118,
+        "mean": 0.9099,
+        "q3": 0.9412,
+        "p90": 0.9412,
+        "max": 0.9706
+      },
+      "d_hla_lo2g_blosum62": {
+        "n": 3593,
+        "min": 0.5501,
+        "p10": 0.8516,
+        "q1": 0.8872,
+        "median": 0.9171,
+        "mean": 0.9106,
+        "q3": 0.9418,
+        "p90": 0.9612,
+        "max": 0.9899
+      }
+    },
+    "multispecies_netmhcpan_panel": {
+      "description": "Non-gating check: FLA distance to nearest neighbour across all species in pseudosequences.netmhcpan.34aa.csv (13,008 CSV rows; 12,997 distinct allele keys across HLA, Mamu, BoLA, Patr, SLA, Eqca, DLA, H-2, Gogo).",
+      "n_csv_rows": 13008,
+      "n_distinct_allele_keys": 12997,
+      "n_ref_unique_pseudosequences": 4143,
+      "d_fla_to_multispecies_identity": {
+        "n": 108,
+        "min": 0.5882,
+        "p10": 0.6471,
+        "q1": 0.6765,
+        "median": 0.7059,
+        "mean": 0.7043,
+        "q3": 0.7353,
+        "p90": 0.7647,
+        "max": 0.7941
+      },
+      "d_fla_to_multispecies_blosum62": {
+        "n": 108,
+        "min": 0.6103,
+        "p10": 0.6597,
+        "q1": 0.6799,
+        "median": 0.713,
+        "mean": 0.7092,
+        "q3": 0.7379,
+        "p90": 0.7619,
+        "max": 0.7951
+      },
+      "nearest_neighbour_species_counts": {
+        "BoLA": 56,
+        "DLA": 8,
+        "H-2": 4,
+        "HLA": 28,
+        "Mamu": 8,
+        "SLA": 4
+      },
+      "closest_pairs": [
+        {
+          "fla": "FLAI-E*00501",
+          "ref": "BoLA-200501",
+          "identity": 0.7941
+        },
+        {
+          "fla": "FLAI-E*01801",
+          "ref": "HLA-A3401",
+          "identity": 0.7941
+        },
+        {
+          "fla": "FLA-E*028:01:01:01",
+          "ref": "BoLA-200501",
+          "identity": 0.7941
+        },
+        {
+          "fla": "FLA-E*042:02:01:01",
+          "ref": "BoLA-200501",
+          "identity": 0.7941
+        },
+        {
+          "fla": "FLA-E*051:01:01:01",
+          "ref": "BoLA-200501",
+          "identity": 0.7941
+        }
+      ]
+    },
+    "mhcflurry_training_panel": {
+      "description": "Non-gating check: compares FLA against the actual 127-allele MHCflurry pan-allele training panel (HLA + Mamu + SLA + DLA + H-2).",
+      "n_training_alleles_listed": 127,
+      "n_training_alleles_mapped": 125,
+      "n_training_unique_pseudosequences": 121,
+      "d_train_loo_identity": {
+        "n": 121,
+        "min": 0.5588,
+        "p10": 0.8235,
+        "q1": 0.9118,
+        "median": 0.9412,
+        "mean": 0.9076,
+        "q3": 0.9706,
+        "p90": 0.9706,
+        "max": 0.9706
+      },
+      "d_fla_to_train_identity": {
+        "n": 108,
+        "min": 0.5,
+        "p10": 0.5882,
+        "q1": 0.6176,
+        "median": 0.6471,
+        "mean": 0.6527,
+        "q3": 0.6765,
+        "p90": 0.7353,
+        "max": 0.7941
+      },
+      "d_train_loo_blosum62": {
+        "n": 121,
+        "min": 0.599,
+        "p10": 0.8189,
+        "q1": 0.8972,
+        "median": 0.932,
+        "mean": 0.9054,
+        "q3": 0.9524,
+        "p90": 0.97,
+        "max": 0.9831
+      },
+      "d_fla_to_train_blosum62": {
+        "n": 108,
+        "min": 0.4882,
+        "p10": 0.59,
+        "q1": 0.6123,
+        "median": 0.6416,
+        "mean": 0.6447,
+        "q3": 0.6849,
+        "p90": 0.7136,
+        "max": 0.7742
+      },
+      "would_pass_if_evaluated_on_training_panel_identity": false
+    }
+  }
+}

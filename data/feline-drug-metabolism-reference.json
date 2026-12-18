@@ -1,0 +1,710 @@
+{
+  "metadata": {
+    "description": "Feline drug metabolism and toxicity reference dataset",
+    "version": "0.2.0",
+    "created": "2026-10-22",
+    "updated": "2026-11-25",
+    "scope": "Known feline enzyme/transporter deficiencies and their pharmacological consequences; compounds that are toxic or require dose adjustment in cats; published feline pharmacokinetic parameters",
+    "caveat": "Reference compilation from published literature. Not a substitute for clinical veterinary judgment.",
+    "curation_notes": [
+      "Values marked with '~' are approximate or vary between sources. Where a value is quoted from memory of the primary literature rather than re-read from the paper, the entry carries a 'confidence' field of 'moderate' and should be verified against the cited source before being used quantitatively.",
+      "Citations to textbooks (Plumb's Veterinary Drug Handbook; Riviere & Papich, Veterinary Pharmacology and Therapeutics) are to the relevant drug monograph or chapter, not to a specific study, and are marked citation_type: 'textbook'.",
+      "The task brief stated that cats lack functional NAT1 and NAT2. The published position (Trepanier et al. 1998) is that cats carry a single NAT1-like gene and lack NAT2; it is dogs that lack both. The NAT entry below records the published position.",
+      "Several widely-cited feline sensitivities (cisplatin, 5-fluorouracil, alpha-lipoic acid, Allium species) are not attributable to a characterised enzyme deficiency. They are included because they are clinically important, with the mechanism field stating that the enzymatic basis is not established.",
+      "Toxic-dose figures are the lowest doses at which clinical signs have been reported or produced experimentally, not LD50 values, unless stated."
+    ]
+  },
+  "enzyme_deficiencies": [
+    {
+      "enzyme": "UDP-glucuronosyltransferase 1A6",
+      "gene": "UGT1A6",
+      "status": "pseudogene",
+      "consequence": "Severely reduced glucuronidation of planar phenols (acetaminophen, phenol, propofol, many NSAIDs and phenolic terpenes). Cats also express a reduced diversity of hepatic UGT1A isoforms, so glucuronidation capacity is low across many substrates, not only UGT1A6 ones. Phenolic xenobiotics are shunted toward sulfation (saturable) and oxidative (CYP) pathways. The defect is shared by all Felidae examined and is attributed to loss of selective pressure under hypercarnivory.",
+      "evidence_type": "molecular (gene sequence) plus in vitro microsomal kinetics plus in vivo PK",
+      "citations": [
+        {"authors": "Court MH, Greenblatt DJ", "year": 2000, "source": "Pharmacogenetics 10(4):355-369", "title": "Molecular genetic basis for deficient acetaminophen glucuronidation by cats: UGT1A6 is a pseudogene, and evidence for reduced diversity of expressed hepatic UGT1A isoforms"},
+        {"authors": "Court MH, Greenblatt DJ", "year": 1997, "source": "Biochem Pharmacol 53(7):1041-1047", "title": "Molecular basis for deficient acetaminophen glucuronidation in cats. An interspecies comparison of enzyme kinetics in liver microsomes"},
+        {"authors": "Shrestha B, Reed JM, Starks PT, et al.", "year": 2011, "source": "PLoS One 6(3):e18046", "title": "Evolution of a major drug metabolizing enzyme defect in the domestic cat and other Felidae: phylogenetic timing and the role of hypercarnivory"},
+        {"authors": "Court MH", "year": 2013, "source": "Vet Clin North Am Small Anim Pract 43(5):1039-1054", "title": "Feline drug metabolism and disposition: pharmacokinetic evidence for species differences and molecular mechanisms", "citation_type": "review"}
+      ]
+    },
+    {
+      "enzyme": "UDP-glucuronosyltransferase 2B31 (and contracted UGT2B subfamily)",
+      "gene": "UGT2B31 (pseudogene)",
+      "status": "pseudogene",
+      "consequence": "Felidae possess a markedly contracted UGT2B gene repertoire and share a nonsense mutation (premature stop codon plus indels) in the UGT2B31-like gene, rendering it a pseudogene (in contrast to functional canine UGT2B31). Compounds reliant on UGT2B acyl- or aliphatic-OH glucuronidation in dogs and humans (propionic acid NSAIDs such as carprofen, ketoprofen, ibuprofen, naproxen; salicylates; hydroxylated benzodiazepines; certain opioids and steroids) show severely reduced hepatic glucuronidation capacity in cats.",
+      "evidence_type": "genomic synteny and nonsense-mutation analysis across Carnivora plus in vitro hepatic microsomal glucuronidation kinetics",
+      "citations": [
+        {"authors": "Kondo M, Ikenaka Y, Nakayama SMM, Ishizuka M", "year": 2017, "source": "Toxicol Sci 158(1):39-48", "doi": "10.1093/toxsci/kfx079", "title": "Uridine Diphosphate-Glucuronosyltransferase (UGT) 2B Subfamily Interspecies Differences in Carnivores"},
+        {"authors": "Kakehi M, Ikenaka Y, Nakayama SMM, Kawai YK, Watanabe KP, Mizukawa H, Nomiyama K, Tanabe S, Ishizuka M", "year": 2015, "source": "Biochem Pharmacol 98(2):319-327", "title": "Uridine diphosphate-glucuronosyltransferase (UGT) xenobiotic metabolizing activity and genetic evolution in pinniped species"}
+      ]
+    },
+    {
+      "enzyme": "Arylamine N-acetyltransferase 2 (and NAT1 activity)",
+      "gene": "NAT2 (absent); NAT1 (single NAT1-like gene present)",
+      "status": "absent (NAT2) / reduced (overall cytosolic arylamine N-acetylation)",
+      "consequence": "Cats and other felids possess only a single NAT1-like gene and lack NAT2, giving deficient cytosolic N-acetylation of aromatic amines and hydrazines (e.g. sulfonamides, dapsone, procainamide, hydralazine, isoniazid, and the acetaminophen metabolite para-aminophenol). Dogs lack both NAT1 and NAT2. Note: this is a correction to the task brief, which stated cats lack both NAT1 and NAT2.",
+      "evidence_type": "molecular (gene sequence) plus cytosolic enzyme activity",
+      "citations": [
+        {"authors": "Trepanier LA, Cribb AE, Spielberg SP, Ray K", "year": 1998, "source": "Pharmacogenetics 8(2):169-179", "title": "Deficiency of cytosolic arylamine N-acetylation in the domestic cat and wild felids caused by the presence of a single NAT1-like gene"},
+        {"authors": "Trepanier LA, Ray K, Winand NJ, Spielberg SP, Cribb AE", "year": 1997, "source": "Biochem Pharmacol 54(1):73-80", "title": "Cytosolic arylamine N-acetyltransferase (NAT) deficiency in the dog and other canids due to an absence of NAT genes", "note": "canine comparator"},
+        {"authors": "McConkey SE, Grant DM, Cribb AE", "year": 2009, "source": "J Vet Pharmacol Ther 32(6):585-595", "title": "The role of para-aminophenol in acetaminophen-induced methemoglobinemia in dogs and cats"}
+      ]
+    },
+    {
+      "enzyme": "Cytochrome P450 complement (CYP1A, CYP2A, CYP2B, CYP2C, CYP2D, CYP2E, CYP3A families)",
+      "gene": "Multiple (feline CYP1A1/1A2, CYP2A13, CYP2B11-like, CYP2C41-like, CYP2D6-like, CYP2E1, CYP3A12/3A131/3A132)",
+      "status": "altered",
+      "consequence": "Feline hepatic CYP activity profile differs qualitatively and quantitatively from dog and human. In vitro probe-substrate studies show comparatively low CYP2B- and CYP2C-type activities and substantial CYP2E1-, CYP2A- and CYP3A-type activities; CYP2D-type (dextromethorphan O-demethylation) activity is present but differs from human. Because glucuronidation is deficient, oxidative CYP routes carry a disproportionate share of phenol clearance, which for acetaminophen increases formation of reactive metabolites. Orthology between feline and human CYP isoforms is incomplete, so human/canine substrate and inhibitor assignments do not transfer reliably.",
+      "evidence_type": "in vitro liver microsome probe-substrate activity; cloning/expression of individual feline isoforms",
+      "citations": [
+        {"authors": "Chauret N, Gauthier A, Martin J, Nicoll-Griffith DA", "year": 1997, "source": "Drug Metab Dispos 25(10):1130-1136", "title": "In vitro comparison of cytochrome P450-mediated metabolic activities in human, dog, cat, and horse"},
+        {"authors": "Shah SS, Sanda S, Regmi NL, Sasaki K, Shimoda M", "year": 2007, "source": "J Vet Pharmacol Ther 30(5):422-428", "title": "Characterization of cytochrome P450-mediated drug metabolism in cats"},
+        {"authors": "van Beusekom CD, Schipper L, Fink-Gremmels J", "year": 2010, "source": "J Vet Pharmacol Ther 33(6):519-527", "title": "Cytochrome P450-mediated hepatic metabolism of new fluorescent substrates in cats and dogs"},
+        {"authors": "Court MH", "year": 2013, "source": "Vet Clin North Am Small Anim Pract 43(5):1039-1054", "title": "Feline drug metabolism and disposition: pharmacokinetic evidence for species differences and molecular mechanisms", "citation_type": "review"}
+      ]
+    },
+    {
+      "enzyme": "Thiopurine S-methyltransferase",
+      "gene": "TPMT",
+      "status": "reduced",
+      "consequence": "Erythrocyte TPMT activity in cats is several-fold lower (approximately one-quarter to one-sixth) than in dogs or humans, with wide inter-individual variation. TPMT inactivates 6-mercaptopurine and 6-thioguanine nucleotides; low activity diverts thiopurines toward cytotoxic thioguanine nucleotides, explaining the severe, sometimes fatal, myelosuppression seen with azathioprine in cats at doses tolerated by dogs.",
+      "evidence_type": "erythrocyte enzyme activity assays; feline TPMT cDNA sequencing",
+      "citations": [
+        {"authors": "Foster AP, Shaw SE, Duley JA, Shobowale-Bakre EM, Harbour DA", "year": 2000, "source": "J Vet Intern Med 14(5):552-554", "title": "Demonstration of thiopurine methyltransferase activity in the erythrocytes of cats"},
+        {"authors": "White SD, Rosychuk RA, Outerbridge CA, et al.", "year": 2000, "source": "J Vet Intern Med 14(5):499-502", "title": "Thiopurine methyltransferase in red blood cells of dogs, cats, and horses"},
+        {"authors": "Salavaggione OE, Yang C, Kidd LB, et al.", "year": 2004, "source": "J Pharmacol Exp Ther 308(2):617-626", "title": "Cat red blood cell thiopurine S-methyltransferase: companion animal pharmacogenetics"}
+      ]
+    },
+    {
+      "enzyme": "Breast cancer resistance protein (ATP-binding cassette transporter G2)",
+      "gene": "ABCG2",
+      "status": "altered (functionally defective transporter)",
+      "consequence": "Feline ABCG2 carries amino-acid substitutions at conserved positions that abolish or markedly reduce efflux transport of fluoroquinolones. At the blood-retinal barrier this allows fluoroquinolone accumulation in the retina, producing the phototoxic retinal degeneration (acute blindness) seen with enrofloxacin (and other fluoroquinolones at high dose) in cats but not dogs. Not an enzyme, but a drug-disposition defect of the same species-specific kind.",
+      "evidence_type": "molecular (sequence) plus in vitro transport assays; clinical case series",
+      "citations": [
+        {"authors": "Ramirez CJ, Minch JD, Gay JM, et al.", "year": 2011, "source": "Pharmacogenet Genomics 21(2):66-75", "title": "Molecular genetic basis for fluoroquinolone-induced retinal degeneration in cats"},
+        {"authors": "Gelatt KN, van der Woerdt A, Ketring KL, et al.", "year": 2001, "source": "Vet Ophthalmol 4(2):99-106", "title": "Enrofloxacin-associated retinal degeneration in cats"}
+      ]
+    },
+    {
+      "enzyme": "P-glycoprotein (multidrug resistance protein 1)",
+      "gene": "ABCB1 (MDR1)",
+      "status": "altered (loss-of-function polymorphism present in a subset of cats; not a species-wide deficiency)",
+      "consequence": "A 2-bp deletion (ABCB1 1930_1931del TC) producing a premature stop codon has been identified in domestic cats, analogous to the canine ABCB1-1delta mutation. Affected cats are expected to have increased CNS exposure to P-glycoprotein substrates (macrocyclic lactones such as ivermectin and eprinomectin, loperamide, some chemotherapeutics). Allele frequency in the general cat population is low and incompletely characterised; it does not explain the general feline sensitivity to other drug classes in this dataset.",
+      "evidence_type": "molecular (sequence) in cats with macrocyclic-lactone neurotoxicosis",
+      "citations": [
+        {"authors": "Mealey KL, Burke NS", "year": 2015, "source": "J Vet Pharmacol Ther 38(5):429-433", "title": "Identification of a nonsense mutation in feline ABCB1"}
+      ]
+    },
+    {
+      "enzyme": "Erythrocyte oxidative-defence capacity (hemoglobin sulfhydryl reactivity; methemoglobin reductase)",
+      "gene": "Not a single gene (feline hemoglobin structure; NADH-cytochrome b5 reductase / methemoglobin reductase activity)",
+      "status": "altered (non-enzymatic susceptibility factor; included because it compounds the metabolic deficiencies above)",
+      "consequence": "Feline hemoglobin has eight reactive sulfhydryl groups per tetramer (versus four in dogs and two in humans) and feline erythrocytes have comparatively low methemoglobin reductase capacity, making cats unusually prone to methemoglobinemia and Heinz-body hemolytic anemia from oxidant drugs and metabolites (acetaminophen/para-aminophenol, phenazopyridine, benzocaine, methylene blue, propofol, Allium species, propylene glycol). This is why acetaminophen toxicosis in cats presents primarily as methemoglobinemia rather than the hepatic necrosis seen in dogs and humans.",
+      "evidence_type": "comparative hematology; experimental oxidant exposure",
+      "citations": [
+        {"authors": "Harvey JW, Kaneko JJ", "year": 1976, "source": "Br J Haematol 32(2):193-203", "title": "Oxidation of human and animal haemoglobins with ascorbate, acetylphenylhydrazine, nitrite, and hydrogen peroxide"},
+        {"authors": "Christopher MM", "year": 1989, "source": "J Am Vet Med Assoc 194(8):1089-1095", "title": "Relation of endogenous Heinz bodies to disease and anemia in cats: 120 cases (1978-1987)"},
+        {"authors": "Harvey JW", "year": 2012, "source": "Veterinary Hematology: A Diagnostic Guide and Color Atlas (Elsevier Saunders), chapter on erythrocyte biochemistry and oxidative injury", "citation_type": "textbook"}
+      ]
+    }
+  ],
+  "toxic_compounds": [
+    {
+      "compound": "Acetaminophen (paracetamol)",
+      "drug_class": "Analgesic/antipyretic (para-aminophenol derivative)",
+      "deficient_pathway": "UGT1A6 glucuronidation (absent); NAT N-acetylation of para-aminophenol (deficient); erythrocyte oxidative susceptibility",
+      "clinical_significance": "contraindicated",
+      "feline_toxic_dose_mg_kg": "~10 (clinical signs reported); ~50-60 (consistently produces methemoglobinemia); a single 325 mg tablet can be fatal to an adult cat",
+      "safe_species_comparison": "Therapeutic in humans at 10-15 mg/kg; dogs tolerate ~10-15 mg/kg therapeutically with hepatotoxicity generally above ~100-150 mg/kg; cats show toxicity at ~10 mg/kg and no dose is considered safe",
+      "mechanism": "With glucuronidation absent and sulfation saturable, a larger fraction is oxidised by CYP to NAPQI (hepatotoxic) and deacetylated to para-aminophenol, which cats cannot re-acetylate (NAT deficiency). Para-aminophenol is the principal methemoglobin-forming metabolite; feline hemoglobin's extra reactive sulfhydryls amplify oxidant injury. Clinical picture: methemoglobinemia, cyanosis, facial/paw edema, Heinz-body anemia, then hepatic necrosis.",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Savides MC, Oehme FW, Nash SL, Leipold HW", "year": 1984, "source": "Toxicol Appl Pharmacol 74(1):26-34", "title": "The toxicity and biotransformation of single doses of acetaminophen in dogs and cats"},
+        {"authors": "McConkey SE, Grant DM, Cribb AE", "year": 2009, "source": "J Vet Pharmacol Ther 32(6):585-595", "title": "The role of para-aminophenol in acetaminophen-induced methemoglobinemia in dogs and cats"},
+        {"authors": "Allen AL", "year": 2003, "source": "Can Vet J 44(6):509-510", "title": "The diagnosis of acetaminophen poisoning in a cat"},
+        {"authors": "Court MH, Greenblatt DJ", "year": 2000, "source": "Pharmacogenetics 10(4):355-369"}
+      ]
+    },
+    {
+      "compound": "Aspirin (acetylsalicylic acid) and other salicylates (incl. bismuth subsalicylate, methyl salicylate)",
+      "drug_class": "NSAID (salicylate)",
+      "deficient_pathway": "Glucuronidation of salicylate (salicyl acyl- and phenolic glucuronides) is a major elimination route in other species and is deficient in cats; glycine conjugation (salicyluric acid) is also limited",
+      "clinical_significance": "dose-adjust",
+      "feline_toxic_dose_mg_kg": "Not well defined for single doses; toxicosis reported with sustained daily dosing at ~25 mg/kg/day or above (approximate; sources vary); the human-style regimen of one 325 mg tablet daily is toxic to a 4-5 kg cat",
+      "safe_species_comparison": "Dogs: 10-25 mg/kg q8-12h; humans: 10-15 mg/kg q4-6h; cats: 10 mg/kg q48-72h only (half-life ~38 h vs ~8 h in dogs and ~3-4 h in humans at analgesic doses)",
+      "mechanism": "Salicylate elimination half-life is prolonged roughly 5-10 fold relative to dogs and humans, so standard dosing intervals cause accumulation: gastric ulceration, metabolic acidosis, hepatotoxicity, bone-marrow suppression. Therapeutic use in cats is possible only with 48-72 h intervals.",
+      "confidence": "high (interval); moderate (toxic-dose figure)",
+      "citations": [
+        {"authors": "Davis LE, Westfall BA", "year": 1972, "source": "Am J Vet Res 33(6):1253-1262", "title": "Species differences in biotransformation and excretion of salicylate"},
+        {"authors": "Yeary RA, Swanson W", "year": 1973, "source": "J Am Vet Med Assoc 163(10):1177-1178", "title": "Aspirin dosages for the cat"},
+        {"authors": "Lascelles BDX, Court MH, Hardie EM, Robertson SA", "year": 2007, "source": "Vet Anaesth Analg 34(4):228-250", "title": "Nonsteroidal anti-inflammatory drugs in cats: a review", "citation_type": "review"},
+        {"authors": "Plumb DC", "year": 2018, "source": "Plumb's Veterinary Drug Handbook, 9th ed., aspirin monograph", "citation_type": "textbook"}
+      ]
+    },
+    {
+      "compound": "Ibuprofen",
+      "drug_class": "NSAID (propionic acid)",
+      "deficient_pathway": "Glucuronidation (acyl glucuronide) and CYP oxidation; reduced clearance plus narrow GI/renal margin",
+      "clinical_significance": "contraindicated",
+      "feline_toxic_dose_mg_kg": "~50 (GI signs; approximately half the canine threshold); renal injury reported at lower multiples than in dogs",
+      "safe_species_comparison": "Not recommended in either species; dogs show GI signs at ~25-100 mg/kg and renal injury at >175 mg/kg; cats are considered roughly twice as sensitive on a mg/kg basis",
+      "mechanism": "COX inhibition with reduced clearance leads to GI ulceration, acute kidney injury and, at high doses, CNS signs. No feline therapeutic dose exists.",
+      "confidence": "moderate (thresholds are from poison-control compilations, not controlled feline studies)",
+      "citations": [
+        {"authors": "Villar D, Buck WB, Gonzalez JM", "year": 1998, "source": "Vet Hum Toxicol 40(3):156-162", "title": "Ibuprofen, aspirin and acetaminophen toxicosis and treatment in dogs and cats"},
+        {"authors": "Gwaltney-Brant SM", "year": 2012, "source": "Veterinary Toxicology: Basic and Clinical Principles, 2nd ed. (Gupta RC, ed.), chapter on NSAIDs", "citation_type": "textbook"},
+        {"authors": "ASPCA Animal Poison Control Center", "year": 2015, "source": "ASPCA APCC clinical toxicology guidance on human NSAIDs in companion animals (apcc.aspca.org)", "citation_type": "organisational guidance"}
+      ]
+    },
+    {
+      "compound": "Naproxen",
+      "drug_class": "NSAID (propionic acid)",
+      "deficient_pathway": "Glucuronidation (acyl glucuronide); enterohepatic recirculation; feline PK poorly characterised",
+      "clinical_significance": "contraindicated",
+      "feline_toxic_dose_mg_kg": "Not established; cats are assumed at least as sensitive as dogs, in which a single 5 mg/kg dose causes GI ulceration",
+      "safe_species_comparison": "Humans: 5-10 mg/kg/day; dogs: toxic at ~5 mg/kg (half-life ~74 h); cats: no safe dose published",
+      "mechanism": "Very prolonged half-life in dogs due to extensive enterohepatic recycling and limited glucuronidation; feline data limited to case reports but the same pathways are deficient. Causes GI ulceration, melena, acute kidney injury.",
+      "confidence": "moderate (feline-specific data sparse)",
+      "citations": [
+        {"authors": "Gwaltney-Brant SM", "year": 2012, "source": "Veterinary Toxicology: Basic and Clinical Principles, 2nd ed. (Gupta RC, ed.), chapter on NSAIDs", "citation_type": "textbook"},
+        {"authors": "Plumb DC", "year": 2018, "source": "Plumb's Veterinary Drug Handbook, 9th ed., naproxen monograph", "citation_type": "textbook"}
+      ]
+    },
+    {
+      "compound": "Carprofen",
+      "drug_class": "NSAID (propionic acid, COX-2 preferential)",
+      "deficient_pathway": "Glucuronidation (primary route in dogs) and CYP oxidation",
+      "clinical_significance": "dose-adjust (single perioperative dose only; not for repeated use)",
+      "feline_toxic_dose_mg_kg": "Not established; repeated dosing at canine regimens (2.2 mg/kg q12h) has been associated with GI and renal toxicity",
+      "safe_species_comparison": "Dogs: 2.2 mg/kg q12h or 4.4 mg/kg q24h chronically; cats: single dose of 2-4 mg/kg SC/IV perioperatively (EU label); half-life ~20 h in cats (range ~9-49 h) vs ~8 h in dogs",
+      "mechanism": "Marked inter-individual variability and prolonged, enantioselective elimination in cats mean repeated canine-style dosing accumulates. Only single-dose use is labelled in cats.",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Taylor PM, Delatour P, Landoni FM, et al.", "year": 1996, "source": "Res Vet Sci 60(2):144-151", "title": "Pharmacodynamics and enantioselective pharmacokinetics of carprofen in the cat"},
+        {"authors": "Parton K, Balmer TV, Boyle J, Whittem T, MacHon R", "year": 2000, "source": "J Vet Pharmacol Ther 23(2):73-79", "title": "The pharmacokinetics and effects of intravenously administered carprofen and salicylate on gastrointestinal mucosa and selected biochemical measurements in healthy cats"},
+        {"authors": "Lascelles BDX, Court MH, Hardie EM, Robertson SA", "year": 2007, "source": "Vet Anaesth Analg 34(4):228-250", "citation_type": "review"}
+      ]
+    },
+    {
+      "compound": "Meloxicam",
+      "drug_class": "NSAID (oxicam, COX-2 preferential)",
+      "deficient_pathway": "Primarily CYP oxidation (not glucuronidation); the feline problem is a narrow renal safety margin with repeated dosing rather than a conjugation defect",
+      "clinical_significance": "dose-adjust (US label: single 0.3 mg/kg SC dose only, with FDA boxed warning against repeated use; EU/other labels: 0.1 mg/kg once then 0.05 mg/kg PO q24h, with lower maintenance doses commonly used)",
+      "feline_toxic_dose_mg_kg": "Repeated doses at or above ~0.3 mg/kg/day have been associated with acute renal failure and death; single 0.3 mg/kg is labelled",
+      "safe_species_comparison": "Dogs: 0.2 mg/kg then 0.1 mg/kg q24h chronically; cats: 0.05 mg/kg q24h or less for chronic use; half-life ~15 h in cats vs ~24 h in dogs",
+      "mechanism": "Not a metabolism deficiency per se: feline clearance is adequate, but the therapeutic index for renal injury is narrow, especially in dehydrated, hypotensive or CKD cats. Included because it is the most common feline NSAID and dosing errors are a leading cause of iatrogenic renal failure.",
+      "confidence": "high",
+      "citations": [
+        {"authors": "US FDA Center for Veterinary Medicine", "year": 2010, "source": "Metacam (meloxicam) boxed warning: 'Repeated use of meloxicam in cats has been associated with acute renal failure and death'", "citation_type": "regulatory label"},
+        {"authors": "Sparkes AH, Heiene R, Lascelles BDX, et al.", "year": 2010, "source": "J Feline Med Surg 12(7):521-538", "title": "ISFM and AAFP consensus guidelines: long-term use of NSAIDs in cats"},
+        {"authors": "Lehr T, Narbe R, Jons O, Kley K, Steinbach S, Staudacher T", "year": 2010, "source": "J Vet Pharmacol Ther 33(3):277-286", "title": "Population pharmacokinetic modelling and simulation of single and multiple dose administration of meloxicam in cats"}
+      ]
+    },
+    {
+      "compound": "Ketoprofen",
+      "drug_class": "NSAID (propionic acid)",
+      "deficient_pathway": "Glucuronidation (acyl glucuronide); chiral inversion and oxidation",
+      "clinical_significance": "dose-adjust (short course only: 1 mg/kg PO q24h for up to 5 days, or single 2 mg/kg SC)",
+      "feline_toxic_dose_mg_kg": "Not established; prolonged use at canine regimens associated with GI toxicity",
+      "safe_species_comparison": "Dogs: 1 mg/kg q24h up to 5 days; humans: ~1 mg/kg q6-8h; cats: 1 mg/kg q24h, maximum 5 days",
+      "mechanism": "Enantioselective disposition with rapid elimination in cats (short half-life) but narrow GI margin; restricted to short courses.",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Lees P, Taylor PM, Landoni FM, Arifah AK, Waters C", "year": 2003, "source": "Vet J 165(1):21-35", "title": "Ketoprofen in the cat: pharmacodynamics and chiral pharmacokinetics"},
+        {"authors": "Lascelles BDX, Court MH, Hardie EM, Robertson SA", "year": 2007, "source": "Vet Anaesth Analg 34(4):228-250", "citation_type": "review"}
+      ]
+    },
+    {
+      "compound": "Phenol and phenolic disinfectants (e.g. cresols, pine-oil/phenol household cleaners, hexachlorophene)",
+      "drug_class": "Phenolic antiseptic/disinfectant",
+      "deficient_pathway": "UGT1A6 glucuronidation of phenols; sulfation saturable",
+      "clinical_significance": "contraindicated (avoid dermal, oral and environmental exposure)",
+      "feline_toxic_dose_mg_kg": "Not well defined; exposure to undiluted phenolic cleaners on skin or by grooming has produced hepatic and renal injury and CNS signs; cats are the most phenol-sensitive domestic species",
+      "safe_species_comparison": "Dogs tolerate diluted phenolic disinfectants in normal use; cats show toxicity from exposures that are innocuous to dogs; oral LD50 in rats ~300-600 mg/kg (feline LD50 not established but presumed substantially lower)",
+      "mechanism": "Phenol is cleared in most species by glucuronidation and sulfation; with UGT1A6 absent, cats depend on saturable sulfation, so free phenol accumulates: corrosive mucosal injury, hepatocellular and renal tubular necrosis, methemoglobinemia, CNS depression and seizures.",
+      "confidence": "high (mechanism); low (dose)",
+      "citations": [
+        {"authors": "Court MH", "year": 2013, "source": "Vet Clin North Am Small Anim Pract 43(5):1039-1054", "citation_type": "review"},
+        {"authors": "Gupta RC (ed.)", "year": 2012, "source": "Veterinary Toxicology: Basic and Clinical Principles, 2nd ed., chapter on household and industrial toxicants (phenols)", "citation_type": "textbook"},
+        {"authors": "Merck Veterinary Manual", "year": 2022, "source": "Merck Veterinary Manual, 'Phenol and phenolic compounds toxicosis' (online edition)", "citation_type": "textbook"}
+      ]
+    },
+    {
+      "compound": "Benzyl alcohol (preservative in bacteriostatic saline, lactated Ringer's, some injectables)",
+      "drug_class": "Preservative/antimicrobial excipient",
+      "deficient_pathway": "Oxidation to benzoic acid, then glycine conjugation (hippuric acid) and glucuronidation; both conjugation routes limited in cats",
+      "clinical_significance": "contraindicated (avoid benzyl-alcohol-preserved fluids and multi-dose vials in cats, particularly for large-volume administration)",
+      "feline_toxic_dose_mg_kg": "Toxicosis reported in cats receiving fluids preserved with 0.9% (9 mg/mL) benzyl alcohol at ordinary fluid-therapy volumes; precise threshold not established",
+      "safe_species_comparison": "Dogs and humans tolerate benzyl-alcohol-preserved parenterals at usual volumes (neonatal humans excepted); cats developed neurologic signs and death at volumes that are routine in dogs",
+      "mechanism": "Accumulation of benzyl alcohol and benzoic acid produces CNS depression, ataxia, seizures, hyperesthesia and death; the same conjugation deficit that underlies benzoic acid toxicity in cats.",
+      "confidence": "high (effect); low (dose)",
+      "citations": [
+        {"authors": "Cullison RF, Menard PD, Buck WB", "year": 1983, "source": "J Am Vet Med Assoc 182(1):61", "title": "Toxicosis in cats from the use of benzyl alcohol in lactated Ringer's solution"},
+        {"authors": "Plumb DC", "year": 2018, "source": "Plumb's Veterinary Drug Handbook, 9th ed., general cautions on benzyl-alcohol-preserved products in cats", "citation_type": "textbook"}
+      ]
+    },
+    {
+      "compound": "Benzoic acid / sodium benzoate (food and pharmaceutical preservative)",
+      "drug_class": "Preservative (aromatic carboxylic acid)",
+      "deficient_pathway": "Glycine conjugation (hippurate formation) and glucuronidation; both of limited capacity in cats",
+      "clinical_significance": "contraindicated at preservative levels used in some non-feline foods and formulations",
+      "feline_toxic_dose_mg_kg": "~450 (single oral dose produced clinical signs experimentally); repeated exposure toxic at lower cumulative doses",
+      "safe_species_comparison": "Rats and dogs tolerate >1000 mg/kg/day in feeding studies; cats showed hyperesthesia, aggression, ataxia and death at ~450 mg/kg",
+      "mechanism": "Benzoate is normally cleared rapidly as hippuric acid; limited glycine-conjugation capacity in cats leads to accumulation and CNS toxicity.",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Bedford PG, Clarke EG", "year": 1972, "source": "Vet Rec 90(3):53-58", "title": "Experimental benzoic acid poisoning in the cat"}
+      ]
+    },
+    {
+      "compound": "Propofol (repeated/consecutive-day administration)",
+      "drug_class": "Intravenous anaesthetic (2,6-diisopropylphenol)",
+      "deficient_pathway": "UGT1A6 glucuronidation of the phenolic hydroxyl; erythrocyte oxidative susceptibility",
+      "clinical_significance": "dose-adjust (single or occasional induction is routine; avoid consecutive-day or prolonged-infusion use)",
+      "feline_toxic_dose_mg_kg": "Standard induction doses (4-8 mg/kg IV) are safe once; daily repeated induction for 3 or more consecutive days produced Heinz-body formation, anorexia, malaise and prolonged recovery",
+      "safe_species_comparison": "Dogs tolerate repeated daily propofol and prolonged infusions; cats show Heinz-body anemia and delayed recoveries with repeated use",
+      "mechanism": "Propofol is a phenol cleared mainly by glucuronidation; with UGT1A6 absent, feline clearance relies on sulfation and hydroxylation, and the phenolic oxidant stress is expressed as Heinz-body formation in feline erythrocytes.",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Andress JL, Day TK, Day D", "year": 1995, "source": "Vet Surg 24(3):277-282", "title": "The effects of consecutive day propofol anesthesia on feline red blood cells"},
+        {"authors": "Court MH", "year": 2013, "source": "Vet Clin North Am Small Anim Pract 43(5):1039-1054", "citation_type": "review"}
+      ]
+    },
+    {
+      "compound": "Morphine",
+      "drug_class": "Opioid analgesic",
+      "deficient_pathway": "Glucuronidation to morphine-3-glucuronide and morphine-6-glucuronide",
+      "clinical_significance": "dose-adjust (lower doses than dogs: ~0.1-0.2 mg/kg IM/IV)",
+      "feline_toxic_dose_mg_kg": "Historic reports of excitement/mania at >1 mg/kg (approximately 5-10 times the feline analgesic dose)",
+      "safe_species_comparison": "Dogs: 0.5-1 mg/kg IM; cats: 0.1-0.2 mg/kg IM; cats form much less M6G and M3G than dogs or humans",
+      "mechanism": "Reduced glucuronidation means slower formation of glucuronide metabolites, but morphine itself is still cleared (half-life ~1.3 h IV) by alternative routes, so the practical consequence is altered metabolite profile and historic over-dosing excitement rather than accumulation; modern practice uses lower doses with good analgesic effect.",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Taylor PM, Robertson SA, Dixon MJ, et al.", "year": 2001, "source": "J Vet Pharmacol Ther 24(6):391-398", "title": "Morphine, pethidine and buprenorphine disposition in the cat"},
+        {"authors": "Robertson SA, Taylor PM", "year": 2004, "source": "J Feline Med Surg 6(5):321-333", "title": "Pain management in cats: past, present and future. Part 2. Treatment of pain: clinical pharmacology", "citation_type": "review"}
+      ]
+    },
+    {
+      "compound": "Lidocaine (systemic/IV)",
+      "drug_class": "Local anaesthetic / class IB antiarrhythmic",
+      "deficient_pathway": "Hepatic CYP N-de-ethylation (to MEGX/GX); feline sensitivity reflects both lower clearance and greater cardiovascular/CNS susceptibility",
+      "clinical_significance": "dose-adjust (IV bolus 0.25-0.5 mg/kg, maximum ~1-2 mg/kg total; CRI rates well below canine)",
+      "feline_toxic_dose_mg_kg": "CNS signs (seizures) at cumulative IV doses of ~6-10 mg/kg (approximate); cardiovascular depression demonstrable at infusion rates that are routine in dogs",
+      "safe_species_comparison": "Dogs: 2-4 mg/kg IV bolus, CRI 25-80 ug/kg/min; cats: 0.25-1 mg/kg bolus, CRI (if used) 10-40 ug/kg/min under monitoring; local infiltration maximum ~4 mg/kg in cats versus ~8 mg/kg in dogs",
+      "mechanism": "Cats show greater cardiovascular depression (reduced cardiac output and blood pressure) from IV lidocaine under anaesthesia than dogs, and have a lower seizure threshold on a mg/kg basis. The pharmacokinetic contribution (hepatic clearance, protein binding) is modest; the dominant factor is pharmacodynamic sensitivity.",
+      "confidence": "high (dose guidance); moderate (toxic threshold)",
+      "citations": [
+        {"authors": "Pypendop BH, Ilkiw JE", "year": 2005, "source": "Am J Vet Res 66(4):661-668", "title": "Assessment of the hemodynamic effects of lidocaine administered IV in isoflurane-anesthetized cats"},
+        {"authors": "Thomasy SM, Pypendop BH, Ilkiw JE, Stanley SD", "year": 2005, "source": "Am J Vet Res 66(7):1162-1166", "title": "Pharmacokinetics of lidocaine and its active metabolite, monoethylglycinexylidide, after intravenous administration of lidocaine to awake and isoflurane-anesthetized cats"},
+        {"authors": "Plumb DC", "year": 2018, "source": "Plumb's Veterinary Drug Handbook, 9th ed., lidocaine monograph", "citation_type": "textbook"}
+      ]
+    },
+    {
+      "compound": "Permethrin and other type I/II pyrethroids (concentrated canine spot-on products, 45-65%)",
+      "drug_class": "Pyrethroid insecticide",
+      "deficient_pathway": "Ester hydrolysis followed by oxidation and glucuronidation of the resulting phenoxybenzyl/phenolic metabolites; glucuronidation deficient",
+      "clinical_significance": "contraindicated (concentrated canine formulations); low-concentration (<0.1-1%) feline-labelled pyrethrin products are tolerated",
+      "feline_toxic_dose_mg_kg": "Not established as a mg/kg threshold; application of even part of a 45% canine spot-on (as little as ~0.1 mL in some reports) or contact with a recently treated dog has caused tremors, seizures and death",
+      "safe_species_comparison": "Dogs tolerate 45-65% permethrin spot-ons (~40-100 mg/kg topically); cats develop neurotoxicosis from a small fraction of that exposure; case fatality in retrospective series ~10%",
+      "mechanism": "Sodium-channel prolongation causes tremors, hyperexcitability and seizures. Feline sensitivity is attributed to slower metabolic clearance of pyrethroid metabolites (deficient glucuronidation), smaller body mass, and extensive grooming behaviour increasing oral exposure.",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Boland LA, Angles JM", "year": 2010, "source": "J Feline Med Surg 12(2):61-71", "title": "Feline permethrin toxicity: retrospective study of 42 cases"},
+        {"authors": "Sutton NM, Bates N, Campbell A", "year": 2007, "source": "J Feline Med Surg 9(4):335-339", "title": "Clinical effects and outcome of feline permethrin spot-on poisonings reported to the Veterinary Poisons Information Service (VPIS), London"},
+        {"authors": "Dymond NL, Swift IM", "year": 2008, "source": "Aust Vet J 86(1-2):32-35", "title": "Permethrin toxicity in cats: a retrospective study of 20 cases"}
+      ]
+    },
+    {
+      "compound": "Tea tree oil (Melaleuca alternifolia) and other phenolic/terpene essential oils",
+      "drug_class": "Essential oil (topical antiseptic/herbal)",
+      "deficient_pathway": "Glucuronidation of terpene alcohols and phenols (terpinen-4-ol, eugenol, thymol, carvacrol); hepatic oxidation",
+      "clinical_significance": "contraindicated (concentrated or undiluted oils; dermal and oral exposure)",
+      "feline_toxic_dose_mg_kg": "Not established; dermal application of 100% oil (a few mL) has caused ataxia, tremors, hypothermia, hepatic enzyme elevation and death in cats",
+      "safe_species_comparison": "Dogs are also affected by concentrated oil but cats show more severe signs and account for a disproportionate share of fatalities in poison-control series; diluted (<1%) products are generally tolerated in dogs",
+      "mechanism": "Lipophilic terpenes are rapidly absorbed dermally and orally (grooming); clearance depends on glucuronidation of hydroxylated terpenes, which is deficient in cats, leading to CNS depression and hepatotoxicity.",
+      "confidence": "high (effect); low (dose)",
+      "citations": [
+        {"authors": "Khan SA, McLean MK, Slater MR", "year": 2014, "source": "J Am Vet Med Assoc 244(1):95-99", "title": "Concentrated tea tree oil toxicosis in dogs and cats: 443 cases (2002-2012)"},
+        {"authors": "Bischoff K, Guale F", "year": 1998, "source": "J Vet Diagn Invest 10(2):208-210", "title": "Australian tea tree (Melaleuca alternifolia) oil poisoning in three purebred cats"}
+      ]
+    },
+    {
+      "compound": "Chloramphenicol",
+      "drug_class": "Antibiotic (amphenicol)",
+      "deficient_pathway": "Glucuronidation (chloramphenicol glucuronide is the principal metabolite in dogs and humans)",
+      "clinical_significance": "dose-adjust (feline dose expressed per cat, not per kg: ~50 mg/cat PO q12h, maximum 2-3 weeks, with CBC monitoring)",
+      "feline_toxic_dose_mg_kg": "Reversible dose-dependent bone-marrow suppression reported at 50 mg/kg q12h (i.e. canine mg/kg dosing) within 2-3 weeks",
+      "safe_species_comparison": "Dogs: 40-50 mg/kg PO q8h; cats: 12.5-20 mg/kg (~50 mg/cat) PO q12h; cats also show longer half-life (~5 h vs ~4 h in dogs) and greater marrow sensitivity",
+      "mechanism": "Reduced glucuronidation prolongs exposure; chloramphenicol inhibits mitochondrial protein synthesis in marrow precursors, producing reversible anemia, leukopenia and thrombocytopenia at feline exposures reached by canine mg/kg dosing. Also a potent CYP inhibitor (drug-interaction risk).",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Watson ADJ, Middleton DJ", "year": 1978, "source": "Am J Vet Res 39(7):1199-1203", "title": "Chloramphenicol toxicosis in cats"},
+        {"authors": "Davis LE, Neff CA, Baggot JD, Powers TE", "year": 1972, "source": "Am J Vet Res 33(11):2259-2266", "title": "Pharmacokinetics of chloramphenicol in domesticated animals"},
+        {"authors": "Plumb DC", "year": 2018, "source": "Plumb's Veterinary Drug Handbook, 9th ed., chloramphenicol monograph", "citation_type": "textbook"}
+      ]
+    },
+    {
+      "compound": "Azathioprine (and its metabolite 6-mercaptopurine)",
+      "drug_class": "Immunosuppressant (thiopurine antimetabolite)",
+      "deficient_pathway": "Thiopurine S-methyltransferase (TPMT) methylation",
+      "clinical_significance": "contraindicated (most references); if used at all, 0.3 mg/kg PO q48h or less with intensive CBC monitoring",
+      "feline_toxic_dose_mg_kg": "~2 (q24h, the standard canine dose) produced profound, often fatal, neutropenia and thrombocytopenia within 2-4 weeks; 1 mg/kg q48h has also caused severe myelosuppression",
+      "safe_species_comparison": "Dogs: 2 mg/kg PO q24h then q48h, generally tolerated with monitoring; humans: 1-3 mg/kg/day; cats: severe myelosuppression at canine doses",
+      "mechanism": "Low TPMT activity shunts 6-mercaptopurine to cytotoxic 6-thioguanine nucleotides, which accumulate in marrow precursors. Chlorambucil or cyclosporine are used in cats instead.",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Beale KM, Altman D, Clemmons RR, Bolon B", "year": 1992, "source": "Am J Vet Res 53(7):1236-1240", "title": "Systemic toxicosis associated with azathioprine administration in domestic cats"},
+        {"authors": "Salavaggione OE, Yang C, Kidd LB, et al.", "year": 2004, "source": "J Pharmacol Exp Ther 308(2):617-626"},
+        {"authors": "Plumb DC", "year": 2018, "source": "Plumb's Veterinary Drug Handbook, 9th ed., azathioprine monograph", "citation_type": "textbook"}
+      ]
+    },
+    {
+      "compound": "Dapsone",
+      "drug_class": "Antimicrobial/anti-inflammatory (sulfone; aromatic amine)",
+      "deficient_pathway": "NAT N-acetylation (deficient); CYP N-hydroxylation then produces the hydroxylamine oxidant; erythrocyte oxidative susceptibility",
+      "clinical_significance": "contraindicated",
+      "feline_toxic_dose_mg_kg": "Not established; hemolytic anemia and methemoglobinemia reported in cats at doses used in dogs (~1 mg/kg)",
+      "safe_species_comparison": "Dogs: 1 mg/kg PO q8-12h (with monitoring); humans: 1-2 mg/kg/day; cats: not recommended",
+      "mechanism": "Without acetylation as a competing detoxification route, a larger fraction is N-hydroxylated to dapsone hydroxylamine, a potent oxidant of hemoglobin; feline erythrocytes are especially susceptible, producing methemoglobinemia, Heinz bodies and hemolysis, plus hepatotoxicity and neurotoxicity.",
+      "confidence": "moderate (feline toxicity is documented in formularies rather than controlled studies)",
+      "citations": [
+        {"authors": "Plumb DC", "year": 2018, "source": "Plumb's Veterinary Drug Handbook, 9th ed., dapsone monograph ('cats: not recommended')", "citation_type": "textbook"},
+        {"authors": "Trepanier LA, Cribb AE, Spielberg SP, Ray K", "year": 1998, "source": "Pharmacogenetics 8(2):169-179"}
+      ]
+    },
+    {
+      "compound": "Phenazopyridine",
+      "drug_class": "Urinary tract analgesic (azo dye, aromatic amine)",
+      "deficient_pathway": "NAT N-acetylation of the aromatic amine; glucuronidation; erythrocyte oxidative susceptibility",
+      "clinical_significance": "contraindicated",
+      "feline_toxic_dose_mg_kg": "~20-50 mg/kg/day produced methemoglobinemia, Heinz-body anemia and hepatotoxicity in experimental cats (approximate)",
+      "safe_species_comparison": "Humans: ~3 mg/kg q8h for short courses; dogs: rarely used, less sensitive; cats: toxic at doses used in humans",
+      "mechanism": "Oxidant azo compound and its aniline metabolites produce methemoglobinemia and Heinz-body hemolysis; cats cannot detoxify the aromatic amine by acetylation and have oxidant-sensitive hemoglobin.",
+      "confidence": "high (effect); moderate (dose)",
+      "citations": [
+        {"authors": "Harvey JW, Kornick HP", "year": 1976, "source": "J Am Vet Med Assoc 169(3):327-331", "title": "Phenazopyridine toxicosis in the cat"}
+      ]
+    },
+    {
+      "compound": "Benzocaine (topical/laryngeal anaesthetic sprays, otic and oral gels)",
+      "drug_class": "Local anaesthetic (ester; aromatic amine)",
+      "deficient_pathway": "NAT N-acetylation of the aromatic amine; erythrocyte oxidative susceptibility",
+      "clinical_significance": "contraindicated (particularly laryngeal sprays before intubation)",
+      "feline_toxic_dose_mg_kg": "A single 1-2 s spray (~56 mg benzocaine per second of spray) produced clinically significant methemoglobinemia in cats",
+      "safe_species_comparison": "Dogs develop methemoglobinemia from benzocaine spray but to a lesser degree; humans rarely at labelled doses; cats show the most severe and rapid methemoglobinemia of species tested",
+      "mechanism": "Hydrolysis and N-hydroxylation produce an oxidant aminophenol-type metabolite; feline hemoglobin susceptibility and absent acetylation produce methemoglobin fractions of 30-50% within minutes of a laryngeal spray.",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Davis JA, Greenfield RE, Brewer TG", "year": 1993, "source": "Am J Vet Res 54(8):1322-1326", "title": "Benzocaine-induced methemoglobinemia attributed to topical application of the anesthetic in several laboratory animal species"},
+        {"authors": "Harvey JW, Sameck JH, Burgard FJ", "year": 1979, "source": "J Am Vet Med Assoc 175(11):1171-1175", "title": "Benzocaine-induced methemoglobinemia in dogs"}
+      ]
+    },
+    {
+      "compound": "Methylene blue",
+      "drug_class": "Redox dye (urinary antiseptic; methemoglobinemia antidote)",
+      "deficient_pathway": "Erythrocyte oxidative susceptibility (not a conjugation defect); low methemoglobin reductase reserve",
+      "clinical_significance": "dose-adjust (single IV dose of ~1-1.5 mg/kg as a methemoglobinemia antidote only; chronic or oral urinary-antiseptic use contraindicated)",
+      "feline_toxic_dose_mg_kg": "Repeated oral urinary-antiseptic doses (historical products, ~5-10 mg/kg/day) produced Heinz-body hemolytic anemia; even single antidotal doses produce Heinz bodies",
+      "safe_species_comparison": "Dogs tolerate 1-4 mg/kg IV with transient Heinz-body formation; humans 1-2 mg/kg IV; cats develop clinically significant Heinz-body anemia at the lower end of that range",
+      "mechanism": "Methylene blue is both an oxidant and (via NADPH-methemoglobin reductase) a reducing agent; in feline erythrocytes the oxidant effect dominates, producing Heinz bodies and hemolysis.",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Schechter RD, Schalm OW, Kaneko JJ", "year": 1973, "source": "J Am Vet Med Assoc 162(1):37-44", "title": "Heinz body hemolytic anemia associated with the use of urinary antiseptics containing methylene blue in the cat"},
+        {"authors": "Plumb DC", "year": 2018, "source": "Plumb's Veterinary Drug Handbook, 9th ed., methylene blue monograph", "citation_type": "textbook"}
+      ]
+    },
+    {
+      "compound": "Allium species (onion, garlic, leek, chive; raw, cooked, dehydrated or powdered)",
+      "drug_class": "Dietary oxidant (organosulfur compounds: n-propyl disulfide, allyl propyl disulfide, thiosulfinates)",
+      "deficient_pathway": "Erythrocyte oxidative susceptibility; not attributable to a characterised enzyme deficiency",
+      "clinical_significance": "contraindicated (including onion/garlic powder in human baby foods and broths)",
+      "feline_toxic_dose_mg_kg": "~5000 (i.e. ~5 g/kg of fresh onion) produced hematologic changes; ~15,000-30,000 (15-30 g/kg) in dogs",
+      "safe_species_comparison": "Cats are ~3-6 times more sensitive than dogs on a g/kg basis; humans are not clinically affected",
+      "mechanism": "Organosulfur oxidants deplete erythrocyte glutathione and oxidise hemoglobin, producing Heinz bodies, eccentrocytes, methemoglobin and hemolytic anemia; feline hemoglobin's extra sulfhydryls and limited reductase reserve explain the greater sensitivity.",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Cope RB", "year": 2005, "source": "Vet Med 100(8):562-566", "title": "Allium species poisoning in dogs and cats"},
+        {"authors": "Robertson JE, Christopher MM, Rogers QR", "year": 1998, "source": "Am J Vet Res 59(10):1260-1266", "title": "Heinz body formation in cats fed baby food containing onion powder"}
+      ]
+    },
+    {
+      "compound": "Diazepam (oral, repeated)",
+      "drug_class": "Benzodiazepine",
+      "deficient_pathway": "Not established; diazepam undergoes CYP N-demethylation and hydroxylation then glucuronidation of hydroxylated metabolites (oxazepam, temazepam). The feline hepatopathy is idiosyncratic and its enzymatic basis is unknown",
+      "clinical_significance": "contraindicated for repeated oral use (single parenteral doses for seizures/sedation remain standard)",
+      "feline_toxic_dose_mg_kg": "Idiosyncratic: fulminant hepatic necrosis occurred at ordinary oral doses (~1-2 mg/cat q12-24h, i.e. ~0.25-0.5 mg/kg) within 4-11 days of starting therapy",
+      "safe_species_comparison": "Dogs and humans tolerate chronic oral diazepam; cats have developed fatal acute hepatic necrosis at label doses",
+      "mechanism": "Idiosyncratic acute hepatocellular necrosis; mechanism unknown, suspected toxic metabolite with individual susceptibility. Included because it is the best-known feline-specific idiosyncratic drug hepatopathy and is routinely grouped with metabolic sensitivities in feline formularies.",
+      "confidence": "high (effect); mechanism unknown",
+      "citations": [
+        {"authors": "Center SA, Elston TH, Rowland PH, et al.", "year": 1996, "source": "J Am Vet Med Assoc 209(3):618-625", "title": "Fulminant hepatic failure associated with oral administration of diazepam in 11 cats"},
+        {"authors": "Hughes D, Moreau RE, Overall KL, Van Winkle TJ", "year": 1996, "source": "J Vet Emerg Crit Care 6(1):13-20", "title": "Acute hepatic necrosis and liver failure associated with benzodiazepine therapy in six cats, 1986-1995"}
+      ]
+    },
+    {
+      "compound": "Ivermectin and other macrocyclic lactones (eprinomectin, moxidectin at canine doses)",
+      "drug_class": "Antiparasitic (macrocyclic lactone)",
+      "deficient_pathway": "P-glycoprotein (ABCB1) efflux at the blood-brain barrier, defective in cats carrying the ABCB1 1930_1931del TC variant; kittens have an immature blood-brain barrier",
+      "clinical_significance": "dose-adjust (feline label doses 0.024 mg/kg heartworm prophylaxis; extra-label 0.2-0.3 mg/kg generally tolerated in adults; avoid high-dose or canine formulations, and in kittens)",
+      "feline_toxic_dose_mg_kg": "Neurotoxicosis reported in kittens at ~0.3-0.5 mg/kg and in adult cats at >~1-2 mg/kg (approximate; ABCB1-variant cats are affected at ordinary doses)",
+      "safe_species_comparison": "Dogs (ABCB1 wild-type) tolerate 0.2-0.6 mg/kg; ABCB1-mutant dogs are affected at ~0.1 mg/kg; cats are intermediate, with kittens and ABCB1-variant cats most sensitive",
+      "mechanism": "Macrocyclic lactones potentiate GABA/glutamate-gated chloride channels; CNS exposure is limited by P-glycoprotein efflux. Loss of ABCB1 function (genetic or developmental) allows CNS accumulation: ataxia, mydriasis, blindness, tremors, coma.",
+      "confidence": "moderate (feline thresholds are from case reports)",
+      "citations": [
+        {"authors": "Mealey KL, Burke NS", "year": 2015, "source": "J Vet Pharmacol Ther 38(5):429-433", "title": "Identification of a nonsense mutation in feline ABCB1"},
+        {"authors": "Lewis DT, Merchant SR, Neer TM", "year": 1994, "source": "J Am Vet Med Assoc 205(4):584-586", "title": "Ivermectin toxicosis in a kitten"},
+        {"authors": "Plumb DC", "year": 2018, "source": "Plumb's Veterinary Drug Handbook, 9th ed., ivermectin monograph", "citation_type": "textbook"}
+      ]
+    },
+    {
+      "compound": "Enrofloxacin (and other fluoroquinolones at high dose)",
+      "drug_class": "Antibiotic (fluoroquinolone)",
+      "deficient_pathway": "ABCG2 (BCRP) efflux transporter at the blood-retinal barrier (functionally defective in cats)",
+      "clinical_significance": "dose-adjust (maximum 5 mg/kg PO q24h in cats; avoid IV bolus; prefer marbofloxacin, orbifloxacin or pradofloxacin at label doses)",
+      "feline_toxic_dose_mg_kg": "Retinal degeneration reported at >5 mg/kg/day; risk rises sharply at 20 mg/kg/day and with IV administration, renal impairment or advanced age",
+      "safe_species_comparison": "Dogs: 5-20 mg/kg q24h without retinal toxicity; cats: 5 mg/kg q24h maximum; acute irreversible blindness reported in cats at doses that are routine in dogs",
+      "mechanism": "Defective feline ABCG2 fails to pump fluoroquinolones out of the retina; accumulated drug plus light produces phototoxic photoreceptor degeneration (acute mydriasis and blindness, often irreversible).",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Gelatt KN, van der Woerdt A, Ketring KL, et al.", "year": 2001, "source": "Vet Ophthalmol 4(2):99-106", "title": "Enrofloxacin-associated retinal degeneration in cats"},
+        {"authors": "Ramirez CJ, Minch JD, Gay JM, et al.", "year": 2011, "source": "Pharmacogenet Genomics 21(2):66-75", "title": "Molecular genetic basis for fluoroquinolone-induced retinal degeneration in cats"},
+        {"authors": "Wiebe V, Hamilton P", "year": 2002, "source": "J Am Vet Med Assoc 221(11):1568-1571", "title": "Fluoroquinolone-induced retinal degeneration in cats"}
+      ]
+    },
+    {
+      "compound": "Sulfonamides (sulfadiazine, sulfamethoxazole; usually potentiated with trimethoprim)",
+      "drug_class": "Antibiotic (sulfonamide; aromatic amine)",
+      "deficient_pathway": "NAT N-acetylation (absent in cats and dogs); elimination depends on glucuronidation, hydroxylation and renal excretion instead",
+      "clinical_significance": "dose-adjust (use label doses, maintain hydration; monitor for anorexia, salivation, hematologic and hepatic adverse effects; clinical significance of the acetylation defect in cats is modest)",
+      "feline_toxic_dose_mg_kg": "Not established; adverse effects (anorexia, leukopenia, anemia, hepatopathy, crystalluria) reported at standard doses (15-30 mg/kg q12h) with prolonged courses",
+      "safe_species_comparison": "Dogs also lack acetylation and show idiosyncratic hypersensitivity (KCS, polyarthritis, hepatopathy); humans acetylate sulfonamides and slow-acetylator phenotype increases hypersensitivity risk; cats are not known to be more sensitive than dogs",
+      "mechanism": "Acetylation is a detoxification route for the aromatic amine; in its absence sulfonamides are cleared by alternative routes. The reactive hydroxylamine metabolites that mediate hypersensitivity are formed by CYP oxidation in both cats and dogs. Included to document the pathway difference rather than a cat-specific toxicity.",
+      "confidence": "high (pathway); clinical significance modest",
+      "citations": [
+        {"authors": "Trepanier LA, Cribb AE, Spielberg SP, Ray K", "year": 1998, "source": "Pharmacogenetics 8(2):169-179"},
+        {"authors": "Trepanier LA", "year": 2004, "source": "J Vet Pharmacol Ther 27(3):129-138", "title": "Idiosyncratic toxicity associated with potentiated sulfonamides in the dog", "note": "canine comparator; feline hypersensitivity is less well characterised", "citation_type": "review"},
+        {"authors": "Plumb DC", "year": 2018, "source": "Plumb's Veterinary Drug Handbook, 9th ed., sulfadiazine/trimethoprim monograph", "citation_type": "textbook"}
+      ]
+    },
+    {
+      "compound": "Cisplatin",
+      "drug_class": "Antineoplastic (platinum alkylating-like agent)",
+      "deficient_pathway": "Not attributable to a known enzyme deficiency; species-specific acute pulmonary toxicity",
+      "clinical_significance": "contraindicated",
+      "feline_toxic_dose_mg_kg": "~1.7-2 (i.e. ~60 mg/m2, the canine dose) produced fatal fulminant pulmonary edema within 48-96 h",
+      "safe_species_comparison": "Dogs tolerate 60-70 mg/m2 IV q3 weeks with saline diuresis; cats died of pulmonary edema at the same dose; carboplatin is used in cats instead",
+      "mechanism": "Acute, dose-dependent, fatal pulmonary edema and pleural effusion unique to cats; mechanism unknown. Included because 'cisplatin kills cats' is one of the canonical species-specific contraindications in veterinary pharmacology.",
+      "confidence": "high (effect); mechanism unknown",
+      "citations": [
+        {"authors": "Knapp DW, Richardson RC, DeNicola DB, Long GG, Blevins WE", "year": 1987, "source": "J Vet Intern Med 1(1):29-35", "title": "Cisplatin toxicity in cats"}
+      ]
+    },
+    {
+      "compound": "5-Fluorouracil (incl. topical creams, e.g. Efudex)",
+      "drug_class": "Antineoplastic (fluoropyrimidine antimetabolite)",
+      "deficient_pathway": "Not attributable to a characterised feline enzyme deficiency (dihydropyrimidine dehydrogenase status in cats not established); species-specific neurotoxicity",
+      "clinical_significance": "contraindicated (systemic and topical; ingestion of topical cream by cats is uniformly fatal in case series)",
+      "feline_toxic_dose_mg_kg": "Not established; ingestion of any amount of 5% topical cream is treated as life-threatening; systemic doses used in dogs (150 mg/m2) are lethal in cats",
+      "safe_species_comparison": "Dogs tolerate 5-FU systemically (with neurotoxicity at >~20-40 mg/kg ingested); cats develop severe neurotoxicity (seizures, cerebellar signs) and death at any dose",
+      "mechanism": "Fluoroacetate/fluorocitrate formation and direct CNS toxicity; the feline susceptibility is severe and consistent but its enzymatic basis has not been defined.",
+      "confidence": "high (contraindication); mechanism unknown",
+      "citations": [
+        {"authors": "Plumb DC", "year": 2018, "source": "Plumb's Veterinary Drug Handbook, 9th ed., fluorouracil monograph ('contraindicated in cats')", "citation_type": "textbook"},
+        {"authors": "Vail DM, Thamm DH, Liptak JM (eds.)", "year": 2020, "source": "Withrow & MacEwen's Small Animal Clinical Oncology, 6th ed., chemotherapy chapter", "citation_type": "textbook"},
+        {"authors": "Dorman DC, Coddington KA, Richardson RC", "year": 1990, "source": "J Vet Intern Med 4(5):254-257", "title": "5-Fluorouracil toxicosis in the dog", "note": "canine comparator"}
+      ]
+    },
+    {
+      "compound": "Alpha-lipoic acid (thioctic acid; nutraceutical)",
+      "drug_class": "Antioxidant nutraceutical",
+      "deficient_pathway": "Not established; the greater feline sensitivity is documented empirically and is not yet attributed to a specific enzyme deficiency",
+      "clinical_significance": "contraindicated at doses used in humans and dogs",
+      "feline_toxic_dose_mg_kg": "~30 (signs of hepatotoxicity and ataxia); the feline toxic threshold is roughly 10-fold lower than in dogs, rats or humans",
+      "safe_species_comparison": "Humans: ~5-10 mg/kg/day; dogs: hepatotoxicity at >~100-300 mg/kg; cats: toxicity at ~30 mg/kg",
+      "mechanism": "Hepatocellular injury and neurologic signs; proposed but unproven roles for deficient conjugation of the dithiolane ring or its reduced form. Documented because owner-administered human supplements are a recognised feline poisoning.",
+      "confidence": "high (threshold from controlled feline study); mechanism unknown",
+      "citations": [
+        {"authors": "Hill AS, Werner JA, Rogers QR, O'Neill SL, Christopher MM", "year": 2004, "source": "J Anim Physiol Anim Nutr (Berl) 88(3-4):150-156", "title": "Lipoic acid is 10 times more toxic in cats than reported in humans, dogs or rats"}
+      ]
+    },
+    {
+      "compound": "Propylene glycol (as a food humectant in semi-moist cat foods; also a vehicle in some injectables)",
+      "drug_class": "Excipient / humectant (diol)",
+      "deficient_pathway": "Erythrocyte oxidative susceptibility; hepatic oxidation to lactate/pyruvate",
+      "clinical_significance": "dose-adjust (banned as a cat-food ingredient by FDA since 1996; parenteral vehicles with propylene glycol are acceptable at ordinary drug volumes)",
+      "feline_toxic_dose_mg_kg": "Dietary inclusion at 6-12% of dry matter (roughly 1.6-3 g/kg/day) produced Heinz-body formation and reduced erythrocyte survival; acute CNS signs at higher oral doses",
+      "safe_species_comparison": "Dogs tolerate propylene glycol in semi-moist foods at the same inclusion rates without hematologic effects; cats develop Heinz-body anemia",
+      "mechanism": "Oxidant stress on feline hemoglobin produces Heinz bodies and shortened erythrocyte survival at dietary intakes that are inert in dogs.",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Christopher MM, Perman V, Eaton JW", "year": 1989, "source": "J Am Vet Med Assoc 194(8):1045-1056", "title": "Contribution of propylene glycol-induced Heinz body formation to anemia in cats"},
+        {"authors": "Weiss DJ, McClay CB, Christopher MM, Murphy M, Perman V", "year": 1990, "source": "Am J Vet Res 51(9):1474-1478", "title": "Effects of propylene glycol-containing diets on acetaminophen-induced methemoglobinemia in cats"}
+      ]
+    }
+  ],
+  "feline_pk_parameters": [
+    {
+      "compound": "Aspirin (as salicylate)",
+      "parameter": "t1/2 (elimination)",
+      "value": "~38",
+      "units": "hours",
+      "dose_and_route": "25 mg/kg IV (salicylate); half-life is dose-dependent and shorter (~22-27 h) at lower doses",
+      "comparison": "Humans ~3-4 h (low dose) to ~15-30 h (high dose); dogs ~8 h",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Davis LE, Westfall BA", "year": 1972, "source": "Am J Vet Res 33(6):1253-1262", "title": "Species differences in biotransformation and excretion of salicylate"},
+        {"authors": "Lascelles BDX, Court MH, Hardie EM, Robertson SA", "year": 2007, "source": "Vet Anaesth Analg 34(4):228-250", "citation_type": "review"}
+      ]
+    },
+    {
+      "compound": "Acetaminophen",
+      "parameter": "t1/2 (elimination)",
+      "value": "~0.6 at 20 mg/kg, rising to ~4.8 at 120 mg/kg (dose-dependent, reflecting saturation of sulfation)",
+      "units": "hours",
+      "dose_and_route": "20, 60 and 120 mg/kg PO (experimental single doses)",
+      "comparison": "Dogs ~1.2 h at 100 mg/kg (less dose-dependence because glucuronidation provides capacity); humans ~2-3 h",
+      "confidence": "moderate (values from memory of Savides et al. 1984; verify against the paper before quantitative use)",
+      "citations": [
+        {"authors": "Savides MC, Oehme FW, Nash SL, Leipold HW", "year": 1984, "source": "Toxicol Appl Pharmacol 74(1):26-34", "title": "The toxicity and biotransformation of single doses of acetaminophen in dogs and cats"}
+      ]
+    },
+    {
+      "compound": "Carprofen",
+      "parameter": "t1/2 (elimination)",
+      "value": "~20 (wide inter-individual range, ~9-49)",
+      "units": "hours",
+      "dose_and_route": "4 mg/kg IV",
+      "comparison": "Dogs ~8 h; humans ~10-15 h",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Taylor PM, Delatour P, Landoni FM, et al.", "year": 1996, "source": "Res Vet Sci 60(2):144-151"},
+        {"authors": "Parton K, Balmer TV, Boyle J, Whittem T, MacHon R", "year": 2000, "source": "J Vet Pharmacol Ther 23(2):73-79"}
+      ]
+    },
+    {
+      "compound": "Meloxicam",
+      "parameter": "t1/2 (elimination)",
+      "value": "~15",
+      "units": "hours",
+      "dose_and_route": "0.3 mg/kg SC single dose; population PK model also covers 0.05 mg/kg PO repeated dosing",
+      "comparison": "Dogs ~24 h; humans ~20 h",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Lehr T, Narbe R, Jons O, Kley K, Steinbach S, Staudacher T", "year": 2010, "source": "J Vet Pharmacol Ther 33(3):277-286", "title": "Population pharmacokinetic modelling and simulation of single and multiple dose administration of meloxicam in cats"}
+      ]
+    },
+    {
+      "compound": "Piroxicam",
+      "parameter": "t1/2 (elimination)",
+      "value": "~12",
+      "units": "hours",
+      "dose_and_route": "0.3 mg/kg PO and IV single dose",
+      "comparison": "Dogs ~40 h; humans ~50 h (cats clear piroxicam faster than dogs, so the feline issue is GI/renal margin rather than accumulation)",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Heeb HL, Chun R, Koch DA, Goatley MA, KuKanich B", "year": 2003, "source": "J Vet Pharmacol Ther 26(4):259-263", "title": "Single dose pharmacokinetics of piroxicam in cats"}
+      ]
+    },
+    {
+      "compound": "Morphine",
+      "parameter": "t1/2 (elimination)",
+      "value": "~1.3",
+      "units": "hours",
+      "dose_and_route": "0.2 mg/kg IV",
+      "comparison": "Dogs ~1 h; humans ~2-3 h; cats form markedly less M3G/M6G",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Taylor PM, Robertson SA, Dixon MJ, et al.", "year": 2001, "source": "J Vet Pharmacol Ther 24(6):391-398", "title": "Morphine, pethidine and buprenorphine disposition in the cat"}
+      ]
+    },
+    {
+      "compound": "Buprenorphine",
+      "parameter": "t1/2 (elimination)",
+      "value": "~7",
+      "units": "hours",
+      "dose_and_route": "0.01 mg/kg IV",
+      "comparison": "Dogs ~ 4-9 h depending on study; humans ~2-3 h (IV) with longer terminal phase; oral transmucosal bioavailability in cats is high and similar to IV exposure (Robertson et al. 2005)",
+      "confidence": "moderate (verify terminal half-life against Taylor et al. 2001)",
+      "citations": [
+        {"authors": "Taylor PM, Robertson SA, Dixon MJ, et al.", "year": 2001, "source": "J Vet Pharmacol Ther 24(6):391-398"},
+        {"authors": "Robertson SA, Lascelles BDX, Taylor PM, Sear JW", "year": 2005, "source": "J Vet Pharmacol Ther 28(5):453-460", "title": "PK-PD modeling of buprenorphine in cats: intravenous and oral transmucosal administration"}
+      ]
+    },
+    {
+      "compound": "Tramadol",
+      "parameter": "t1/2 (elimination)",
+      "value": "~3.4 (parent); ~4.8 (O-desmethyltramadol, M1)",
+      "units": "hours",
+      "dose_and_route": "2 mg/kg IV (tramadol); 1 mg/kg IV (M1)",
+      "comparison": "Dogs ~1-2 h with very low M1 formation; humans ~6 h; cats produce substantially more of the active M1 metabolite than dogs (CYP2D-type O-demethylation present), which is why tramadol is analgesic in cats but of doubtful value in dogs",
+      "confidence": "moderate",
+      "citations": [
+        {"authors": "Pypendop BH, Ilkiw JE", "year": 2008, "source": "J Vet Pharmacol Ther 31(1):52-59", "title": "Pharmacokinetics of tramadol, and its metabolite O-desmethyl-tramadol, in cats"}
+      ]
+    },
+    {
+      "compound": "Gabapentin",
+      "parameter": "t1/2 (elimination)",
+      "value": "~3",
+      "units": "hours",
+      "dose_and_route": "4 mg/kg IV and 10 mg/kg PO",
+      "comparison": "Dogs ~3-4 h; humans ~5-7 h; gabapentin is renally eliminated unchanged so feline conjugation defects are not relevant to it (included as a baseline reference)",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Siao KT, Pypendop BH, Ilkiw JE", "year": 2010, "source": "Am J Vet Res 71(7):817-821", "title": "Pharmacokinetics of gabapentin in cats"}
+      ]
+    },
+    {
+      "compound": "Gabapentin",
+      "parameter": "oral bioavailability (F)",
+      "value": "~90",
+      "units": "percent",
+      "dose_and_route": "10 mg/kg PO vs 4 mg/kg IV",
+      "comparison": "Dogs ~80%; humans 30-60% and dose-dependent (saturable L-amino-acid transporter uptake)",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Siao KT, Pypendop BH, Ilkiw JE", "year": 2010, "source": "Am J Vet Res 71(7):817-821"}
+      ]
+    },
+    {
+      "compound": "Mirtazapine",
+      "parameter": "t1/2 (elimination)",
+      "value": "~9 (healthy young cats); prolonged to ~15 in cats with chronic kidney disease",
+      "units": "hours",
+      "dose_and_route": "1.88 mg/cat PO (healthy); 1.88 mg/cat PO in CKD cats",
+      "comparison": "Humans ~20-40 h; dogs ~6 h; mirtazapine is cleared by CYP oxidation and glucuronidation; the shorter feline half-life supports q24h dosing in healthy cats and q48h in CKD",
+      "confidence": "high",
+      "citations": [
+        {"authors": "Quimby JM, Gustafson DL, Samber BJ, Lunn KF", "year": 2011, "source": "J Vet Pharmacol Ther 34(4):388-396", "title": "Studies on the pharmacokinetics and pharmacodynamics of mirtazapine in healthy young cats"},
+        {"authors": "Quimby JM, Gustafson DL, Lunn KF", "year": 2011, "source": "J Vet Intern Med 25(5):985-989", "title": "The pharmacokinetics of mirtazapine in cats with chronic kidney disease and in age-matched control cats"}
+      ]
+    },
+    {
+      "compound": "Chloramphenicol",
+      "parameter": "t1/2 (elimination)",
+      "value": "~5",
+      "units": "hours",
+      "dose_and_route": "25-50 mg/kg IV",
+      "comparison": "Dogs ~4 h; humans ~3-4 h; horses ~1 h (glucuronidation capacity ranks the species in the expected order)",
+      "confidence": "moderate (verify the feline figure against Davis et al. 1972)",
+      "citations": [
+        {"authors": "Davis LE, Neff CA, Baggot JD, Powers TE", "year": 1972, "source": "Am J Vet Res 33(11):2259-2266", "title": "Pharmacokinetics of chloramphenicol in domesticated animals"}
+      ]
+    },
+    {
+      "compound": "Propofol",
+      "parameter": "clearance (total body)",
+      "value": "~30 (lower than dogs; reported values vary widely with study design and sampling duration)",
+      "units": "mL/kg/min",
+      "dose_and_route": "6-8 mg/kg IV single bolus",
+      "comparison": "Dogs ~50-60 mL/kg/min; humans ~25-30 mL/kg/min; the feline figure is modest relative to dogs and recovery is prolonged with repeated or infusion dosing",
+      "confidence": "moderate (literature values range roughly 20-40 mL/kg/min; treat as order-of-magnitude)",
+      "citations": [
+        {"authors": "Cleale RM, Muir WW, Waselau AC, Lehmann MW, Amodie DM, Lerche P", "year": 2009, "source": "J Vet Pharmacol Ther 32(5):436-445", "title": "Pharmacokinetic and pharmacodynamic evaluation of propofol administered to cats in a novel, aqueous, nano-droplet formulation or as an oil-in-water macroemulsion"},
+        {"authors": "Court MH", "year": 2013, "source": "Vet Clin North Am Small Anim Pract 43(5):1039-1054", "citation_type": "review"}
+      ]
+    }
+  ]
+}

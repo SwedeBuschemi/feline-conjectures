@@ -1,0 +1,1479 @@
+{
+  "metadata": {
+    "description": "Project 1b (Front 3 v0): Feline HCM & Cardiorenal Comorbidity \u2014 Comparative Fca126 Target-Pocket Genomics, CYP2C Audit, and 15-Compound v2 Pharmacology Triage",
+    "created": "2026-12-17",
+    "script": "scripts/feline_hcm_cardiorenal_triage.py",
+    "caveat": "Prioritizes feline HCM and cardiorenal pharmacology hypotheses from Fca126 RefSeq comparative genomics and structure-based PBPK. Intact target-pocket conservation does not guarantee equivalent in vivo cardiac hemodynamics (e.g., LVOTO dynamics), and feline hepatic CYP2C clearance of mavacamten or torsemide must be quantified directly in feline liver microsomes/hepatocytes."
+  },
+  "headline_conjectures": {
+    "pd_vs_pk_asymmetry": "Across all 10 major HCM and cardiorenal drug targets (MYH7 98.09%, FKBP1A 99.07%, MTOR FRB 100%, P2RY12 94.44%, F10 S1/S4 pocket 8/8 despite 72.54% full-length identity, ADRB1 7/7, PDE3A 5/5, NR3C2 4/4, SLC12A1 4/4), 100% of verified key pharmacodynamic drug-binding residues are conserved in Felis catus. Species-specific feline clinical hazards instead concentrate in PK/ADME: (1) severe CYP2C contraction (absent CYP2C19/CYP2C9 -> mavacamten/torsemide accumulation & clopidogrel pathway rerouting), (2) active pro-metabolite UGT1A6 trapping (pimobendan parent 0 phenolic OH -> O-desmethylpimobendan UD-CG 212 phenolic OH), and (3) cardiorenal OAT1-only furosemide delivery vs OCT2 x MATE2 cationic buffering (atenolol)."
+  },
+  "comparative_target_pocket_alignments": [
+    {
+      "gene": "MYH7",
+      "drug_class": "Cardiac myosin inhibitors (mavacamten, aficamten)",
+      "accessions": {
+        "human": "NP_001393933.1",
+        "cat": "XP_011281445.1",
+        "dog": "NP_001107183.1"
+      },
+      "lengths": {
+        "human": 1935,
+        "cat": 1935,
+        "dog": 1935
+      },
+      "full_identity_pct": {
+        "human_vs_cat": 98.09,
+        "human_vs_dog": 98.14,
+        "cat_vs_dog": 99.59
+      },
+      "domain_label": "S1 motor domain (aa 1-840)",
+      "domain_identity_pct": {
+        "human_vs_cat": 96.55,
+        "human_vs_dog": 96.79
+      },
+      "domain_cat_unique_substitutions_H_eq_D_ne_C": [
+        "D208E",
+        "L616M",
+        "E632D",
+        "S747G"
+      ],
+      "key_pocket_sites_conserved_in_cat": "10/10",
+      "key_site_checks": [
+        {
+          "human_pos_1based": 134,
+          "label": "Tyr134 (myosin nucleotide/allosteric pocket wall)",
+          "human_aa": "Y",
+          "cat_pos_1based": 134,
+          "cat_aa": "Y",
+          "dog_aa": "Y",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 168,
+          "label": "Asp168 (relay/allosteric pocket rim)",
+          "human_aa": "D",
+          "cat_pos_1based": 168,
+          "cat_aa": "D",
+          "dog_aa": "D",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 268,
+          "label": "Leu268 (blebbistatin/mavacamten hydrophobic subpocket)",
+          "human_aa": "L",
+          "cat_pos_1based": 268,
+          "cat_aa": "L",
+          "dog_aa": "L",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 465,
+          "label": "Phe465 (switch-2 DIAGFEIF motif)",
+          "human_aa": "F",
+          "cat_pos_1based": 465,
+          "cat_aa": "F",
+          "dog_aa": "F",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 466,
+          "label": "Glu466 (switch-2 catalytic/allosteric hinge)",
+          "human_aa": "E",
+          "cat_pos_1based": 466,
+          "cat_aa": "E",
+          "dog_aa": "E",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 475,
+          "label": "Gln475 (allosteric pocket H-bond region)",
+          "human_aa": "Q",
+          "cat_pos_1based": 475,
+          "cat_aa": "Q",
+          "dog_aa": "Q",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 497,
+          "label": "Glu497 (relay helix interface)",
+          "human_aa": "E",
+          "cat_pos_1based": 497,
+          "cat_aa": "E",
+          "dog_aa": "E",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 508,
+          "label": "Trp508 (relay loop Trp sensor)",
+          "human_aa": "W",
+          "cat_pos_1based": 508,
+          "cat_aa": "W",
+          "dog_aa": "W",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 510,
+          "label": "Phe510 (allosteric pocket floor)",
+          "human_aa": "F",
+          "cat_pos_1based": 510,
+          "cat_aa": "F",
+          "dog_aa": "F",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 712,
+          "label": "Arg712 (converter/SH1-SH2 coupling)",
+          "human_aa": "R",
+          "cat_pos_1based": 712,
+          "cat_aa": "R",
+          "dog_aa": "R",
+          "conserved_in_cat": true
+        }
+      ]
+    },
+    {
+      "gene": "MYBPC3",
+      "drug_class": "Primary feline HCM sarcomeric susceptibility gene (A31P, R820W)",
+      "accessions": {
+        "human": "NP_000247.2",
+        "cat": "XP_019667955.2",
+        "dog": "NP_001041571.1"
+      },
+      "lengths": {
+        "human": 1274,
+        "cat": 1273,
+        "dog": 1276
+      },
+      "full_identity_pct": {
+        "human_vs_cat": 91.37,
+        "human_vs_dog": 92.01,
+        "cat_vs_dog": 94.51
+      },
+      "domain_label": "Full cMyBP-C (C0-C10)",
+      "domain_identity_pct": {
+        "human_vs_cat": 91.37,
+        "human_vs_dog": 92.15
+      },
+      "domain_cat_unique_substitutions_H_eq_D_ne_C": [
+        "G24S",
+        "P26S",
+        "A74T",
+        "S78P",
+        "A105G",
+        "A111T",
+        "A116G",
+        "P117S",
+        "A122T",
+        "A124T",
+        "P150S",
+        "P231T",
+        "N253S",
+        "S311P",
+        "V342I",
+        "I590V",
+        "I687L",
+        "A698S",
+        "P699L",
+        "A774P",
+        "Y816F",
+        "Q921E",
+        "H926R",
+        "V956I",
+        "T957A",
+        "L975V",
+        "Q1044E",
+        "Q1061R",
+        "A1083V",
+        "W1098L",
+        "M1144T",
+        "I1212V",
+        "P1243T",
+        "I1250V"
+      ],
+      "key_pocket_sites_conserved_in_cat": "5/5",
+      "key_site_checks": [
+        {
+          "human_pos_1based": 31,
+          "label": "Ala31 (Maine Coon HCM A31P locus in C0 domain)",
+          "human_aa": "A",
+          "cat_pos_1based": 31,
+          "cat_aa": "A",
+          "dog_aa": "A",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 275,
+          "label": "Ser275 (PKA phosphorylation M-domain site 1)",
+          "human_aa": "S",
+          "cat_pos_1based": 273,
+          "cat_aa": "S",
+          "dog_aa": "S",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 284,
+          "label": "Ser284 (PKA phosphorylation M-domain site 2)",
+          "human_aa": "S",
+          "cat_pos_1based": 282,
+          "cat_aa": "S",
+          "dog_aa": "S",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 304,
+          "label": "Ser304 (PKA phosphorylation M-domain site 3)",
+          "human_aa": "S",
+          "cat_pos_1based": 302,
+          "cat_aa": "S",
+          "dog_aa": "S",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 820,
+          "label": "Arg820 (Ragdoll HCM R820W locus in C6 domain)",
+          "human_aa": "R",
+          "cat_pos_1based": 819,
+          "cat_aa": "R",
+          "dog_aa": "R",
+          "conserved_in_cat": true
+        }
+      ]
+    },
+    {
+      "gene": "FKBP1A",
+      "drug_class": "Delayed-release rapamycin / Felycin-CA1 presenter protein",
+      "accessions": {
+        "human": "NP_463460.1",
+        "cat": "XP_006929983.1",
+        "dog": "NP_001239119.1"
+      },
+      "lengths": {
+        "human": 108,
+        "cat": 108,
+        "dog": 108
+      },
+      "full_identity_pct": {
+        "human_vs_cat": 99.07,
+        "human_vs_dog": 99.07,
+        "cat_vs_dog": 100.0
+      },
+      "domain_label": "Full FKBP12 (aa 1-108)",
+      "domain_identity_pct": {
+        "human_vs_cat": 99.07,
+        "human_vs_dog": 99.07
+      },
+      "domain_cat_unique_substitutions_H_eq_D_ne_C": [],
+      "key_pocket_sites_conserved_in_cat": "10/10",
+      "key_site_checks": [
+        {
+          "human_pos_1based": 27,
+          "label": "Tyr27 (rapamycin pipecolyl pocket)",
+          "human_aa": "Y",
+          "cat_pos_1based": 27,
+          "cat_aa": "Y",
+          "dog_aa": "Y",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 37,
+          "label": "Phe37 (rapamycin hydrophobic floor)",
+          "human_aa": "F",
+          "cat_pos_1based": 37,
+          "cat_aa": "F",
+          "dog_aa": "F",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 38,
+          "label": "Asp38 (rapamycin C9/C10 H-bond)",
+          "human_aa": "D",
+          "cat_pos_1based": 38,
+          "cat_aa": "D",
+          "dog_aa": "D",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 47,
+          "label": "Phe47 (rapamycin pocket wall)",
+          "human_aa": "F",
+          "cat_pos_1based": 47,
+          "cat_aa": "F",
+          "dog_aa": "F",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 56,
+          "label": "Val56 (rapamycin macrocycle contact)",
+          "human_aa": "V",
+          "cat_pos_1based": 56,
+          "cat_aa": "V",
+          "dog_aa": "V",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 57,
+          "label": "Ile57 (rapamycin H-bond backbone)",
+          "human_aa": "I",
+          "cat_pos_1based": 57,
+          "cat_aa": "I",
+          "dog_aa": "I",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 60,
+          "label": "Trp60 (rapamycin hydrophobic base)",
+          "human_aa": "W",
+          "cat_pos_1based": 60,
+          "cat_aa": "W",
+          "dog_aa": "W",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 83,
+          "label": "Tyr83 (rapamycin C1 carbonyl H-bond)",
+          "human_aa": "Y",
+          "cat_pos_1based": 83,
+          "cat_aa": "Y",
+          "dog_aa": "Y",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 88,
+          "label": "His88 (FKBP12-mTOR ternary interface loop)",
+          "human_aa": "H",
+          "cat_pos_1based": 88,
+          "cat_aa": "H",
+          "dog_aa": "H",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 100,
+          "label": "Phe100 (rapamycin pocket rim)",
+          "human_aa": "F",
+          "cat_pos_1based": 100,
+          "cat_aa": "F",
+          "dog_aa": "F",
+          "conserved_in_cat": true
+        }
+      ]
+    },
+    {
+      "gene": "MTOR",
+      "drug_class": "Delayed-release rapamycin / Felycin-CA1 effector kinase",
+      "accessions": {
+        "human": "NP_001373429.1",
+        "cat": "XP_003989538.1",
+        "dog": "XP_005618060.1"
+      },
+      "lengths": {
+        "human": 2549,
+        "cat": 2550,
+        "dog": 2550
+      },
+      "full_identity_pct": {
+        "human_vs_cat": 99.29,
+        "human_vs_dog": 99.41,
+        "cat_vs_dog": 99.65
+      },
+      "domain_label": "FRB rapamycin-binding domain (aa 2021-2113)",
+      "domain_identity_pct": {
+        "human_vs_cat": 100.0,
+        "human_vs_dog": 100.0
+      },
+      "domain_cat_unique_substitutions_H_eq_D_ne_C": [],
+      "key_pocket_sites_conserved_in_cat": "9/9",
+      "key_site_checks": [
+        {
+          "human_pos_1based": 2031,
+          "label": "Leu2031 (FRB rapamycin triene pocket)",
+          "human_aa": "L",
+          "cat_pos_1based": 2032,
+          "cat_aa": "L",
+          "dog_aa": "L",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 2032,
+          "label": "Glu2032 (FRB-FKBP12 ternary contact)",
+          "human_aa": "E",
+          "cat_pos_1based": 2033,
+          "cat_aa": "E",
+          "dog_aa": "E",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 2035,
+          "label": "Ser2035 (essential rapamycin sensitivity residue)",
+          "human_aa": "S",
+          "cat_pos_1based": 2036,
+          "cat_aa": "S",
+          "dog_aa": "S",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 2038,
+          "label": "Tyr2038 (FRB hydrophobic pocket)",
+          "human_aa": "Y",
+          "cat_pos_1based": 2039,
+          "cat_aa": "Y",
+          "dog_aa": "Y",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 2039,
+          "label": "Phe2039 (FRB hydrophobic pocket)",
+          "human_aa": "F",
+          "cat_pos_1based": 2040,
+          "cat_aa": "F",
+          "dog_aa": "F",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 2101,
+          "label": "Trp2101 (FRB rapamycin triene stacking)",
+          "human_aa": "W",
+          "cat_pos_1based": 2102,
+          "cat_aa": "W",
+          "dog_aa": "W",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 2102,
+          "label": "Asp2102 (FRB ternary interface)",
+          "human_aa": "D",
+          "cat_pos_1based": 2103,
+          "cat_aa": "D",
+          "dog_aa": "D",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 2105,
+          "label": "Tyr2105 (FRB rapamycin H-bond/stacking)",
+          "human_aa": "Y",
+          "cat_pos_1based": 2106,
+          "cat_aa": "Y",
+          "dog_aa": "Y",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 2108,
+          "label": "Phe2108 (FRB hydrophobic wall)",
+          "human_aa": "F",
+          "cat_pos_1based": 2109,
+          "cat_aa": "F",
+          "dog_aa": "F",
+          "conserved_in_cat": true
+        }
+      ]
+    },
+    {
+      "gene": "P2RY12",
+      "drug_class": "Antiplatelet ADP receptor (clopidogrel active metabolite)",
+      "accessions": {
+        "human": "NP_073625.1",
+        "cat": "XP_011284477.1",
+        "dog": "NP_001003365.1"
+      },
+      "lengths": {
+        "human": 342,
+        "cat": 339,
+        "dog": 339
+      },
+      "full_identity_pct": {
+        "human_vs_cat": 94.44,
+        "human_vs_dog": 93.86,
+        "cat_vs_dog": 96.46
+      },
+      "domain_label": "Full GPCR (aa 1-342)",
+      "domain_identity_pct": {
+        "human_vs_cat": 94.44,
+        "human_vs_dog": 93.86
+      },
+      "domain_cat_unique_substitutions_H_eq_D_ne_C": [
+        "T42I",
+        "A85T",
+        "L155I",
+        "D169E",
+        "N337S"
+      ],
+      "key_pocket_sites_conserved_in_cat": "7/7",
+      "key_site_checks": [
+        {
+          "human_pos_1based": 93,
+          "label": "Arg93 (TM3 ADP/ligand pocket)",
+          "human_aa": "R",
+          "cat_pos_1based": 90,
+          "cat_aa": "R",
+          "dog_aa": "R",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 97,
+          "label": "Cys97 (clopidogrel covalent disulfide target 1)",
+          "human_aa": "C",
+          "cat_pos_1based": 94,
+          "cat_aa": "C",
+          "dog_aa": "C",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 105,
+          "label": "Tyr105 (TM3 orthosteric pocket)",
+          "human_aa": "Y",
+          "cat_pos_1based": 102,
+          "cat_aa": "Y",
+          "dog_aa": "Y",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 175,
+          "label": "Cys175 (clopidogrel covalent disulfide target 2)",
+          "human_aa": "C",
+          "cat_pos_1based": 172,
+          "cat_aa": "C",
+          "dog_aa": "C",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 256,
+          "label": "Arg256 (TM6 phosphate anchor)",
+          "human_aa": "R",
+          "cat_pos_1based": 253,
+          "cat_aa": "R",
+          "dog_aa": "R",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 259,
+          "label": "Tyr259 (TM6 orthosteric contact)",
+          "human_aa": "Y",
+          "cat_pos_1based": 256,
+          "cat_aa": "Y",
+          "dog_aa": "Y",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 280,
+          "label": "Lys280 (TM7 phosphate anchor)",
+          "human_aa": "K",
+          "cat_pos_1based": 277,
+          "cat_aa": "K",
+          "dog_aa": "K",
+          "conserved_in_cat": true
+        }
+      ]
+    },
+    {
+      "gene": "F10",
+      "drug_class": "Coagulation Factor Xa (rivaroxaban, apixaban)",
+      "accessions": {
+        "human": "NP_000495.1",
+        "cat": "XP_003980607.2",
+        "dog": "XP_038287439.1"
+      },
+      "lengths": {
+        "human": 488,
+        "cat": 477,
+        "dog": 486
+      },
+      "full_identity_pct": {
+        "human_vs_cat": 72.54,
+        "human_vs_dog": 75.2,
+        "cat_vs_dog": 79.63
+      },
+      "domain_label": "Serine protease catalytic domain (aa 235-488)",
+      "domain_identity_pct": {
+        "human_vs_cat": 78.35,
+        "human_vs_dog": 81.1
+      },
+      "domain_cat_unique_substitutions_H_eq_D_ne_C": [
+        "Y270H",
+        "I271V",
+        "E306D",
+        "K329R",
+        "M336R",
+        "T355A",
+        "K410N",
+        "I451V",
+        "R464K",
+        "K467R",
+        "P486A"
+      ],
+      "key_pocket_sites_conserved_in_cat": "8/8",
+      "key_site_checks": [
+        {
+          "human_pos_1based": 276,
+          "label": "His276 / chymotrypsin His57 (catalytic triad)",
+          "human_aa": "H",
+          "cat_pos_1based": 279,
+          "cat_aa": "H",
+          "dog_aa": "H",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 319,
+          "label": "Tyr319 / chymotrypsin Tyr99 (S4 aromatic box wall)",
+          "human_aa": "Y",
+          "cat_pos_1based": 322,
+          "cat_aa": "Y",
+          "dog_aa": "Y",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 322,
+          "label": "Asp322 / chymotrypsin Asp102 (catalytic triad)",
+          "human_aa": "D",
+          "cat_pos_1based": 325,
+          "cat_aa": "D",
+          "dog_aa": "D",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 396,
+          "label": "Phe396 / chymotrypsin Phe174 (S4 aromatic box wall)",
+          "human_aa": "F",
+          "cat_pos_1based": 399,
+          "cat_aa": "F",
+          "dog_aa": "F",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 413,
+          "label": "Asp413 / chymotrypsin Asp189 (S1 chlorothiophene/P1 base)",
+          "human_aa": "D",
+          "cat_pos_1based": 416,
+          "cat_aa": "D",
+          "dog_aa": "D",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 416,
+          "label": "Gln416 / chymotrypsin Gln192 (S1/S2 rim)",
+          "human_aa": "Q",
+          "cat_pos_1based": 419,
+          "cat_aa": "Q",
+          "dog_aa": "Q",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 419,
+          "label": "Ser419 / chymotrypsin Ser195 (catalytic nucleophile)",
+          "human_aa": "S",
+          "cat_pos_1based": 422,
+          "cat_aa": "S",
+          "dog_aa": "S",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 439,
+          "label": "Trp439 / chymotrypsin Trp215 (S4 aromatic box floor)",
+          "human_aa": "W",
+          "cat_pos_1based": 442,
+          "cat_aa": "W",
+          "dog_aa": "W",
+          "conserved_in_cat": true
+        }
+      ]
+    },
+    {
+      "gene": "ADRB1",
+      "drug_class": "Beta-1 adrenergic receptor (atenolol)",
+      "accessions": {
+        "human": "NP_000675.1",
+        "cat": "NP_001009375.1",
+        "dog": "NP_001008713.3"
+      },
+      "lengths": {
+        "human": 477,
+        "cat": 474,
+        "dog": 473
+      },
+      "full_identity_pct": {
+        "human_vs_cat": 90.57,
+        "human_vs_dog": 88.05,
+        "cat_vs_dog": 91.98
+      },
+      "domain_label": "7TM core (aa 55-390)",
+      "domain_identity_pct": {
+        "human_vs_cat": 93.75,
+        "human_vs_dog": 92.86
+      },
+      "domain_cat_unique_substitutions_H_eq_D_ne_C": [
+        "G267S",
+        "G307S"
+      ],
+      "key_pocket_sites_conserved_in_cat": "7/7",
+      "key_site_checks": [
+        {
+          "human_pos_1based": 138,
+          "label": "Asp138 (essential amine salt-bridge anchor D3.32)",
+          "human_aa": "D",
+          "cat_pos_1based": 138,
+          "cat_aa": "D",
+          "dog_aa": "D",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 139,
+          "label": "Val139 (TM3 orthosteric hydrophobic contact)",
+          "human_aa": "V",
+          "cat_pos_1based": 139,
+          "cat_aa": "V",
+          "dog_aa": "V",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 228,
+          "label": "Ser228 (TM5 catechol/ligand H-bond S5.42)",
+          "human_aa": "S",
+          "cat_pos_1based": 228,
+          "cat_aa": "S",
+          "dog_aa": "S",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 232,
+          "label": "Ser232 (TM5 ligand H-bond S5.46)",
+          "human_aa": "S",
+          "cat_pos_1based": 232,
+          "cat_aa": "S",
+          "dog_aa": "S",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 337,
+          "label": "Trp337 (TM6 toggle-switch W6.48 in CWLPFF)",
+          "human_aa": "W",
+          "cat_pos_1based": 333,
+          "cat_aa": "W",
+          "dog_aa": "W",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 340,
+          "label": "Phe340 (TM6 aromatic pocket F6.51)",
+          "human_aa": "F",
+          "cat_pos_1based": 336,
+          "cat_aa": "F",
+          "dog_aa": "F",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 363,
+          "label": "Asn363 (TM7 ethanolamine H-bond N7.39 in FFNWLGY)",
+          "human_aa": "N",
+          "cat_pos_1based": 359,
+          "cat_aa": "N",
+          "dog_aa": "N",
+          "conserved_in_cat": true
+        }
+      ]
+    },
+    {
+      "gene": "PDE3A",
+      "drug_class": "Phosphodiesterase 3A (pimobendan & active metabolite UD-CG 212)",
+      "accessions": {
+        "human": "NP_000912.3",
+        "cat": "XP_019690193.3",
+        "dog": "XP_038294767.1"
+      },
+      "lengths": {
+        "human": 1141,
+        "cat": 1144,
+        "dog": 998
+      },
+      "full_identity_pct": {
+        "human_vs_cat": 92.13,
+        "human_vs_dog": 81.86,
+        "cat_vs_dog": 83.39
+      },
+      "domain_label": "Catalytic PDE domain (aa 669-1102)",
+      "domain_identity_pct": {
+        "human_vs_cat": 96.31,
+        "human_vs_dog": 97.24
+      },
+      "domain_cat_unique_substitutions_H_eq_D_ne_C": [
+        "I671V",
+        "T785A",
+        "S1060A",
+        "N1101S"
+      ],
+      "key_pocket_sites_conserved_in_cat": "5/5",
+      "key_site_checks": [
+        {
+          "human_pos_1based": 752,
+          "label": "His752 (Zn2+/Mg2+ catalytic coordination)",
+          "human_aa": "H",
+          "cat_pos_1based": 755,
+          "cat_aa": "H",
+          "dog_aa": "H",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 840,
+          "label": "His840 (catalytic metal binding)",
+          "human_aa": "H",
+          "cat_pos_1based": 843,
+          "cat_aa": "H",
+          "dog_aa": "H",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 950,
+          "label": "Asp950 (catalytic metal binding)",
+          "human_aa": "D",
+          "cat_pos_1based": 953,
+          "cat_aa": "D",
+          "dog_aa": "D",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 1001,
+          "label": "Gln1001 (invariant purine/pyridazinone H-bond clamp)",
+          "human_aa": "Q",
+          "cat_pos_1based": 1004,
+          "cat_aa": "Q",
+          "dog_aa": "Q",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 1004,
+          "label": "Phe1004 (hydrophobic clamp stacking inhibitor)",
+          "human_aa": "F",
+          "cat_pos_1based": 1007,
+          "cat_aa": "F",
+          "dog_aa": "F",
+          "conserved_in_cat": true
+        }
+      ]
+    },
+    {
+      "gene": "NR3C2",
+      "drug_class": "Mineralocorticoid receptor (spironolactone / canrenone)",
+      "accessions": {
+        "human": "NP_001424586.1",
+        "cat": "XP_019684433.1",
+        "dog": "XP_038544501.1"
+      },
+      "lengths": {
+        "human": 988,
+        "cat": 987,
+        "dog": 977
+      },
+      "full_identity_pct": {
+        "human_vs_cat": 95.45,
+        "human_vs_dog": 94.23,
+        "cat_vs_dog": 94.93
+      },
+      "domain_label": "Ligand-binding domain (aa 735-988)",
+      "domain_identity_pct": {
+        "human_vs_cat": 97.64,
+        "human_vs_dog": 96.85
+      },
+      "domain_cat_unique_substitutions_H_eq_D_ne_C": [
+        "S741T",
+        "S760N",
+        "S940N"
+      ],
+      "key_pocket_sites_conserved_in_cat": "4/4",
+      "key_site_checks": [
+        {
+          "human_pos_1based": 774,
+          "label": "Asn774 (ligand C21/lactone H-bond)",
+          "human_aa": "N",
+          "cat_pos_1based": 773,
+          "cat_aa": "N",
+          "dog_aa": "N",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 780,
+          "label": "Gln780 (A-ring 3-keto H-bond; canonical Gln776)",
+          "human_aa": "Q",
+          "cat_pos_1based": 779,
+          "cat_aa": "Q",
+          "dog_aa": "Q",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 821,
+          "label": "Arg821 (A-ring 3-keto H-bond; canonical Arg817)",
+          "human_aa": "R",
+          "cat_pos_1based": 820,
+          "cat_aa": "R",
+          "dog_aa": "R",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 949,
+          "label": "Thr949 (D-ring specificity contact; canonical Thr945)",
+          "human_aa": "T",
+          "cat_pos_1based": 948,
+          "cat_aa": "T",
+          "dog_aa": "T",
+          "conserved_in_cat": true
+        }
+      ]
+    },
+    {
+      "gene": "SLC12A1",
+      "drug_class": "Thick ascending limb NKCC2 (furosemide, torsemide)",
+      "accessions": {
+        "human": "NP_001371065.1",
+        "cat": "XP_044915300.1",
+        "dog": "XP_038298200.1"
+      },
+      "lengths": {
+        "human": 1099,
+        "cat": 1100,
+        "dog": 1100
+      },
+      "full_identity_pct": {
+        "human_vs_cat": 96.27,
+        "human_vs_dog": 95.55,
+        "cat_vs_dog": 98.27
+      },
+      "domain_label": "Transmembrane transport core (aa 175-660)",
+      "domain_identity_pct": {
+        "human_vs_cat": 98.35,
+        "human_vs_dog": 96.71
+      },
+      "domain_cat_unique_substitutions_H_eq_D_ne_C": [],
+      "key_pocket_sites_conserved_in_cat": "4/4",
+      "key_site_checks": [
+        {
+          "human_pos_1based": 223,
+          "label": "Thr223 (TM1 K+/Cl- coordination motif VTGIT)",
+          "human_aa": "T",
+          "cat_pos_1based": 224,
+          "cat_aa": "T",
+          "dog_aa": "T",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 293,
+          "label": "Met293 (TM3 loop-diuretic/ion pocket SDSMMVD)",
+          "human_aa": "M",
+          "cat_pos_1based": 294,
+          "cat_aa": "M",
+          "dog_aa": "M",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 393,
+          "label": "Gly393 (TM6 Na+/Cl- & bumetanide/furosemide pocket PAATGIL)",
+          "human_aa": "G",
+          "cat_pos_1based": 394,
+          "cat_aa": "G",
+          "dog_aa": "G",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 396,
+          "label": "Ala396 (TM6 ion-coordination hinge PAATGILAGANI)",
+          "human_aa": "A",
+          "cat_pos_1based": 397,
+          "cat_aa": "A",
+          "dog_aa": "A",
+          "conserved_in_cat": true
+        }
+      ]
+    }
+  ],
+  "cyp2c_family_comparative_audit": {
+    "human_cyp2c_functional_count": 4,
+    "human_cyp2c_pseudogene_count": 9,
+    "cat_fca126_cyp2c_genes": [
+      {
+        "gene_id": "101089396",
+        "symbol": "CYP2C41",
+        "description": "cytochrome P450 family 2 subfamily C member 41",
+        "chromosome": "D2",
+        "maplocation": "",
+        "otheraliases": "CYP2C41v1, CYP2C41v2, CYP2C41v3"
+      },
+      {
+        "gene_id": "101089804",
+        "symbol": "LOC101089804",
+        "description": "cytochrome P450 2C21",
+        "chromosome": "D2",
+        "maplocation": "",
+        "otheraliases": "CYP2C19, CYP2C21P"
+      }
+    ],
+    "dog_cyp2c_genes": [
+      {
+        "gene_id": "415122",
+        "symbol": "CYP2C18",
+        "description": "cytochrome P450 2C21",
+        "chromosome": "28",
+        "maplocation": "",
+        "otheraliases": "CYP2C19, CYP2C21, CYPIIC21"
+      },
+      {
+        "gene_id": "415123",
+        "symbol": "CYP2C41",
+        "description": "cytochrome P450 2C41",
+        "chromosome": "28",
+        "maplocation": "",
+        "otheraliases": "CYPIIC41"
+      }
+    ],
+    "human_cyp2c19_accession": "NP_000760.1",
+    "cat_paralogs_vs_human_cyp2c19": [
+      {
+        "cat_gene_symbol": "CYP2C41",
+        "cat_accession": "XP_044896383.1",
+        "description": "cytochrome P450 family 2 subfamily C member 41",
+        "cat_length_aa": 420,
+        "human_cyp2c19_length_aa": 490,
+        "identity_to_human_cyp2c19_pct": 62.86,
+        "n_missing_human_positions": 70,
+        "missing_position_span": [
+          4,
+          73
+        ],
+        "active_site_and_srs_checks": [
+          {
+            "human_cyp2c19_pos": 114,
+            "label": "Phe114 (SRS-1 aromatic substrate clamp)",
+            "human_aa": "F",
+            "cat_aa": "F",
+            "conserved": true
+          },
+          {
+            "human_cyp2c19_pos": 204,
+            "label": "Asn204 (SRS-2 active-site polar rim)",
+            "human_aa": "N",
+            "cat_aa": "N",
+            "conserved": true
+          },
+          {
+            "human_cyp2c19_pos": 205,
+            "label": "Ile205 (SRS-2 substrate specificity)",
+            "human_aa": "I",
+            "cat_aa": "M",
+            "conserved": false
+          },
+          {
+            "human_cyp2c19_pos": 293,
+            "label": "Asp293 (SRS-4 active-site anchor)",
+            "human_aa": "D",
+            "cat_aa": "D",
+            "conserved": true
+          },
+          {
+            "human_cyp2c19_pos": 301,
+            "label": "Thr301 (I-helix oxygen activation)",
+            "human_aa": "T",
+            "cat_aa": "T",
+            "conserved": true
+          },
+          {
+            "human_cyp2c19_pos": 365,
+            "label": "Ser365 (SRS-5 CYP2C19 specificity)",
+            "human_aa": "S",
+            "cat_aa": "N",
+            "conserved": false
+          },
+          {
+            "human_cyp2c19_pos": 435,
+            "label": "Cys435 (essential axial heme-thiolate ligand)",
+            "human_aa": "C",
+            "cat_aa": "C",
+            "conserved": true
+          },
+          {
+            "human_cyp2c19_pos": 476,
+            "label": "Phe476 (SRS-6 aromatic substrate gate)",
+            "human_aa": "F",
+            "cat_aa": "F",
+            "conserved": true
+          }
+        ]
+      },
+      {
+        "cat_gene_symbol": "LOC101089804",
+        "cat_accession": "XP_019669129.3",
+        "description": "cytochrome P450 2C21",
+        "cat_length_aa": 514,
+        "human_cyp2c19_length_aa": 490,
+        "identity_to_human_cyp2c19_pct": 65.56,
+        "n_missing_human_positions": 1,
+        "missing_position_span": [
+          224,
+          224
+        ],
+        "active_site_and_srs_checks": [
+          {
+            "human_cyp2c19_pos": 114,
+            "label": "Phe114 (SRS-1 aromatic substrate clamp)",
+            "human_aa": "F",
+            "cat_aa": "F",
+            "conserved": true
+          },
+          {
+            "human_cyp2c19_pos": 204,
+            "label": "Asn204 (SRS-2 active-site polar rim)",
+            "human_aa": "N",
+            "cat_aa": "N",
+            "conserved": true
+          },
+          {
+            "human_cyp2c19_pos": 205,
+            "label": "Ile205 (SRS-2 substrate specificity)",
+            "human_aa": "I",
+            "cat_aa": "L",
+            "conserved": false
+          },
+          {
+            "human_cyp2c19_pos": 293,
+            "label": "Asp293 (SRS-4 active-site anchor)",
+            "human_aa": "D",
+            "cat_aa": "D",
+            "conserved": true
+          },
+          {
+            "human_cyp2c19_pos": 301,
+            "label": "Thr301 (I-helix oxygen activation)",
+            "human_aa": "T",
+            "cat_aa": "T",
+            "conserved": true
+          },
+          {
+            "human_cyp2c19_pos": 365,
+            "label": "Ser365 (SRS-5 CYP2C19 specificity)",
+            "human_aa": "S",
+            "cat_aa": "S",
+            "conserved": true
+          },
+          {
+            "human_cyp2c19_pos": 435,
+            "label": "Cys435 (essential axial heme-thiolate ligand)",
+            "human_aa": "C",
+            "cat_aa": "C",
+            "conserved": true
+          },
+          {
+            "human_cyp2c19_pos": 476,
+            "label": "Phe476 (SRS-6 aromatic substrate gate)",
+            "human_aa": "F",
+            "cat_aa": "V",
+            "conserved": false
+          }
+        ]
+      }
+    ],
+    "pharmacological_implication": "Felis catus (Fca126, Chr D2) lacks CYP2C19 and CYP2C9 orthologs entirely, retaining only CYP2C41 (RefSeq XP_044896383.1 missing 70 N-terminal ER membrane-anchor residues aa 4-73; 62.86% id to human CYP2C19) and LOC101089804/CYP2C21 (65.56% id, carrying SRS-6 F476V and SRS-2 I205L substitutions). This aligns with published low feline hepatic CYP2C activity (Court/Shah/Okamatsu) and flags CYP2C19/CYP2C9-cleared HCM drugs (mavacamten 74% CYP2C19; torsemide ~80% CYP2C9) as high-priority feline PK/accumulation hazards despite 100% target conservation."
+  },
+  "renal_omics_cardiorenal_anchors": {
+    "SLC12A1": {
+      "cortex_raw_median": 8729.5,
+      "cortex_mrna_fc_ckd34": 0.7022,
+      "medulla_mrna_fc_ckd12": 0.2122
+    },
+    "SLC22A6": {
+      "cortex_raw_median": 27040.5,
+      "cortex_mrna_fc_ckd34": 0.2819,
+      "medulla_mrna_fc_ckd12": 0.0256
+    },
+    "SLC22A2": {
+      "cortex_raw_median": 5691.5,
+      "cortex_mrna_fc_ckd34": 1.0874,
+      "medulla_mrna_fc_ckd12": 0.1778
+    },
+    "SLC47A2": {
+      "cortex_raw_median": 16845.0,
+      "cortex_mrna_fc_ckd34": 0.6181,
+      "medulla_mrna_fc_ckd12": 0.054
+    },
+    "CES1": {
+      "cortex_raw_median": 49508.5,
+      "cortex_mrna_fc_ckd34": 0.3292,
+      "medulla_mrna_fc_ckd12": 0.0545
+    }
+  },
+  "hcm_cardiorenal_drug_triage_15_compounds": [
+    {
+      "id": "mavacamten",
+      "name": "Mavacamten (Camzyos)",
+      "formula": "C15H19N3O2",
+      "mw": 273.33,
+      "target_gene": "MYH7",
+      "role": "First-in-class cardiac myosin inhibitor (human HCM)",
+      "inferred_ionic_class": "neutral",
+      "n_phenolic_oh": 0,
+      "cli_v2_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "ml_glucuronidation_prob": 0.1487,
+      "ml_all_pathway_prob": 0.2562,
+      "triggered_flags": [
+        "CYP2C19_CYP2C9_feline_contraction_watch_v3"
+      ],
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.692,
+      "secretion_axis": "none_or_minimal_active_secretion",
+      "integrated_hcm_cardiorenal_verdict": "CONSERVED_TARGET_HIGH_FELINE_CYP2C_ACCUMULATION_RISK",
+      "clinical_hcm_note": "MYH7 motor domain is 96.55% identical (100% pocket conservation) in Fca126; HOWEVER, human clearance is 74% CYP2C19 (FDA REMS poor-metabolizer hazard: t1/2 23 d), while Fca126 lacks CYP2C19/CYP2C9 (only 420-aa truncated CYP2C41 + F476V CYP2C21). Requires direct feline hepatocyte clearance & washout kinetics."
+    },
+    {
+      "id": "sirolimus",
+      "name": "Sirolimus (Rapamycin / Felycin-CA1)",
+      "formula": "C51H79NO13",
+      "mw": 914.172,
+      "target_gene": "MTOR/FKBP1A",
+      "role": "FDA conditionally approved (2025) delayed-release mTORC1 inhibitor for subclinical feline HCM",
+      "inferred_ionic_class": "neutral",
+      "n_phenolic_oh": 0,
+      "cli_v2_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "ml_glucuronidation_prob": 0.0431,
+      "ml_all_pathway_prob": 0.0569,
+      "triggered_flags": [],
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 2.798,
+      "secretion_axis": "none_or_minimal_active_secretion",
+      "integrated_hcm_cardiorenal_verdict": "FAVORABLE_CONJUGATION_ADJUST_IN_COMORBID_CKD",
+      "clinical_hcm_note": "Positive clinical anchor (Felycin-CA1, 0.3 mg/kg q7d): FKBP1A (99.07%, 0 cat-unique) and MTOR FRB (100% conserved) confirm target fidelity; CYP3A/biliary clearance avoids UGT1A6/UGT2B and CKD GFR trapping."
+    },
+    {
+      "id": "clopidogrel",
+      "name": "Clopidogrel (Plavix)",
+      "formula": "C16H16ClNO2S",
+      "mw": 321.822,
+      "target_gene": "P2RY12",
+      "role": "First-line feline ATE antiplatelet prophylaxis (FATCAT trial)",
+      "inferred_ionic_class": "cation",
+      "n_phenolic_oh": 0,
+      "cli_v2_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "ml_glucuronidation_prob": 0.2184,
+      "ml_all_pathway_prob": 0.286,
+      "triggered_flags": [
+        "CYP2C19_CYP2C9_feline_contraction_watch_v3"
+      ],
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.572,
+      "secretion_axis": "none_or_minimal_active_secretion",
+      "integrated_hcm_cardiorenal_verdict": "CONSERVED_TARGET_FELINE_CYP2C_METABOLISM_CAVEAT",
+      "clinical_hcm_note": "P2RY12 Cys97/Cys175 conserved; ~85% inactivated by intact feline hepatic CES1 (1,881 CPM in kidney), while absent feline CYP2C19 forces prodrug activation onto alternative CYPs (CYP1A/CYP3A) \u2014 explaining clinical efficacy (FATCAT) alongside wide inter-cat antiplatelet variability."
+    },
+    {
+      "id": "rivaroxaban",
+      "name": "Rivaroxaban (Xarelto)",
+      "formula": "C19H18ClN3O5S",
+      "mw": 435.881,
+      "target_gene": "F10",
+      "role": "Direct Factor Xa inhibitor (feline ATE prophylaxis, SUPERCAT trial)",
+      "inferred_ionic_class": "neutral",
+      "n_phenolic_oh": 0,
+      "cli_v2_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "ml_glucuronidation_prob": 0.0277,
+      "ml_all_pathway_prob": 0.1033,
+      "triggered_flags": [],
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.662,
+      "secretion_axis": "none_or_minimal_active_secretion",
+      "integrated_hcm_cardiorenal_verdict": "FAVORABLE_FELINE_HCM_AND_CARDIORENAL_PROFILE",
+      "clinical_hcm_note": "Despite 72.54% whole-protein F10 identity, all 8 catalytic/S1/S4 pocket sites are 100% conserved in Fca126. Clean feline conjugation profile, but ~33% renal active secretion warrants Stage 3 CKD dose caution."
+    },
+    {
+      "id": "apixaban",
+      "name": "Apixaban (Eliquis)",
+      "formula": "C25H25N5O4",
+      "mw": 459.497,
+      "target_gene": "F10",
+      "role": "Direct Factor Xa inhibitor (alternative feline ATE anticoagulant)",
+      "inferred_ionic_class": "neutral",
+      "n_phenolic_oh": 0,
+      "cli_v2_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "ml_glucuronidation_prob": 0.0474,
+      "ml_all_pathway_prob": 0.1043,
+      "triggered_flags": [],
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 2.794,
+      "secretion_axis": "none_or_minimal_active_secretion",
+      "integrated_hcm_cardiorenal_verdict": "FAVORABLE_CONJUGATION_ADJUST_IN_COMORBID_CKD",
+      "clinical_hcm_note": "Conserved F10 S1/S4 pocket, 0 phenolic OH / 0 -COOH, and lower renal clearance fraction (~27%) than rivaroxaban \u2014 favorable candidate for comorbid feline HCM + IRIS Stage 3 CKD."
+    },
+    {
+      "id": "aspirin",
+      "name": "Aspirin (Acetylsalicylic acid)",
+      "formula": "C9H8O4",
+      "mw": 180.157,
+      "target_gene": "PTGS1",
+      "role": "Legacy feline ATE antiplatelet (superseded by clopidogrel in FATCAT)",
+      "inferred_ionic_class": "anion",
+      "n_phenolic_oh": 0,
+      "cli_v2_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
+      "ml_glucuronidation_prob": 0.7989,
+      "ml_all_pathway_prob": 0.8726,
+      "triggered_flags": [
+        "UGT2B31_acyl_or_glycine_carboxylate"
+      ],
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.921,
+      "secretion_axis": "none_or_minimal_active_secretion",
+      "integrated_hcm_cardiorenal_verdict": "AVOID_ESTABLISHED_FELINE_CONJUGATION_TRAP",
+      "clinical_hcm_note": "Negative clinical control: rapid hydrolysis to salicylate hits BOTH absent feline UGT1A6 and absent upstream ACSM1/2A/2B glycine-CoA activation (t1/2 ~38 h in cats; inferior to clopidogrel in FATCAT)."
+    },
+    {
+      "id": "atenolol",
+      "name": "Atenolol",
+      "formula": "C14H22N2O3",
+      "mw": 266.336,
+      "target_gene": "ADRB1",
+      "role": "Beta-1 blocker for feline HCM dynamic LVOTO / tachyarrhythmia",
+      "inferred_ionic_class": "cation",
+      "n_phenolic_oh": 0,
+      "cli_v2_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "ml_glucuronidation_prob": 0.1104,
+      "ml_all_pathway_prob": 0.1536,
+      "triggered_flags": [],
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.472,
+      "secretion_axis": "OCT2_x_MATE2_feline_cation_axis",
+      "integrated_hcm_cardiorenal_verdict": "FAVORABLE_FELINE_HCM_AND_CARDIORENAL_PROFILE",
+      "clinical_hcm_note": "ADRB1 orthosteric pocket 100% conserved (7/7 sites). Hydrophilic organic cation cleared predominantly unchanged renally: Stage 3 CKD accumulation is partially buffered by feline cortical OCT2 (1.48x) x MATE2 relative to uniform OAT scaling, yet still requires dose reduction/heart-rate titration in azotemic cats."
+    },
+    {
+      "id": "diltiazem",
+      "name": "Diltiazem",
+      "formula": "C22H26N2O4S",
+      "mw": 414.518,
+      "target_gene": "CACNA1C",
+      "role": "Non-dihydropyridine calcium-channel blocker (feline HCM diastolic/HR control)",
+      "inferred_ionic_class": "cation",
+      "n_phenolic_oh": 0,
+      "cli_v2_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "ml_glucuronidation_prob": 0.0474,
+      "ml_all_pathway_prob": 0.0881,
+      "triggered_flags": [],
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.573,
+      "secretion_axis": "none_or_minimal_active_secretion",
+      "integrated_hcm_cardiorenal_verdict": "FAVORABLE_FELINE_HCM_AND_CARDIORENAL_PROFILE",
+      "clinical_hcm_note": "Cleared hepatically via ester hydrolysis (intact CES) and CYP3A N-demethylation without UGT1A6/UGT2B or GFR trapping (note: sustained-release formulations can cause idiosyncratic feline hepatotoxicity/GI)."
+    },
+    {
+      "id": "pimobendan",
+      "name": "Pimobendan (Parent)",
+      "formula": "C19H18N4O2",
+      "mw": 334.372,
+      "target_gene": "PDE3A",
+      "role": "Inodilator (PDE3A inhibitor + Ca2+ sensitizer; caution in feline HCM LVOTO)",
+      "inferred_ionic_class": "cation",
+      "n_phenolic_oh": 0,
+      "cli_v2_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "ml_glucuronidation_prob": 0.0556,
+      "ml_all_pathway_prob": 0.2083,
+      "triggered_flags": [],
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.469,
+      "secretion_axis": "OCT2_x_MATE2_feline_cation_axis",
+      "integrated_hcm_cardiorenal_verdict": "PARENT_CLEAN_BUT_ACTIVE_METABOLITE_UDCG212_UGT1A6_LIMITED",
+      "clinical_hcm_note": "CRITICAL PRO-METABOLITE CAVEAT: Parent pimobendan carries a methoxy group (0 phenolic OH) so parent-only SMILES screeners score it LOW risk \u2014 YET hepatic O-demethylation yields active phenolic metabolite UD-CG 212 (scored separately below), whose clearance is slowed ~3-4x in cats by UGT1A6 deficiency (Hanzlicek 2012)!"
+    },
+    {
+      "id": "o_desmethylpimobendan_udcg212",
+      "name": "O-Desmethylpimobendan (UD-CG 212 \u2014 active metabolite)",
+      "formula": "C18H16N4O2",
+      "mw": 320.345,
+      "target_gene": "PDE3A",
+      "role": "Active O-demethylated phenolic metabolite of pimobendan",
+      "inferred_ionic_class": "cation",
+      "n_phenolic_oh": 1,
+      "cli_v2_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
+      "ml_glucuronidation_prob": 0.2014,
+      "ml_all_pathway_prob": 0.3362,
+      "triggered_flags": [
+        "UGT1A6_planar_or_polyphenol"
+      ],
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.169,
+      "secretion_axis": "OCT2_x_MATE2_feline_cation_axis",
+      "integrated_hcm_cardiorenal_verdict": "ACTIVE_METABOLITE_UGT1A6_PHENOLIC_ACCUMULATION_TRAP",
+      "clinical_hcm_note": "Exposes the exact feline UGT1A6 phenolic OH created by O-demethylation of parent pimobendan \u2014 explaining why cats show markedly higher active-metabolite exposure and longer t1/2 than dogs despite identical mg/kg dosing."
+    },
+    {
+      "id": "furosemide",
+      "name": "Furosemide",
+      "formula": "C12H11ClN2O5S",
+      "mw": 330.744,
+      "target_gene": "SLC12A1",
+      "role": "First-line loop diuretic for feline HCM congestive heart failure (CHF)",
+      "inferred_ionic_class": "anion",
+      "n_phenolic_oh": 0,
+      "cli_v2_risk_tier": "MODERATE_METABOLIC_CAUTION",
+      "ml_glucuronidation_prob": 0.2111,
+      "ml_all_pathway_prob": 0.3518,
+      "triggered_flags": [],
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 2.002,
+      "secretion_axis": "OAT1_sole_feline_anion_bottleneck",
+      "integrated_hcm_cardiorenal_verdict": "FAVORABLE_CONJUGATION_ADJUST_IN_COMORBID_CKD",
+      "clinical_hcm_note": "SLC12A1 (NKCC2) is 96.27% identical in Fca126, but luminal delivery in feline cardiorenal CHF+CKD depends on the sole feline basolateral OAT1 bottleneck (OAT3 silent; early medullary OAT1 drops to 0.0256x)."
+    },
+    {
+      "id": "torsemide",
+      "name": "Torsemide",
+      "formula": "C16H20N4O3S",
+      "mw": 348.42,
+      "target_gene": "SLC12A1",
+      "role": "High-potency rescue loop diuretic for refractory feline CHF",
+      "inferred_ionic_class": "neutral",
+      "n_phenolic_oh": 0,
+      "cli_v2_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "ml_glucuronidation_prob": 0.0679,
+      "ml_all_pathway_prob": 0.1275,
+      "triggered_flags": [
+        "CYP2C19_CYP2C9_feline_contraction_watch_v3"
+      ],
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 2.742,
+      "secretion_axis": "none_or_minimal_active_secretion",
+      "integrated_hcm_cardiorenal_verdict": "CONSERVED_TARGET_FELINE_CYP2C_METABOLISM_CAVEAT",
+      "clinical_hcm_note": "10x higher luminal NKCC2 potency than furosemide and 0 -COOH/phenolic OH; HOWEVER, ~80% of human clearance runs through CYP2C9 \u2014 absent in Fca126 (only 420-aa CYP2C41 + CYP2C21), consistent with prolonged feline diuresis and strict low-dose (0.1-0.2 mg/kg) clinical titration to avoid prerenal azotemia/hypokalemia."
+    },
+    {
+      "id": "spironolactone",
+      "name": "Spironolactone",
+      "formula": "C24H32O4S",
+      "mw": 416.573,
+      "target_gene": "NR3C2",
+      "role": "Mineralocorticoid receptor antagonist (feline HCM fibrosis / RAAS breakthrough)",
+      "inferred_ionic_class": "neutral",
+      "n_phenolic_oh": 0,
+      "cli_v2_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "ml_glucuronidation_prob": 0.1165,
+      "ml_all_pathway_prob": 0.1396,
+      "triggered_flags": [],
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.572,
+      "secretion_axis": "none_or_minimal_active_secretion",
+      "integrated_hcm_cardiorenal_verdict": "FAVORABLE_FELINE_HCM_AND_CARDIORENAL_PROFILE",
+      "clinical_hcm_note": "NR3C2 LBD 100% conserved at key ligand contacts; thioester hydrolyzed to canrenone without UGT1A6 trap (clinical caveat: idiosyncratic ulcerative facial dermatitis reported in ~1/3 Maine Coons, MacDonald 2008)."
+    },
+    {
+      "id": "benazepril",
+      "name": "Benazepril",
+      "formula": "C24H28N2O5",
+      "mw": 424.49,
+      "target_gene": "ACE",
+      "role": "ACE inhibitor (feline CHF / cardiorenal proteinuria; dual biliary/renal excretion)",
+      "inferred_ionic_class": "zwitterion",
+      "n_phenolic_oh": 0,
+      "cli_v2_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "ml_glucuronidation_prob": 0.0157,
+      "ml_all_pathway_prob": 0.0268,
+      "triggered_flags": [],
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 2.992,
+      "secretion_axis": "none_or_minimal_active_secretion",
+      "integrated_hcm_cardiorenal_verdict": "FAVORABLE_CONJUGATION_ADJUST_IN_COMORBID_CKD",
+      "clinical_hcm_note": "Ethyl ester prodrug bioactivated efficiently by intact feline CES1 (1,881 CPM renal cortex) to benazeprilat, with ~50% biliary clearance buffering renal accumulation in comorbid feline CKD."
+    },
+    {
+      "id": "telmisartan",
+      "name": "Telmisartan (Semintra)",
+      "formula": "C33H30N4O2",
+      "mw": 514.617,
+      "target_gene": "AGTR1",
+      "role": "FDA-approved feline ARB (systemic hypertension / proteinuric CKD + HCM comorbidity)",
+      "inferred_ionic_class": "anion",
+      "n_phenolic_oh": 0,
+      "cli_v2_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "ml_glucuronidation_prob": 0.1271,
+      "ml_all_pathway_prob": 0.1365,
+      "triggered_flags": [],
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.572,
+      "secretion_axis": "none_or_minimal_active_secretion",
+      "integrated_hcm_cardiorenal_verdict": "FAVORABLE_FELINE_HCM_AND_CARDIORENAL_PROFILE",
+      "clinical_hcm_note": "Hepatobiliary clearance avoids GFR/OAT1 trapping in comorbid HCM + CKD; verified clinical anchor."
+    }
+  ]
+}

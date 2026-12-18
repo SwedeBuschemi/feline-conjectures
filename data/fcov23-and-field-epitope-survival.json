@@ -1,0 +1,2115 @@
+{
+  "metadata": {
+    "description": "FCoV-23 Cyprus outbreak epitope survival analysis, 367-sequence 4-pathogen field atlas, and quantitative audit of published 2023-2026 ungated feline immunoinformatics studies",
+    "version": "2.0.0",
+    "created": "2026-11-27",
+    "script": "scripts/feline_v2_fcov23_and_fla_pop.py",
+    "gate_compliance": "STRICTLY COMPLIANT WITH CLASS I AND CLASS II TRANSFER GATE FAIL RULINGS: zero extrapolated NetMHCpan / DLA-88 / HLA-DRB1 predictions used to generate candidates.",
+    "total_viral_protein_sequences_analyzed": 367,
+    "caveat": "Sequence conservation and solved-motif compatibility prioritize vaccine candidates for wet-lab FLA refolding and feline PBMC ELISPOT testing; they do not prove in vivo protective immunity or absence of antibody-dependent enhancement (ADE)."
+  },
+  "fcov23_cyprus_outbreak_analysis": {
+    "n_outbreak_genomes": 20,
+    "accession_range": "PQ133176.1 - PQ133195.1",
+    "s_long_recombinant_reference": {
+      "accession": "PQ133182.1",
+      "spike_length_aa": 1454
+    },
+    "s_short_clinical_domain0_deletions_n19": {
+      "count": 19,
+      "min_spike_length_aa": 1209,
+      "max_spike_length_aa": 1252,
+      "min_deleted_aa": 202,
+      "max_deleted_aa": 247,
+      "per_isolate_deletions": [
+        {
+          "accession": "PQ133176.1",
+          "spike_length_aa": 1235,
+          "net_aa_shortening_vs_PQ133182": 219,
+          "largest_contiguous_deletion_start_on_PQ133182": 39,
+          "largest_contiguous_deletion_end_on_PQ133182": 257,
+          "deleted_aa_count": 219
+        },
+        {
+          "accession": "PQ133177.1",
+          "spike_length_aa": 1224,
+          "net_aa_shortening_vs_PQ133182": 230,
+          "largest_contiguous_deletion_start_on_PQ133182": 31,
+          "largest_contiguous_deletion_end_on_PQ133182": 260,
+          "deleted_aa_count": 230
+        },
+        {
+          "accession": "PQ133178.1",
+          "spike_length_aa": 1214,
+          "net_aa_shortening_vs_PQ133182": 240,
+          "largest_contiguous_deletion_start_on_PQ133182": 1,
+          "largest_contiguous_deletion_end_on_PQ133182": 247,
+          "deleted_aa_count": 247
+        },
+        {
+          "accession": "PQ133179.1",
+          "spike_length_aa": 1250,
+          "net_aa_shortening_vs_PQ133182": 204,
+          "largest_contiguous_deletion_start_on_PQ133182": 51,
+          "largest_contiguous_deletion_end_on_PQ133182": 254,
+          "deleted_aa_count": 204
+        },
+        {
+          "accession": "PQ133180.1",
+          "spike_length_aa": 1212,
+          "net_aa_shortening_vs_PQ133182": 242,
+          "largest_contiguous_deletion_start_on_PQ133182": 1,
+          "largest_contiguous_deletion_end_on_PQ133182": 225,
+          "deleted_aa_count": 225
+        },
+        {
+          "accession": "PQ133181.1",
+          "spike_length_aa": 1243,
+          "net_aa_shortening_vs_PQ133182": 211,
+          "largest_contiguous_deletion_start_on_PQ133182": 46,
+          "largest_contiguous_deletion_end_on_PQ133182": 256,
+          "deleted_aa_count": 211
+        },
+        {
+          "accession": "PQ133183.1",
+          "spike_length_aa": 1230,
+          "net_aa_shortening_vs_PQ133182": 224,
+          "largest_contiguous_deletion_start_on_PQ133182": 35,
+          "largest_contiguous_deletion_end_on_PQ133182": 258,
+          "deleted_aa_count": 224
+        },
+        {
+          "accession": "PQ133184.1",
+          "spike_length_aa": 1241,
+          "net_aa_shortening_vs_PQ133182": 213,
+          "largest_contiguous_deletion_start_on_PQ133182": 42,
+          "largest_contiguous_deletion_end_on_PQ133182": 254,
+          "deleted_aa_count": 213
+        },
+        {
+          "accession": "PQ133185.1",
+          "spike_length_aa": 1236,
+          "net_aa_shortening_vs_PQ133182": 218,
+          "largest_contiguous_deletion_start_on_PQ133182": 39,
+          "largest_contiguous_deletion_end_on_PQ133182": 256,
+          "deleted_aa_count": 218
+        },
+        {
+          "accession": "PQ133186.1",
+          "spike_length_aa": 1241,
+          "net_aa_shortening_vs_PQ133182": 213,
+          "largest_contiguous_deletion_start_on_PQ133182": 42,
+          "largest_contiguous_deletion_end_on_PQ133182": 254,
+          "deleted_aa_count": 213
+        },
+        {
+          "accession": "PQ133187.1",
+          "spike_length_aa": 1240,
+          "net_aa_shortening_vs_PQ133182": 214,
+          "largest_contiguous_deletion_start_on_PQ133182": 1,
+          "largest_contiguous_deletion_end_on_PQ133182": 209,
+          "deleted_aa_count": 209
+        },
+        {
+          "accession": "PQ133188.1",
+          "spike_length_aa": 1240,
+          "net_aa_shortening_vs_PQ133182": 214,
+          "largest_contiguous_deletion_start_on_PQ133182": 44,
+          "largest_contiguous_deletion_end_on_PQ133182": 257,
+          "deleted_aa_count": 214
+        },
+        {
+          "accession": "PQ133189.1",
+          "spike_length_aa": 1210,
+          "net_aa_shortening_vs_PQ133182": 244,
+          "largest_contiguous_deletion_start_on_PQ133182": 1,
+          "largest_contiguous_deletion_end_on_PQ133182": 244,
+          "deleted_aa_count": 244
+        },
+        {
+          "accession": "PQ133190.1",
+          "spike_length_aa": 1241,
+          "net_aa_shortening_vs_PQ133182": 213,
+          "largest_contiguous_deletion_start_on_PQ133182": 42,
+          "largest_contiguous_deletion_end_on_PQ133182": 254,
+          "deleted_aa_count": 213
+        },
+        {
+          "accession": "PQ133191.1",
+          "spike_length_aa": 1209,
+          "net_aa_shortening_vs_PQ133182": 245,
+          "largest_contiguous_deletion_start_on_PQ133182": 1,
+          "largest_contiguous_deletion_end_on_PQ133182": 225,
+          "deleted_aa_count": 225
+        },
+        {
+          "accession": "PQ133192.1",
+          "spike_length_aa": 1252,
+          "net_aa_shortening_vs_PQ133182": 202,
+          "largest_contiguous_deletion_start_on_PQ133182": 53,
+          "largest_contiguous_deletion_end_on_PQ133182": 254,
+          "deleted_aa_count": 202
+        },
+        {
+          "accession": "PQ133193.1",
+          "spike_length_aa": 1242,
+          "net_aa_shortening_vs_PQ133182": 212,
+          "largest_contiguous_deletion_start_on_PQ133182": 49,
+          "largest_contiguous_deletion_end_on_PQ133182": 260,
+          "deleted_aa_count": 212
+        },
+        {
+          "accession": "PQ133194.1",
+          "spike_length_aa": 1238,
+          "net_aa_shortening_vs_PQ133182": 216,
+          "largest_contiguous_deletion_start_on_PQ133182": 42,
+          "largest_contiguous_deletion_end_on_PQ133182": 257,
+          "deleted_aa_count": 216
+        },
+        {
+          "accession": "PQ133195.1",
+          "spike_length_aa": 1209,
+          "net_aa_shortening_vs_PQ133182": 245,
+          "largest_contiguous_deletion_start_on_PQ133182": 1,
+          "largest_contiguous_deletion_end_on_PQ133182": 225,
+          "deleted_aa_count": 225
+        }
+      ]
+    },
+    "v1_spike_candidate_survival_by_domain": {
+      "S2_protease_cleavage_and_fusion_peptide": {
+        "v1_candidates_total": 12,
+        "retained_in_PQ133182_S_long": 0,
+        "retained_in_all_19_S_short": 0,
+        "retained_in_all_20_FCoV23": 0
+      },
+      "S2_HR1_and_central_helix": {
+        "v1_candidates_total": 28,
+        "retained_in_PQ133182_S_long": 3,
+        "retained_in_all_19_S_short": 3,
+        "retained_in_all_20_FCoV23": 3
+      },
+      "S2_HR2_stem_and_transmembrane": {
+        "v1_candidates_total": 48,
+        "retained_in_PQ133182_S_long": 7,
+        "retained_in_all_19_S_short": 4,
+        "retained_in_all_20_FCoV23": 4
+      },
+      "S1_NTD_CTD_receptor_binding": {
+        "v1_candidates_total": 46,
+        "retained_in_PQ133182_S_long": 0,
+        "retained_in_all_19_S_short": 0,
+        "retained_in_all_20_FCoV23": 0
+      },
+      "S1_Domain0_mucin_binding_deleted_in_FCoV23_Sshort": {
+        "v1_candidates_total": 1,
+        "retained_in_PQ133182_S_long": 0,
+        "retained_in_all_19_S_short": 0,
+        "retained_in_all_20_FCoV23": 0
+      }
+    },
+    "v1_spike_candidates_total": 135,
+    "v1_spike_candidates_surviving_20_of_20_fcov23": 7,
+    "v1_nucleocapsid_candidates_total": 37,
+    "v1_nucleocapsid_candidates_surviving_20_of_20_fcov23": 10,
+    "v1_nucleocapsid_candidates_surviving_ge18_of_20_fcov23": 23,
+    "spotlight_epitope_trajectories": {
+      "RSAVEDLLF": {
+        "protein": "spike",
+        "fcov23_matches_of_20": 0,
+        "global_field_matches_of_50": 31,
+        "matched_solved_fla_alleles": [
+          "FLAI-K*00701"
+        ],
+        "biological_significance": "Endemic Type I FCoV S2 fusion peptide crystallized in FLAI-K*00701 (7XQT); 31/50 global field Spike, replaced via CCoV recombination in FCoV-23 (0/20)."
+      },
+      "GSAIEDLLF": {
+        "protein": "spike",
+        "fcov23_matches_of_20": 0,
+        "global_field_matches_of_50": 3,
+        "matched_solved_fla_alleles": [
+          "FLAI-K*00701"
+        ],
+        "biological_significance": "Classical Type II FCoV (79-1146) S2 fusion peptide homolog at pos 961 (3/50 global field Spike, 0/20 in FCoV-23)."
+      },
+      "RSAIEDLLF": {
+        "protein": "spike",
+        "fcov23_matches_of_20": 20,
+        "global_field_matches_of_50": 12,
+        "matched_solved_fla_alleles": [
+          "FLAI-K*00701"
+        ],
+        "biological_significance": "FCoV-23 Cyprus pantropic-CCoV recombinant S2 fusion peptide homolog at pos 961 (V964I vs Type I RSAVEDLLF): 20/20 (100%) in FCoV-23, preserving BOTH S@P2 and F@P9 FLAI-K*00701 (7XQT) anchors!"
+      },
+      "YVALQTDVL": {
+        "protein": "spike",
+        "fcov23_matches_of_20": 20,
+        "global_field_matches_of_50": 50,
+        "matched_solved_fla_alleles": [
+          "FLAI-E*00301"
+        ],
+        "biological_significance": "S2 HR1/central-helix core (pos 1052); FLAI-E*00301 motif + Satoh 2011 feline Th1 20-mer NYVALQTDVLQENQKILANA \u2014 20/20 in FCoV-23 AND 50/50 global field Spike!"
+      },
+      "FLEQIDAYK": {
+        "protein": "nucleocapsid",
+        "fcov23_matches_of_20": 0,
+        "global_field_matches_of_50": 46,
+        "matched_solved_fla_alleles": [
+          "FLAI-E*01801",
+          "FLAI-E*00301"
+        ],
+        "biological_significance": "Endemic FCoV crystallized FLAI-E*00301 ligand (7XQU) + Satoh 2011 feline Th1 region \u2014 46/50 global field N, shifted by E319G to FLGQIDAYK in FCoV-23 (0/20 exact)."
+      },
+      "FLGQIDAYK": {
+        "protein": "nucleocapsid",
+        "fcov23_matches_of_20": 18,
+        "global_field_matches_of_50": 0,
+        "matched_solved_fla_alleles": [
+          "FLAI-E*01801",
+          "FLAI-E*00301"
+        ],
+        "biological_significance": "FCoV-23 Cyprus Nucleocapsid E319G homolog of 7XQU ligand FLEQIDAYK \u2014 18/20 (90%) in FCoV-23, preserving BOTH L@P2 and K@P9 anchors of FLAI-E*00301 and FLAI-E*01801!"
+      },
+      "LVANGNAAK": {
+        "protein": "nucleocapsid",
+        "fcov23_matches_of_20": 20,
+        "global_field_matches_of_50": 50,
+        "matched_solved_fla_alleles": [
+          "FLAI-E*01801",
+          "FLAI-E*00301"
+        ],
+        "biological_significance": "Dual-motif Nucleocapsid core (pos 260; FLAI-E*01801 + FLAI-E*00301) \u2014 20/20 (100%) in FCoV-23 AND 50/50 (100%) global field N!"
+      }
+    },
+    "surviving_20_of_20_spike_candidates": [
+      {
+        "peptide": "YVALQTDVL",
+        "virus": "FCoV",
+        "protein": "spike",
+        "ref_accession": "YP_004070194",
+        "ref_pos_1based": 1052,
+        "strains_matching": 4,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 1.0,
+        "mean_shannon_entropy_bits": 0.0,
+        "max_pos_entropy_bits": -0.0,
+        "matched_experimental_fla_motifs": [
+          "FLAI-E*00301"
+        ],
+        "n_matched_solved_alleles": 1,
+        "applicable_bf_identical_fla_alleles_count": 7,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [
+          {
+            "iedb_peptide": "NYVALQTDVLQENQKILANA",
+            "studies": [
+              "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+            ],
+            "overlap_aa": 9
+          }
+        ],
+        "in_experimental_feline_tcell_region": true,
+        "spike_domain": "S2_HR1_and_central_helix",
+        "fcov23_conservation": "20/20 (100%)"
+      },
+      {
+        "peptide": "QVDRLITGR",
+        "virus": "FCoV",
+        "protein": "spike",
+        "ref_accession": "YP_004070194",
+        "ref_pos_1based": 1150,
+        "strains_matching": 4,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 1.0,
+        "mean_shannon_entropy_bits": 0.0,
+        "max_pos_entropy_bits": -0.0,
+        "matched_experimental_fla_motifs": [
+          "FLAI-E*01801",
+          "FLAI-E*00301"
+        ],
+        "n_matched_solved_alleles": 2,
+        "applicable_bf_identical_fla_alleles_count": 10,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [],
+        "in_experimental_feline_tcell_region": false,
+        "spike_domain": "S2_HR1_and_central_helix",
+        "fcov23_conservation": "20/20 (100%)"
+      },
+      {
+        "peptide": "QARLNYVAL",
+        "virus": "FCoV",
+        "protein": "spike",
+        "ref_accession": "YP_004070194",
+        "ref_pos_1based": 1047,
+        "strains_matching": 4,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 1.0,
+        "mean_shannon_entropy_bits": 0.0,
+        "max_pos_entropy_bits": -0.0,
+        "matched_experimental_fla_motifs": [
+          "FLAI-E*00301"
+        ],
+        "n_matched_solved_alleles": 1,
+        "applicable_bf_identical_fla_alleles_count": 7,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [],
+        "in_experimental_feline_tcell_region": false,
+        "spike_domain": "S2_HR1_and_central_helix",
+        "fcov23_conservation": "20/20 (100%)"
+      },
+      {
+        "peptide": "GNGTHLFSL",
+        "virus": "FCoV",
+        "protein": "spike",
+        "ref_accession": "YP_004070194",
+        "ref_pos_1based": 1202,
+        "strains_matching": 4,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 1.0,
+        "mean_shannon_entropy_bits": 0.0,
+        "max_pos_entropy_bits": -0.0,
+        "matched_experimental_fla_motifs": [
+          "FLAI-K*00701"
+        ],
+        "n_matched_solved_alleles": 1,
+        "applicable_bf_identical_fla_alleles_count": 14,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [],
+        "in_experimental_feline_tcell_region": false,
+        "spike_domain": "S2_HR2_stem_and_transmembrane",
+        "fcov23_conservation": "20/20 (100%)"
+      },
+      {
+        "peptide": "WPWYVWLLI",
+        "virus": "FCoV",
+        "protein": "spike",
+        "ref_accession": "YP_004070194",
+        "ref_pos_1based": 1392,
+        "strains_matching": 4,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 1.0,
+        "mean_shannon_entropy_bits": 0.0,
+        "max_pos_entropy_bits": -0.0,
+        "matched_experimental_fla_motifs": [
+          "FLAI-E*00301"
+        ],
+        "n_matched_solved_alleles": 1,
+        "applicable_bf_identical_fla_alleles_count": 7,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [],
+        "in_experimental_feline_tcell_region": false,
+        "spike_domain": "S2_HR2_stem_and_transmembrane",
+        "fcov23_conservation": "20/20 (100%)"
+      },
+      {
+        "peptide": "IETYVKWPW",
+        "virus": "FCoV",
+        "protein": "spike",
+        "ref_accession": "YP_004070194",
+        "ref_pos_1based": 1386,
+        "strains_matching": 3,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 0.75,
+        "mean_shannon_entropy_bits": 0.0901,
+        "max_pos_entropy_bits": 0.8113,
+        "matched_experimental_fla_motifs": [
+          "FLAI-K*00701"
+        ],
+        "n_matched_solved_alleles": 1,
+        "applicable_bf_identical_fla_alleles_count": 14,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [],
+        "in_experimental_feline_tcell_region": false,
+        "spike_domain": "S2_HR2_stem_and_transmembrane",
+        "fcov23_conservation": "20/20 (100%)"
+      },
+      {
+        "peptide": "LSTGCCGCF",
+        "virus": "FCoV",
+        "protein": "spike",
+        "ref_accession": "YP_004070194",
+        "ref_pos_1based": 1416,
+        "strains_matching": 3,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 0.75,
+        "mean_shannon_entropy_bits": 0.1803,
+        "max_pos_entropy_bits": 0.8113,
+        "matched_experimental_fla_motifs": [
+          "FLAI-K*00701"
+        ],
+        "n_matched_solved_alleles": 1,
+        "applicable_bf_identical_fla_alleles_count": 14,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [],
+        "in_experimental_feline_tcell_region": false,
+        "spike_domain": "S2_HR2_stem_and_transmembrane",
+        "fcov23_conservation": "20/20 (100%)"
+      }
+    ],
+    "surviving_20_of_20_nucleocapsid_candidates": [
+      {
+        "peptide": "FVPKGIGNK",
+        "virus": "FCoV",
+        "protein": "nucleocapsid",
+        "ref_accession": "YP_004070199",
+        "ref_pos_1based": 55,
+        "strains_matching": 3,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 0.75,
+        "mean_shannon_entropy_bits": 0.0901,
+        "max_pos_entropy_bits": 0.8113,
+        "matched_experimental_fla_motifs": [
+          "FLAI-E*01801",
+          "FLAI-E*00301"
+        ],
+        "n_matched_solved_alleles": 2,
+        "applicable_bf_identical_fla_alleles_count": 10,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [
+          {
+            "iedb_peptide": "YVCPRDFVPKGIGNKDQQIG",
+            "studies": [
+              "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+            ],
+            "overlap_aa": 9
+          }
+        ],
+        "in_experimental_feline_tcell_region": true,
+        "fcov23_matches_of_20": 20
+      },
+      {
+        "peptide": "DVTNFYGAR",
+        "virus": "FCoV",
+        "protein": "nucleocapsid",
+        "ref_accession": "YP_004070199",
+        "ref_pos_1based": 241,
+        "strains_matching": 3,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 0.75,
+        "mean_shannon_entropy_bits": 0.0901,
+        "max_pos_entropy_bits": 0.8113,
+        "matched_experimental_fla_motifs": [
+          "FLAI-E*00301"
+        ],
+        "n_matched_solved_alleles": 1,
+        "applicable_bf_identical_fla_alleles_count": 7,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [
+          {
+            "iedb_peptide": "DVTNFFGARSASANFGDSDL",
+            "studies": [
+              "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+            ],
+            "overlap_aa": 9
+          }
+        ],
+        "in_experimental_feline_tcell_region": true,
+        "fcov23_matches_of_20": 20
+      },
+      {
+        "peptide": "GARSASANF",
+        "virus": "FCoV",
+        "protein": "nucleocapsid",
+        "ref_accession": "YP_004070199",
+        "ref_pos_1based": 247,
+        "strains_matching": 3,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 0.75,
+        "mean_shannon_entropy_bits": 0.0901,
+        "max_pos_entropy_bits": 0.8113,
+        "matched_experimental_fla_motifs": [
+          "FLAI-E*00301"
+        ],
+        "n_matched_solved_alleles": 1,
+        "applicable_bf_identical_fla_alleles_count": 7,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [
+          {
+            "iedb_peptide": "DVTNFFGARSASANFGDSDL",
+            "studies": [
+              "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+            ],
+            "overlap_aa": 9
+          }
+        ],
+        "in_experimental_feline_tcell_region": true,
+        "fcov23_matches_of_20": 20
+      },
+      {
+        "peptide": "CVPSVSSML",
+        "virus": "FCoV",
+        "protein": "nucleocapsid",
+        "ref_accession": "YP_004070199",
+        "ref_pos_1based": 276,
+        "strains_matching": 3,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 0.75,
+        "mean_shannon_entropy_bits": 0.1803,
+        "max_pos_entropy_bits": 0.8113,
+        "matched_experimental_fla_motifs": [
+          "FLAI-E*00301"
+        ],
+        "n_matched_solved_alleles": 1,
+        "applicable_bf_identical_fla_alleles_count": 7,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [
+          {
+            "iedb_peptide": "IAECVPSVSSVLFGSQWSAE",
+            "studies": [
+              "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+            ],
+            "overlap_aa": 9
+          }
+        ],
+        "in_experimental_feline_tcell_region": true,
+        "fcov23_matches_of_20": 20
+      },
+      {
+        "peptide": "VPSVSSMLF",
+        "virus": "FCoV",
+        "protein": "nucleocapsid",
+        "ref_accession": "YP_004070199",
+        "ref_pos_1based": 277,
+        "strains_matching": 3,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 0.75,
+        "mean_shannon_entropy_bits": 0.1803,
+        "max_pos_entropy_bits": 0.8113,
+        "matched_experimental_fla_motifs": [
+          "FLAI-E*00301"
+        ],
+        "n_matched_solved_alleles": 1,
+        "applicable_bf_identical_fla_alleles_count": 7,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [
+          {
+            "iedb_peptide": "IAECVPSVSSVLFGSQWSAE",
+            "studies": [
+              "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+            ],
+            "overlap_aa": 9
+          }
+        ],
+        "in_experimental_feline_tcell_region": true,
+        "fcov23_matches_of_20": 20
+      },
+      {
+        "peptide": "LVANGNAAK",
+        "virus": "FCoV",
+        "protein": "nucleocapsid",
+        "ref_accession": "YP_004070199",
+        "ref_pos_1based": 260,
+        "strains_matching": 4,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 1.0,
+        "mean_shannon_entropy_bits": 0.0,
+        "max_pos_entropy_bits": -0.0,
+        "matched_experimental_fla_motifs": [
+          "FLAI-E*01801",
+          "FLAI-E*00301"
+        ],
+        "n_matched_solved_alleles": 2,
+        "applicable_bf_identical_fla_alleles_count": 10,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [],
+        "in_experimental_feline_tcell_region": false,
+        "fcov23_matches_of_20": 20
+      },
+      {
+        "peptide": "NAAKCYPQI",
+        "virus": "FCoV",
+        "protein": "nucleocapsid",
+        "ref_accession": "YP_004070199",
+        "ref_pos_1based": 265,
+        "strains_matching": 4,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 1.0,
+        "mean_shannon_entropy_bits": 0.0,
+        "max_pos_entropy_bits": -0.0,
+        "matched_experimental_fla_motifs": [
+          "FLAI-E*00301"
+        ],
+        "n_matched_solved_alleles": 1,
+        "applicable_bf_identical_fla_alleles_count": 7,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [],
+        "in_experimental_feline_tcell_region": false,
+        "fcov23_matches_of_20": 20
+      },
+      {
+        "peptide": "KPEELSVTL",
+        "virus": "FCoV",
+        "protein": "nucleocapsid",
+        "ref_accession": "YP_004070199",
+        "ref_pos_1based": 348,
+        "strains_matching": 4,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 1.0,
+        "mean_shannon_entropy_bits": 0.0,
+        "max_pos_entropy_bits": -0.0,
+        "matched_experimental_fla_motifs": [
+          "FLAI-E*00301"
+        ],
+        "n_matched_solved_alleles": 1,
+        "applicable_bf_identical_fla_alleles_count": 7,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [],
+        "in_experimental_feline_tcell_region": false,
+        "fcov23_matches_of_20": 20
+      },
+      {
+        "peptide": "PEELSVTLV",
+        "virus": "FCoV",
+        "protein": "nucleocapsid",
+        "ref_accession": "YP_004070199",
+        "ref_pos_1based": 349,
+        "strains_matching": 4,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 1.0,
+        "mean_shannon_entropy_bits": 0.0,
+        "max_pos_entropy_bits": -0.0,
+        "matched_experimental_fla_motifs": [
+          "FLAI-K*00701"
+        ],
+        "n_matched_solved_alleles": 1,
+        "applicable_bf_identical_fla_alleles_count": 14,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [],
+        "in_experimental_feline_tcell_region": false,
+        "fcov23_matches_of_20": 20
+      },
+      {
+        "peptide": "TQVEMIDEV",
+        "virus": "FCoV",
+        "protein": "nucleocapsid",
+        "ref_accession": "YP_004070199",
+        "ref_pos_1based": 367,
+        "strains_matching": 4,
+        "strains_covering_window": 4,
+        "local_conservation_fraction": 1.0,
+        "mean_shannon_entropy_bits": 0.0,
+        "max_pos_entropy_bits": -0.0,
+        "matched_experimental_fla_motifs": [
+          "FLAI-K*00701"
+        ],
+        "n_matched_solved_alleles": 1,
+        "applicable_bf_identical_fla_alleles_count": 14,
+        "is_crystallized_positive_control": false,
+        "experimental_tcell_region_overlaps": [],
+        "in_experimental_feline_tcell_region": false,
+        "fcov23_matches_of_20": 20
+      }
+    ]
+  },
+  "expanded_field_multipathogen_atlas": {
+    "FCoV_spike": {
+      "reference_accession": "YP_004070194",
+      "reference_length_aa": 1452,
+      "v1_total_sequences": 4,
+      "v1_full_length_sequences": 4,
+      "v2_total_sequences": 71,
+      "v2_full_length_sequences_ge80pct": 71,
+      "v1_mean_shannon_entropy_bits": 0.5209,
+      "v2_mean_shannon_entropy_bits_ge5_strains": 0.7207,
+      "v2_fraction_strictly_invariant_positions": 0.3065,
+      "v2_pan_conserved_ge80pct_fla_motif_9mers": 7,
+      "v2_strictly_95pct_conserved_fla_motif_9mers": 3,
+      "top_15_field_conserved_candidates": [
+        {
+          "peptide": "YVALQTDVL",
+          "ref_pos_1based": 1052,
+          "strains_matching": 71,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "GNGTHLFSL",
+          "ref_pos_1based": 1202,
+          "strains_matching": 71,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "QARLNYVAL",
+          "ref_pos_1based": 1047,
+          "strains_matching": 70,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 0.9859,
+          "mean_shannon_entropy_bits": 0.0237,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "WPWYVWLLI",
+          "ref_pos_1based": 1392,
+          "strains_matching": 67,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 0.9437,
+          "mean_shannon_entropy_bits": 0.2085,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "QVDRLITGR",
+          "ref_pos_1based": 1150,
+          "strains_matching": 66,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 0.9296,
+          "mean_shannon_entropy_bits": 0.0466,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "AQYYNGIMV",
+          "ref_pos_1based": 999,
+          "strains_matching": 66,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 0.9296,
+          "mean_shannon_entropy_bits": 0.0767,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "LSTGCCGCF",
+          "ref_pos_1based": 1416,
+          "strains_matching": 59,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 0.831,
+          "mean_shannon_entropy_bits": 0.1841,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        }
+      ]
+    },
+    "FCoV_nucleocapsid": {
+      "reference_accession": "YP_004070199",
+      "reference_length_aa": 377,
+      "v1_total_sequences": 4,
+      "v1_full_length_sequences": 4,
+      "v2_total_sequences": 71,
+      "v2_full_length_sequences_ge80pct": 71,
+      "v1_mean_shannon_entropy_bits": 0.0987,
+      "v2_mean_shannon_entropy_bits_ge5_strains": 0.1513,
+      "v2_fraction_strictly_invariant_positions": 0.6631,
+      "v2_pan_conserved_ge80pct_fla_motif_9mers": 28,
+      "v2_strictly_95pct_conserved_fla_motif_9mers": 12,
+      "top_15_field_conserved_candidates": [
+        {
+          "peptide": "LVANGNAAK",
+          "ref_pos_1based": 260,
+          "strains_matching": 71,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "KPEELSVTL",
+          "ref_pos_1based": 348,
+          "strains_matching": 71,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "PEELSVTLV",
+          "ref_pos_1based": 349,
+          "strains_matching": 71,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "TQVEMIDEV",
+          "ref_pos_1based": 367,
+          "strains_matching": 71,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "HADAKFKDK",
+          "ref_pos_1based": 100,
+          "strains_matching": 70,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 0.9859,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "GTGPHADAK",
+          "ref_pos_1based": 96,
+          "strains_matching": 70,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 0.9859,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801"
+          ]
+        },
+        {
+          "peptide": "GPHADAKFK",
+          "ref_pos_1based": 98,
+          "strains_matching": 70,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 0.9859,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "SANFGDSDL",
+          "ref_pos_1based": 252,
+          "strains_matching": 70,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 0.9859,
+          "mean_shannon_entropy_bits": 0.0119,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "ANFGDSDLV",
+          "ref_pos_1based": 253,
+          "strains_matching": 70,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 0.9859,
+          "mean_shannon_entropy_bits": 0.0119,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "LTHTYYLPK",
+          "ref_pos_1based": 302,
+          "strains_matching": 68,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 0.9577,
+          "mean_shannon_entropy_bits": 0.0239,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801"
+          ]
+        },
+        {
+          "peptide": "DVTNFYGAR",
+          "ref_pos_1based": 241,
+          "strains_matching": 68,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 0.9577,
+          "mean_shannon_entropy_bits": 0.0281,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "GARSASANF",
+          "ref_pos_1based": 247,
+          "strains_matching": 68,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 0.9577,
+          "mean_shannon_entropy_bits": 0.0281,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "GIGNKDQQI",
+          "ref_pos_1based": 59,
+          "strains_matching": 66,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 0.9296,
+          "mean_shannon_entropy_bits": 0.0408,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "VTLTHTYYL",
+          "ref_pos_1based": 300,
+          "strains_matching": 66,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 0.9296,
+          "mean_shannon_entropy_bits": 0.0444,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "NANKHTWKK",
+          "ref_pos_1based": 227,
+          "strains_matching": 65,
+          "strains_covering_window": 71,
+          "local_conservation_fraction": 0.9155,
+          "mean_shannon_entropy_bits": 0.0486,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ]
+        }
+      ]
+    },
+    "FeLV_envelope": {
+      "reference_accession": "P11261",
+      "reference_length_aa": 662,
+      "v1_total_sequences": 3,
+      "v1_full_length_sequences": 3,
+      "v2_total_sequences": 53,
+      "v2_full_length_sequences_ge80pct": 53,
+      "v1_mean_shannon_entropy_bits": 0.1838,
+      "v2_mean_shannon_entropy_bits_ge5_strains": 0.1789,
+      "v2_fraction_strictly_invariant_positions": 0.6631,
+      "v2_pan_conserved_ge80pct_fla_motif_9mers": 71,
+      "v2_strictly_95pct_conserved_fla_motif_9mers": 33,
+      "top_15_field_conserved_candidates": [
+        {
+          "peptide": "YADHTGLVR",
+          "ref_pos_1based": 561,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "SSWDYITVK",
+          "ref_pos_1based": 149,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801"
+          ]
+        },
+        {
+          "peptide": "PNKTKDCWL",
+          "ref_pos_1based": 326,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "LNWTSDFCV",
+          "ref_pos_1based": 429,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "WTSDFCVLI",
+          "ref_pos_1based": 431,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "LSEVVLQNR",
+          "ref_pos_1based": 529,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801"
+          ]
+        },
+        {
+          "peptide": "VVLQNRRGL",
+          "ref_pos_1based": 532,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "LQNRRGLDI",
+          "ref_pos_1based": 534,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "QNRRGLDIL",
+          "ref_pos_1based": 535,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "AALKEECCF",
+          "ref_pos_1based": 552,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "SQQGWFEGW",
+          "ref_pos_1based": 588,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "QQGWFEGWF",
+          "ref_pos_1based": 589,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "KTKDCWLCL",
+          "ref_pos_1based": 328,
+          "strains_matching": 52,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 0.9811,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "LTSLSEVVL",
+          "ref_pos_1based": 526,
+          "strains_matching": 52,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 0.9811,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "CVLIELWPR",
+          "ref_pos_1based": 436,
+          "strains_matching": 52,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 0.9811,
+          "mean_shannon_entropy_bits": 0.015,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ]
+        }
+      ]
+    },
+    "FeLV_gag": {
+      "reference_accession": "P10262",
+      "reference_length_aa": 506,
+      "v1_total_sequences": 4,
+      "v1_full_length_sequences": 2,
+      "v2_total_sequences": 11,
+      "v2_full_length_sequences_ge80pct": 9,
+      "v1_mean_shannon_entropy_bits": 0.1191,
+      "v2_mean_shannon_entropy_bits_ge5_strains": 0.503,
+      "v2_fraction_strictly_invariant_positions": 0.4989,
+      "v2_pan_conserved_ge80pct_fla_motif_9mers": 10,
+      "v2_strictly_95pct_conserved_fla_motif_9mers": 9,
+      "top_15_field_conserved_candidates": [
+        {
+          "peptide": "TLDHWSEVR",
+          "ref_pos_1based": 12,
+          "strains_matching": 8,
+          "strains_covering_window": 8,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "QVPYITTWR",
+          "ref_pos_1based": 79,
+          "strains_matching": 9,
+          "strains_covering_window": 9,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "LTLDHWSEV",
+          "ref_pos_1based": 11,
+          "strains_matching": 8,
+          "strains_covering_window": 8,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "DQVPYITTW",
+          "ref_pos_1based": 78,
+          "strains_matching": 9,
+          "strains_covering_window": 9,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "ATDPPSWVR",
+          "ref_pos_1based": 90,
+          "strains_matching": 9,
+          "strains_covering_window": 9,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801"
+          ]
+        },
+        {
+          "peptide": "DPPSWVRPF",
+          "ref_pos_1based": 92,
+          "strains_matching": 9,
+          "strains_covering_window": 9,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "PPSWVRPFL",
+          "ref_pos_1based": 93,
+          "strains_matching": 9,
+          "strains_covering_window": 9,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "PPPKPPTPL",
+          "ref_pos_1based": 102,
+          "strains_matching": 9,
+          "strains_covering_window": 9,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "PPTPLPQPL",
+          "ref_pos_1based": 106,
+          "strains_matching": 9,
+          "strains_covering_window": 9,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "SSLYPVLPK",
+          "ref_pos_1based": 124,
+          "strains_matching": 8,
+          "strains_covering_window": 9,
+          "local_conservation_fraction": 0.8889,
+          "mean_shannon_entropy_bits": 0.0559,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801"
+          ]
+        }
+      ]
+    },
+    "FIV_envelope": {
+      "reference_accession": "NP_040976",
+      "reference_length_aa": 856,
+      "v1_total_sequences": 4,
+      "v1_full_length_sequences": 1,
+      "v2_total_sequences": 54,
+      "v2_full_length_sequences_ge80pct": 51,
+      "v1_mean_shannon_entropy_bits": 0.3058,
+      "v2_mean_shannon_entropy_bits_ge5_strains": 0.2186,
+      "v2_fraction_strictly_invariant_positions": 0.6145,
+      "v2_pan_conserved_ge80pct_fla_motif_9mers": 83,
+      "v2_strictly_95pct_conserved_fla_motif_9mers": 24,
+      "top_15_field_conserved_candidates": [
+        {
+          "peptide": "RVDTWLQGK",
+          "ref_pos_1based": 288,
+          "strains_matching": 51,
+          "strains_covering_window": 51,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "QVVWRLPPL",
+          "ref_pos_1based": 175,
+          "strains_matching": 51,
+          "strains_covering_window": 51,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "ISLCLTGGK",
+          "ref_pos_1based": 299,
+          "strains_matching": 51,
+          "strains_covering_window": 51,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801"
+          ]
+        },
+        {
+          "peptide": "QLSYCTDPL",
+          "ref_pos_1based": 316,
+          "strains_matching": 51,
+          "strains_covering_window": 51,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "CTDPLQIPL",
+          "ref_pos_1based": 320,
+          "strains_matching": 51,
+          "strains_covering_window": 51,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "QIPLINYTF",
+          "ref_pos_1based": 325,
+          "strains_matching": 51,
+          "strains_covering_window": 51,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "GAGTGATAI",
+          "ref_pos_1based": 628,
+          "strains_matching": 51,
+          "strains_covering_window": 51,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "TLEHQVLVI",
+          "ref_pos_1based": 669,
+          "strains_matching": 51,
+          "strains_covering_window": 51,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "YTAFAMQEL",
+          "ref_pos_1based": 689,
+          "strains_matching": 51,
+          "strains_covering_window": 51,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "ELGCNQNQF",
+          "ref_pos_1based": 696,
+          "strains_matching": 51,
+          "strains_covering_window": 51,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "CLPTLVDCI",
+          "ref_pos_1based": 804,
+          "strains_matching": 51,
+          "strains_covering_window": 51,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "LPTLVDCIR",
+          "ref_pos_1based": 805,
+          "strains_matching": 51,
+          "strains_covering_window": 51,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "ATRQCRRGR",
+          "ref_pos_1based": 244,
+          "strains_matching": 50,
+          "strains_covering_window": 51,
+          "local_conservation_fraction": 0.9804,
+          "mean_shannon_entropy_bits": 0.0155,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801"
+          ]
+        },
+        {
+          "peptide": "RQCRRGRIW",
+          "ref_pos_1based": 246,
+          "strains_matching": 50,
+          "strains_covering_window": 51,
+          "local_conservation_fraction": 0.9804,
+          "mean_shannon_entropy_bits": 0.0155,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "NNTCYNISV",
+          "ref_pos_1based": 269,
+          "strains_matching": 50,
+          "strains_covering_window": 51,
+          "local_conservation_fraction": 0.9804,
+          "mean_shannon_entropy_bits": 0.0155,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        }
+      ],
+      "v1_7_candidates_survival_across_51_full_length_isolates": [
+        {
+          "peptide": "GAWIEFGCH",
+          "full_length_strains_matching": 29,
+          "full_length_strains_total": 51,
+          "field_conservation_fraction": 0.5686
+        },
+        {
+          "peptide": "RTQSQPGKW",
+          "full_length_strains_matching": 0,
+          "full_length_strains_total": 51,
+          "field_conservation_fraction": 0.0
+        },
+        {
+          "peptide": "ESEKVKISL",
+          "full_length_strains_matching": 41,
+          "full_length_strains_total": 51,
+          "field_conservation_fraction": 0.8039
+        },
+        {
+          "peptide": "YNCSLQDGF",
+          "full_length_strains_matching": 5,
+          "full_length_strains_total": 51,
+          "field_conservation_fraction": 0.098
+        },
+        {
+          "peptide": "GNWSCSSDL",
+          "full_length_strains_matching": 0,
+          "full_length_strains_total": 51,
+          "field_conservation_fraction": 0.0
+        },
+        {
+          "peptide": "SEKVKISLL",
+          "full_length_strains_matching": 0,
+          "full_length_strains_total": 51,
+          "field_conservation_fraction": 0.0
+        },
+        {
+          "peptide": "TNTMYNCSL",
+          "full_length_strains_matching": 1,
+          "full_length_strains_total": 51,
+          "field_conservation_fraction": 0.0196
+        }
+      ]
+    },
+    "FIV_gag": {
+      "reference_accession": "NP_040972",
+      "reference_length_aa": 450,
+      "v1_total_sequences": 4,
+      "v1_full_length_sequences": 3,
+      "v2_total_sequences": 53,
+      "v2_full_length_sequences_ge80pct": 52,
+      "v1_mean_shannon_entropy_bits": 0.0474,
+      "v2_mean_shannon_entropy_bits_ge5_strains": 0.107,
+      "v2_fraction_strictly_invariant_positions": 0.7756,
+      "v2_pan_conserved_ge80pct_fla_motif_9mers": 55,
+      "v2_strictly_95pct_conserved_fla_motif_9mers": 28,
+      "top_15_field_conserved_candidates": [
+        {
+          "peptide": "FAPARMQCR",
+          "ref_pos_1based": 249,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "ALGKLAAIK",
+          "ref_pos_1based": 263,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "AAIKAKSPR",
+          "ref_pos_1based": 268,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "TAEVKLYLK",
+          "ref_pos_1based": 305,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "EPGDIPETL",
+          "ref_pos_1based": 49,
+          "strains_matching": 52,
+          "strains_covering_window": 52,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "VSIFMEKAR",
+          "ref_pos_1based": 154,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801"
+          ]
+        },
+        {
+          "peptide": "REGLGGEEV",
+          "ref_pos_1based": 162,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "GLGGEEVQL",
+          "ref_pos_1based": 164,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "EVQLWFTAF",
+          "ref_pos_1based": 169,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "LPYFTAAEI",
+          "ref_pos_1based": 226,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "FTAAEIMGI",
+          "ref_pos_1based": 229,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "AAEIMGIGL",
+          "ref_pos_1based": 231,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "EALGKLAAI",
+          "ref_pos_1based": 262,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "FIDRLFAQI",
+          "ref_pos_1based": 291,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "DQEQNTAEV",
+          "ref_pos_1based": 300,
+          "strains_matching": 53,
+          "strains_covering_window": 53,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        }
+      ]
+    },
+    "FCV_capsid": {
+      "reference_accession": "NP_783197",
+      "reference_length_aa": 668,
+      "v1_total_sequences": 4,
+      "v1_full_length_sequences": 4,
+      "v2_total_sequences": 54,
+      "v2_full_length_sequences_ge80pct": 54,
+      "v1_mean_shannon_entropy_bits": 0.2004,
+      "v2_mean_shannon_entropy_bits_ge5_strains": 0.3908,
+      "v2_fraction_strictly_invariant_positions": 0.5374,
+      "v2_pan_conserved_ge80pct_fla_motif_9mers": 27,
+      "v2_strictly_95pct_conserved_fla_motif_9mers": 6,
+      "top_15_field_conserved_candidates": [
+        {
+          "peptide": "DVFNSQILH",
+          "ref_pos_1based": 581,
+          "strains_matching": 54,
+          "strains_covering_window": 54,
+          "local_conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "FSFHTSVNW",
+          "ref_pos_1based": 170,
+          "strains_matching": 53,
+          "strains_covering_window": 54,
+          "local_conservation_fraction": 0.9815,
+          "mean_shannon_entropy_bits": 0.0148,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "TSMLQYPHV",
+          "ref_pos_1based": 246,
+          "strains_matching": 53,
+          "strains_covering_window": 54,
+          "local_conservation_fraction": 0.9815,
+          "mean_shannon_entropy_bits": 0.0148,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "MLQYPHVLF",
+          "ref_pos_1based": 248,
+          "strains_matching": 53,
+          "strains_covering_window": 54,
+          "local_conservation_fraction": 0.9815,
+          "mean_shannon_entropy_bits": 0.0148,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "YPHVLFDAR",
+          "ref_pos_1based": 251,
+          "strains_matching": 53,
+          "strains_covering_window": 54,
+          "local_conservation_fraction": 0.9815,
+          "mean_shannon_entropy_bits": 0.0148,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "ESILGDDEW",
+          "ref_pos_1based": 64,
+          "strains_matching": 52,
+          "strains_covering_window": 54,
+          "local_conservation_fraction": 0.963,
+          "mean_shannon_entropy_bits": 0.0296,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "FQANRHFDF",
+          "ref_pos_1based": 368,
+          "strains_matching": 51,
+          "strains_covering_window": 54,
+          "local_conservation_fraction": 0.9444,
+          "mean_shannon_entropy_bits": 0.0344,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "ETQGKILFK",
+          "ref_pos_1based": 182,
+          "strains_matching": 51,
+          "strains_covering_window": 54,
+          "local_conservation_fraction": 0.9444,
+          "mean_shannon_entropy_bits": 0.0402,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801"
+          ]
+        },
+        {
+          "peptide": "NSQILHTSR",
+          "ref_pos_1based": 584,
+          "strains_matching": 50,
+          "strains_covering_window": 54,
+          "local_conservation_fraction": 0.9259,
+          "mean_shannon_entropy_bits": 0.0506,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801"
+          ]
+        },
+        {
+          "peptide": "QILHTSRQL",
+          "ref_pos_1based": 586,
+          "strains_matching": 50,
+          "strains_covering_window": 54,
+          "local_conservation_fraction": 0.9259,
+          "mean_shannon_entropy_bits": 0.0506,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "LLKPPGSML",
+          "ref_pos_1based": 324,
+          "strains_matching": 50,
+          "strains_covering_window": 54,
+          "local_conservation_fraction": 0.9259,
+          "mean_shannon_entropy_bits": 0.0548,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*00301"
+          ]
+        },
+        {
+          "peptide": "SETQGKILF",
+          "ref_pos_1based": 181,
+          "strains_matching": 49,
+          "strains_covering_window": 54,
+          "local_conservation_fraction": 0.9074,
+          "mean_shannon_entropy_bits": 0.0571,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "MSDTDTTSL",
+          "ref_pos_1based": 279,
+          "strains_matching": 49,
+          "strains_covering_window": 54,
+          "local_conservation_fraction": 0.9074,
+          "mean_shannon_entropy_bits": 0.0786,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        },
+        {
+          "peptide": "WSTSETQGK",
+          "ref_pos_1based": 178,
+          "strains_matching": 48,
+          "strains_covering_window": 54,
+          "local_conservation_fraction": 0.8889,
+          "mean_shannon_entropy_bits": 0.0719,
+          "matched_experimental_fla_motifs": [
+            "FLAI-E*01801"
+          ]
+        },
+        {
+          "peptide": "STSETQGKI",
+          "ref_pos_1based": 179,
+          "strains_matching": 48,
+          "strains_covering_window": 54,
+          "local_conservation_fraction": 0.8889,
+          "mean_shannon_entropy_bits": 0.0719,
+          "matched_experimental_fla_motifs": [
+            "FLAI-K*00701"
+          ]
+        }
+      ]
+    }
+  },
+  "published_ungated_literature_audit": {
+    "chawla_2023_pmc10773687_fipv_s_ctl_n11": {
+      "method_used_by_authors": "NetMHCpan 4.1 with canine DLA-88*03401/*50101/*50801 surrogates, then AutoDock Vina into feline FLAI-E*01801 (5XMF)",
+      "n_peptides": 11,
+      "n_matching_claimed_FLAI_E01801_basic_P9_motif": 0,
+      "n_matching_any_3_solved_fla_motifs": 8,
+      "n_conserved_ge25_of_50_global_field_fcov_spike": 0,
+      "audit_finding": "0/11 (0.0%) of Chawla et al. 2023's DLA-88-selected peptides carry the basic P9 anchor (Arg/Lys) biochemically required for FLAI-E*01801's Asp116 F-pocket (Liang et al. 2018 5XMF), and Type II-derived peptides fail across endemic Type I field FCoV strains (<=7/50 global field matches across all 11 peptides).",
+      "peptides": [
+        {
+          "peptide": "ALSHLTVQL",
+          "p2_anchor": "L",
+          "p9_anchor": "L",
+          "matches_claimed_docking_target_FLAI_E01801_5XMF": false,
+          "matches_any_3_solved_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "fcov23_cyprus_matches_of_20": 20,
+          "global_field_fcov_spike_matches_of_50": 7,
+          "embedded_in_positive_feline_iedb_tcell_peptide": true
+        },
+        {
+          "peptide": "YISGRSYHL",
+          "p2_anchor": "I",
+          "p9_anchor": "L",
+          "matches_claimed_docking_target_FLAI_E01801_5XMF": false,
+          "matches_any_3_solved_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "fcov23_cyprus_matches_of_20": 0,
+          "global_field_fcov_spike_matches_of_50": 3,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        },
+        {
+          "peptide": "YAYQGVSNF",
+          "p2_anchor": "A",
+          "p9_anchor": "F",
+          "matches_claimed_docking_target_FLAI_E01801_5XMF": false,
+          "matches_any_3_solved_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "fcov23_cyprus_matches_of_20": 0,
+          "global_field_fcov_spike_matches_of_50": 3,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        },
+        {
+          "peptide": "ATWEYSAAY",
+          "p2_anchor": "T",
+          "p9_anchor": "Y",
+          "matches_claimed_docking_target_FLAI_E01801_5XMF": false,
+          "matches_any_3_solved_fla_motifs": [],
+          "fcov23_cyprus_matches_of_20": 0,
+          "global_field_fcov_spike_matches_of_50": 3,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        },
+        {
+          "peptide": "ITKNRHINY",
+          "p2_anchor": "T",
+          "p9_anchor": "Y",
+          "matches_claimed_docking_target_FLAI_E01801_5XMF": false,
+          "matches_any_3_solved_fla_motifs": [],
+          "fcov23_cyprus_matches_of_20": 0,
+          "global_field_fcov_spike_matches_of_50": 3,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        },
+        {
+          "peptide": "NARGKPLLF",
+          "p2_anchor": "A",
+          "p9_anchor": "F",
+          "matches_claimed_docking_target_FLAI_E01801_5XMF": false,
+          "matches_any_3_solved_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "fcov23_cyprus_matches_of_20": 1,
+          "global_field_fcov_spike_matches_of_50": 7,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        },
+        {
+          "peptide": "SINSELLGL",
+          "p2_anchor": "I",
+          "p9_anchor": "L",
+          "matches_claimed_docking_target_FLAI_E01801_5XMF": false,
+          "matches_any_3_solved_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "fcov23_cyprus_matches_of_20": 19,
+          "global_field_fcov_spike_matches_of_50": 7,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        },
+        {
+          "peptide": "AIHQTSQGL",
+          "p2_anchor": "I",
+          "p9_anchor": "L",
+          "matches_claimed_docking_target_FLAI_E01801_5XMF": false,
+          "matches_any_3_solved_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "fcov23_cyprus_matches_of_20": 0,
+          "global_field_fcov_spike_matches_of_50": 3,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        },
+        {
+          "peptide": "LITGRLTAL",
+          "p2_anchor": "I",
+          "p9_anchor": "L",
+          "matches_claimed_docking_target_FLAI_E01801_5XMF": false,
+          "matches_any_3_solved_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "fcov23_cyprus_matches_of_20": 20,
+          "global_field_fcov_spike_matches_of_50": 7,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        },
+        {
+          "peptide": "VAIPFAVAV",
+          "p2_anchor": "A",
+          "p9_anchor": "V",
+          "matches_claimed_docking_target_FLAI_E01801_5XMF": false,
+          "matches_any_3_solved_fla_motifs": [],
+          "fcov23_cyprus_matches_of_20": 16,
+          "global_field_fcov_spike_matches_of_50": 7,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        },
+        {
+          "peptide": "FAVAVQARL",
+          "p2_anchor": "A",
+          "p9_anchor": "L",
+          "matches_claimed_docking_target_FLAI_E01801_5XMF": false,
+          "matches_any_3_solved_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "fcov23_cyprus_matches_of_20": 16,
+          "global_field_fcov_spike_matches_of_50": 7,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        }
+      ]
+    },
+    "buonocore_2024_pmc10971392_fipv_s_ctl_n3": {
+      "method_used_by_authors": "Raw FLA-E/H/K sequences uploaded into NetMHCpan 4.1 (ungated pan-HLA extrapolation; reported >80% Pro@P2 motif on FLA-E and FLA-K)",
+      "audit_finding": "NetMHCpan extrapolated >80% Pro@P2 preference onto FLA-K, contradicting Qiao et al. 2025's experimental FLAI-K*00701 crystal/elution motif (7XQS/7XQT: polar S/N/E/T/Q at P2; Pro excluded), and falsely reported zero significant EL>0.8 epitopes in endemic Type I FeCV.",
+      "peptides": [
+        {
+          "peptide": "TTTPNFYYY",
+          "claimed_netmhcpan_allele": "FLA-H*00501",
+          "matches_any_3_solved_fla_motifs": [],
+          "fcov23_cyprus_matches_of_20": 19,
+          "global_field_fcov_spike_matches_of_50": 7,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        },
+        {
+          "peptide": "TAYETVTAW",
+          "claimed_netmhcpan_allele": "FLA-H*00401",
+          "matches_any_3_solved_fla_motifs": [],
+          "fcov23_cyprus_matches_of_20": 20,
+          "global_field_fcov_spike_matches_of_50": 7,
+          "embedded_in_positive_feline_iedb_tcell_peptide": true
+        },
+        {
+          "peptide": "RPNWTVPEF",
+          "claimed_netmhcpan_allele": "FLA-E*00701 / FLA-E*00101",
+          "matches_any_3_solved_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "fcov23_cyprus_matches_of_20": 4,
+          "global_field_fcov_spike_matches_of_50": 1,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        }
+      ]
+    },
+    "michalka_2026_pmc13029239_fiv_n12": {
+      "method_used_by_authors": "Canine DLA-88*03401 (IEDB MHC-I) + human HLA-DRB1*01:01/*04:01/*07:01/*11:01/*15:01 (IEDB MHC-II), justified by 72-78% whole-domain BLASTp identity",
+      "n_ctl_matching_any_solved_fla_motif": 5,
+      "audit_finding": "Whole-domain BLASTp identity (72-78%) masks severe peptide-contact divergence proven by our pre-registered gates (Class I 34-pos median 0.6618 < 0.9706; Class II 21-pos median 0.6000 < 0.9524). 5 of 6 DLA-88*03401 CTL picks carry hydrophobic/aromatic P9 (F/L/W) incompatible with FLAI-E*01801, and both Gag CTL picks (DLQERREKF and RMANVSTGR) are clade-restricted in field domestic-cat FIV Gag (matching only 2/50 = 4.0% field Gag isolates), while Env RTQSQPGSW matches 37/50 (74.0%) and Env YTAFAMQEL matches 50/50 (100%).",
+      "ctl_peptides": [
+        {
+          "gene": "Gag",
+          "peptide": "DLQERREKF",
+          "surrogate_allele_used": "DLA-88*03401",
+          "matches_any_3_solved_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "field_50_strain_matches": 2,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        },
+        {
+          "gene": "Gag",
+          "peptide": "RMANVSTGR",
+          "surrogate_allele_used": "DLA-88*03401",
+          "matches_any_3_solved_fla_motifs": [
+            "FLAI-E*01801"
+          ],
+          "field_50_strain_matches": 2,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        },
+        {
+          "gene": "Pol",
+          "peptide": "SLAVHSLNF",
+          "surrogate_allele_used": "DLA-88*03401",
+          "matches_any_3_solved_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "field_50_strain_matches": null,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        },
+        {
+          "gene": "Pol",
+          "peptide": "RMLIDFREL",
+          "surrogate_allele_used": "DLA-88*03401",
+          "matches_any_3_solved_fla_motifs": [],
+          "field_50_strain_matches": null,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        },
+        {
+          "gene": "Env",
+          "peptide": "RTQSQPGSW",
+          "surrogate_allele_used": "DLA-88*03401",
+          "matches_any_3_solved_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "field_50_strain_matches": 37,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        },
+        {
+          "gene": "Env",
+          "peptide": "YTAFAMQEL",
+          "surrogate_allele_used": "DLA-88*03401",
+          "matches_any_3_solved_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "field_50_strain_matches": 50,
+          "embedded_in_positive_feline_iedb_tcell_peptide": false
+        }
+      ]
+    }
+  }
+}

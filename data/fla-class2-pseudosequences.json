@@ -1,0 +1,5717 @@
+{
+  "metadata": {
+    "description": "Feline MHC Class II (FLA-DRA and FLA-DRB) beta-1/alpha-1 peptide-contact pseudosequences and HLA-DR anchor sequences",
+    "created": "2026-11-26",
+    "script": "scripts/fla_class2_pseudoseq_and_gate.py",
+    "drb_contact_positions_21_nielsen_2008": [
+      9,
+      11,
+      13,
+      14,
+      26,
+      28,
+      30,
+      47,
+      56,
+      57,
+      60,
+      67,
+      70,
+      71,
+      74,
+      77,
+      78,
+      81,
+      85,
+      86,
+      89
+    ],
+    "dra_groove_positions_18_stern_1994": [
+      7,
+      9,
+      11,
+      22,
+      24,
+      31,
+      32,
+      43,
+      51,
+      53,
+      54,
+      55,
+      62,
+      65,
+      66,
+      69,
+      72,
+      76
+    ],
+    "hla_drb1_0101_mature_anchor": "GDTRPRFLWQLKFECHFFNGTERVRLLERCIYNQEESVRFDSDVGEYRAVTELGRPDAEYWNSQKDLLEQRRAAVDTYCRHNYGVGESFTVQRRVEPKVTVYPSKTQPLQHHNLLVCSVSGFYPGSIEVRWFRNGQEEKAGVVSTGLIQNGDWTFQTLVMLETVPRSGEVYTCQVEHPSVTSPLTVEWRARSESAQSKMLSGVGGFVLGLLFLGAGLFIYFRNQKGHSGLQPTGFLS",
+    "hla_dra_0101_mature_anchor": "IKEEHVIIQAEFYLNPDQSGEFMFDFDGDEIFHVDMAKKETVWRLEEFGRFASFEAQGALANIAVDKANLEIMTKRSNYTPITNVPPEVTVLTNSPVELREPNVLICFIDKFTPPVVNVTWLRNGKPVTTGVSETVFLPREDHLFRKFHYLPFLPSTEDVYDCRVEHWGLDEPLLKHWEFDAPSPLPETTENVVCALGLTVGLVGIIIGTIFIIKGVRKSNAAERRGPL"
+  },
+  "fla_dra_alleles": [
+    {
+      "allele": "DRA*0101",
+      "accession": "U51576",
+      "protein_length": 254,
+      "protein_sequence": "MAVSRVPVLGFCIMALLMGPQESLAIKEEHVIIQAEFYLKPDSSGEFMFDFDGDEIFHVDMEKKETVWRLEEFGRFASFEAQGALANIAVDKANLDILIKRSNNTPNTNEPPEVTVLSNSPVELGEPNILICFIDKFSPPVINVTWLRNGKPVTTGVSETVFLPREDHLFRKFHYLPFLPSTEDVYDCKVEHWGLDEPLLKHWEFDAPTPLPETTENVVCALGLIVGLVGIIVGTIFIIKGMRKVNAGERQGPL",
+      "pseudosequence_18_groove": "IQEFFIFWFSFENVDNIR",
+      "hla_dra_0101_18_groove": "IQEFFIFWFSFENVDNIR",
+      "n_covered_of_18": 18,
+      "groove_contact_identity_18_stern_1994": 1.0,
+      "differing_positions_18_stern_1994": [],
+      "pseudosequence_15_netmhciipan": "QEFFIASGAAVDAIL",
+      "hla_dra_0101_15_netmhciipan": "QEFFIASGAAVDAIM",
+      "n_covered_of_15": 15,
+      "groove_contact_identity_15_karosiene_2013": 0.9333,
+      "differing_positions_15_karosiene_2013": [
+        "M73L"
+      ],
+      "alpha1_domain_1_84_substitutions_vs_hla_dra": [
+        "N15K",
+        "Q18S",
+        "A37E",
+        "E71D",
+        "M73L",
+        "T74I",
+        "Y79N",
+        "I82N"
+      ],
+      "alpha1_domain_identity_to_hla_dra": 0.8947
+    },
+    {
+      "allele": "DRA*0102",
+      "accession": "U51577",
+      "protein_length": 218,
+      "protein_sequence": "FYLKPDSSGEFMFDFDGDEIFHVDMEKKETVWRLEEFGRFASFEAQGALANIAVDKANLDILIKRSNNTPNTNEPPEVTVLSNSPVELGEPNILICFIDKFSPPVINVTWLRNGKPVTTGVSETVFLPREDHLFRKFHYLPFLPSTEDVYDCKVEHWGLDEPLLKHWVFDAPTPLPETTENVVCALGLVVGLVGIIVGTIFIIKGMRKVNARERRGAL",
+      "pseudosequence_18_groove": "---FFIFWFSFENVDNIR",
+      "hla_dra_0101_18_groove": "IQEFFIFWFSFENVDNIR",
+      "n_covered_of_18": 15,
+      "groove_contact_identity_18_stern_1994": 1.0,
+      "differing_positions_18_stern_1994": [],
+      "pseudosequence_15_netmhciipan": "--FFIASGAAVDAIL",
+      "hla_dra_0101_15_netmhciipan": "QEFFIASGAAVDAIM",
+      "n_covered_of_15": 13,
+      "groove_contact_identity_15_karosiene_2013": 0.9231,
+      "differing_positions_15_karosiene_2013": [
+        "M73L"
+      ],
+      "alpha1_domain_1_84_substitutions_vs_hla_dra": [
+        "N15K",
+        "Q18S",
+        "A37E",
+        "E71D",
+        "M73L",
+        "T74I",
+        "Y79N",
+        "I82N"
+      ],
+      "alpha1_domain_identity_to_hla_dra": 0.881
+    },
+    {
+      "allele": "DRA*0103",
+      "accession": "U51578",
+      "protein_length": 254,
+      "protein_sequence": "MTINGVLVLGFLIVAFLMCPQESGAIKEEHVIIQAEFYLKPDSSGEFMFDFDGDEIFHVDMEKKETVWRLEEFGRFASFEAQGALANIAVDKANLDILIKRSNNTPNTNEPPEVTVLSNSPVELGEPNILICFIDKFSPPVINVTWLRNGKPVTTGVSETVFLPREDHLFRKFHYLPFLPSAEDVYDCKVEHWGLDEPLLKHWEFDAPTPLPETTENVVCALGLVVGLVGIIVGTIFIIKGMRKVNAGERRGAL",
+      "pseudosequence_18_groove": "IQEFFIFWFSFENVDNIR",
+      "hla_dra_0101_18_groove": "IQEFFIFWFSFENVDNIR",
+      "n_covered_of_18": 18,
+      "groove_contact_identity_18_stern_1994": 1.0,
+      "differing_positions_18_stern_1994": [],
+      "pseudosequence_15_netmhciipan": "QEFFIASGAAVDAIL",
+      "hla_dra_0101_15_netmhciipan": "QEFFIASGAAVDAIM",
+      "n_covered_of_15": 15,
+      "groove_contact_identity_15_karosiene_2013": 0.9333,
+      "differing_positions_15_karosiene_2013": [
+        "M73L"
+      ],
+      "alpha1_domain_1_84_substitutions_vs_hla_dra": [
+        "N15K",
+        "Q18S",
+        "A37E",
+        "E71D",
+        "M73L",
+        "T74I",
+        "Y79N",
+        "I82N"
+      ],
+      "alpha1_domain_identity_to_hla_dra": 0.8947
+    }
+  ],
+  "fla_drb_alleles": [
+    {
+      "allele": "DRB*0101",
+      "locus": "FLA-DRB",
+      "accession": "U51480",
+      "protein_length": 79,
+      "protein_sequence": "LLWKSECHFTNGTEQVRLLERHFYNGEEFVRFDNEVGEFRAVTELGRPTAKYWNEQKDHLEQERTAVDRICRHNYGVGE",
+      "pseudosequence_21": "LWSELEHFPTYHQEARIHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7342,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0102",
+      "locus": "FLA-DRB",
+      "accession": "U51482",
+      "protein_length": 79,
+      "protein_sequence": "NMLKAECHFTNGTEQVRFLVRCFYNGEEYVRFDSEVGEFRAVTELGRPDAKYWNEQKDHLEQARTAVDRICRHNYGVGE",
+      "pseudosequence_21": "NLAEFVCFPDYHQAARIHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7595,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0103",
+      "locus": "FLA-DRB",
+      "accession": "U51483",
+      "protein_length": 79,
+      "protein_sequence": "NMLKAECHFTNGTEQVRFLVRCFYNGEEYVRFDSEVGEFRAVTELGRPDAKYWNEQKDHLEQERTAVDRICRHNYGVGE",
+      "pseudosequence_21": "NLAEFVCFPDYHQEARIHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7595,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0104",
+      "locus": "FLA-DRB",
+      "accession": "U51484",
+      "protein_length": 79,
+      "protein_sequence": "NMLKAECHFTNGTEQVRFLVRCFYNGEEYVRFDSEVGEFRAVTELGRPDAKYWNGQKDHLEQERTAVDRICRHNYGVGE",
+      "pseudosequence_21": "NLAEFVCFPDYHQEARIHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7595,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0105",
+      "locus": "FLA-DRB",
+      "accession": "U51485",
+      "protein_length": 79,
+      "protein_sequence": "NMLKAECHFTNGTEQVRFLVRCFYNGEEYVRFDSEVGEFRAVTELGRPDAKYWNGQKDHLEQERTAVDRICRHNYGVGE",
+      "pseudosequence_21": "NLAEFVCFPDYHQEARIHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7595,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0106",
+      "locus": "FLA-DRB",
+      "accession": "U51486",
+      "protein_length": 79,
+      "protein_sequence": "NMLKAECHFTNGTEQVRFLVRCFYNGEEYVRFDSEVGEFRAVTEPGRPDAKYWNGQKDHLEQERTAVDRICRHNYGVGE",
+      "pseudosequence_21": "NLAEFVCFPDYHQEARIHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7468,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0107",
+      "locus": "FLA-DRB",
+      "accession": "U51487",
+      "protein_length": 79,
+      "protein_sequence": "NMLKAECHFTNGTEQVRFLVRCFYNGEEYVRFDSEVGEFRAVTELGRPTAKYWNEQKDHLEQERTAVDRICRHNYGVGE",
+      "pseudosequence_21": "NLAEFVCFPTYHQEARIHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7468,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0108",
+      "locus": "FLA-DRB",
+      "accession": "U51488",
+      "protein_length": 79,
+      "protein_sequence": "NMLKAECHFTNGTEQVRFLVRCFYNGEEYVRFDSEVGEFRAVTELGRPTAKYWNEQKDHLEQDRTAVDRICRHNYGVGE",
+      "pseudosequence_21": "NLAEFVCFPTYHQDARIHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7468,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0109",
+      "locus": "FLA-DRB",
+      "accession": "U51489",
+      "protein_length": 79,
+      "protein_sequence": "NMLKAECHFTNGTEQVRFLVRCFYNGEEYVRFDSEVGEFRAVTELGRPTAKYWDEQKDHLEQERTAVDRICRHNYGVGE",
+      "pseudosequence_21": "NLAEFVCFPTYHQEARIHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7342,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0110",
+      "locus": "FLA-DRB",
+      "accession": "U51490",
+      "protein_length": 79,
+      "protein_sequence": "NMLKAECHFTNGTEQVRFLVRCFYNGEEYVRFDSEMGEFRAVTELGRPTAKYWNEQKDHLEQERTAVDRICRHNYGVGE",
+      "pseudosequence_21": "NLAEFVCFPTYHQEARIHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7342,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0111",
+      "locus": "FLA-DRB",
+      "accession": "U51491",
+      "protein_length": 79,
+      "protein_sequence": "NMLKAECHFTNGTEQVRFLVRCFYNGEEYVRFDSEVGEFRAVTELGRPTAKYWNEQKDHLEQERTAVDRICRNNYGVGE",
+      "pseudosequence_21": "NLAEFVCFPTYHQEARINVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7342,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0112",
+      "locus": "FLA-DRB",
+      "accession": "U51492",
+      "protein_length": 79,
+      "protein_sequence": "NMLKAECHFTNGTEQVRFLVRCFYNGEEYVRFDSEVGEFRAVTELGQPTAKYWNEQKDHLEQERTAVDRICRHNYGVGE",
+      "pseudosequence_21": "NLAEFVCFPTYHQEARIHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7342,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0113",
+      "locus": "FLA-DRB",
+      "accession": "U51493",
+      "protein_length": 79,
+      "protein_sequence": "NMLKAECHFTNGTEQVRFLVRCFYNGEEYVRFDSEVGEFRAVTELGRPTAKYWNEQKDHLEQERTAVDRICRHNYGVGE",
+      "pseudosequence_21": "NLAEFVCFPTYHQEARIHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7468,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0114",
+      "locus": "FLA-DRB",
+      "accession": "U51494",
+      "protein_length": 79,
+      "protein_sequence": "NMWKSECHFTNGTEQVRFLVRCFYNGEEYVRFDSEVGEFRAVTELGRPDAKYLNEQKDYLEQERTAVDWFCRHNYGVGE",
+      "pseudosequence_21": "NWSEFVCFPDYYQEAWFHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7342,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0201",
+      "locus": "FLA-DRB",
+      "accession": "U51496",
+      "protein_length": 79,
+      "protein_sequence": "TMWKFECHFTNGTERVRYLVRFFYNREELARFDSEVGEFRAVSELGRPDAKYLNEQKDFMEGKRAEVDTVCRHNYGVGE",
+      "pseudosequence_21": "TWFEYVFFPDYFGKETVHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7089,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0202",
+      "locus": "FLA-DRB",
+      "accession": "U51497",
+      "protein_length": 79,
+      "protein_sequence": "TMWKFECHFTNGTERVRYLVRFFYNREELARFDSEVGEFRAVSELGRPDAKYLNEQKDFMEQKRAEVDTVFRHNYGVGE",
+      "pseudosequence_21": "TWFEYVFFPDYFQKETVHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7089,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0203",
+      "locus": "FLA-DRB",
+      "accession": "U51498",
+      "protein_length": 79,
+      "protein_sequence": "TMWKFECHYPNGTERVRYLVRFFYNREELARFDNEVGEFRAVSELGRPDAKYWNGQKDFMERKHAEVDTVCRHNYGVFD",
+      "pseudosequence_21": "TWFEYVFFPDYFRKETVHVF-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6582,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0204",
+      "locus": "FLA-DRB",
+      "accession": "U51499",
+      "protein_length": 79,
+      "protein_sequence": "TMWKFECHYPNGTERVRYLVRYFYNREELARFDSEVGEFRAVTELGRPDAKYWNGQKEVLERKHAEVDTVCRHNYGVFD",
+      "pseudosequence_21": "TWFEYVYFPDYVRKETVHVF-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6835,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*020501",
+      "locus": "FLA-DRB",
+      "accession": "U51500",
+      "protein_length": 79,
+      "protein_sequence": "IMGKAECHFTNGTERVRFLARYFYNREELARFDSEVGEFRAVTELGRPDAKHWNGQKDFMEQTRTAVDWLCRHNYGVFD",
+      "pseudosequence_21": "IGAEFAYFPDHFQTAWLHVF-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6835,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0206",
+      "locus": "FLA-DRB",
+      "accession": "U51983",
+      "protein_length": 79,
+      "protein_sequence": "IMGKAECHFTNGTERVRFLARYFYNREELARFDSEVGEFRAVTELGRPDAKHWNGQKDFMDQTRTAVDWLCRHNYGVFD",
+      "pseudosequence_21": "IGAEFAYFPDHFQTAWLHVF-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6709,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0207",
+      "locus": "FLA-DRB",
+      "accession": "U51501",
+      "protein_length": 79,
+      "protein_sequence": "IMGKAECHFTNGTERVQFLARYFYNREELARFDSEVGEFRAVTELGRPDAKHWNGQKDFMEQTRTAVDWFCRHNYGVGE",
+      "pseudosequence_21": "IGAEFAYFPDHFQTAWFHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6962,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0208",
+      "locus": "FLA-DRB",
+      "accession": "U51502",
+      "protein_length": 79,
+      "protein_sequence": "IMGKAESHFTNGTERVQFLARYFYNREELARFDSEVGEFRAVTELGRPDAKHWNGQKDFMEQTRTAVDWFCRHNYGVGE",
+      "pseudosequence_21": "IGAEFAYFPDHFQTAWFHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6835,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0209",
+      "locus": "FLA-DRB",
+      "accession": "U51503",
+      "protein_length": 79,
+      "protein_sequence": "IMGKAECHFTNGTERVRFLARYFYNREELARFDSEVGEFRAVTELGRPDAKHWNGQKDFMEQTRTAVDWFCRHNYGVGE",
+      "pseudosequence_21": "IGAEFAYFPDHFQTAWFHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7089,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0210",
+      "locus": "FLA-DRB",
+      "accession": "U51504",
+      "protein_length": 79,
+      "protein_sequence": "IMGKAECHFTNGTERVRFLARYFYNREELARFDGEVGEFRAVTELGRPDAKHWNGQKDFMEQTRTAVDWFCRHNYGVGE",
+      "pseudosequence_21": "IGAEFAYFPDHFQTAWFHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6962,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0211",
+      "locus": "FLA-DRB",
+      "accession": "U51505",
+      "protein_length": 79,
+      "protein_sequence": "IMGKAECHFTNGTERVQFLARYFYNREELARFDSEVGEFRAVTELGRPDGKHWNGQKDFMEQTRTAVDWFCRHNYGVSE",
+      "pseudosequence_21": "IGAEFAYFPDHFQTAWFHVS-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6709,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0212",
+      "locus": "FLA-DRB",
+      "accession": "U51506",
+      "protein_length": 79,
+      "protein_sequence": "VMGKAECHFTNGTEQVRFLARYFYNREELARFDSEVGEFRAVTELGRPDAKYWNGQKDHLEQARTAVDRICRHSYGVFD",
+      "pseudosequence_21": "VGAEFAYFPDYHQAARIHVF-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6835,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0213",
+      "locus": "FLA-DRB",
+      "accession": "U51507",
+      "protein_length": 79,
+      "protein_sequence": "TMWKFECDFTNGTERVRFLARYFYNREELARFDSEVGEFRAVTELGRPDARYWNGQKDFMEGKRTAVDRYCRHNYGVVD",
+      "pseudosequence_21": "TWFEFAYFPDYFGKARYHVV-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6962,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0214",
+      "locus": "FLA-DRB",
+      "accession": "U51508",
+      "protein_length": 79,
+      "protein_sequence": "TMWKFECDFTNGTERVRFLARYFYNREELARFDSEVGEFRAVTELGRPDAKYWNGQKDFMEGKRTAVDRYCRHNYGVVD",
+      "pseudosequence_21": "TWFEFAYFPDYFGKARYHVV-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6962,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0215",
+      "locus": "FLA-DRB",
+      "accession": "U51509",
+      "protein_length": 79,
+      "protein_sequence": "TMWKFECHFTNGTERVRFLARYFYNREELARFDSEVGEFRAVTELGRPDAKYWNGQKDFMEGKRTAVDRYCRHNYGVVD",
+      "pseudosequence_21": "TWFEFAYFPDYFGKARYHVV-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7089,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0216",
+      "locus": "FLA-DRB",
+      "accession": "U51510",
+      "protein_length": 79,
+      "protein_sequence": "TMWKFECHFTNGTERVRFLARYSYNREELARFDSEVGEFRAVTELGRPDAKYWNGQKDFMEGKRTAVDRYCRHNYGVVD",
+      "pseudosequence_21": "TWFEFAYFPDYFGKARYHVV-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7089,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0217",
+      "locus": "FLA-DRB",
+      "accession": "U51511",
+      "protein_length": 79,
+      "protein_sequence": "TMWKFECHFTNGTERVRFLARYFYNREELARFDSEVGEFRAVTELGRPDAKYWNGQKDFMEGKRTAVDRYCRHNYGVGE",
+      "pseudosequence_21": "TWFEFAYFPDYFGKARYHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7342,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0218",
+      "locus": "FLA-DRB",
+      "accession": "U51512",
+      "protein_length": 79,
+      "protein_sequence": "TMWKFECHFTNGTERVRYLVRFFYNWEELARFDSEVGESRAVTELGRPDAKHWNGQKDFMEQTRTAVDWFCRHNYGVGE",
+      "pseudosequence_21": "TWFEYVFSPDHFQTAWFHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7215,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0219",
+      "locus": "FLA-DRB",
+      "accession": "U51513",
+      "protein_length": 79,
+      "protein_sequence": "TMWKFECHYPNGTERVRYLVRFFYNREELARFDNEVGEFRAVSELGRPDAKYWNGLKDFMERKRTAVDWFCRHNYGVGE",
+      "pseudosequence_21": "TWFEYVFFPDYFRKAWFHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6709,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0301",
+      "locus": "FLA-DRB",
+      "accession": "U51514",
+      "protein_length": 79,
+      "protein_sequence": "NMWKAECHFTNGTERVRYLERHYHNGEENLRFDSEVGEYRAVTELGRPDAKYWNGLKDYMEEKRTAVDRYCRHNYGVFD",
+      "pseudosequence_21": "NWAEYEHYPDYYEKARYHVF-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6962,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0302",
+      "locus": "FLA-DRB",
+      "accession": "U51515",
+      "protein_length": 79,
+      "protein_sequence": "NMWKAECHFTNGTERVRYLERHYHNGEENLRFDSEVGEYRAVTELGRLDAKYWNGLKDYMEEKRTAVDRYCRHNYGVFD",
+      "pseudosequence_21": "NWAEYEHYLDYYEKARYHVF-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6835,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0303",
+      "locus": "FLA-DRB",
+      "accession": "U51516",
+      "protein_length": 79,
+      "protein_sequence": "NMWKAECHFTNGTERVRYLERHYHNGEENLRFDSEVGEYRAVTELGRPDAKYWNGLKDYMEETRTAVDWFCRHNHGVGE",
+      "pseudosequence_21": "NWAEYEHYPDYYETAWFHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6962,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0304",
+      "locus": "FLA-DRB",
+      "accession": "U51517",
+      "protein_length": 79,
+      "protein_sequence": "NMWKAECHFTNGTERVRYLERHYHNGEENLRFDSEVGEYRAVTELGRPDAKYWNGLKDYMEETRTAVDWFCRHNYGVGE",
+      "pseudosequence_21": "NWAEYEHYPDYYETAWFHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7089,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0305",
+      "locus": "FLA-DRB",
+      "accession": "U51518",
+      "protein_length": 79,
+      "protein_sequence": "NMWKAECHFTNGTERVRYLERHCHNGEENLRFDSEVGEYRAVTELGRPDAKYWNGLKDYMEETRTAVDWFCRHNYGVGE",
+      "pseudosequence_21": "NWAEYEHYPDYYETAWFHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7089,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0306",
+      "locus": "FLA-DRB",
+      "accession": "U51519",
+      "protein_length": 79,
+      "protein_sequence": "NMWKAECHFTNGTERVRYLERHYHNGEENLRFDSEVGEYRAVTELGRPDAKYWNGLKDYMEETRTAVDWFCRRNYGVGE",
+      "pseudosequence_21": "NWAEYEHYPDYYETAWFRVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6962,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0307",
+      "locus": "FLA-DRB",
+      "accession": "U51520",
+      "protein_length": 79,
+      "protein_sequence": "NMWKAECHFTNGTERVRYLERHYHNGEENLRFDSEVGEYRAVTELGRPDAKYWNGLKDYMEETRTAVDWFCRHNYGVGE",
+      "pseudosequence_21": "NWAEYEHYPDYYETAWFHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7089,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0308",
+      "locus": "FLA-DRB",
+      "accession": "U51521",
+      "protein_length": 79,
+      "protein_sequence": "NMWKAECHFTNGTERVRYLERHYHNGEENLRFDSEVGEYRAVTELGRPDAKYWNGLKDYMEETRTAVDWFCRHNYGVGE",
+      "pseudosequence_21": "NWAEYEHYPDYYETAWFHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7089,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0309",
+      "locus": "FLA-DRB",
+      "accession": "U51522",
+      "protein_length": 79,
+      "protein_sequence": "TMWKFECHFTNGTERVRYLERHYHNGEENLRFDSEVGEYRAVTELGRPDAKYWNGLKDYMEETRTAVDWFCRHNYGVGE",
+      "pseudosequence_21": "TWFEYEHYPDYYETAWFHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7215,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0310",
+      "locus": "FLA-DRB",
+      "accession": "U51523",
+      "protein_length": 79,
+      "protein_sequence": "NMWKAECHFTNGTERVRYLRRHVYNGEEYVRFDSEVGEFRAVTELGRPTAKYWNGLKDVMERRRTAVDWLCRHNYGVFD",
+      "pseudosequence_21": "NWAEYRHFPTYVRRAWLHVF-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6835,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0311",
+      "locus": "FLA-DRB",
+      "accession": "U51524",
+      "protein_length": 79,
+      "protein_sequence": "NMWKAECHFTNGTERVWLLERHFYNGEECVRFDSEVGEFRAVTELGRPDAKYWNGLKDFMEQKRAEVDTVCRHNYGVFD",
+      "pseudosequence_21": "NWAELEHFPDYFQKETVHVF-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7215,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0312",
+      "locus": "FLA-DRB",
+      "accession": "U51525",
+      "protein_length": 79,
+      "protein_sequence": "NMWKAECRFTNGTERVWLLERHFYNGEECVRFDSEVGEFRAVTELGRPDAKYWNGLKDFMEQKRAEVDTVCRHNYGVFD",
+      "pseudosequence_21": "NWAELEHFPDYFQKETVHVF-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7089,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0313",
+      "locus": "FLA-DRB",
+      "accession": "U51526",
+      "protein_length": 79,
+      "protein_sequence": "NMWKAECHFTNGTERVWLLERHFYNGEECVRFDSEVGEFRAVTELGRPDAKYWNGLKDFMEQKRTEVDTVCRHNYGVFD",
+      "pseudosequence_21": "NWAELEHFPDYFQKETVHVF-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7089,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*040101",
+      "locus": "FLA-DRB",
+      "accession": "U51527",
+      "protein_length": 79,
+      "protein_sequence": "FLGKTECHFTNGTERVRLLDRYFYNGEEYVRFDSEVGEFRAVTELGRPIAKYLNGLKDYMEESRTAVDTYCRHNYGVGE",
+      "pseudosequence_21": "FGTELDYFPIYYESATYHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7215,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0402",
+      "locus": "FLA-DRB",
+      "accession": "U51528",
+      "protein_length": 79,
+      "protein_sequence": "FMGKTECHFTNGTERVRLLDRYFYNGEEYVRFDSKVGEFRAVTELGRPIAKYLNGLKDYMEESRTAVDTYCRHNYGVGE",
+      "pseudosequence_21": "FGTELDYFPIYYESATYHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7215,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0403",
+      "locus": "FLA-DRB",
+      "accession": "U51529",
+      "protein_length": 79,
+      "protein_sequence": "LLWKSECHFTNGTERVRLLDRYFYNGEEYVRFDSEVGEFRAVTELGRPDAKYWNGLKDYMEESRTAVDTYCRHNYGVVD",
+      "pseudosequence_21": "LWSELDYFPDYYESATYHVV-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7215,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0404",
+      "locus": "FLA-DRB",
+      "accession": "U51530",
+      "protein_length": 79,
+      "protein_sequence": "LLWKSECHFTNGTERVRLLDRYFYNGEEYVRLDSEVGEFRAVTELGRPDAKYWNGLKDYMEESRTAVDTYCRHNYGVVE",
+      "pseudosequence_21": "LWSELDYFPDYYESATYHVV-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7215,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0405",
+      "locus": "FLA-DRB",
+      "accession": "U51531",
+      "protein_length": 79,
+      "protein_sequence": "LLWKSECHFTNGTERVRLLDGYFYNGEEHVRFDSEVGEFRAVTELGRPDAKYWNGLKDYMEESRTAVDTYCRHNYGVVD",
+      "pseudosequence_21": "LWSELDYFPDYYESATYHVV-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7089,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0501",
+      "locus": "FLA-DRB",
+      "accession": "U51532",
+      "protein_length": 79,
+      "protein_sequence": "LLWKSECHFTNGTERVRFLDRCFYNGEEFVRFDNEVGEYRAVTELGRPDAKYWNGQKDFMEQKRAEVDTVCRHNYGVGE",
+      "pseudosequence_21": "LWSEFDCYPDYFQKETVHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7595,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0502",
+      "locus": "FLA-DRB",
+      "accession": "U51984",
+      "protein_length": 79,
+      "protein_sequence": "LLWKSECHFTNGTERVRFLDRCFYNGEEFVRFDNEVWEYRAVMELGRPDAKYWNGQKDFMEQKRAEVDTVCRHNYGVGE",
+      "pseudosequence_21": "LWSEFDCYPDYFQKETVHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7342,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0503",
+      "locus": "FLA-DRB",
+      "accession": "U51533",
+      "protein_length": 79,
+      "protein_sequence": "SCGKSECHFTNGTERVRFLDRCFYNGEEFVRFDNEVGEYRAVTELGRPDAKYWNGQKDFMEQKRAEVDTVCRHNYGVGE",
+      "pseudosequence_21": "SGSEFDCYPDYFQKETVHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7595,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0504",
+      "locus": "FLA-DRB",
+      "accession": "U51534",
+      "protein_length": 79,
+      "protein_sequence": "FLGKAECHYPNGTERVRLLDRYFYNGEEYVRFDSEVGEFRAVTELGRPTAKYWNGQKDFMDQKRAEVDTVCRHNYGVDE",
+      "pseudosequence_21": "FGAELDYFPTYFQKETVHVD-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7089,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0505",
+      "locus": "FLA-DRB",
+      "accession": "U51535",
+      "protein_length": 79,
+      "protein_sequence": "FLGKAECHYPNGTERVRLLDRYFYNGEEYVRFDSEVGEFRAVTELGRPTAKYWNGQKDFMDQKRAEVDTVCRHNYGVGE",
+      "pseudosequence_21": "FGAELDYFPTYFQKETVHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7215,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0506",
+      "locus": "FLA-DRB",
+      "accession": "U51536",
+      "protein_length": 79,
+      "protein_sequence": "FLGKAECHYPNGTERVRLLDRYFYNGEEYVRFDSEVGEFRAVTELGRPDAKYWNGQKDFMEQKRAEVDTLCRHNYGVVD",
+      "pseudosequence_21": "FGAELDYFPDYFQKETLHVV-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7215,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*050701",
+      "locus": "FLA-DRB",
+      "accession": "U51537",
+      "protein_length": 79,
+      "protein_sequence": "FLGKGECHFTNGTEQVRLLIRCFYNGEEFVRFDSEVGEYRAVTELGRPIAKYMNEQKDFMEQRRAEVDTVCRHNYGVGE",
+      "pseudosequence_21": "FGGELICYPIYFQRETVHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7595,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*050702",
+      "locus": "FLA-DRB",
+      "accession": "U51573",
+      "protein_length": 266,
+      "protein_sequence": "MVCLCFMGGSWMTALMLILMMLSPPLAWARDTSPHFLFLGKGECHFTNGTEQVRLLIRCFYNGEEFVRFDSEVGEYRAVTELGRPIAKYMNEQKDFMEQRRAEVDTVCRHNYGVGESFTVQRRVEPTVTVFPSKTQPLQHHNLLVCSVNGFYPGHIEVKWFRNGQEEETGVVSTGLIRNGDWTFQTLVMLETVPQSGEVYTCHVEHPSRTSPITVEWRAQSESAQSKMLSGIGGFVLGLLFLVVGLFIYFRNQKGHSGLQPTGLLS",
+      "pseudosequence_21": "FGGELICYPIYFQRETVHVGF",
+      "n_covered": 21,
+      "coverage_fraction": 1.0,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7684,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0508",
+      "locus": "FLA-DRB",
+      "accession": "U51538",
+      "protein_length": 79,
+      "protein_sequence": "FLGKGECHFTNGTEQVRLLIRCFYNGEEFVRFDSEVGEYRAVTELGRPIAKYMNEQKDFMEQRRTEVDTVCRHNYGVGE",
+      "pseudosequence_21": "FGGELICYPIYFQRETVHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7468,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0509",
+      "locus": "FLA-DRB",
+      "accession": "U51539",
+      "protein_length": 79,
+      "protein_sequence": "FLGKAECHFTNGTEQVRLLIRCFYNGEEFVRFDSEVGEYRAVTELGRRIAKYMNEQKDFMEQRRAEVDTVCRHNYGVGE",
+      "pseudosequence_21": "FGAELICYRIYFQRETVHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7468,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0510",
+      "locus": "FLA-DRB",
+      "accession": "U51540",
+      "protein_length": 79,
+      "protein_sequence": "FLGKGECHFTNGTEQVRLLIRCFYNGEEFVRFDSEVGEYRPVTELGRPIAKYMNEQKDFMEQRRTEVDTVCRHNYGVGE",
+      "pseudosequence_21": "FGGELICYPIYFQRETVHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7342,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0511",
+      "locus": "FLA-DRB",
+      "accession": "U51541",
+      "protein_length": 79,
+      "protein_sequence": "FLGKGECHFTNGTEQVRLLIRCFYNGEEFVRFDSEVGEYRAVTELGRPDAKYMNEQKDFMEQRRAEVDTVCRHNYGVVD",
+      "pseudosequence_21": "FGGELICYPDYFQRETVHVV-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7468,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*0512",
+      "locus": "FLA-DRB",
+      "accession": "U51542",
+      "protein_length": 79,
+      "protein_sequence": "LLWKSECHFTNGTEQVRLLERHFYNGEEFVRSDNEVGEFRAVTELGRPIAKYLNEQKDFMEQKRTEVDTVCRHNYGVGE",
+      "pseudosequence_21": "LWSELEHFPIYFQKETVHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6962,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB1-rr2",
+      "locus": "FLA-DRB",
+      "accession": "AJ428209",
+      "protein_length": 79,
+      "protein_sequence": "FLGKAECHYPNGTERVRLLDRYFYNGEEYVRFDSEVGEFRAVTELGRPDAKYWNGQKDFMEQKRAEVDTVCRHNYGVGE",
+      "pseudosequence_21": "FGAELDYFPDYFQKETVHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7468,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB1-rr3",
+      "locus": "FLA-DRB",
+      "accession": "AJ428210",
+      "protein_length": 79,
+      "protein_sequence": "FLGKAECHYPNGTERVRLLDRYFYNGEEYVRFDSEVGEFRAVTELGRPTAKYWNGQKDFMDQKRAEVDTVCRHNYGVDE",
+      "pseudosequence_21": "FGAELDYFPTYFQKETVHVD-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7089,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB1-rr6",
+      "locus": "FLA-DRB",
+      "accession": "AJ428211",
+      "protein_length": 79,
+      "protein_sequence": "NMWKSECHFTNGTEQVRFLVRCFYNGEEYVRFDNEVGEFRAVTELGRPIAKYLNEQKDYLEQERTAVDWFCRHNYGVGE",
+      "pseudosequence_21": "NWSEFVCFPIYYQEAWFHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7089,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB1-rr7",
+      "locus": "FLA-DRB",
+      "accession": "AJ428212",
+      "protein_length": 79,
+      "protein_sequence": "NMLKAECHFTNGTEQVRFLVRCFYNGEEYVRFDSEVGEFRAVTELGRPDAKYWNGQKDHLEQARTAVDRICRHNYGVGE",
+      "pseudosequence_21": "NLAEFVCFPDYHQAARIHVG-",
+      "n_covered": 20,
+      "coverage_fraction": 0.9524,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7595,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*n01",
+      "locus": "FLA-DRB",
+      "accession": "EU916192",
+      "protein_length": 266,
+      "protein_sequence": "MVCLCFMGGSWMTALMLILMMLSPPLAWARDTSPHFLTMWKFECHFTNGTERVRYLVRFFYNREELARFDSEVGEFRAVSELGRPDAKYLNEQKDFMEQKRAEVDTVCRHNYGVGESFTVQRRVEPTVTVFPSKTQPLQHHNLLVCSVNGFYPGHIEVKWFRNGQEEETGVVSTGLIRNGDWTFQTLVMLETVPQSGEVYTCHVEHPSRTSPITVEWRAQSESAQSKMLSGIGGFVLGLLFLVVGLFIYFRNQKGHSGLQPTGLLS",
+      "pseudosequence_21": "TWFEYVFFPDYFQKETVHVGF",
+      "n_covered": 21,
+      "coverage_fraction": 1.0,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7368,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*n02",
+      "locus": "FLA-DRB",
+      "accession": "EU916193",
+      "protein_length": 266,
+      "protein_sequence": "MVCLCFLGGSWMTALMLISMVLSPPLAWARDTSSHFLVMGKAECHFTNGTEQVRFLARYFYNREELARFDSEVGEFRAVTELGRPDAKYWNGQKDHLEQARTAVDRICRHNYGVFDSFLVQRRVEPTVTVFPSKTQPLQHHNLLVCSVNGFYPGHIEVKWFRNGQEEETGVVSTGLIRNGDWTFQTLVMLETVPQSGEVYTCHVEHPSRTSPITVEWRAQSESAQSKMLSGIGGFVLGLLFLVVGLFIYFRNQKGHSGLQPTGLLS",
+      "pseudosequence_21": "VGAEFAYFPDYHQAARIHVFF",
+      "n_covered": 21,
+      "coverage_fraction": 1.0,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6947,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*n03",
+      "locus": "FLA-DRB",
+      "accession": "EU916194",
+      "protein_length": 266,
+      "protein_sequence": "MVCLCFMGGSWMTALMLILMMLSPPLAWARDTSPHFLFLGKGECHFTNGTEQVRLLIRCFYNGEEFVRFDSEVGEYRAVTELGRPDAKYMNEQKDFMEQRRAEVDTVCRHNYGVVDSFTVQRRVEPTVTVFPSKTQPLQHHNLLVCSVNGFYPGHIEVKWFRNGQEEETGVVSTGLIRNGDWTFQTLVMLETVPQSGEVYTCHVEHPSRTSPITVEWRAQSESAQSKMLSGIGGFVLGLLFLVVGLFIYFRNQKGHSGLQPTGLLS",
+      "pseudosequence_21": "FGGELICYPDYFQRETVHVVF",
+      "n_covered": 21,
+      "coverage_fraction": 1.0,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7579,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*n04",
+      "locus": "FLA-DRB",
+      "accession": "EU916195",
+      "protein_length": 266,
+      "protein_sequence": "MVCLCFLGGSWMTALMLILMVLSPPLAWARDTPPHFLTMWKFECHYPNGTERVRYLVRYFYNREELARFDSEVGEYRAVTELGRPDAKYWNGQKEVLERKHAEVDTVCRHNYGVFDSFLVQRRVEPTVTVFPSKTQPLQHHNLLVCSVNGFYPGHIEVKWFRNGQEEETGVVSTGLIRNGDWTFQTLVMLETVPQSGEVYTCHVEHPSRTSPLTVEWRAQSESAQSKMLSGIGGFVLGLLFLVVGLFIYFRNQKGHSGLQPTGLLS",
+      "pseudosequence_21": "TWFEYVYYPDYVRKETVHVFF",
+      "n_covered": 21,
+      "coverage_fraction": 1.0,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7053,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*n05",
+      "locus": "FLA-DRB",
+      "accession": "EU916196",
+      "protein_length": 266,
+      "protein_sequence": "MVCLCFMGGSWMTALMLILMMLSPPLAWARDTSPHFLFLGKGECHFTNGTEQVRLLIRCFYNGEEFVRFDSEVGEYRAVTELGRPIAKYMNEQKDFMEQRRAEVDTVCRHNYGVGESFTVQRRVEPTVTVFPSKTQPLQHHNLLVCSVNGFYPGHIEVKWFRNGQEEETGVVSTGLIRNGDWTFQTLVMLETVPQSGEVYTCHVEHPSRTSPITVEWRAQSESAQSKMLSGIGGFVLGLLFLVVGLFIYFRNQKGHSGLQPTGLLS",
+      "pseudosequence_21": "FGGELICYPIYFQRETVHVGF",
+      "n_covered": 21,
+      "coverage_fraction": 1.0,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7684,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "DRB*n06",
+      "locus": "FLA-DRB",
+      "accession": "EU916197",
+      "protein_length": 266,
+      "protein_sequence": "MVCLCFLGGSWMTALMLISMVLSPPLAWARDTSSHFLTMWKFECHFTNGTERVRFLARYFYNREELARFDSEVGEFRAVTELGRPDAKYWNGQKDFMEGKRTAVDRYCRHNYGVVDSFLVQRRVEPTVTVFPSKTQPLQHHNLLVCSVNGFYPGHIEVKWFRNGQEEETGVVSTGLIRNGDWTFQTLVMLETVPQSGEVYTCHVEHPSRTSPITVEWRAQSESAQSKMLSGIGGFVLGLLFLVVGLFIYFRNQKGHSGLQPTGLLS",
+      "pseudosequence_21": "TWFEFAYFPDYFGKARYHVVF",
+      "n_covered": 21,
+      "coverage_fraction": 1.0,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7053,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "FLA-DRB_001",
+      "locus": "FLA-DRB",
+      "accession": "LC534242",
+      "protein_length": 124,
+      "protein_sequence": "LISMVLSPPLAWARDTSSHFLTMWKFECHFTNGTERVRFLARYFYNREELARFDSEVGEFRAVTELGRPDAKYWNGQKDFMEGKRTAVDRYCRHNYGVVDSFLVQRRVEPTVTVFPSKTQPLQH",
+      "pseudosequence_21": "TWFEFAYFPDYFGKARYHVVF",
+      "n_covered": 21,
+      "coverage_fraction": 1.0,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7053,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "FLA-DRB_002",
+      "locus": "FLA-DRB",
+      "accession": "LC534243",
+      "protein_length": 124,
+      "protein_sequence": "LISMVLSPPLAWARDTSSHFLTMWKFECHFTNGPERVRFLARYFYNREELARFDSEVGEFRAVTELGRPDAKYWNGQKDFMEGKRTAVDTYCRHNYGVVDSFLVQRRVEPTVTVFPSKTQPLQH",
+      "pseudosequence_21": "TWFEFAYFPDYFGKATYHVVF",
+      "n_covered": 21,
+      "coverage_fraction": 1.0,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7053,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "FLA-DRB_003",
+      "locus": "FLA-DRB",
+      "accession": "LC534244",
+      "protein_length": 124,
+      "protein_sequence": "LISMVLSPPLAWARDTSSHFLTMWKFECHFTNGTEQVRFLARFFYNREELARFDSEVGEFRAVTELGRPDAKYLNEQKDFMEGKRTAVDRYCRHNYGVFDSFLVQRRVEPTVTVFPSKTQPLQH",
+      "pseudosequence_21": "TWFEFAFFPDYFGKARYHVFF",
+      "n_covered": 21,
+      "coverage_fraction": 1.0,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.6842,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "FLA-DRB_004",
+      "locus": "FLA-DRB",
+      "accession": "LC534245",
+      "protein_length": 124,
+      "protein_sequence": "LILMMLSPPLAWARDTSPHFLLLWKSECHFTNGTEQVRLLERHFYNGEEFVRFDNEVGEFRAVTELGRPIAKYLNEQKDFMEQKRAEVDTVCRHNYGVGESFTVQRRVEPTVTVFPSKTQPLQH",
+      "pseudosequence_21": "LWSELEHFPIYFQKETVHVGF",
+      "n_covered": 21,
+      "coverage_fraction": 1.0,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7368,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "FLA-DRB_005",
+      "locus": "FLA-DRB",
+      "accession": "LC534246",
+      "protein_length": 124,
+      "protein_sequence": "LILMMLSPPLAWARDTSPHFLVMGKAECHFTNGTEQVRFLARYFYNREELARFDSEVGEFRAVTELGRPDAKYWNGQKDHLEQARTAVDRICRHNYGVVDSFLVQRRVEPTVTVFPSKTQPLQH",
+      "pseudosequence_21": "VGAEFAYFPDYHQAARIHVVF",
+      "n_covered": 21,
+      "coverage_fraction": 1.0,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7053,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "FLA-DRB_006",
+      "locus": "FLA-DRB",
+      "accession": "LC534247",
+      "protein_length": 124,
+      "protein_sequence": "LILMVLSPPLAWARDTPPHFLTMWKFECHYPNGTERVRYLVRYFYNREELARFDSEVGEYRAVTELGRPDAKYWNGQKEVLERKHAEVDTVCRHNYGVVDSFLVQRRVEPTVTVFPSKTQPLQH",
+      "pseudosequence_21": "TWFEYVYYPDYVRKETVHVVF",
+      "n_covered": 21,
+      "coverage_fraction": 1.0,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7053,
+      "is_pseudogene": false
+    },
+    {
+      "allele": "FLA-DRB_007",
+      "locus": "FLA-DRB",
+      "accession": "LC534248",
+      "protein_length": 124,
+      "protein_sequence": "LILMMLSPPLAWARDTSPHFLNMLKAECHFTNGTEQVRFLVRCFYNGEEYVRFDSEVGEFRAVTELGRPDAKYWNGQKDHLEQARTAVDRICRHNYGVFDSFTVQRRVEPTVTVFPSKTQPLQH",
+      "pseudosequence_21": "NLAEFVCFPDYHQAARIHVFF",
+      "n_covered": 21,
+      "coverage_fraction": 1.0,
+      "beta1_domain_identity_to_hla_drb1_0101": 0.7474,
+      "is_pseudogene": false
+    }
+  ],
+  "hla_drb_unique_pseudosequences_sample_anchor": [
+    {
+      "allele": "HLA-DRB1*07:144",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "CGYKFELYPVSIDRQTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:201",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "DSSEFDYFPDYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:89",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACEKIYYPDYLRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:70",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENFYYPDYLRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:29",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIDYPDYLRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:28",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIHYPDYLRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:215",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYFPDYLRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:25",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDCLRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:83",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYFRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:107",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYIRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:19",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLGRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:35",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLQKETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:18",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLQRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:55",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLRRATYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:43",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLRRDTYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:206",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLRRENYHVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:04",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLRRENYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:67",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLRRESYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:139",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLRRETCYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:92",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLRRETHYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:91",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLRRETYCVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:05",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:170",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLRRETYYAVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:60",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLRRETYYVGF"
+    },
+    {
+      "allele": "HLA-DRB4*01:111",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLRRETYYVMF"
+    },
+    {
+      "allele": "HLA-DRB4*01:01",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:81",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLRRKTYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:95",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYPDYLWRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:53",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENIYYTDYLRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:27",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACENSYYPDYLRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:66",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EACKNIYYPDYLRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:66",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EASEFDYYPDYLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:229",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EASEFDYYPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB4*01:122",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "EASENIYYPDYLRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:69",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "EASEYDYFPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:144",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ECSEFDYFPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:86",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ECSEYDYFPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:104",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "EFSEFDYFPDYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*03:46",
+      "family_2digit": "HLA-DRB3*03",
+      "pseudosequence_21": "EFSEFEYYPVSLQKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*01:25",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "EHSEYDYYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*10:50",
+      "family_2digit": "HLA-DRB1*10",
+      "pseudosequence_21": "EIFELERYPDYLRRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:304",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EIHEFDYYPDYLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:49",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EIHEFDYYPDYLQRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*02:66",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELPEFEHYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*03:59",
+      "family_2digit": "HLA-DRB3*03",
+      "pseudosequence_21": "ELSEFAYYPVSLQKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:30",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ELSEFDYFPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:288",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ELSEFDYFPDYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:67",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ELSEFDYFPDYIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:247",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ELSEFDYYPAHLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*02:112",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFDYYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:32",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHFPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:232",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHFPVSLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:16",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPAHLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:68",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPAYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:39",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDDLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:224",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDSFQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:25",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDSLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:48",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDSLQKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*02:19",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:111",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:17",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYFQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:244",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYFQKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*02:65",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLHKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:27",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:33",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQKQDYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:40",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQKQHYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:194",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQKQNDHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:233",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQKQNHHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:197",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQKQNYHAVF"
+    },
+    {
+      "allele": "HLA-DRB3*02:14",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQKQNYHVAF"
+    },
+    {
+      "allele": "HLA-DRB1*14:141",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ELSEFEHYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:41",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQKQNYHVGI"
+    },
+    {
+      "allele": "HLA-DRB3*02:101",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQKQNYHVSF"
+    },
+    {
+      "allele": "HLA-DRB3*02:01",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*02:128",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQKQNYNVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:127",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQKQNYPVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:45",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQKQNYQVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:15",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQKQTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:22",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:04",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*02:58",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*02:26",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLQRQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:106",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLRKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:103",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLRKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*02:143",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPDYLRRQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:263",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPGYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:131",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPSYIDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:09",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPVSLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:173",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPVSLQKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*02:56",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:119",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYPVYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:75",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEHYSDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:195",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ELSEFEYFPDYIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*03:26",
+      "family_2digit": "HLA-DRB3*03",
+      "pseudosequence_21": "ELSEFEYFPVSLQKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*03:23",
+      "family_2digit": "HLA-DRB3*03",
+      "pseudosequence_21": "ELSEFEYYPDSLQKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*02:05",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFEYYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*12:57",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ELSEFEYYPVSFDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB3*03:15",
+      "family_2digit": "HLA-DRB3*03",
+      "pseudosequence_21": "ELSEFEYYPVSIQKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*03:82",
+      "family_2digit": "HLA-DRB3*03",
+      "pseudosequence_21": "ELSEFEYYPVSLQKLNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*03:28",
+      "family_2digit": "HLA-DRB3*03",
+      "pseudosequence_21": "ELSEFEYYPVSLQKQNYDVVF"
+    },
+    {
+      "allele": "HLA-DRB3*03:14",
+      "family_2digit": "HLA-DRB3*03",
+      "pseudosequence_21": "ELSEFEYYPVSLQKQNYHIVF"
+    },
+    {
+      "allele": "HLA-DRB3*03:06",
+      "family_2digit": "HLA-DRB3*03",
+      "pseudosequence_21": "ELSEFEYYPVSLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*03:01",
+      "family_2digit": "HLA-DRB3*03",
+      "pseudosequence_21": "ELSEFEYYPVSLQKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*03:03",
+      "family_2digit": "HLA-DRB3*03",
+      "pseudosequence_21": "ELSEFEYYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*03:04",
+      "family_2digit": "HLA-DRB3*03",
+      "pseudosequence_21": "ELSEFEYYPVSLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*03:79",
+      "family_2digit": "HLA-DRB3*03",
+      "pseudosequence_21": "ELSEFEYYPVYLQKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*03:07",
+      "family_2digit": "HLA-DRB3*03",
+      "pseudosequence_21": "ELSEFEYYSVSLQKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*02:163",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEFKHYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:13",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSELEHYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:62",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEVEHYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:217",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEYDHYPVYLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:234",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ELSEYDYFPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*01:139",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ELSEYDYYPDSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:41",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ELSEYDYYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*03:33",
+      "family_2digit": "HLA-DRB3*03",
+      "pseudosequence_21": "ELSEYDYYPVSLQKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*01:136",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ELSEYDYYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:39",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ELSEYDYYPVYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:134",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ELSEYDYYPVYLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:134",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEYEHYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:135",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ELSEYEHYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:218",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELSEYEYYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:91",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ELTEFEHYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:39",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "EPSEFDYYPAHLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*01:36",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEFDYYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:42",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "ERSEFEHYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:09",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEFEHYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:46",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ERSEFEYYPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:71",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEFEYYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:56",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYDHYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:42",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ERSEYDYFPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*01:23",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYDYFPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:146",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYDYYPASLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:75",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYDYYPDSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:42",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYDYYPDYFQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:50",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYDYYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:15",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYDYYPDYLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:31",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYDYYPVSIQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:32",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYDYYPVSLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:01",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYDYYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:34",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYDYYPVSLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*01:17",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYDYYPVSLQKRNYPVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:82",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYDYYPVSLQKRTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:49",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYDYYPVYFQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:30",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYDYYPVYLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:78",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYDYYTVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:55",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYGYYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:05",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSEYNYYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:69",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERSKYDYYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*01:68",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ERTEYDYYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:183",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESCEFDYFPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:20",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESCELEHFPVSFDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB4*01:97",
+      "family_2digit": "HLA-DRB4*01",
+      "pseudosequence_21": "ESCENIYYPDYLRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:138",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYFPAHLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:229",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESGEFDYFPDYFDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:05",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESGEFDYFPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:209",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESGEFDYFPDYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:103",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYFPDYFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:28",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYFPDYFDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:270",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESGEFDYFPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:45",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYFPDYIDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:175",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYFPDYLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:17",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYFPSYFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:37",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYFPSYIDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*12:27",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGEFDYFPVSFDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:113",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYFPVSFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:73",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYYPAHFDRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:08",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPAHFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:273",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYYPAHIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:120",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYYPAHIRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:79",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYYPAHLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:107",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYYPAHLQKRTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:31",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYYPAHLRRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:93",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYYPAHLRRENYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:50",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYYPAHLRRENYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:28",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYYPAHLRRETYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:68",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYYPAHLRRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:71",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYYPAHLRRETYHVMF"
+    },
+    {
+      "allele": "HLA-DRB1*14:04",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYYPAHLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:180",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYYPAHLRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:11",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPAYFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:76",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYYPAYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:205",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYYPAYLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:15",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPDHIDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:24",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:31",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPDYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:67",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPDYFDRLNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:02",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPDYFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:04",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPDYFDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:116",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESGEFDYYPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:30",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPDYIDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:13",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPDYLDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:11",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFDYYPDYLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:19",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPIYIDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:47",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSSIDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:22",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSYFDRLTYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:01",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSYFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:06",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSYFDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:54",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSYFDRLTYYVVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:92",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSYIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:40",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSYIDKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:18",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSYIDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:29",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSYIDRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:56",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSYIDRLPYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:139",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSYIDRLTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:12",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSYIDRLTYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:115",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSYIDRLTYHIGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:03",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSYIDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:46",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSYIDRLTYHVSF"
+    },
+    {
+      "allele": "HLA-DRB1*08:10",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSYIDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:48",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPSYLDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:52",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPVSFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:25",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPVSIDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:34",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPVSIDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:07",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGEFDYYPVYFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*12:116",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGEFEHFPVSFDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:52",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESGEFEYYPDYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:108",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELDHFPVSFDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:96",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPAHLRRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:48",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPDSIDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:49",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPDYFDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:366",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESGELEHFPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:04",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPDYIDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:62",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPDYLDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:46",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPSYIDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:73",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPVSFDEATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:50",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPVSFDRATSHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:02",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPVSFDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:16",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPVSFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*12:19",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPVSFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:22",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPVSIDRANYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*12:106",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPVSIDRATYHAGF"
+    },
+    {
+      "allele": "HLA-DRB1*12:01",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPVSIDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:39",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPVSIDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*12:03",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPVSIDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:12",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPVSLDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:66",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPVSLQRETYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:67",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPVYFDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:54",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHFPVYIDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:11",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHLPVSIDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:76",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHYPDYFDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:32",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESGELEHYPSYIDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*12:21",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHYPVSFDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:38",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEHYPVSIDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:77",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELERFPVSIDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:75",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEYFPVSFDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:58",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELEYFPVSIDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:32",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELGHFPVSFDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*12:28",
+      "family_2digit": "HLA-DRB1*12",
+      "pseudosequence_21": "ESGELQHFPVSIDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:162",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESGEYDYFPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:299",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESPEFDYFPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:111",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESPEYDYFPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:356",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSAFDYFPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:166",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSECDYFPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:243",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDHFPDYIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:155",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDHYPDYLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:101",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDSYPSYIDKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:53",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYFPAHFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:128",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYFPAHFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:179",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPAHIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:217",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPAHIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:43",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPAHLDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:208",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYFPAHLRRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:265",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYFPAHLRRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:186",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYFPAHLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:197",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPAYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:171",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPAYIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:96",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDHFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:148",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDHFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:72",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYFPDHLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:120",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDSFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:116",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDSFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:39",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDSIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:79",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDSIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:163",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDSIDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:181",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDSIDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:78",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDSLDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:64",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYFPDSLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:138",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDEANYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:11",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:233",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDEATYHVMF"
+    },
+    {
+      "allele": "HLA-DRB1*11:03",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:55",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDELTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:93",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:353",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDKATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:140",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRAAYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:27",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRANYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:84",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRANYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:112",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRASYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:223",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRATSHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:226",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRATYHAGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:06",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:91",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRATYHIGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:128",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRATYHLGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:01",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:04",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:81",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRATYQVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:197",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRATYRVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:108",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRATYYVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:150",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:54",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:23",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:25",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:32",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFDRVTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:143",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFGRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:53",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFQKQTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:125",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:173",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:362",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFQKRTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:266",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFRRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:283",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFRRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:89",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:347",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYFVRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:96",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYIDEANYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:124",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYIDEANYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:220",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYIDEATVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:21",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYIDEATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:143",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYIDEATYHFGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:290",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYIDEATYHVAF"
+    },
+    {
+      "allele": "HLA-DRB1*11:86",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYIDEATYHVDF"
+    },
+    {
+      "allele": "HLA-DRB1*11:14",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:98",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYIDEATYHVMF"
+    },
+    {
+      "allele": "HLA-DRB1*13:147",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYIDEATYHVSF"
+    },
+    {
+      "allele": "HLA-DRB1*11:02",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:209",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYIDEATYYVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:146",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYIDELTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:257",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYIDETTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:226",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYIDETTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:70",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYIDEVTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:98",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYIDGATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:73",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYIDKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:132",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYIDKATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:19",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYIDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:18",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYIDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:45",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYIDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:119",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYIDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:223",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYIEEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:178",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYIEKATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:82",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYIQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:09",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:196",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYIQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:153",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYIQKATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:188",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFDYFPDYIQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:193",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYIQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:184",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYIVEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:68",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYLDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:36",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYLDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:57",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYLDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:08",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYLDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:130",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYLDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:64",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYLDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:192",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYLQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:79",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:131",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYLQKATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:136",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:24",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFDYFPDYLQKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:97",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFDYFPDYLQKQTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:40",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFDYFPDYLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:07",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFDYFPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:105",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYLQKRTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:376",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:34",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:267",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYLQRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:13",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYLRRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:134",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYFPDYLRRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:159",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPDYLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:114",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPDYVDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:110",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPNYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:75",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPSYFDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:192",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPSYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:169",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPSYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:340",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPSYFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:139",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPSYIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:04",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPSYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:66",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPSYIDKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:30",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPSYIDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:154",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPSYIDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:65",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYFPSYLRRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:54",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPVSFDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:100",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPVSFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:162",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPVSIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:373",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPVSIDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:167",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFPVYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:260",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYFPVYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:203",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYFSDYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:147",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYAAHLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:90",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYLSYIDKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:22",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:105",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:159",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPAHIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:191",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPAHIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:122",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHIRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:69",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:74",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:173",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:203",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLLRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:171",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:111",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLQKRTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:119",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:146",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLQRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:32",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLRRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:38",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLRRENYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:99",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLRRETYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:07",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLRRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:01",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:75",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:164",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLRRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:55",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLRRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:104",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAHLRRRTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:178",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAYIRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:101",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPAYLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:34",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPDHLRRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:52",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYYPDHLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:345",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYYPDYFDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:41",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYYPDYFDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:145",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYYPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:189",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYYPDYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:232",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPDYFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:20",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESSEFDYYPDYFDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:135",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPDYIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:171",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYYPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:76",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPDYIDEETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:184",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYYPDYIDKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:37",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPDYIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:45",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPDYIRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:149",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPDYLDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:60",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPDYLDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:231",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPDYLDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:116",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPDYLDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:84",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPDYLDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:17",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFDYYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:41",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFDYYPDYLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:09",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:80",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPDYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:100",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPDYLRRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:43",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPDYLRREAYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:127",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPDYLRRENYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:14",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPDYLRRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:17",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFDYYPDYLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:103",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPDYLRRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:295",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPDYLRRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:136",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPDYLRRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:230",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYFDKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:49",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:108",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*08:129",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "ESSEFDYYPSYFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:164",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYFDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:38",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:32",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:33",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYIDKANYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:94",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYIDKANYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:81",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYIDKATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:03",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYIDKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:89",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYIDKATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:194",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYIDKATYRVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:188",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYIDKETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:167",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYIDKTTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:58",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYIDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:118",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYIDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:13",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYIDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:133",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYIEKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:88",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYLDKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:134",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPSYLDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:155",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFDYYPSYLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:169",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPSYLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:62",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFDYYPTHLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:180",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFDYYPVYLDKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:195",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEFEHFPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:101",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFEHFPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:124",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEHYPAHLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:121",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEHYPDYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:216",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFEHYPSYIDKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:104",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFEYFPDYIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:15",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFEYFPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:29",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFEYFPDYLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:119",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFEYFPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:86",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFEYFPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:131",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFEYYHDYLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:200",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPAHLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:115",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDSLDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:109",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDSLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:167",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFEYYPDSLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:88",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFEYYPDSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:275",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDSLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:26",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFEYYPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:27",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:108",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYFQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:198",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFEYYPDYIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:19",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFEYYPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:85",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFEYYPDYIDKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:67",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYIDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:226",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYIQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:235",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFEYYPDYLDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:98",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYLDRLNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:03",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYLDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:12",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYLDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:19",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:27",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFEYYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:02",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFEYYPDYLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:03",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFEYYPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:90",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFEYYPDYLQKRTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:47",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYLQRANYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:165",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYLQRANYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:29",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYLQRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:02",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:06",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:51",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYLQRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:106",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYLQRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:272",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYLQRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:81",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYLRRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:154",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPDYLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:63",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPSYIDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:78",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPSYIDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:85",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPSYLDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:170",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPSYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:38",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEFEYYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:48",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPVSLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*14:177",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPVSLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:174",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEFEYYPVYLDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:294",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEFVYFPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:228",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSELDYFPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:145",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSELDYFPDYIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:72",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSELECFPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:92",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSELECFPDYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:120",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSELEHFPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:102",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSESDYFPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:163",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFLDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:132",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEYDYFPAHLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:110",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPAYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:13",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDSLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:59",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEYDYFPDYFDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:142",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEYDYFPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:135",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEYDYFPDYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:144",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEYDYFPDYFDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:58",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYFQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:125",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYIDEANYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:41",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEYDYFPDYIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*13:27",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEYDYFPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:176",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEYDYFPDYIDKATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:129",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEYDYFPDYIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:19",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYIQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:71",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEYDYFPDYLDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:214",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLPKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*13:326",
+      "family_2digit": "HLA-DRB1*13",
+      "pseudosequence_21": "ESSEYDYFPDYLQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:76",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQKANYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:84",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQKGNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:157",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQKLNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:81",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:11",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:133",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQKRNCHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:20",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQKRNYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:48",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQKRNYHIVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:57",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQKRNYHVAF"
+    },
+    {
+      "allele": "HLA-DRB1*03:05",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:01",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:136",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQKRNYQVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:78",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQKRSYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:145",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQKRTYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:14",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQKRTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:15",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQKRTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:179",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEYDYFPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:177",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQRENYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:126",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:91",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPDYLQRRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:95",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEYDYFPDYLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:96",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFPVYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:47",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYFRDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:82",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ESSEYDYYPAHLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*11:83",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "ESSEYDYYPDYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:122",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYYPDYLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:06",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYYPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:158",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYYPSYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*01:14",
+      "family_2digit": "HLA-DRB3*01",
+      "pseudosequence_21": "ESSEYDYYPVSLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*03:85",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYDYYPVYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:150",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSEYYYFPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*03:148",
+      "family_2digit": "HLA-DRB1*03",
+      "pseudosequence_21": "ESSKYDYFPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:248",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "ETSEFDYYPAHLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*10:13",
+      "family_2digit": "HLA-DRB1*10",
+      "pseudosequence_21": "EVFELERFPDYLRRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*10:21",
+      "family_2digit": "HLA-DRB1*10",
+      "pseudosequence_21": "EVFELERYPDHLRRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*10:10",
+      "family_2digit": "HLA-DRB1*10",
+      "pseudosequence_21": "EVFELERYPDYIRRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*10:04",
+      "family_2digit": "HLA-DRB1*10",
+      "pseudosequence_21": "EVFELERYPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*10:51",
+      "family_2digit": "HLA-DRB1*10",
+      "pseudosequence_21": "EVFELERYPDYLRKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*10:11",
+      "family_2digit": "HLA-DRB1*10",
+      "pseudosequence_21": "EVFELERYPDYLRRANYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*10:36",
+      "family_2digit": "HLA-DRB1*10",
+      "pseudosequence_21": "EVFELERYPDYLRRATYHAGF"
+    },
+    {
+      "allele": "HLA-DRB1*10:12",
+      "family_2digit": "HLA-DRB1*10",
+      "pseudosequence_21": "EVFELERYPDYLRRATYHVAF"
+    },
+    {
+      "allele": "HLA-DRB1*10:01",
+      "family_2digit": "HLA-DRB1*10",
+      "pseudosequence_21": "EVFELERYPDYLRRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*10:02",
+      "family_2digit": "HLA-DRB1*10",
+      "pseudosequence_21": "EVFELERYPDYLRRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*10:07",
+      "family_2digit": "HLA-DRB1*10",
+      "pseudosequence_21": "EVFELERYPDYLRRATYYVGF"
+    },
+    {
+      "allele": "HLA-DRB1*10:29",
+      "family_2digit": "HLA-DRB1*10",
+      "pseudosequence_21": "EVFELERYPDYLRRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*10:27",
+      "family_2digit": "HLA-DRB1*10",
+      "pseudosequence_21": "EVFELERYPDYLRRTTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*10:09",
+      "family_2digit": "HLA-DRB1*10",
+      "pseudosequence_21": "EVFELERYPNYLRRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*10:05",
+      "family_2digit": "HLA-DRB1*10",
+      "pseudosequence_21": "EVFELERYPSYLRRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:382",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYFPDYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:210",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYFPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:284",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYFPDYIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:35",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYFPDYLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:43",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYFPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:230",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYFPDYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:199",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYFPDYLQRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:156",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYFPDYLQRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:28",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYFPSYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:147",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYFPSYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:79",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYHPDYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:46",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYADYLQRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:305",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYHSYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:62",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPAHLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:146",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPAHLQRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:182",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "EVHEFDYYPAHLRRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:69",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPAHLRRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:251",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPAHLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*14:57",
+      "family_2digit": "HLA-DRB1*14",
+      "pseudosequence_21": "EVHEFDYYPAYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:169",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPAYLQRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:294",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDCLQRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:143",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYFDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:265",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:15",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:54",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:25",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYFDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:179",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYFQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:209",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYFQRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:204",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYIDEATYHFVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:14",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:02",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:53",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYIDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:18",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYIDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:105",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYIQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:73",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:293",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYIQAETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:38",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYIQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:100",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYIQKETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:56",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYIQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:414",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYIQRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:132",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:37",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:206",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:58",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:282",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLKRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:122",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:72",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQKANYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:139",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQKATHHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:155",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQKATVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:343",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQKATYHIGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:215",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQKATYHVAF"
+    },
+    {
+      "allele": "HLA-DRB1*04:01",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:13",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQKATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:114",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQKETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:140",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:188",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQKQTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:283",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:22",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:98",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQKRTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:44",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQRANYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:322",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQRAPYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:08",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:04",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:70",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQRATYYVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:74",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQRENYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:244",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQRENYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:50",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQRETHHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:167",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQRETVHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:27",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQRETYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:07",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:03",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:129",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQRETYYVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:260",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQRETYYVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:31",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:55",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:75",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQTATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:65",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLQWETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:189",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLRRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:168",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLRRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:78",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYLRRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:182",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYPQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:93",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPDYVQRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:108",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPHYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:57",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSNLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:191",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:80",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYFQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:106",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:86",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYIDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:12",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYIDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:125",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYIQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:107",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYIQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:09",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:67",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYLQKATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:131",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYLQRANYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:90",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYLQRATVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:05",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:10",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:87",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYLQRATYYVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:17",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYLQRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:11",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYLQRETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:103",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYLQRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:126",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYLQRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:24",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYLRRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:357",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPSYLRRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:82",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPVSIDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:99",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYPVSIDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*04:159",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFDYYTDYLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:335",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHEFYYYPDYLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:123",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHELDYYPDYLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:153",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVHQFDYYPDYLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:34",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVPEFDYYPDYLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:160",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVPEFDYYPDYLQRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:208",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVQEFDYYPDYLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:310",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVREFDYYPDYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB3*02:190",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "EVSEFEHYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:64",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "EVYEFDYYPDYLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*11:247",
+      "family_2digit": "HLA-DRB1*11",
+      "pseudosequence_21": "GSSEFDYFPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*09:23",
+      "family_2digit": "HLA-DRB1*09",
+      "pseudosequence_21": "KDFEFHGYPVSFRRETVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*09:10",
+      "family_2digit": "HLA-DRB1*09",
+      "pseudosequence_21": "KDFEYHDYPVSFRRETVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*09:02",
+      "family_2digit": "HLA-DRB1*09",
+      "pseudosequence_21": "KDFEYHGYPDYFRRETVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*09:42",
+      "family_2digit": "HLA-DRB1*09",
+      "pseudosequence_21": "KDFEYHGYPDYLRRETVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*09:08",
+      "family_2digit": "HLA-DRB1*09",
+      "pseudosequence_21": "KDFEYHGYPSSFRRETVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*09:03",
+      "family_2digit": "HLA-DRB1*09",
+      "pseudosequence_21": "KDFEYHGYPVSFDRETVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*09:16",
+      "family_2digit": "HLA-DRB1*09",
+      "pseudosequence_21": "KDFEYHGYPVSFRRETLHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*09:01",
+      "family_2digit": "HLA-DRB1*09",
+      "pseudosequence_21": "KDFEYHGYPVSFRRETVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*09:06",
+      "family_2digit": "HLA-DRB1*09",
+      "pseudosequence_21": "KDFEYHGYPVSFRRETVHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*09:05",
+      "family_2digit": "HLA-DRB1*09",
+      "pseudosequence_21": "KDFEYHGYPVSFRRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*09:04",
+      "family_2digit": "HLA-DRB1*09",
+      "pseudosequence_21": "KDFEYHGYPVSLRRETVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*09:43",
+      "family_2digit": "HLA-DRB1*09",
+      "pseudosequence_21": "KGFEYHGYPVSFRRETVHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:26",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "PDYEFHDYPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*09:20",
+      "family_2digit": "HLA-DRB1*09",
+      "pseudosequence_21": "QDFEYHGYPVSFRRETVHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*02:35",
+      "family_2digit": "HLA-DRB5*02",
+      "pseudosequence_21": "QDYEFDGYPDYIQAATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB5*01:143",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFDYYPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:34",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHDFPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:73",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHDYPAHFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:12",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHDYPDSFRRETVHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:15",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHDYPDYFDRATVHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:44",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHDYPDYFDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB5*01:01",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHDYPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:31",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHDYPDYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB5*01:04",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHDYPDYFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:37",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHDYPDYFGRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:62",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHDYPDYFHRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:43",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHDYPDYFQAATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB5*01:06",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHDYPDYIQAATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB5*01:11",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHDYPDYIQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:22",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHDYPDYLDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:51",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHDYPEYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:63",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHDYPSYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:35",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHGFPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*02:20",
+      "family_2digit": "HLA-DRB5*02",
+      "pseudosequence_21": "QDYEFHGFPDYIQAATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB5*02:16",
+      "family_2digit": "HLA-DRB5*02",
+      "pseudosequence_21": "QDYEFHGYPDSIQAATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB5*02:08",
+      "family_2digit": "HLA-DRB5*02",
+      "pseudosequence_21": "QDYEFHGYPDYFDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB5*01:72",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHGYPDYFDRATYHIGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:02",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHGYPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:03",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHGYPDYFDTATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*02:04",
+      "family_2digit": "HLA-DRB5*02",
+      "pseudosequence_21": "QDYEFHGYPDYFQAATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB5*02:12",
+      "family_2digit": "HLA-DRB5*02",
+      "pseudosequence_21": "QDYEFHGYPDYIDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB5*01:46",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHGYPDYIDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:69",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHGYPDYIDTATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:136",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHGYPDYIQAATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB5*02:13",
+      "family_2digit": "HLA-DRB5*02",
+      "pseudosequence_21": "QDYEFHGYPDYIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB5*02:14",
+      "family_2digit": "HLA-DRB5*02",
+      "pseudosequence_21": "QDYEFHGYPDYIQAATYYAVF"
+    },
+    {
+      "allele": "HLA-DRB5*01:64",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYEFHGYPDYLDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*02:24",
+      "family_2digit": "HLA-DRB5*02",
+      "pseudosequence_21": "QDYEFHGYPDYLQAATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB5*02:05",
+      "family_2digit": "HLA-DRB5*02",
+      "pseudosequence_21": "QDYEFHGYPDYLQRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB5*01:80",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QDYELHDYPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*09:07",
+      "family_2digit": "HLA-DRB1*09",
+      "pseudosequence_21": "QDYEYHGYPVSFRRETVHVGF"
+    },
+    {
+      "allele": "HLA-DRB5*01:98",
+      "family_2digit": "HLA-DRB5*01",
+      "pseudosequence_21": "QGYEFHDYPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB3*02:12",
+      "family_2digit": "HLA-DRB3*02",
+      "pseudosequence_21": "QLSEFEHYPDYLQKQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*08:106",
+      "family_2digit": "HLA-DRB1*08",
+      "pseudosequence_21": "QSGEFDYYPDYFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*04:220",
+      "family_2digit": "HLA-DRB1*04",
+      "pseudosequence_21": "QVHEFDYYPDYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:65",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "RLFELECYPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*16:39",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "RPREFDYYPDYLDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:22",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGCKFELYPVSIDRQTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:09",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFEFYPVSIDRQTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:91",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYLVSIDRQTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:06",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPAYIDRQTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:83",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPDYIDRQTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:12",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPISIDRQTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:155",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPSSIDRQTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:67",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVFIDRQTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:31",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVSFDRQTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:172",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVSIDRHTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:62",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVSIDRQAVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:04",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVSIDRQNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:61",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVSIDRQTAHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:25",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVSIDRQTLHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:121",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVSIDRQTVHVAF"
+    },
+    {
+      "allele": "HLA-DRB1*07:82",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVSIDRQTVHVCF"
+    },
+    {
+      "allele": "HLA-DRB1*07:20",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVSIDRQTVHVDF"
+    },
+    {
+      "allele": "HLA-DRB1*07:01",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVSIDRQTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:24",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVSIDRQTVHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*07:11",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVSIDRQTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:42",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVSIDRRTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:77",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVSIGRQTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:66",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVSINRQTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:41",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYPVSNDRQTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*07:45",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WGYKFELYSVSIDRQTVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:134",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFDLECYPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:13",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFEFELYPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:57",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFEFHGYPDYLQRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:72",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELACYPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:44",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECFPDYLQRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:18",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECFPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:38",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYLDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:14",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPAHLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:56",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPAYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:43",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDCLQRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:26",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDSLQRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:37",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDSLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:99",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYFDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:112",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYFQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:89",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYIDEANYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:42",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYIDEATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:03",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYIDEATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:61",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:15",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYIQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:54",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYIQRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:24",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYIQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:23",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:51",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:09",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:06",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:10",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:16",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQKRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:35",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQRANYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:11",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQRANYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:21",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQRATVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:53",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQRATYDVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:02",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:01",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:20",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:58",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQRATYYAVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:85",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQRATYYVVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:114",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQRETYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:17",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQRETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:55",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQRRNYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:90",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQRRTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:59",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLQRVTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:74",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLRRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:29",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLRRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:118",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPDYLRRETYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*01:66",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELECYPSYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*01:133",
+      "family_2digit": "HLA-DRB1*01",
+      "pseudosequence_21": "WLFELERYPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:28",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPKEFDYFPDYIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*16:12",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPKEFDYYPDYLDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:235",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPRDFDYFPDYIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:142",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDHFPDYFQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:57",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDHFPDYIQAANYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:78",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDHFPDYIQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:03",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDHFPDYIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:165",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDHFPDYIQAATYYVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:23",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDHFPDYLQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:54",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDHFPDYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:162",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFHDYIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:187",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPAHIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:38",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDSIQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:71",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDSIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:63",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDSLQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*16:09",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYFPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*16:33",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYFPDYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:15",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYFQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:04",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYFQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:147",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYFQAATYYVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:10",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIDEATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:21",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIDRLTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:18",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIEAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:104",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQAANYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:37",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQAANYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:35",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQAATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:02",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:169",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQAATYHVMF"
+    },
+    {
+      "allele": "HLA-DRB1*15:01",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:132",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQAATYHVVL"
+    },
+    {
+      "allele": "HLA-DRB1*15:36",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQAATYRVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:60",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQAATYYVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:92",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQAATYYVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:119",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQAETYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:127",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQAGTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:91",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQAPTYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:103",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQKATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:84",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQKATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:117",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQKETYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:122",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:158",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYIRRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*16:10",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYFPDYLDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*16:36",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYFPDYLDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:31",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYLQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:05",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYLQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:120",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYLQKATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:100",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYLQKQNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:25",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYLQKRNYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:27",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:66",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYLQRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:89",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYNQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:49",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPDYTQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:30",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPEYIQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:12",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPSYIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:29",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPVYIQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:135",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYFPVYIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:118",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYLPDYIQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*16:47",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPDSFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*16:42",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPDYFDRATVHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*16:34",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPDYFDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*16:24",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPDYFDRATYHIGF"
+    },
+    {
+      "allele": "HLA-DRB1*16:01",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPDYFDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*16:15",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPDYFDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*16:04",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPDYFDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:88",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYYPDYFQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*16:05",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPDYIDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:96",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYYPDYIQAATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*15:11",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYYPDYIQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:07",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYYPDYIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*16:46",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPDYLDRANYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*16:43",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPDYLDRATCHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*16:38",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPDYLDRATYHAVF"
+    },
+    {
+      "allele": "HLA-DRB1*16:53",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPDYLDRATYHVDF"
+    },
+    {
+      "allele": "HLA-DRB1*16:02",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPDYLDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*16:23",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPDYLDRATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*16:18",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPDYLDRLTYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:34",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREFDYYPDYLQRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*16:50",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPDYLVRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*16:14",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPREFDYYPEYLDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:58",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPREWDYFPDYIQAATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:116",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPRKFDYFPDYIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*16:11",
+      "family_2digit": "HLA-DRB1*16",
+      "pseudosequence_21": "WPRKFDYYPDYLDRATYHVGF"
+    },
+    {
+      "allele": "HLA-DRB1*15:82",
+      "family_2digit": "HLA-DRB1*15",
+      "pseudosequence_21": "WPRQFDYFPDYIQAATYHVVF"
+    },
+    {
+      "allele": "HLA-DRB1*07:64",
+      "family_2digit": "HLA-DRB1*07",
+      "pseudosequence_21": "WSYKFELYPVSIDRQTVHVGF"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, conjecture catalog, or datasets, please cite it as below."
+title: "Feline Conjectures (NioLiv Project): Open Feline Pharmacology, Cardiology Genomics, and Immunoinformatics Resource"
+version: 1.0.0
+date-released: 2026-12-17
+authors:
+  - family-names: Balsvik
+    given-names: Jonathan
+    city: Portland
+    region: Oregon
+    country: US
+repository-code: "https://github.com/SwedeBuschemi/feline-conjectures"
+url: "https://github.com/SwedeBuschemi/feline-conjectures"
+license: MIT
+keywords:
+  - Felis catus
+  - feline pharmacology
+  - chronic kidney disease
+  - PBPK
+  - feline hypertrophic cardiomyopathy
+  - comparative genomics
+  - feline MHC
+  - FLA
+  - FCoV-23
+  - immunoinformatics
+abstract: >-
+  A creation of the NioLiv project (Swedish for "nine lives"), providing
+  reproducible, lab-independent computational synthesis, falsifiable biological
+  conjectures (FC-01 to FC-12), honest negative results, and offline-verified
+  triage tools for domestic cat pharmacology, CKD multi-omics, HCM target
+  genomics, and defensive veterinary vaccine immunoinformatics.

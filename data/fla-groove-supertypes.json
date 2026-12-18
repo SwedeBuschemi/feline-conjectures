@@ -1,0 +1,462 @@
+{
+  "metadata": {
+    "description": "Feline MHC class I (FLA) peptide-binding groove pocket diversity and greedy-minimax representative allele panel for structure-based modeling",
+    "created": "2026-11-25",
+    "script": "scripts/fla_groove_and_fcov_map.py",
+    "caveat": "Sequence-level groove clustering for prioritizing AlphaFold/Rosetta modeling and wet-lab MHC refolding panels. Does not predict binding affinities on uncharacterized grooves."
+  },
+  "repertoire_summary": {
+    "total_qualifying_alleles": 411,
+    "full_34pos_alleles": 410,
+    "unique_34pos_grooves_all": 108,
+    "unique_34pos_grooves_classical_EHK": 104,
+    "unique_BF_pocket_combinations_all": 81,
+    "unique_BF_pocket_combinations_classical_EHK": 78,
+    "alleles_matching_any_solved_BF_pocket": 24,
+    "fraction_full_alleles_covered_by_3_solved_BF_pockets": 0.0585,
+    "fla_h_solved_structures": 0,
+    "key_pocket_residue_frequencies_across_410_alleles": {
+      "pos63_A_B_pocket": {
+        "E": 193,
+        "Q": 137,
+        "N": 80
+      },
+      "pos116_F_pocket_floor": {
+        "D": 254,
+        "V": 106,
+        "E": 33,
+        "L": 11,
+        "M": 6
+      },
+      "pos167_A_pocket_wall": {
+        "W": 211,
+        "S": 135,
+        "G": 64
+      }
+    }
+  },
+  "nomenclature_collision_warning": {
+    "allele_a": "FLAI-E*01801 (Holmes 2013 / Liang 2018 PDB 5XMF)",
+    "pseudoseq_a": "YYAMYREKVNTIFVDTLYIRYNDYTWAEWNYTWY",
+    "allele_b": "FLA-E*018:01:01:01 (Hess 4-field GenBank submission)",
+    "pseudoseq_b": "YYAMYQENENNIFVDTMYIRYSDYTWAVLNYTWY",
+    "contact_identity": 0.7647,
+    "identical_of_34": 26,
+    "differing_positions_mature_numbering": [
+      "R62->Q62",
+      "K66->N66",
+      "V67->E67",
+      "T70->N70",
+      "L81->M81",
+      "N114->S114",
+      "E152->V152",
+      "W156->L156"
+    ],
+    "warning": "Despite matching '018' allele-group digits, these two FLA-E alleles differ at 8 of 34 peptide-contact positions (R62->Q62, K66->N66, V67->E67, T70->N70, L81->M81, N114->S114, E152->V152, W156->L156), altering A, B, C, D, E, and F groove pockets. Never transfer FLA motifs by allele-number string without sequence verification."
+  },
+  "solved_allele_groove_reach": {
+    "FLAI-E*01801": {
+      "pseudosequence": "YYAMYREKVNTIFVDTLYIRYNDYTWAEWNYTWY",
+      "B_pocket_9aa": "YYAMEKVTY",
+      "F_pocket_9aa": "DTLYIDYTW",
+      "exact_34pos_match_alleles": [
+        "FLAI-E*01801",
+        "FLA-K*015:01:01:01",
+        "FLA-K*015:01:01:02"
+      ],
+      "exact_B_and_F_pocket_match_alleles": [
+        "FLAI-E*01801",
+        "FLA-K*015:01:01:01",
+        "FLA-K*015:01:01:02"
+      ],
+      "near_groove_match_ge_31_of_34_alleles": [
+        "FLAI-E*01701",
+        "FLAI-E*01801",
+        "FLA-E*017:01:01:01",
+        "FLA-K*015:01:01:01",
+        "FLA-K*015:01:01:02"
+      ],
+      "n_exact_34": 3,
+      "n_exact_BF": 3,
+      "n_near_31_of_34": 5
+    },
+    "FLAI-E*00301": {
+      "pseudosequence": "YYSEYRNIYDTIFVDTMYIRYSDYTWAVWNYLSY",
+      "B_pocket_9aa": "YYSENIYTY",
+      "F_pocket_9aa": "DTMYIDYTW",
+      "exact_34pos_match_alleles": [
+        "FLAI-E*00301",
+        "FLAI-E*00302",
+        "FLAI-E*00303",
+        "FLA-E*003:02:01:01"
+      ],
+      "exact_B_and_F_pocket_match_alleles": [
+        "FLAI-E*00301",
+        "FLAI-E*00302",
+        "FLAI-E*00303",
+        "FLAI-E*00601",
+        "FLA-E*026:01:01:01",
+        "FLA-E*044:01:01:01",
+        "FLA-E*003:02:01:01"
+      ],
+      "near_groove_match_ge_31_of_34_alleles": [
+        "FLAI-E*00301",
+        "FLAI-E*00302",
+        "FLAI-E*00303",
+        "FLA-E*044:01:01:01",
+        "FLA-E*003:02:01:01"
+      ],
+      "n_exact_34": 4,
+      "n_exact_BF": 7,
+      "n_near_31_of_34": 5
+    },
+    "FLAI-K*00701": {
+      "pseudosequence": "YHSMYEENADNNFVNTVYLRYSVYTWAVENYTWY",
+      "B_pocket_9aa": "YHSMENANY",
+      "F_pocket_9aa": "NTVYLVYTW",
+      "exact_34pos_match_alleles": [
+        "FLAI-K*00701",
+        "FLA-H*014:01:01:03",
+        "FLA-H*011:01:02:01",
+        "FLA-H*014:01:01:02",
+        "FLA-H*014:01:01:01",
+        "FLA-H*014:02:01:01",
+        "FLA-H*011:01:01:01",
+        "FLA-H*011:08:01:01",
+        "FLA-H*011:06:01:05",
+        "FLA-H*011:06:01:04",
+        "FLA-H*011:05:01:03",
+        "FLA-H*011:05:01:02",
+        "FLA-H*011:04:01:02",
+        "FLA-H*011:04:01:01"
+      ],
+      "exact_B_and_F_pocket_match_alleles": [
+        "FLAI-K*00701",
+        "FLA-H*014:01:01:03",
+        "FLA-H*011:01:02:01",
+        "FLA-H*014:01:01:02",
+        "FLA-H*014:01:01:01",
+        "FLA-H*014:02:01:01",
+        "FLA-H*011:01:01:01",
+        "FLA-H*011:08:01:01",
+        "FLA-H*011:06:01:05",
+        "FLA-H*011:06:01:04",
+        "FLA-H*011:05:01:03",
+        "FLA-H*011:05:01:02",
+        "FLA-H*011:04:01:02",
+        "FLA-H*011:04:01:01"
+      ],
+      "near_groove_match_ge_31_of_34_alleles": [
+        "FLAI-K*00701",
+        "FLAI-K017",
+        "FLA-H*014:01:01:03",
+        "FLA-H*011:01:02:01",
+        "FLA-H*014:01:01:02",
+        "FLA-H*014:01:01:01",
+        "FLA-H*014:02:01:01",
+        "FLA-H*011:01:01:01",
+        "FLA-H*011:08:01:01",
+        "FLA-H*011:06:01:05",
+        "FLA-H*011:06:01:04",
+        "FLA-H*011:05:01:03",
+        "FLA-H*011:05:01:02",
+        "FLA-H*011:04:01:02",
+        "FLA-H*011:04:01:01",
+        "FLA-H*011:03:01:01"
+      ],
+      "n_exact_34": 14,
+      "n_exact_BF": 14,
+      "n_near_31_of_34": 16
+    }
+  },
+  "panel_coverage_curve_classical_EHK": {
+    "k=3": {
+      "panel_size": 3,
+      "n_unique_grooves_evaluated": 104,
+      "n_alleles_evaluated": 336,
+      "worst_case_min_identity": 0.6176,
+      "p10_unique_groove_identity": 0.6471,
+      "median_unique_groove_identity": 0.7353,
+      "mean_allele_weighted_identity": 0.7369,
+      "grooves_at_least_85pct_identical": 15,
+      "grooves_at_least_90pct_identical": 7
+    },
+    "k=6": {
+      "panel_size": 6,
+      "n_unique_grooves_evaluated": 104,
+      "n_alleles_evaluated": 336,
+      "worst_case_min_identity": 0.6471,
+      "p10_unique_groove_identity": 0.7059,
+      "median_unique_groove_identity": 0.7941,
+      "mean_allele_weighted_identity": 0.8456,
+      "grooves_at_least_85pct_identical": 26,
+      "grooves_at_least_90pct_identical": 13
+    },
+    "k=10": {
+      "panel_size": 10,
+      "n_unique_grooves_evaluated": 104,
+      "n_alleles_evaluated": 336,
+      "worst_case_min_identity": 0.6765,
+      "p10_unique_groove_identity": 0.7353,
+      "median_unique_groove_identity": 0.8235,
+      "mean_allele_weighted_identity": 0.8614,
+      "grooves_at_least_85pct_identical": 36,
+      "grooves_at_least_90pct_identical": 18
+    },
+    "k=15": {
+      "panel_size": 15,
+      "n_unique_grooves_evaluated": 104,
+      "n_alleles_evaluated": 336,
+      "worst_case_min_identity": 0.7353,
+      "p10_unique_groove_identity": 0.7647,
+      "median_unique_groove_identity": 0.8235,
+      "mean_allele_weighted_identity": 0.8861,
+      "grooves_at_least_85pct_identical": 51,
+      "grooves_at_least_90pct_identical": 24
+    }
+  },
+  "recommended_10_allele_classical_panel": [
+    {
+      "rank": 1,
+      "representative_allele": "FLAI-E*01801",
+      "loci": [
+        "FLA-E",
+        "FLA-K"
+      ],
+      "pseudosequence": "YYAMYREKVNTIFVDTLYIRYNDYTWAEWNYTWY",
+      "B_pocket": "YYAMEKVTY",
+      "F_pocket": "DTLYIDYTW",
+      "identical_groove_allele_count": 3,
+      "member_alleles": [
+        "FLAI-E*01801",
+        "FLA-K*015:01:01:01",
+        "FLA-K*015:01:01:02"
+      ],
+      "panel_role": "seed_experimental_structure (FLAI-E*01801)"
+    },
+    {
+      "rank": 2,
+      "representative_allele": "FLAI-E*00301",
+      "loci": [
+        "FLA-E"
+      ],
+      "pseudosequence": "YYSEYRNIYDTIFVDTMYIRYSDYTWAVWNYLSY",
+      "B_pocket": "YYSENIYTY",
+      "F_pocket": "DTMYIDYTW",
+      "identical_groove_allele_count": 4,
+      "member_alleles": [
+        "FLAI-E*00301",
+        "FLAI-E*00302",
+        "FLAI-E*00303",
+        "FLA-E*003:02:01:01"
+      ],
+      "panel_role": "seed_experimental_structure (FLAI-E*00301)"
+    },
+    {
+      "rank": 3,
+      "representative_allele": "FLAI-K*00701",
+      "loci": [
+        "FLA-H",
+        "FLA-K"
+      ],
+      "pseudosequence": "YHSMYEENADNNFVNTVYLRYSVYTWAVENYTWY",
+      "B_pocket": "YHSMENANY",
+      "F_pocket": "NTVYLVYTW",
+      "identical_groove_allele_count": 14,
+      "member_alleles": [
+        "FLAI-K*00701",
+        "FLA-H*014:01:01:03",
+        "FLA-H*011:01:02:01",
+        "FLA-H*014:01:01:02",
+        "FLA-H*014:01:01:01",
+        "FLA-H*014:02:01:01",
+        "FLA-H*011:01:01:01",
+        "FLA-H*011:08:01:01",
+        "FLA-H*011:06:01:05",
+        "FLA-H*011:06:01:04",
+        "FLA-H*011:05:01:03",
+        "FLA-H*011:05:01:02",
+        "FLA-H*011:04:01:02",
+        "FLA-H*011:04:01:01"
+      ],
+      "panel_role": "seed_experimental_structure (FLAI-K*00701)"
+    },
+    {
+      "rank": 4,
+      "representative_allele": "FLA-E*037:01:01:03",
+      "loci": [
+        "FLA-E"
+      ],
+      "pseudosequence": "YHSYYEQIANHISVDTMYIRYREYTWAAENYTWY",
+      "B_pocket": "YHSYQIAHY",
+      "F_pocket": "DTMYIEYTW",
+      "identical_groove_allele_count": 3,
+      "member_alleles": [
+        "FLA-E*037:01:01:03",
+        "FLA-E*037:01:01:02",
+        "FLA-E*037:01:01:01"
+      ],
+      "panel_role": "greedy_minimax_addition (prior_panel_identity=0.6176)"
+    },
+    {
+      "rank": 5,
+      "representative_allele": "FLAI-H*00501",
+      "loci": [
+        "FLA-H"
+      ],
+      "pseudosequence": "YYAMYEQNENNIFLNTAYITYRDYTWAVINYTSY",
+      "B_pocket": "YYAMQNENY",
+      "F_pocket": "NTAYIDYTW",
+      "identical_groove_allele_count": 3,
+      "member_alleles": [
+        "FLAI-H*00501",
+        "FLA-H*005:01:01:01",
+        "FLA-H*005:01:01:02"
+      ],
+      "panel_role": "greedy_minimax_addition (prior_panel_identity=0.6176)"
+    },
+    {
+      "rank": 6,
+      "representative_allele": "FLAI-E*01601",
+      "loci": [
+        "FLA-E",
+        "FLA-J"
+      ],
+      "pseudosequence": "YHSSYQENADNKFVSNMYIWYSVYTWAAYNYVSY",
+      "B_pocket": "YHSSENANY",
+      "F_pocket": "SNMYIVYTW",
+      "identical_groove_allele_count": 67,
+      "member_alleles": [
+        "FLAI-E*01601",
+        "FLA-J*01:18:01:01",
+        "FLA-J*01:03:02:01",
+        "FLA-J*01:13:02:01",
+        "FLA-J*01:11:01:02",
+        "FLA-J*01:01:01:03",
+        "FLA-J*01:17:01:01",
+        "FLA-J*01:14:01:01",
+        "FLA-J*01:15:01:01",
+        "FLA-J*01:03:01:02",
+        "FLA-J*01:13:01:01",
+        "FLA-J*01:02:01:01",
+        "FLA-J*01:16:01:01",
+        "FLA-J*01:01:01:02",
+        "FLA-J*01:13:01:02",
+        "FLA-J*01:03:01:01",
+        "FLA-J*01:11:01:01",
+        "FLA-J*01:18",
+        "FLA-J*01:11",
+        "FLA-J*01:30:01:01",
+        "FLA-J*01:30:01:02",
+        "FLA-J*01:29:01:03",
+        "FLA-J*01:29:01:02",
+        "FLA-J*01:29:01:01",
+        "FLA-J*01:24:01:01",
+        "FLA-J*01:19:01:02",
+        "FLA-J*01:19:01:01",
+        "FLA-J*01:17:01:03",
+        "FLA-J*01:17:01:02",
+        "FLA-J*01:16:01:04",
+        "FLA-J*01:16:01:03",
+        "FLA-J*01:16:01:02",
+        "FLA-J*01:15:01:06",
+        "FLA-J*01:15:01:05",
+        "FLA-J*01:15:01:04",
+        "FLA-J*01:15:01:03",
+        "FLA-J*01:15:01:02",
+        "FLA-J*01:13:02:02",
+        "FLA-J*01:13:01:04",
+        "FLA-J*01:13:01:03",
+        "FLA-J*01:11:01:04",
+        "FLA-J*01:11:01:03",
+        "FLA-J*01:09:01:01",
+        "FLA-J*01:08:01:01",
+        "FLA-J*01:07:01:01",
+        "FLA-J*01:06:01:01",
+        "FLA-J*01:05:01:01",
+        "FLA-J*01:03:02:05",
+        "FLA-J*01:03:02:04",
+        "FLA-J*01:03:02:03",
+        "FLA-J*01:03:02:02",
+        "FLA-J*01:03:01:04",
+        "FLA-J*01:03:01:03",
+        "FLA-J*01:02:01:07",
+        "FLA-J*01:02:01:06",
+        "FLA-J*01:02:01:05",
+        "FLA-J*01:02:01:04",
+        "FLA-J*01:02:01:03",
+        "FLA-J*01:02:01:02",
+        "FLA-J*01:01:03:01",
+        "FLA-J*01:01:02:02",
+        "FLA-J*01:01:02:01",
+        "FLA-J*01:01:01:07",
+        "FLA-J*01:01:01:06",
+        "FLA-J*01:01:01:05",
+        "FLA-J*01:01:01:04",
+        "FLA-J*01:01:01:08"
+      ],
+      "panel_role": "greedy_minimax_addition (prior_panel_identity=0.6471)"
+    },
+    {
+      "rank": 7,
+      "representative_allele": "FLA-E*040:01:01:01",
+      "loci": [
+        "FLA-E"
+      ],
+      "pseudosequence": "YYSEYEQIVNTIFLNTAYFRYSLYTWADFNYTWY",
+      "B_pocket": "YYSEQIVTY",
+      "F_pocket": "NTAYFLYTW",
+      "identical_groove_allele_count": 1,
+      "member_alleles": [
+        "FLA-E*040:01:01:01"
+      ],
+      "panel_role": "greedy_minimax_addition (prior_panel_identity=0.6471)"
+    },
+    {
+      "rank": 8,
+      "representative_allele": "FLA-K*010:01:01:01",
+      "loci": [
+        "FLA-K"
+      ],
+      "pseudosequence": "YYSMYRENMNTIFVSNTYFTYSMYTWAEYKYTWY",
+      "B_pocket": "YYSMENMTY",
+      "F_pocket": "SNTYFMYTW",
+      "identical_groove_allele_count": 1,
+      "member_alleles": [
+        "FLA-K*010:01:01:01"
+      ],
+      "panel_role": "greedy_minimax_addition (prior_panel_identity=0.6471)"
+    },
+    {
+      "rank": 9,
+      "representative_allele": "FLAI-E*01301",
+      "loci": [
+        "FLA-E"
+      ],
+      "pseudosequence": "YYAMYQEIANNIFVNTMYITYREYTWAEENYLWY",
+      "B_pocket": "YYAMEIANY",
+      "F_pocket": "NTMYIEYTW",
+      "identical_groove_allele_count": 2,
+      "member_alleles": [
+        "FLAI-E*01301",
+        "FLA-E*013:01:01:02"
+      ],
+      "panel_role": "greedy_minimax_addition (prior_panel_identity=0.6765)"
+    },
+    {
+      "rank": 10,
+      "representative_allele": "FLA-E*055:01:01:01",
+      "loci": [
+        "FLA-E"
+      ],
+      "pseudosequence": "YHAMYQENENNIFVSNTYIWCSVYTWAVENYTWY",
+      "B_pocket": "YHAMENENC",
+      "F_pocket": "SNTYIVYTW",
+      "identical_groove_allele_count": 1,
+      "member_alleles": [
+        "FLA-E*055:01:01:01"
+      ],
+      "panel_role": "greedy_minimax_addition (prior_panel_identity=0.6765)"
+    }
+  ]
+}

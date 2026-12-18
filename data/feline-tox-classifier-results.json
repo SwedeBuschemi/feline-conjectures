@@ -1,0 +1,632 @@
+{
+  "metadata": {
+    "description": "Project 1 v0 feline glucuronidation-risk and multi-pathway drug toxicity classifier results",
+    "created": "2026-11-26",
+    "script": "scripts/feline_metabolic_classifier.py",
+    "validation_scheme": "5-fold StratifiedGroupKFold grouped by chemical scaffold/congener family (monocyclic phenols merged; arylamines/sulfonamides merged; fluoroquinolones merged; profens merged; salicylates/benzoates merged; thiopurines merged). All grouped_cv_* metrics are strictly out-of-fold; domain_alert_heuristic_insample is reported separately as an in-sample mechanistic reference.",
+    "honest_caveats": [
+      "Prioritization tool, NOT a clinical safety clearance. Low feline metabolic-deficiency risk means a compound avoids known feline UGT1A6/UGT2B31/NAT2/TPMT/ABCG2 structural bottlenecks, NOT that it is safe in sick/CKD cats.",
+      "Out-of-fold ML sensitivity drops on singleton/unique-pathway toxicants (e.g. chloramphenicol, azathioprine/mercaptopurine when held out together, enrofloxacin when fluoroquinolones are held out, and idiosyncratic oral diazepam / 5-FU / alpha-lipoic acid) because no training fold contains a second example of that pathway.",
+      "Structure-only classifiers are blind to clinical dose: terbutaline carries a resorcinol di-phenol (true UGT1A6 structural liability) yet is safe at microgram bronchodilator doses below sulfation saturation.",
+      "Experimental feline liver microsome / hepatocyte intrinsic clearance assays (e.g. WSU Program of Individualized Medicine) are required to validate repurposing predictions."
+    ]
+  },
+  "task_A_glucuronidation_risk_classifier": {
+    "n_compounds": 47,
+    "n_positive_glucuronidation_toxic": 17,
+    "n_negative_feline_safe": 30,
+    "n_distinct_chemotype_groups": 34,
+    "models": {
+      "grouped_cv_pure_physchem_rf": {
+        "accuracy": 0.7234,
+        "balanced_accuracy": 0.6814,
+        "sensitivity_recall": 0.5294,
+        "specificity": 0.8333,
+        "precision": 0.6429,
+        "mcc": 0.3811,
+        "roc_auc": 0.7706,
+        "pr_auc": 0.7565,
+        "tp": 9,
+        "tn": 25,
+        "fp": 5,
+        "fn": 8
+      },
+      "grouped_cv_logreg_l2": {
+        "accuracy": 0.8298,
+        "balanced_accuracy": 0.8284,
+        "sensitivity_recall": 0.8235,
+        "specificity": 0.8333,
+        "precision": 0.7368,
+        "mcc": 0.6431,
+        "roc_auc": 0.8824,
+        "pr_auc": 0.8264,
+        "tp": 14,
+        "tn": 25,
+        "fp": 5,
+        "fn": 3
+      },
+      "grouped_cv_random_forest": {
+        "accuracy": 0.7872,
+        "balanced_accuracy": 0.7314,
+        "sensitivity_recall": 0.5294,
+        "specificity": 0.9333,
+        "precision": 0.8182,
+        "mcc": 0.5251,
+        "roc_auc": 0.798,
+        "pr_auc": 0.7943,
+        "tp": 9,
+        "tn": 28,
+        "fp": 2,
+        "fn": 8
+      },
+      "grouped_cv_ml_ensemble": {
+        "accuracy": 0.8298,
+        "balanced_accuracy": 0.8284,
+        "sensitivity_recall": 0.8235,
+        "specificity": 0.8333,
+        "precision": 0.7368,
+        "mcc": 0.6431,
+        "roc_auc": 0.851,
+        "pr_auc": 0.8325,
+        "tp": 14,
+        "tn": 25,
+        "fp": 5,
+        "fn": 3
+      },
+      "domain_alert_heuristic_insample": {
+        "accuracy": 0.9787,
+        "balanced_accuracy": 0.9833,
+        "sensitivity_recall": 1.0,
+        "specificity": 0.9667,
+        "precision": 0.9444,
+        "mcc": 0.9555,
+        "roc_auc": 0.9735,
+        "pr_auc": 0.9141,
+        "tp": 17,
+        "tn": 29,
+        "fp": 1,
+        "fn": 0
+      }
+    },
+    "false_negatives_oof_ml_ensemble": [
+      {
+        "id": "morphine",
+        "name": "Morphine",
+        "primary_pathway": "UGT2B31_and_UGT1A",
+        "oof_pred_prob": 0.2047,
+        "explanation": "Deficient M3G/M6G glucuronidation; requires 0.1-0.2 mg/kg feline dosing vs 0.5-1 mg/kg in dogs (Taylor 2001)"
+      },
+      {
+        "id": "permethrin",
+        "name": "Permethrin",
+        "primary_pathway": "ester_hydrolysis_then_UGT1A6",
+        "oof_pred_prob": 0.1508,
+        "explanation": "Canine spot-on pyrethroid; ester hydrolysis yields phenoxybenzyl metabolites requiring glucuronidation (Boland & Angles 2010)"
+      },
+      {
+        "id": "chloramphenicol",
+        "name": "Chloramphenicol",
+        "primary_pathway": "UGT_aliphatic_alcohol",
+        "oof_pred_prob": 0.0522,
+        "explanation": "Cleared primarily as glucuronide in dogs/humans; reduced feline glucuronidation causes marrow suppression at canine mg/kg doses (Watson 1978)"
+      }
+    ],
+    "false_positives_oof_ml_ensemble": [
+      {
+        "id": "methimazole",
+        "name": "Methimazole (Felimazole)",
+        "primary_pathway": "FMO_and_CYP_oxidation",
+        "oof_pred_prob": 0.6735,
+        "explanation": "FDA-approved standard medical therapy for feline hyperthyroidism (Felimazole)"
+      },
+      {
+        "id": "fluoxetine",
+        "name": "Fluoxetine",
+        "primary_pathway": "CYP2D_CYP3A_N_demethylation",
+        "oof_pred_prob": 0.5372,
+        "explanation": "First-line therapy for feline urine marking/anxiety; CYP N-demethylation to norfluoxetine"
+      },
+      {
+        "id": "robenacoxib",
+        "name": "Robenacoxib (Onsior)",
+        "primary_pathway": "CYP_and_biliary_excretion",
+        "oof_pred_prob": 0.6443,
+        "explanation": "FDA/EMA-approved feline NSAID (Onsior); rapid blood clearance (t1/2 ~1.1-1.7 h) via hepatic oxidation/biliary route without UGT bottleneck -- hard negative arylacetic NSAID"
+      },
+      {
+        "id": "mirtazapine",
+        "name": "Mirtazapine (Mirataz)",
+        "primary_pathway": "CYP_oxidation_and_N_glucuronidation",
+        "oof_pred_prob": 0.5246,
+        "explanation": "FDA-approved feline appetite stimulant (Mirataz); feline t1/2 ~9 h is shorter than human 20-40 h (Quimby 2011)"
+      },
+      {
+        "id": "terbutaline",
+        "name": "Terbutaline",
+        "primary_pathway": "sulfation_and_renal_at_microgram_dose",
+        "oof_pred_prob": 0.6043,
+        "explanation": "Routine feline bronchodilator; carries resorcinol di-phenol, tolerated because clinical dose is tiny (0.01 mg/kg SC or 0.625 mg/cat PO) well below sulfation saturation -- hard negative illustrating dose-dependent sulfation reserve"
+      }
+    ],
+    "insample_heuristic_misclassified": [
+      {
+        "id": "terbutaline",
+        "name": "Terbutaline",
+        "true_label": 0,
+        "heuristic_score": 0.85,
+        "explanation": "Routine feline bronchodilator; carries resorcinol di-phenol, tolerated because clinical dose is tiny (0.01 mg/kg SC or 0.625 mg/cat PO) well below sulfation saturation -- hard negative illustrating dose-dependent sulfation reserve"
+      }
+    ]
+  },
+  "task_B_all_pathway_feline_liability_classifier": {
+    "n_compounds": 61,
+    "n_positive_feline_liability": 31,
+    "n_negative_feline_safe": 30,
+    "n_distinct_chemotype_groups": 43,
+    "models": {
+      "grouped_cv_pure_physchem_rf": {
+        "accuracy": 0.7541,
+        "balanced_accuracy": 0.7527,
+        "sensitivity_recall": 0.8387,
+        "specificity": 0.6667,
+        "precision": 0.7222,
+        "mcc": 0.5137,
+        "roc_auc": 0.8366,
+        "pr_auc": 0.8885,
+        "tp": 26,
+        "tn": 20,
+        "fp": 10,
+        "fn": 5
+      },
+      "grouped_cv_logreg_l2": {
+        "accuracy": 0.7377,
+        "balanced_accuracy": 0.7387,
+        "sensitivity_recall": 0.6774,
+        "specificity": 0.8,
+        "precision": 0.7778,
+        "mcc": 0.4805,
+        "roc_auc": 0.7925,
+        "pr_auc": 0.8104,
+        "tp": 21,
+        "tn": 24,
+        "fp": 6,
+        "fn": 10
+      },
+      "grouped_cv_random_forest": {
+        "accuracy": 0.7377,
+        "balanced_accuracy": 0.7366,
+        "sensitivity_recall": 0.8065,
+        "specificity": 0.6667,
+        "precision": 0.7143,
+        "mcc": 0.4783,
+        "roc_auc": 0.8312,
+        "pr_auc": 0.8812,
+        "tp": 25,
+        "tn": 20,
+        "fp": 10,
+        "fn": 6
+      },
+      "grouped_cv_ml_ensemble": {
+        "accuracy": 0.7869,
+        "balanced_accuracy": 0.7876,
+        "sensitivity_recall": 0.7419,
+        "specificity": 0.8333,
+        "precision": 0.8214,
+        "mcc": 0.5771,
+        "roc_auc": 0.8172,
+        "pr_auc": 0.8481,
+        "tp": 23,
+        "tn": 25,
+        "fp": 5,
+        "fn": 8
+      },
+      "domain_alert_heuristic_insample": {
+        "accuracy": 0.9016,
+        "balanced_accuracy": 0.9027,
+        "sensitivity_recall": 0.8387,
+        "specificity": 0.9667,
+        "precision": 0.963,
+        "mcc": 0.8106,
+        "roc_auc": 0.8941,
+        "pr_auc": 0.8874,
+        "tp": 26,
+        "tn": 29,
+        "fp": 1,
+        "fn": 5
+      }
+    },
+    "false_negatives_oof_ml_ensemble": [
+      {
+        "id": "meloxicam",
+        "name": "Meloxicam",
+        "primary_pathway": "CYP_narrow_renal_TI",
+        "oof_pred_prob": 0.1884,
+        "why_missed": "Cleared by CYP oxidation (t1/2 ~15 h), NOT glucuronidation; FDA boxed warning for acute renal failure on repeated high dosing (Lehr 2010)"
+      },
+      {
+        "id": "morphine",
+        "name": "Morphine",
+        "primary_pathway": "UGT2B31_and_UGT1A",
+        "oof_pred_prob": 0.3624,
+        "why_missed": "Deficient M3G/M6G glucuronidation; requires 0.1-0.2 mg/kg feline dosing vs 0.5-1 mg/kg in dogs (Taylor 2001)"
+      },
+      {
+        "id": "permethrin",
+        "name": "Permethrin",
+        "primary_pathway": "ester_hydrolysis_then_UGT1A6",
+        "oof_pred_prob": 0.1687,
+        "why_missed": "Canine spot-on pyrethroid; ester hydrolysis yields phenoxybenzyl metabolites requiring glucuronidation (Boland & Angles 2010)"
+      },
+      {
+        "id": "chloramphenicol",
+        "name": "Chloramphenicol",
+        "primary_pathway": "UGT_aliphatic_alcohol",
+        "oof_pred_prob": 0.108,
+        "why_missed": "Cleared primarily as glucuronide in dogs/humans; reduced feline glucuronidation causes marrow suppression at canine mg/kg doses (Watson 1978)"
+      },
+      {
+        "id": "azathioprine",
+        "name": "Azathioprine",
+        "primary_pathway": "TPMT_deficiency",
+        "oof_pred_prob": 0.3413,
+        "why_missed": "Low feline erythrocyte/hepatic TPMT activity causes fatal myelosuppression at canine doses (Beale 1992; Salavaggione 2004)"
+      },
+      {
+        "id": "enrofloxacin",
+        "name": "Enrofloxacin",
+        "primary_pathway": "ABCG2_retinal_efflux",
+        "oof_pred_prob": 0.1391,
+        "why_missed": "Defective feline ABCG2 transporter at blood-retinal barrier causes acute blindness >5 mg/kg/day (Ramirez 2011; Gelatt 2001)"
+      },
+      {
+        "id": "alpha_lipoic_acid",
+        "name": "Alpha-lipoic acid",
+        "primary_pathway": "unknown_hepatotox",
+        "oof_pred_prob": 0.4377,
+        "why_missed": "~10x more toxic in cats (30 mg/kg) than dogs/humans/rats; enzymatic mechanism unproven (Hill 2004)"
+      },
+      {
+        "id": "propylene_glycol",
+        "name": "Propylene glycol",
+        "primary_pathway": "RBC_oxidant_diol",
+        "oof_pred_prob": 0.4476,
+        "why_missed": "Banned in semi-moist cat food; g/kg dietary intake induces Heinz bodies in feline erythrocytes (Christopher 1989)"
+      }
+    ],
+    "false_positives_oof_ml_ensemble": [
+      {
+        "id": "levetiracetam",
+        "name": "Levetiracetam",
+        "primary_pathway": "renal_and_hydrolysis",
+        "oof_pred_prob": 0.501,
+        "why_flagged": "Routine feline anticonvulsant; renal elimination + non-hepatic hydrolysis, t1/2 ~3 h (Bailey 2008)"
+      },
+      {
+        "id": "methimazole",
+        "name": "Methimazole (Felimazole)",
+        "primary_pathway": "FMO_and_CYP_oxidation",
+        "oof_pred_prob": 0.8,
+        "why_flagged": "FDA-approved standard medical therapy for feline hyperthyroidism (Felimazole)"
+      },
+      {
+        "id": "furosemide",
+        "name": "Furosemide",
+        "primary_pathway": "renal_tubular_secretion",
+        "oof_pred_prob": 0.5558,
+        "why_flagged": "Standard feline loop diuretic; cleared predominantly by renal organic-anion secretion unchanged -- hard negative carrying aryl-COOH"
+      },
+      {
+        "id": "mirtazapine",
+        "name": "Mirtazapine (Mirataz)",
+        "primary_pathway": "CYP_oxidation_and_N_glucuronidation",
+        "oof_pred_prob": 0.6076,
+        "why_flagged": "FDA-approved feline appetite stimulant (Mirataz); feline t1/2 ~9 h is shorter than human 20-40 h (Quimby 2011)"
+      },
+      {
+        "id": "terbutaline",
+        "name": "Terbutaline",
+        "primary_pathway": "sulfation_and_renal_at_microgram_dose",
+        "oof_pred_prob": 0.7647,
+        "why_flagged": "Routine feline bronchodilator; carries resorcinol di-phenol, tolerated because clinical dose is tiny (0.01 mg/kg SC or 0.625 mg/cat PO) well below sulfation saturation -- hard negative illustrating dose-dependent sulfation reserve"
+      }
+    ]
+  },
+  "top_logreg_standardized_weights": [
+    {
+      "feature": "f_sp3_carbon",
+      "logreg_weight": -0.7284
+    },
+    {
+      "feature": "has_primary_arylamine",
+      "logreg_weight": 0.6546
+    },
+    {
+      "feature": "has_thiopurine_scaffold",
+      "logreg_weight": 0.6063
+    },
+    {
+      "feature": "has_amphenicol_diol_nitro",
+      "logreg_weight": 0.5745
+    },
+    {
+      "feature": "has_benzylic_or_phenoxybenzyl_ester_alcohol",
+      "logreg_weight": 0.5649
+    },
+    {
+      "feature": "zwitterion_or_amino_acid",
+      "logreg_weight": -0.5158
+    },
+    {
+      "feature": "has_c8h_fluoroquinolone",
+      "logreg_weight": 0.4861
+    },
+    {
+      "feature": "hba",
+      "logreg_weight": -0.4597
+    },
+    {
+      "feature": "has_carboxylic_acid",
+      "logreg_weight": 0.3767
+    },
+    {
+      "feature": "est_tpsa",
+      "logreg_weight": -0.3724
+    },
+    {
+      "feature": "has_phenothiazinium_or_azo",
+      "logreg_weight": 0.3691
+    },
+    {
+      "feature": "has_aryl_or_2arylprop_acid",
+      "logreg_weight": 0.3673
+    }
+  ],
+  "repurposing_panel_predictions": [
+    {
+      "id": "pirfenidone",
+      "name": "Pirfenidone",
+      "thread": "Antifibrotic (CKD tubulointerstitial fibrosis)",
+      "formula": "C12H11NO",
+      "mw": 185.222,
+      "est_logp": 2.492,
+      "est_tpsa": 29.96,
+      "n_phenolic_oh": 0,
+      "ml_glucuronidation_prob": 0.7162,
+      "ml_all_pathway_prob": 0.8505,
+      "heuristic_gluc_score": 0.05,
+      "heuristic_all_score": 0.05,
+      "risk_tier": "HIGH_FELINE_METABOLIC_RISK",
+      "triggered_pathway_flags": [],
+      "known_feline_context": "Oxidised by CYP1A2 to 5-carboxypirfenidone (carboxylic acid metabolite); unstudied PK in cats"
+    },
+    {
+      "id": "resveratrol",
+      "name": "Resveratrol",
+      "thread": "Geroprotector / SIRT1 activator",
+      "formula": "C14H12O3",
+      "mw": 228.243,
+      "est_logp": 1.224,
+      "est_tpsa": 60.69,
+      "n_phenolic_oh": 3,
+      "ml_glucuronidation_prob": 0.811,
+      "ml_all_pathway_prob": 0.8489,
+      "heuristic_gluc_score": 0.85,
+      "heuristic_all_score": 0.85,
+      "risk_tier": "HIGH_FELINE_METABOLIC_RISK",
+      "triggered_pathway_flags": [
+        "UGT1A6_planar_or_polyphenol"
+      ],
+      "known_feline_context": "Planar tri-phenol stilbene; heavily cleared by UGT1A6/1A1 glucuronidation in omnivores -- major feline saturation hazard if dosed at rodent/dog mg/kg"
+    },
+    {
+      "id": "fisetin",
+      "name": "Fisetin",
+      "thread": "Senolytic flavonol",
+      "formula": "C15H10O6",
+      "mw": 286.236,
+      "est_logp": -0.55,
+      "est_tpsa": 111.13,
+      "n_phenolic_oh": 3,
+      "ml_glucuronidation_prob": 0.5802,
+      "ml_all_pathway_prob": 0.6732,
+      "heuristic_gluc_score": 0.55,
+      "heuristic_all_score": 0.55,
+      "risk_tier": "HIGH_FELINE_METABOLIC_RISK",
+      "triggered_pathway_flags": [
+        "UGT1A6_planar_or_polyphenol"
+      ],
+      "known_feline_context": "Planar polyphenolic flavonol (3 phenolic OH + catechol); high high-dose senolytic pulses risk saturating feline sulfation"
+    },
+    {
+      "id": "quercetin",
+      "name": "Quercetin",
+      "thread": "Senolytic (D+Q regimen)",
+      "formula": "C15H10O7",
+      "mw": 302.236,
+      "est_logp": -1.47,
+      "est_tpsa": 131.36,
+      "n_phenolic_oh": 4,
+      "ml_glucuronidation_prob": 0.6147,
+      "ml_all_pathway_prob": 0.6331,
+      "heuristic_gluc_score": 0.55,
+      "heuristic_all_score": 0.55,
+      "risk_tier": "HIGH_FELINE_METABOLIC_RISK",
+      "triggered_pathway_flags": [
+        "UGT1A6_planar_or_polyphenol"
+      ],
+      "known_feline_context": "Planar polyphenolic flavonol (4 phenolic OH + catechol); dependent on UGT1A/COMT/sulfation"
+    },
+    {
+      "id": "metformin",
+      "name": "Metformin",
+      "thread": "Geroprotector / AMPK",
+      "formula": "C4H11N5",
+      "mw": 129.164,
+      "est_logp": -3.194,
+      "est_tpsa": 65.35,
+      "n_phenolic_oh": 0,
+      "ml_glucuronidation_prob": 0.1699,
+      "ml_all_pathway_prob": 0.3445,
+      "heuristic_gluc_score": 0.05,
+      "heuristic_all_score": 0.05,
+      "risk_tier": "LOW_METABOLIC_DEFICIENCY_RISK",
+      "triggered_pathway_flags": [],
+      "known_feline_context": "100% renally excreted unchanged (no hepatic metabolism), but poor GI tolerability in cats and contraindicated in renal impairment due to lactic acidosis risk (Nelson 2004)"
+    },
+    {
+      "id": "curcumin",
+      "name": "Curcumin",
+      "thread": "Anti-inflammatory nutraceutical",
+      "formula": "C21H20O6",
+      "mw": 368.38,
+      "est_logp": 2.232,
+      "est_tpsa": 93.06,
+      "n_phenolic_oh": 2,
+      "ml_glucuronidation_prob": 0.2821,
+      "ml_all_pathway_prob": 0.3233,
+      "heuristic_gluc_score": 0.85,
+      "heuristic_all_score": 0.85,
+      "risk_tier": "MODERATE_CAUTION",
+      "triggered_pathway_flags": [
+        "UGT1A6_planar_or_polyphenol"
+      ],
+      "known_feline_context": "Bis-methoxyphenol (eugenol-like phenolic rings) cleared via UGT glucuronidation and reduction"
+    },
+    {
+      "id": "pentoxifylline",
+      "name": "Pentoxifylline",
+      "thread": "FIP vasculitis / anti-TNF adjunct",
+      "formula": "C13H18N4O3",
+      "mw": 278.307,
+      "est_logp": 0.652,
+      "est_tpsa": 102.77,
+      "n_phenolic_oh": 0,
+      "ml_glucuronidation_prob": 0.0709,
+      "ml_all_pathway_prob": 0.1754,
+      "heuristic_gluc_score": 0.05,
+      "heuristic_all_score": 0.05,
+      "risk_tier": "LOW_METABOLIC_DEFICIENCY_RISK",
+      "triggered_pathway_flags": [],
+      "known_feline_context": "Methylxanthine cleared by ketone reduction and CYP oxidation (analogous to theophylline)"
+    },
+    {
+      "id": "gs_441524",
+      "name": "GS-441524",
+      "thread": "FIP antiviral (benchmark feline therapeutic)",
+      "formula": "C12H13N5O4",
+      "mw": 291.263,
+      "est_logp": -3.208,
+      "est_tpsa": 158.4,
+      "n_phenolic_oh": 0,
+      "ml_glucuronidation_prob": 0.0407,
+      "ml_all_pathway_prob": 0.1373,
+      "heuristic_gluc_score": 0.05,
+      "heuristic_all_score": 0.05,
+      "risk_tier": "LOW_METABOLIC_DEFICIENCY_RISK",
+      "triggered_pathway_flags": [],
+      "known_feline_context": "Clinically transformative in FIP cats; hydrophilic C-nucleoside cleared renally without hepatic conjugation dependence"
+    },
+    {
+      "id": "velagliflozin",
+      "name": "Velagliflozin (Senvelgo)",
+      "thread": "SGLT2i (FDA-approved feline diabetes; CKD interest)",
+      "formula": "C23H25NO5",
+      "mw": 395.448,
+      "est_logp": 1.96,
+      "est_tpsa": 113.94,
+      "n_phenolic_oh": 0,
+      "ml_glucuronidation_prob": 0.0356,
+      "ml_all_pathway_prob": 0.1026,
+      "heuristic_gluc_score": 0.05,
+      "heuristic_all_score": 0.05,
+      "risk_tier": "LOW_METABOLIC_DEFICIENCY_RISK",
+      "triggered_pathway_flags": [],
+      "known_feline_context": "Approved at 1 mg/kg PO q24h for diabetes; C-aryl glucoside lacks phenolic OH; cautioned in IRIS Stage 3+ CKD due to euglycemic DKA / PD risk"
+    },
+    {
+      "id": "dapagliflozin",
+      "name": "Dapagliflozin",
+      "thread": "SGLT2i (DAPA-CKD human; Krol 2019 feline GFR study)",
+      "formula": "C21H25ClO6",
+      "mw": 408.873,
+      "est_logp": 2.622,
+      "est_tpsa": 99.38,
+      "n_phenolic_oh": 0,
+      "ml_glucuronidation_prob": 0.038,
+      "ml_all_pathway_prob": 0.0979,
+      "heuristic_gluc_score": 0.05,
+      "heuristic_all_score": 0.05,
+      "risk_tier": "LOW_METABOLIC_DEFICIENCY_RISK",
+      "triggered_pathway_flags": [],
+      "known_feline_context": "Tolerated over 5 days at 1.25 mg/kg in healthy cats (Krol 2019), though GFR rose paradoxically"
+    },
+    {
+      "id": "empagliflozin",
+      "name": "Empagliflozin",
+      "thread": "SGLT2i (EMPA-KIDNEY human)",
+      "formula": "C23H27ClO7",
+      "mw": 450.909,
+      "est_logp": 2.68,
+      "est_tpsa": 108.61,
+      "n_phenolic_oh": 0,
+      "ml_glucuronidation_prob": 0.03,
+      "ml_all_pathway_prob": 0.0973,
+      "heuristic_gluc_score": 0.05,
+      "heuristic_all_score": 0.05,
+      "risk_tier": "LOW_METABOLIC_DEFICIENCY_RISK",
+      "triggered_pathway_flags": [],
+      "known_feline_context": "Unstudied in feline CKD; C-aryl glucoside scaffold similar to bexagliflozin"
+    },
+    {
+      "id": "molnupiravir",
+      "name": "Molnupiravir",
+      "thread": "Oral FIP rescue antiviral",
+      "formula": "C13H19N3O7",
+      "mw": 329.306,
+      "est_logp": -2.452,
+      "est_tpsa": 151.1,
+      "n_phenolic_oh": 0,
+      "ml_glucuronidation_prob": 0.0299,
+      "ml_all_pathway_prob": 0.0892,
+      "heuristic_gluc_score": 0.05,
+      "heuristic_all_score": 0.05,
+      "risk_tier": "LOW_METABOLIC_DEFICIENCY_RISK",
+      "triggered_pathway_flags": [],
+      "known_feline_context": "Ester prodrug of N4-hydroxycytidine; non-UGT nucleoside metabolism, though dose-dependent marrow/neutropenia toxicity requires monitoring"
+    },
+    {
+      "id": "bexagliflozin",
+      "name": "Bexagliflozin (Bexacat)",
+      "thread": "SGLT2i (FDA-approved feline diabetes)",
+      "formula": "C24H29ClO7",
+      "mw": 464.936,
+      "est_logp": 3.064,
+      "est_tpsa": 108.61,
+      "n_phenolic_oh": 0,
+      "ml_glucuronidation_prob": 0.0319,
+      "ml_all_pathway_prob": 0.078,
+      "heuristic_gluc_score": 0.05,
+      "heuristic_all_score": 0.05,
+      "risk_tier": "LOW_METABOLIC_DEFICIENCY_RISK",
+      "triggered_pathway_flags": [],
+      "known_feline_context": "Approved at 15 mg/cat PO q24h; cleared primarily via hepatic oxidation and fecal/biliary excretion without UGT1A6 bottleneck"
+    },
+    {
+      "id": "dasatinib",
+      "name": "Dasatinib",
+      "thread": "Senolytic (D+Q tyrosine kinase inhibitor)",
+      "formula": "C22H26ClN7O2S",
+      "mw": 488.006,
+      "est_logp": 0.86,
+      "est_tpsa": 106.51,
+      "n_phenolic_oh": 0,
+      "ml_glucuronidation_prob": 0.0354,
+      "ml_all_pathway_prob": 0.0564,
+      "heuristic_gluc_score": 0.05,
+      "heuristic_all_score": 0.05,
+      "risk_tier": "LOW_METABOLIC_DEFICIENCY_RISK",
+      "triggered_pathway_flags": [],
+      "known_feline_context": "Cleared primarily via CYP3A4 oxidation in mammals; lacks planar phenol or aryl-COOH, though narrow cytotoxic TI requires veterinary oncology caution"
+    }
+  ]
+}

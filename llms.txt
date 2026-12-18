@@ -1,0 +1,47 @@
+# Feline Conjectures — A Creation of the NioLiv Project ("Nine Lives")
+> Machine-readable index for AI coding and research agents (`SwedeBuschemi/feline-conjectures`). Last updated: 2026-12-17.
+
+## 0. Mandatory Epistemic & Scientific Guardrails for Agents
+- DO NOT treat computational outputs in this repo as clinical safety clearance or proven vaccine efficacy. Every resource here prioritizes wet-lab hypotheses.
+- DO NOT extrapolate human `NetMHCpan`, canine `DLA-88`, or human `HLA-DRB1` binding predictions onto feline `FLA` Class I or Class II alleles. Both pre-registered transfer gates FAILED (`docs/fla-transfer-gate.md`, `docs/fla-class2-transfer-gate.md`). Restrict feline MHC-I binding assertions strictly to the 3 empirically crystal-solved motifs (`5XMF` / `FLAI-E*01801`, `7XQT` / `FLAI-K*00701`, `7XQU` / `FLAI-E*00301`) and exact 34-position groove matches.
+- DO NOT cite rodent renal transporter defaults for cats: feline kidney silences `SLC22A8` (`OAT3`) and `SLC47A1` (`MATE1`), relying on `SLC22A6` (`OAT1`) and `LOC101084495` (`SLC47A2` / `MATE2`).
+- DO NOT claim feline 5-FU neurotoxicity is caused by `DPYD` coding loss: `Fca126` `DPYD` (`93.17%` identity, `9/9` active sites), `DPYS`, and `UPB1` are intact (`data/feline-adme-genomic-ortholog-map.json`).
+- DO NOT cite the parked AIM (`CD5L`) ~1,000x affinity gap or glycan-wedge hypothesis as supported: both were falsified (`Context.md`, `docs/md-glycan-wedge-plan.md`).
+- When modifying code or claims, run `--selftest` on affected scripts and verify exact IUPAC Hill formulas on any newly added SMILES.
+
+## 1. Primary Entrypoints
+- [README.md](README.md): Project overview, headline conjectures, quickstart verification commands.
+- [data/feline-conjectures-catalog.json](data/feline-conjectures-catalog.json): Structured JSON catalog of 12 falsifiable feline conjectures, negative results, evidence numbers, caveats, reproduction commands, and wet-lab tests (`FC-01`–`FC-12`).
+- [docs/feline-conjectures-catalog.md](docs/feline-conjectures-catalog.md): Human-readable version of the 12-entry conjectures catalog.
+- [docs/feline-compute-program-scope.md](docs/feline-compute-program-scope.md): Program scope and version history (`v0` -> `v1` -> `v2`).
+
+## 2. Project 1 — Feline Pharmacology, CKD PBPK & ADME Genomics
+- [docs/project1-feline-pharmacology-v0.md](docs/project1-feline-pharmacology-v0.md): v0 metabolic classifier (61 ground-truth + 14 repurposing = 75 structures) and feline IVIVE/PAPS PBPK scaffold.
+- [docs/project1-ckd-pbpk-v1.md](docs/project1-ckd-pbpk-v1.md): v1 Virtual CKD Cat IRIS Stage 2-4 PBPK (validated on Quimby 2011 mirtazapine & Quimby 2022 gabapentin) and 42-drug vet/OTC screen (117 total structures).
+- [docs/project1-v2-omics-and-adme-genomics.md](docs/project1-v2-omics-and-adme-genomics.md): v2 Summers Dec 2025 (`GSE303653` / `MOESM3`) + Li & Summers 2024 (`PMC11723653`) multi-omics integration + `Fca126` 13-family ADME genomic ortholog scan + 16 CKD pathway co-triage compounds (133 total verified structures).
+- Scripts & JSON data:
+  - `scripts/feline_metabolic_classifier.py` -> `data/feline-drug-structures-and-controls.json`, `data/feline-tox-classifier-results.json`
+  - `scripts/feline_pbpk_scaffold.py` -> `data/feline-pbpk-validation.json`
+  - `scripts/feline_ckd_pbpk.py` -> `data/feline-ckd-pbpk-projections.json`
+  - `scripts/feline_pharmacology_cli.py` -> unified v2 CLI (`13/13` selftest; includes `v2` gem-dimethyl fibrate `UGT2B31`, `ACSM`/`UGT2B` dithiolane, `DPYD`-intact fluoropyrimidine, `AOX1P` 6-deoxy-2-aminopurine prodrug alerts, and empirical charge-selective `OAT1` vs `OCT2 x MATE2` CKD PBPK); batch screens `data/feline-vet-otc-screening-panel.json` -> `data/feline-vet-otc-screening-results.json`
+  - `scripts/feline_ckd_omics_integration.py` -> `data/feline-ckd-omics-transporter-atlas.json`
+  - `scripts/feline_adme_genomic_scan.py` -> `data/feline-adme-genomic-ortholog-map.json`
+  - `scripts/feline_hcm_cardiorenal_triage.py` -> `data/feline-hcm-cardiorenal-triage.json`, `docs/project1b-feline-hcm-cardiorenal.md` (Project 1b v0: 10 HCM target-pocket alignments, `Fca126` `CYP2C` contraction, and 15-compound HCM/cardiorenal triage)
+
+## 3. Project 2 — Feline Immunoinformatics & Defensive Vaccine Design
+- [docs/fla-transfer-gate.md](docs/fla-transfer-gate.md): Pre-registered Class I pan-HLA transfer gate (FAIL: median `0.6618` < P10 `0.9706`).
+- [docs/fla-class2-transfer-gate.md](docs/fla-class2-transfer-gate.md): Pre-registered Class II `FLA-DRA/DRB` transfer gate (FAIL: median `0.6000` < P10 `0.9524`).
+- [docs/project2-immunoinformatics-v0.md](docs/project2-immunoinformatics-v0.md): v0 10-allele classical `FLA-I` minimax panel + empirical 3-crystal FCoV epitope map.
+- [docs/project2-multipathogen-atlas-v1.md](docs/project2-multipathogen-atlas-v1.md): v1 8-allele `FLA-DRB` minimax panel + 4-pathogen (`FCoV`, `FeLV`, `FIV`, `FCV`) conserved epitope & IEDB atlas.
+- [docs/project2-v2-fcov23-and-fla-population.md](docs/project2-v2-fcov23-and-fla-population.md): v2 `FCoV-23` Cyprus outbreak survival (`n = 20`), `367`-sequence field atlas, 2023-2026 ungated literature audit, and diploid polygenic `FLA` carrier coverage (`58.3%` -> `91.7%`).
+- Scripts & JSON data:
+  - `scripts/fla_transfer_gate.py` -> `data/fla-pseudosequences.json`, `data/fla-transfer-gate-result.json`
+  - `scripts/fla_groove_and_fcov_map.py` -> `data/fla-groove-supertypes.json`, `data/fcov-conserved-epitope-candidates.json`
+  - `scripts/fla_class2_pseudoseq_and_gate.py` -> `data/fla-class2-pseudosequences.json`, `data/fla-class2-transfer-gate-result.json`
+  - `scripts/feline_multipathogen_epitope_atlas.py` -> `data/feline-multipathogen-epitope-atlas.json`, `data/iedb-feline-tcell-peptides.json`
+  - `scripts/feline_v2_fcov23_and_fla_pop.py` -> `data/fcov23-and-field-epitope-survival.json`, `data/fla-population-frequency-coverage.json`
+  - `scripts/feline_vaccine_cli.py` -> unified v2 empirical `FLA` motif, ungated-surrogate artifact, `FCoV-23`/367-seq field conservation, and diploid Holmes 2013 coverage CLI (`9/9` selftest)
+
+## 4. Outreach, Scoping & Archived Work
+- [docs/feline-next-target-scoping.md](docs/feline-next-target-scoping.md): Candidate matrix for a future 3rd feline synthesis track (HCM vs. FIC vs. OSCC).
+- [Context.md](Context.md) and [docs/md-glycan-wedge-plan.md](docs/md-glycan-wedge-plan.md): Parked feline AIM (`CD5L`)–IgM thread and pre-registered MD gate fail record.

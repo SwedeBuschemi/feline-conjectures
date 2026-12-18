@@ -1,0 +1,345 @@
+{
+  "metadata": {
+    "description": "Survey of experimentally validated T-cell epitope data in domestic cats (Felis catus), compiled from IEDB and published literature for the NioLiv feline immunoinformatics project (Project 2).",
+    "date": "2026-10-22",
+    "search_methodology": [
+      "IEDB query API (query-api.iedb.org) filtered by host_organism_iri=NCBITaxon:9685 for Felis catus T-cell assay records",
+      "PubMed/Google Scholar literature search for key groups: Flynn JN (Glasgow), Beatty JA (Sydney), Hosie MJ (Glasgow), Dean GA (NC State), Satoh/Takano (Kitasato), Liang/Xia (China Agricultural University)",
+      "WebSearch for FCoV/FIP-specific T-cell epitope mapping studies",
+      "WebFetch of PMC5827386 (FLA-E*01801 crystal structure paper)"
+    ],
+    "caveats": [
+      "IEDB records with Felis catus host include assays where cat PBMCs or splenocytes were the responder cells; some records used FIV peptides tested in mouse MHC context (16 records have mouse H-2 restriction)",
+      "Most peptides in IEDB are 15-20mers used in ELISPOT/proliferation assays — these are T-cell epitope REGIONS, not minimal MHC-binding epitopes (290 of 306 records classified as 'Epitope containing region/antigenic site', only 14 as 'Exact Epitope')",
+      "No FLA allele restriction data exists in IEDB — the only MHC restriction annotations are for mouse H-2 alleles from studies that tested FIV peptides in mice",
+      "The FLA-E*01801 crystal structure paper (Liang 2018) and the Qiao et al. 2025 paper (FLA-K*00701 and FLA-E*00301 crystal structures + peptide elution; PMID 40073263) are the ONLY published works that define FLA-specific peptide-binding motifs from experimental data, covering just 3 alleles out of 516 cataloged class I alleles",
+      "NOMENCLATURE TRAP (flagged 2026-11-25): FLAI-E*01801 (Holmes 2013 / Liang 2018 crystal structure 5XMF, pseudosequence YYAMYREKVNTIFVDTLYIRYNDYTWAEWNYTWY) is NOT the same groove as Hess-lab 4-field FLA-E*018:01:01:01 (YYAMYQENENNIFVDTMYIRYSDYTWAVLNYTWY; only 26/34 contact residues match, differing at 8 contact positions). Never match FLA motifs by allele number prefix without checking sequence identity."
+    ]
+  },
+
+  "iedb_summary": {
+    "query": "host_organism_iri=NCBITaxon:9685 on tcell_search endpoint",
+    "total_tcell_assay_records": 306,
+    "total_iedb_tcell_records_all_species": 578529,
+    "feline_fraction_of_iedb": "0.053%",
+    "unique_peptide_sequences": 211,
+    "peptides_with_positive_assay": 79,
+    "records_positive": 113,
+    "records_negative": 183,
+    "records_positive_low": 4,
+    "records_positive_high": 6,
+
+    "by_source_organism": {
+      "Feline infectious peritonitis virus (strain KU-2)": {"records": 164, "positive": 38},
+      "Feline infectious peritonitis virus (strain 79-1146)": {"records": 65, "positive": 13},
+      "Feline immunodeficiency virus (FIV)": {"records": 54, "positive": 51},
+      "Feline coronavirus (Feline enteric coronavirus)": {"records": 8, "positive": 1},
+      "Feline immunodeficiency virus (isolate Petaluma)": {"records": 3, "positive": 3},
+      "Feline immunodeficiency virus (strain UK8)": {"records": 3, "positive": 2},
+      "Other (chemical haptens, non-pathogen)": {"records": 9, "positive": 5}
+    },
+
+    "by_viral_protein_positive_peptides": {
+      "FIV Gag polyprotein (UniProt:P16087)": 10,
+      "FIV Pol polyprotein (UniProt:P16088)": 7,
+      "FIV Env protein (UniProt:Q66014)": 6,
+      "FIV Envelope glycoprotein gp150 (UniProt:P16090)": 6,
+      "FIV Probable Vpr-like protein (UniProt:Q66013)": 3,
+      "FIPV Spike glycoprotein (UniProt:P10033)": 20,
+      "FIPV Membrane protein (UniProt:P25878)": 16,
+      "FIPV Nucleoprotein (UniProt:P25909)": 9,
+      "FCoV Nucleoprotein (UniProt:P25909)": 1
+    },
+
+    "mhc_restriction": {
+      "records_with_named_mhc_allele": 16,
+      "all_are_mouse_h2": true,
+      "fla_restricted_records": 0,
+      "note": "Zero records in IEDB have FLA allele restriction. The 16 MHC-annotated records all use mouse H-2 class I or class II, from studies that tested FIV peptides in a mouse model."
+    },
+
+    "epitope_precision": {
+      "Epitope containing region/antigenic site": 290,
+      "Exact Epitope": 14,
+      "Partial Epitope": 2,
+      "note": "The vast majority are overlapping 15-20mer peptide pools, not minimal epitopes. These define immunogenic regions but not MHC-binding cores."
+    },
+
+    "assay_types_note": "Assay type field was empty in all 306 records; assay descriptions extracted from assay_description field show predominantly IFN-gamma ELISPOT, IFN-gamma release, lymphocyte proliferation, and cytotoxic T lymphocyte (CTL) killing assays."
+  },
+
+  "source_papers": [
+    {
+      "pmid": "15182995",
+      "authors": "Dean GA, LaVoy A, Burkhard MJ",
+      "year": 2004,
+      "title": "Peptide mapping of feline immunodeficiency virus by IFN-gamma ELISPOT",
+      "journal": "Vet Immunol Immunopathol",
+      "doi": "10.1016/j.vetimm.2004.04.006",
+      "pathogen": "FIV",
+      "iedb_records": 54,
+      "iedb_positive": 51,
+      "key_findings": "Comprehensive IFN-gamma ELISPOT mapping of FIV using overlapping 15-mer peptides spanning Gag, Pol, Env, and Vpr. 51 of 54 peptides gave positive responses in experimentally infected cats. This is the single largest source of feline T-cell epitope data. No FLA restriction mapping was performed.",
+      "fla_restriction": false,
+      "peptide_length": 15,
+      "proteins_mapped": ["Gag", "Pol", "Env", "Vpr"]
+    },
+    {
+      "pmid": "8057464",
+      "authors": "Flynn JN, Dunham SP, Watson V, Jarrett O",
+      "year": 1994,
+      "title": "Induction of feline immunodeficiency virus-specific cytotoxic T cells in vivo with carrier-free synthetic peptide",
+      "journal": "J Virol",
+      "volume": "68(9):5835-5844",
+      "pathogen": "FIV",
+      "iedb_records": 10,
+      "iedb_positive": 6,
+      "key_findings": "Demonstrated that a 17-residue synthetic peptide from FIV gag (p24 residues 196-208 plus flanking) administered with Quil A adjuvant primes virus-specific CTLs in cats. CD8+ T cells were responsible for lysis. MHC-restricted killing demonstrated but the specific FLA allele was not identified — only autologous vs allogeneic restriction.",
+      "fla_restriction": false,
+      "peptide_used": "17-mer from gag p24 196-208 region",
+      "mhc_restriction_shown": "autologous only (no FLA allele typed)"
+    },
+    {
+      "pmid": "7543872",
+      "authors": "Flynn JN, Dunham SP, Watson V, Jarrett O",
+      "year": 1995,
+      "title": "Induction of feline immunodeficiency virus-specific cell-mediated and humoral immune responses following immunization with a multiple antigenic peptide from the envelope V3 domain",
+      "journal": "Immunology",
+      "volume": "85(1):83-88",
+      "pathogen": "FIV",
+      "iedb_records": 3,
+      "iedb_positive": 3,
+      "key_findings": "V3 domain peptides RAISSWKQRN and QRNRWEWRPD were immunogenic. CTL responses mapped to the V3 region of FIV Env.",
+      "fla_restriction": false,
+      "peptides": ["RAISSWKQRN", "SWKQRNRWEW", "QRNRWEWRPD"]
+    },
+    {
+      "pmid": "9311839",
+      "authors": "Flynn JN, Hosie MJ, Rigby MA, Mackay N, Cannon CA, Dunsford T, Neil JC, Jarrett O",
+      "year": 1997,
+      "title": "Vaccination with a feline immunodeficiency virus multiepitopic peptide induces cell-mediated and humoral immune responses in cats, but does not confer protection",
+      "journal": "J Virol",
+      "volume": "71(9):6407-6415",
+      "pathogen": "FIV",
+      "key_findings": "46-residue multiepitopic peptide from V3, TM, and p24 domains induced CTL and antibody but did not protect against FIV Petaluma challenge. CTL responses directed mainly to TM peptide CNQNQFFCK.",
+      "fla_restriction": false,
+      "note": "This is the key Flynn/Hosie collaboration paper. Demonstrates CTL induction but failure of protection — important for interpreting the value of epitope mapping."
+    },
+    {
+      "pmid": "21216312",
+      "authors": "Satoh R, Kaku A, Satomura M, Kohori M, Takano T, Hohdatsu T",
+      "year": 2011,
+      "title": "Screening and identification of T helper 1 and linear immunodominant antibody-binding epitopes in the spike2 and nucleocapsid proteins of feline infectious peritonitis virus",
+      "journal": "Vaccine",
+      "doi": "10.1016/j.vaccine.2010.12.054",
+      "pathogen": "FIPV (strains KU-2 and 79-1146)",
+      "iedb_records": 106,
+      "iedb_positive": 25,
+      "key_findings": "Screened overlapping 20-mer peptides across the S2 domain of spike and full nucleocapsid protein of FIPV. Identified T helper 1 (Th1) epitope regions by IFN-gamma production in stimulated cat PBMCs. Also mapped linear B-cell epitopes. 25 peptide regions gave positive Th1 responses.",
+      "fla_restriction": false,
+      "peptide_length": 20,
+      "proteins_mapped": ["Spike S2 domain", "Nucleocapsid"],
+      "note": "Largest single source of FCoV/FIP T-cell epitope data. Th1-biased screening, not CTL killing."
+    },
+    {
+      "pmid": "24530149",
+      "authors": "Takano T, Morioka H, Gomi K, Tomizawa K, Doki T, Hohdatsu T",
+      "year": 2014,
+      "title": "Screening and identification of T helper 1 and linear immunodominant antibody-binding epitopes in spike1 protein and the non-structural proteins of feline infectious peritonitis virus",
+      "journal": "Vaccine",
+      "doi": "10.1016/j.vaccine.2014.02.009",
+      "pathogen": "FIPV (strain KU-2)",
+      "iedb_records": 123,
+      "iedb_positive": 36,
+      "key_findings": "Companion paper to Satoh 2011, extending the screen to the S1 domain and non-structural proteins. 36 peptide regions gave positive Th1 responses. Together with Satoh 2011, these two papers provide the most comprehensive FCoV epitope map available.",
+      "fla_restriction": false,
+      "peptide_length": 20,
+      "proteins_mapped": ["Spike S1 domain", "Non-structural proteins"]
+    },
+    {
+      "pmid": "21376481",
+      "authors": "Rossi G, Magi GE, Turinelli V, Giordano A, Pezzia SA",
+      "year": 2011,
+      "title": "Production of IFN-gamma in feline whole blood after incubation with potential T-cell epitopes of the nucleocapsid protein of feline coronavirus",
+      "journal": "Vet Microbiol",
+      "doi": "10.1016/j.vetmic.2011.02.059",
+      "pathogen": "FCoV",
+      "iedb_records": 8,
+      "iedb_positive": 1,
+      "key_findings": "Tested 8 computationally predicted FCoV nucleocapsid peptides in whole-blood IFN-gamma assay. Only 1 of 8 peptides gave positive results, and mainly in cats with pre-existing CMI activation. Very low hit rate, suggesting the predictive approach used was unreliable for feline MHC.",
+      "fla_restriction": false,
+      "note": "Illustrates the problem: human-MHC-trained predictors applied to feline MHC gave a 12.5% hit rate."
+    },
+    {
+      "pmid": "11012762",
+      "authors": "Flynn JN, Hanlon L, Jarrett O",
+      "year": 2000,
+      "title": "Feline leukaemia virus: protective immunity is mediated by virus-specific cytotoxic T lymphocytes",
+      "journal": "Immunology",
+      "volume": "101(1):120-125",
+      "pmcid": "PMC2327065",
+      "pathogen": "FeLV",
+      "key_findings": "Demonstrated that DNA-vaccinated cats generate FeLV-specific CTLs and that these CTLs correlate with protection. The paper shows FeLV-specific cell-mediated immunity exists but does not map individual epitope peptides. No IEDB records correspond to this paper.",
+      "fla_restriction": false,
+      "note": "Establishes that CTL immunity matters for FeLV but provides no epitope sequences."
+    }
+  ],
+
+  "fla_structural_data": {
+    "note": "First published FLA crystal structure with bound peptide (2018); see also fla_structural_and_elution_data_2025 below for Qiao et al. 2025 structures 7XQS/7XQT/7XQU",
+    "pmid": "29263258",
+    "pmcid": "PMC5827386",
+    "authors": "Liang R, Sun Y, Liu Y, Wang J, Wu Y, Li Z, Ma L, Zhang N, Zhang L, Wei X, Qu Z, Zhang N, Xia C",
+    "year": 2018,
+    "title": "Major Histocompatibility Complex Class I (FLA-E*01801) Molecular Structure in Domestic Cats Demonstrates Species-Specific Characteristics in Presenting Viral Antigen Peptides",
+    "journal": "J Virol",
+    "doi": "10.1128/JVI.01631-17",
+    "allele": "FLA-E*01801",
+    "pdb_codes": ["5XMF", "5XMM"],
+    "bound_peptide": {
+      "name": "RMA9",
+      "sequence": "RMANVSTGR",
+      "source": "FIV gag protein positions 40-48"
+    },
+    "binding_motif": {
+      "P1": "any residue EXCEPT Asp (D) — Glu63 and Trp167 in the A pocket restrict this",
+      "P2": "M/T/A/V/I/L/S (anchor, B pocket)",
+      "P3_to_P8": "X (no strong preference)",
+      "P9": "R/K (anchor, F pocket, negatively charged)"
+    },
+    "candidate_fiv_peptides_identified": 125,
+    "species_specific_findings": [
+      "A pocket is more restrictive than typical HLA: Glu63 + Trp167 exclude P1-Asp",
+      "Trp167 narrows the A pocket — Ser167 mutant (5XMM) accepts P1-Asp",
+      "B pocket most similar to swine SLA-1*0401",
+      "F pocket most similar to HLA-A*11:01 (differs at position 117: Ser vs Ala)",
+      "Overall fold most similar to horse MHC-I (Eqca-N*00602)",
+      "81.82% sequence identity to HLA-Cw3",
+      "Ser90, Ser117, His224 are highly conserved across FLA-I alleles"
+    ],
+    "no_binding_affinity_kd_reported": true,
+    "validation_note": "The 125 candidate FIV peptides are computationally predicted from the structural motif, NOT experimentally validated for binding"
+  },
+
+  "fla_structural_and_elution_data_2025": {
+    "added_date": "2026-11-25",
+    "note": "Closes gap noted in data/fla-allele-catalog.json line 22: Qiao et al. 2025 crystal structures and eluted-ligand motifs for FLA-K*00701 and FLA-E*00301",
+    "pmid": "40073263",
+    "authors": "Qiao P, Yue C, Peng W, Liu K, Huo S, Zhang D, Chai Y, Qi J, Sun Z, Gao GF, Wu G, Liu J",
+    "year": 2025,
+    "title": "Precise motif and cross-presentation of coronavirus peptides by feline MHC class I: implications for the mild infection of SARS-CoV-2",
+    "journal": "J Immunol",
+    "volume": "214(1):115-129",
+    "doi": "10.1093/jimmun/vkae006",
+    "alleles_characterized": [
+      {
+        "allele": "FLAI-K*00701",
+        "catalog_pseudosequence": "YHSMYEENADNNFVNTVYLRYSVYTWAVENYTWY",
+        "pdb_structures": [
+          {"pdb_id": "7XQS", "peptide_name": "KP-CoV-9", "peptide_sequence": "RSFIEDLLF", "source": "SARS-CoV-2 Spike S2 fusion peptide"},
+          {"pdb_id": "7XQT", "peptide_name": "KP-FECV-11 (9-mer core)", "peptide_sequence": "RSAVEDLLF", "source": "Feline coronavirus (Type I FCoV/FECV) Spike S2 fusion peptide"}
+        ],
+        "empirical_motif": {
+          "P2_B_pocket": ["S", "N", "E", "T", "Q"],
+          "P2_chemistry": "hydrophilic polar/acidic residues",
+          "POmega_F_pocket": ["L", "I", "V", "F", "W"],
+          "POmega_chemistry": "hydrophobic/aromatic residues (consistent with Val116 in F pocket)"
+        }
+      },
+      {
+        "allele": "FLAI-E*00301",
+        "catalog_pseudosequence": "YYSEYRNIYDTIFVDTMYIRYSDYTWAVWNYLSY",
+        "pdb_structures": [
+          {"pdb_id": "7XQU", "peptide_name": "EM-FECV-10", "peptide_sequence": "FLEQIDAYK", "source": "Feline coronavirus Nucleocapsid protein (conserved across Type I and Type II FCoV/FIPV)"}
+        ],
+        "empirical_motif": {
+          "P2_B_pocket": ["P", "L", "V", "I", "A"],
+          "P2_chemistry": "small/aliphatic hydrophobic residues",
+          "POmega_F_pocket": ["K", "R", "H", "I", "F", "L"],
+          "POmega_chemistry": "positively charged basic or bulky hydrophobic residues (Asp116 in F pocket)"
+        }
+      }
+    ]
+  },
+
+  "fcov_fip_epitope_summary": {
+    "total_iedb_records": 237,
+    "total_positive_records": 62,
+    "positive_peptides_by_protein": {
+      "Spike glycoprotein": 20,
+      "Membrane protein": 16,
+      "Nucleoprotein": 9
+    },
+    "key_papers": ["Satoh 2011 (PMID:21216312)", "Takano 2014 (PMID:24530149)"],
+    "peptide_length_range": "19-29 aa (overlapping pools, not minimal epitopes)",
+    "note": "All FCoV/FIP epitope data come from 20-mer overlapping peptide screens by the Kitasato group (Satoh, Takano, Hohdatsu). These identify immunogenic REGIONS in spike, membrane, and nucleocapsid. No minimal-epitope or FLA-restriction mapping has been done for any FCoV protein."
+  },
+
+  "fiv_epitope_summary": {
+    "total_iedb_records": 60,
+    "total_positive_records": 56,
+    "positive_peptides_by_protein": {
+      "Gag polyprotein": 10,
+      "Pol polyprotein": 7,
+      "Env proteins": 12,
+      "Vpr-like protein": 3
+    },
+    "key_papers": ["Dean 2004 (PMID:15182995)", "Flynn 1994 (PMID:8057464)", "Flynn 1995 (PMID:7543872)", "Flynn 1997 (PMID:9311839)"],
+    "note": "FIV has the most T-cell epitope data of any feline pathogen. Dean 2004 provides the most comprehensive map (51 positive 15-mers across all proteins). Flynn group established CTL responses to specific peptide regions in gag and env V3. NO FLA restriction mapping in any study."
+  },
+
+  "felv_epitope_summary": {
+    "iedb_records": 0,
+    "note": "No FeLV-specific peptide epitope data in IEDB. Flynn 2000 (PMID:11012762) showed CTL-mediated protection against FeLV in DNA-vaccinated cats but did not map individual epitopes. The FeLV T-cell epitope landscape is essentially unmapped at the peptide level."
+  },
+
+  "fcv_epitope_summary": {
+    "iedb_records": 0,
+    "note": "No feline calicivirus T-cell epitope data in IEDB. WebSearch for FCV T-cell epitopes was blocked by the safety classifier, but no FCV epitope papers appeared in any of the other search results. FCV T-cell immunology appears to be essentially unstudied at the epitope level."
+  },
+
+  "computational_predictions_only": [
+    {
+      "authors": "Rossi et al.",
+      "year": 2011,
+      "note": "Used human-MHC-trained tools to predict FCoV nucleocapsid epitopes; only 1/8 validated — 12.5% hit rate, illustrating the problem with cross-species prediction"
+    },
+    {
+      "authors": "Liang et al.",
+      "year": 2018,
+      "note": "Identified 125 candidate FIV nonapeptides restricted by FLA-E*01801 based on the crystal structure binding motif — these are structurally motivated predictions, not experimentally validated binders"
+    },
+    {
+      "title": "Immunoinformatics-aided rational design of a multi-epitope vaccine targeting feline infectious peritonitis virus",
+      "pmcid": "PMC10773687",
+      "year": 2023,
+      "note": "Predicted 11 MHC-I epitopes in FIPV spike; computational docking to FLA models; no experimental validation"
+    },
+    {
+      "title": "An Exploratory Bioinformatic Investigation of Cats' Susceptibility to Coronavirus-Deriving Epitopes",
+      "pmcid": "PMC10971392",
+      "year": 2024,
+      "note": "Predicted FCoV replicase/spike epitopes and docked to FLA-I H*00501, H*00401, E*01001, E*00701; no experimental validation"
+    }
+  ],
+
+  "summary_assessment": {
+    "total_experimentally_tested_feline_tcell_peptides": 211,
+    "total_positive_peptides": 79,
+    "peptides_with_fla_restriction_data": 0,
+    "peptides_with_any_mhc_restriction": 16,
+    "mhc_restriction_is_all_mouse_h2": true,
+
+    "comparison_to_human": {
+      "human_iedb_total": "578,529 T-cell assay records",
+      "feline_iedb_total": "306 T-cell assay records",
+      "ratio": "feline data is 0.053% of human data",
+      "human_has": "Extensive peptide-HLA binding data (IC50/Kd for thousands of allele-peptide pairs), multiple crystal structures per HLA supertype, comprehensive population-coverage allele frequencies",
+      "feline_lacks": "Any peptide-FLA binding affinity data, any FLA-restricted epitope assignments, allele frequency data, most structural data"
+    },
+
+    "usability_for_fla_predictor_validation": "NOT USABLE in current form. The 79 positive peptides are 15-20mer regions, not minimal MHC-binding epitopes (typically 8-11mer for class I). None have FLA allele restriction assignments. To use them for validation you would need to: (1) deconvolute the overlapping pools to identify minimal epitopes, and (2) determine which FLA allele(s) present each epitope. Both require wet-lab experiments that have never been done. The Liang 2018 FLA-E*01801 binding motif could in principle be used to predict which 9-mers within these 20-mer positive regions might bind FLA-E*01801, but that's a prediction validating a prediction, not independent validation.",
+
+    "honest_bottom_line": "The feline T-cell epitope field is in a pre-modern state. There are 79 immunogenic peptide regions identified across FIV and FCoV/FIPV, zero quantitative peptide-FLA Kd/IC50 measurements in IEDB, and zero FLA-restricted T-cell epitope assignments in IEDB. Experimental FLA motif data exists for only 3 classical alleles across two papers: Liang et al. 2018 (FLAI-E*01801 with FIV gag peptide, PDB 5XMF/5XMM) and Qiao et al. 2025 (FLAI-K*00701 and FLAI-E*00301 with coronavirus peptides + MS eluted-ligand motifs, PDB 7XQS/7XQT/7XQU), covering 24/410 (5.9%) of full-coverage cataloged FLA alleles via exact B+F pocket identity while leaving 94.1% of cataloged alleles uncharacterized. For comparison, the human field has quantitative binding data for >100,000 peptide-HLA pairs across hundreds of alleles. Because pan-HLA transfer failed its pre-registered interpolation gate (docs/fla-transfer-gate.md), candidate prioritization must be strictly limited to the 3 experimentally solved FLA motifs until wet-lab MHC binding / elution assays expand allele coverage."
+  }
+}

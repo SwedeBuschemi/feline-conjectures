@@ -1,0 +1,414 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_name": "NioLiv Feline Pharmacology & Immunoinformatics Conjectures Catalog",
+  "updated": "2026-12-17",
+  "author": "Jonathan Balsvik (independent computational synthesis; non-wet-lab)",
+  "epistemic_notice": "Every entry below is a reproducible computational hypothesis, empirical reanalysis, or falsification audit derived from public datasets. None is a clinical dosing clearance or proven vaccine candidate without prospective wet-lab validation.",
+  "conjectures": [
+    {
+      "id": "FC-01",
+      "project": "Project 1 (Feline Pharmacology & CKD Multi-Omics)",
+      "domain": "Renal drug transport & species-specific pharmacokinetics",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "Feline renal OAT3 (SLC22A8) silence and MATE2 >> MATE1 inversion create a single-point OAT1 anion bottleneck and invert rodent cation models",
+      "claim": "Domestic cat kidney expresses virtually zero SLC22A8 (OAT3) and SLC47A1 (MATE1), relying on SLC22A6 (OAT1) as the sole high-capacity basolateral organic anion uptake transporter and LOC101084495 (SLC47A2/MATE2) as the dominant apical organic cation extruder.",
+      "quantitative_evidence": {
+        "slc22a8_oat3_cortex_median_raw_counts": 19.0,
+        "slc22a8_oat3_medulla_median_raw_counts": 2.0,
+        "slc22a6_oat1_cortex_median_raw_counts": 27040.5,
+        "oat3_to_oat1_raw_count_ratio": 0.000703,
+        "slc47a1_mate1_cortex_median_raw_counts": 4.0,
+        "slc47a2_mate2_loc101084495_cortex_median_raw_counts": 16845.0,
+        "slc47a2_healthy_cortex_cpm": 542.81
+      },
+      "source_datasets": [
+        "GEO GSE303653 (Summers et al., Commun Biol 8:1794, Dec 2025, PMID 41390888)",
+        "Li, Summers et al., Aging 16:13588-13607, Dec 2024 (PMC11723653)"
+      ],
+      "repo_artifacts": [
+        "data/feline-ckd-omics-transporter-atlas.json",
+        "docs/project1-v2-omics-and-adme-genomics.md"
+      ],
+      "reproduce_command": "python scripts/feline_ckd_omics_integration.py --selftest",
+      "proposed_wetlab_test": "Targeted LC-MS/MS plasma-membrane proteomics (pmol/g kidney) and isolated feline proximal-tubule vesicle uptake/efflux kinetics comparing OAT1-selective (p-aminohippurate, furosemide) vs OAT3-selective (estrone-3-sulfate, benzylpenicillin) and MATE2-selective cation probes.",
+      "natural_partners": [
+        "Dr. Stacie Summers (Oregon State University)",
+        "WSU Program in Individualized Medicine (Court / Mealey / Villarino)"
+      ],
+      "caveats": [
+        "Bulk RNA-seq and homogenate TMT proteomics do not directly measure brush-border/basolateral plasma-membrane transport Vmax or transporter trafficking.",
+        "Cohort size is n=18-23 feline kidneys per matrix."
+      ]
+    },
+    {
+      "id": "FC-02",
+      "project": "Project 1 (Feline Pharmacology & CKD Multi-Omics)",
+      "domain": "Spontaneous feline CKD disease-state PBPK",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "Charge-selective CKD divergence: cortical OCT2 protein rises 1.48x in IRIS Stage 3/4 while OAT1 collapses medulla-first and renal SULT1A1 surges 2.53x",
+      "claim": "In spontaneous feline CKD, basolateral organic cation uptake (SLC22A2/OCT2 protein 1.476x, p=0.0317) diverges sharply from declining organic anion uptake (SLC22A6/OAT1 mRNA 0.0256x in early Stage 1/2 outer medulla, 0.2819x in Stage 3/4 cortex), while intrarenal SULT1A1 rises (2.529x mRNA, 1.626x protein) against falling ABCC2 efflux (0.357x)—creating an intrarenal uremic-sulfate retention trap and charge-dependent CKD drug accumulation.",
+      "quantitative_evidence": {
+        "oct2_cortex_protein_fc_ckd34": 1.476,
+        "oct2_cortex_protein_p_ckd34": 0.0317,
+        "oat1_medulla_mrna_fc_ckd12": 0.0256,
+        "oat1_cortex_mrna_fc_ckd34": 0.2819,
+        "oat1_cortex_protein_fc_ckd34": 0.5784,
+        "sult1a1_cortex_mrna_fc_ckd34": 2.5292,
+        "sult1a1_cortex_protein_fc_ckd34": 1.6261,
+        "abcc2_cortex_mrna_fc_ckd34": 0.3569,
+        "famotidine_stage3_auc_ratio_charge_specific_vs_uniform": "1.594x vs 2.778x",
+        "furosemide_stage3_auc_ratio_medulla_vs_cortex_protein": "6.967x vs 2.083x"
+      },
+      "source_datasets": [
+        "GEO GSE303653 / MOESM3 S3-S6 (Summers et al. Dec 2025)",
+        "Quimby et al. 2011 (mirtazapine) & Quimby et al. 2022 (gabapentin) feline CKD PK benchmarks"
+      ],
+      "repo_artifacts": [
+        "data/feline-ckd-omics-transporter-atlas.json",
+        "data/feline-ckd-pbpk-projections.json",
+        "docs/project1-v2-omics-and-adme-genomics.md"
+      ],
+      "reproduce_command": "python scripts/feline_ckd_omics_integration.py --selftest && python scripts/feline_ckd_pbpk.py --selftest",
+      "proposed_wetlab_test": "Paired prospective feline CKD PK study comparing renal clearance of an OCT2/MATE2 cation (e.g., famotidine or metformin microdose) vs an OAT1 anion (e.g., furosemide or iohexol/PAH) stratified by IRIS stage, plus immunohistochemistry for apical/basolateral localization of OCT2 and OAT1.",
+      "natural_partners": [
+        "Dr. Stacie Summers (Oregon State University)",
+        "Dr. Jessica Quimby (Ohio State University)"
+      ],
+      "caveats": [
+        "MATE2 (LOC101084495) was not detected in bulk TMT6plex proteomics, so the serial OCT2+MATE2 scalar pairs cortical OCT2 protein with cortical MATE2 mRNA.",
+        "Homogenate protein preservation in cortex may partly reflect surviving nephron remodeling rather than preserved whole-kidney membrane transport."
+      ]
+    },
+    {
+      "id": "FC-03",
+      "project": "Project 1 (Feline Pharmacology & CKD Multi-Omics)",
+      "domain": "Feline CKD drug repurposing & uremic metabolomics",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "Stage-dependent SGLT2 target-capacity erosion (0.142x in Stage 3/4) and 6.94x serum 2PY elevation constrain SGLT2i and nicotinamide repurposing in late feline CKD",
+      "claim": "Filtered-glucose SGLT2 capacity (GFR_ratio x cortical SLC5A2 protein ratio) drops from 1.000 in healthy cats to 0.375 in IRIS Stage 1/2 and 0.142 in Stage 3/4, narrowing the pharmacodynamic window of SGLT2 inhibitors to early/non-azotemic CKD. Concurrently, serum N1-methyl-2-pyridone-5-carboxamide (2PY) increases 6.943x (q=0.0026) and 4-ureidobutyrate increases 6.683x (matching 80.2% cortical UPB1 loss), warning against high-dose nicotinamide supplementation in late CKD.",
+      "quantitative_evidence": {
+        "sglt2_cortex_protein_fc_ckd12": 0.6953,
+        "sglt2_cortex_protein_fc_ckd34": 0.475,
+        "sglt2_cortex_mrna_fc_ckd34": 0.206,
+        "sglt2_filtered_glucose_capacity_stage12_vs_stage34": "0.375 vs 0.142",
+        "serum_2py_fc_ckd34": 6.943,
+        "serum_2py_fdr_q": 0.0026,
+        "serum_4_ureidobutyrate_fc_ckd34": 6.683,
+        "upb1_cortex_mrna_fc_ckd34": 0.1981
+      },
+      "source_datasets": [
+        "GEO GSE303653 / MOESM3 S1-S6 (Summers et al. Dec 2025)"
+      ],
+      "repo_artifacts": [
+        "data/feline-ckd-omics-transporter-atlas.json",
+        "docs/project1-v2-omics-and-adme-genomics.md"
+      ],
+      "reproduce_command": "python scripts/feline_ckd_omics_integration.py --selftest",
+      "proposed_wetlab_test": "Stratified urinary fractional glucose excretion PD biomarker study in IRIS Stage 1/2 vs Stage 3/4 cats receiving low-dose velagliflozin/dapagliflozin, and targeted serum 2PY tracking in CKD cats receiving niacinamide/phosphate-binder regimens.",
+      "natural_partners": [
+        "Dr. Stacie Summers (Oregon State University)"
+      ],
+      "caveats": [
+        "Non-glycosuric tubular-hemodynamic or metabolic effects of SGLT2i are not captured by GFR x SGLT2 abundance alone.",
+        "Untargeted metabolomics fold-changes should be verified with isotope-dilution LC-MS/MS standards for 2PY."
+      ]
+    },
+    {
+      "id": "FC-04",
+      "project": "Project 1 (Feline Comparative ADME Genomics)",
+      "domain": "Feline xenobiotic conjugation & toxicology",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "Feline glycine-conjugation block maps upstream to absent ACSM1/2A/2B rather than GLYAT, and combines with UGT2B loss to trap gem-dimethyl fibrates and exogenous alpha-lipoic acid",
+      "claim": "In Felis catus (Fca126), mitochondrial GLYAT is genomically intact and expressed (78.72% human identity, 720.86 CPM + renal protein), whereas upstream xenobiotic acyl-CoA ligases ACSM1, ACSM2A, and ACSM2B are absent. Paired with complete functional UGT2B loss (0 functional / 1 pseudogene), this explains poor feline benzoate/salicylate glycine conjugation, flags PPAR-alpha fibrate acids (fenofibric acid, gemfibrozil) as UGT2B31 conjugation traps despite strong CKD PPARA transcriptomic rationale, and points to impaired exogenous beta-oxidation/glucuronidation rather than endogenous lipoylation failure (DLD 98.23%, LIAS 92.47% intact) in feline alpha-lipoic acid hepatotoxicity.",
+      "quantitative_evidence": {
+        "cat_acsm_functional_vs_human": "3 (ACSM3/4/5) vs 7 (ACSM1/2A/2B absent in cat)",
+        "cat_glyat_identity_to_human_pct": 78.72,
+        "cat_glyat_healthy_cortex_cpm": 720.86,
+        "cat_ugt2b_functional_vs_pseudo": "0 / 1 (LOC101098790 pseudogene)",
+        "cat_dld_identity_to_human_pct": 98.23,
+        "cat_lias_identity_to_human_pct": 92.47
+      },
+      "source_datasets": [
+        "NCBI RefSeq Felis catus Fca126 vs Homo sapiens & Canis lupus familiaris (200 cat, 383 human, 205 dog Gene records)",
+        "GEO GSE303653 renal expression"
+      ],
+      "repo_artifacts": [
+        "data/feline-adme-genomic-ortholog-map.json",
+        "data/feline-ckd-omics-transporter-atlas.json",
+        "docs/project1-v2-omics-and-adme-genomics.md"
+      ],
+      "reproduce_command": "python scripts/feline_adme_genomic_scan.py --selftest",
+      "proposed_wetlab_test": "Feline vs canine liver mitochondrial acyl-CoA synthetase assays using benzoate, salicylate, and (R/S)-alpha-lipoic acid (testing whether exogenous benzoyl-CoA bypasses the block via intact feline GLYAT), plus feline liver microsome UGT clearance assays for fenofibric acid and gemfibrozil.",
+      "natural_partners": [
+        "WSU Program in Individualized Medicine (Dr. Michael Court / Dr. Katrina Mealey)"
+      ],
+      "caveats": [
+        "Hepatic (rather than renal) expression of feline GLYAT and ACSM3/4/5 should be confirmed directly in feline liver RNA-seq/proteomics.",
+        "Feline UGT2B loss is established from RefSeq and Kondo et al. 2017; low-rate residual UGT1A3 acyl-glucuronidation of specific fibrates requires direct microsome testing."
+      ]
+    },
+    {
+      "id": "FC-05",
+      "project": "Project 1 (Feline Comparative ADME Genomics)",
+      "domain": "Feline oncology toxicology",
+      "status": "FALSIFIED_PRIOR_HYPOTHESIS",
+      "title": "Falsification of DPYD/DPYS/UPB1 coding loss in feline 5-fluorouracil neurotoxicity — pointing to intact fluoroacetate/fluorocitrate catabolic flux",
+      "claim": "The prior hypothesis that acute fatal feline 5-fluorouracil neurotoxicity stems from a human-like DPYD coding deficiency is falsified by Fca126 comparative genomics: feline DPYD (93.17% human identity; higher than 5-FU-tolerant dog at 92.49%; 9/9 active/deficiency sites conserved), DPYS (94.80%; 5/5 Zn2+/catalytic sites), and UPB1 (90.62%) are intact and expressed in kidney. This shifts the mechanistic hypothesis to intact catabolic flux (DPYD -> DPYS -> UPB1) producing alpha-fluoro-beta-alanine (FBAL) and fluoroacetate/fluorocitrate aconitase poisoning, to which cats are lethally sensitive (<0.2 mg/kg).",
+      "quantitative_evidence": {
+        "cat_dpyd_identity_to_human_pct": 93.17,
+        "dog_dpyd_identity_to_human_pct": 92.49,
+        "dpyd_active_and_clinical_sites_conserved": "9 / 9 (100%)",
+        "cat_dpys_identity_to_human_pct": 94.8,
+        "cat_upb1_identity_to_human_pct": 90.62,
+        "dpyd_healthy_cortex_cpm": 89.67
+      },
+      "source_datasets": [
+        "NCBI RefSeq Fca126 (XP_011283146.1) vs Human (NP_000101.2) and Dog orthologs",
+        "GEO GSE303653 renal RNA-seq & TMT proteomics"
+      ],
+      "repo_artifacts": [
+        "data/feline-adme-genomic-ortholog-map.json",
+        "docs/project1-v2-omics-and-adme-genomics.md"
+      ],
+      "reproduce_command": "python scripts/feline_adme_genomic_scan.py --selftest",
+      "proposed_wetlab_test": "Compare 5-FU -> 5-fluoro-5,6-dihydrouracil (FUH2) -> FBAL -> fluoroacetate/fluorocitrate conversion rates in archived feline vs canine liver cytosol/hepatocytes, and check feline hepatic DPYD promoter/protein abundance to rule out liver-specific regulatory silencing.",
+      "natural_partners": [
+        "WSU Program in Individualized Medicine (Dr. Michael Court / Dr. Katrina Mealey)"
+      ],
+      "caveats": [
+        "Intact coding sequence and renal expression do not strictly exclude liver-specific promoter silencing or non-coding splice variants in feline hepatocytes."
+      ]
+    },
+    {
+      "id": "FC-06",
+      "project": "Project 1 (Feline Comparative ADME Genomics)",
+      "domain": "Feline prodrug bioactivation",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "Exact evolutionary AOX inversion (feline retains nasal/exocrine AOX2 while pseudogenizing hepatic AOX1P/3P/4P) explains famciclovir bioactivation failure",
+      "claim": "Relative to humans (functional hepatic AOX1, 3 pseudogenes), Felis catus underwent the exact opposite gene-loss pattern—pseudogenizing AOX1P, AOX3P, and AOX4P while retaining only AOX2 (64.06% identity to human AOX1; 0 renal counts)—providing the genomic basis for poor feline hepatic aldehyde-oxidase conversion of famciclovir to penciclovir and flagging other AOX1-dependent prodrugs.",
+      "quantitative_evidence": {
+        "human_aox_functional_vs_pseudo": "1 (AOX1) / 3",
+        "cat_aox_functional_vs_pseudo": "1 (AOX2) / 3 (AOX1P, AOX3P, AOX4P)",
+        "cat_aox2_identity_to_human_aox1_pct": 64.06,
+        "cat_aox2_renal_counts": 0
+      },
+      "source_datasets": [
+        "NCBI RefSeq Fca126 vs Human & Dog AOX locus"
+      ],
+      "repo_artifacts": [
+        "data/feline-adme-genomic-ortholog-map.json",
+        "docs/project1-v2-omics-and-adme-genomics.md"
+      ],
+      "reproduce_command": "python scripts/feline_adme_genomic_scan.py --selftest",
+      "proposed_wetlab_test": "Screen hepatic cytosol from cat vs dog/human across a panel of clinical AOX1 prodrugs and substrates (famciclovir, zoniporide, methotrexate, zaleplon) alongside AOX1/AOX2 tissue RT-qPCR.",
+      "natural_partners": [
+        "WSU Program in Individualized Medicine (Dr. Michael Court / Dr. Katrina Mealey)"
+      ],
+      "caveats": [
+        "Low-level extra-hepatic or xanthine-oxidase-mediated alternative oxidation pathways can still partially convert selected substrates in vivo (as seen clinically with high-dose feline famciclovir)."
+      ]
+    },
+    {
+      "id": "FC-07",
+      "project": "Project 2 (Feline Immunoinformatics)",
+      "domain": "Cross-species MHC machine-learning validity",
+      "status": "METHODOLOGICAL_GATE_FAIL",
+      "title": "Pre-registered pan-HLA transfer gate fails on both feline MHC Class I (FLA-E/H/K) and Class II (FLA-DRB), invalidating ungated NetMHCpan/HLA-DRB1 extrapolation",
+      "claim": "Across 34 NetMHCpan Class I peptide-contact positions (411 qualifying FLA alleles, 108 unique grooves vs 3,593 unique HLA grooves) and 21 Class II DRB contact positions, feline MHC sits entirely outside the human leave-one-out interpolation regime—meaning ungated NetMHCpan, DLA-88, or HLA-DRB1 substitution is structurally out-of-distribution despite 72-78% whole-domain BLASTp identity.",
+      "quantitative_evidence": {
+        "class1_fla_unique_median_identity": 0.6618,
+        "class1_hla_p10_threshold": 0.9706,
+        "class1_fla_passing_p10": "0 / 108",
+        "class1_max_fla_to_hla_identity": 0.7941,
+        "class2_fla_drb_median_identity": 0.6,
+        "class2_hla_drb_p10_threshold": 0.9524,
+        "class2_fla_dra_stern_groove_conservation": "18 / 18 (100%)"
+      },
+      "source_datasets": [
+        "IPD-MHC / GenBank feline FLA Class I & II catalogs vs HLA reference alignments"
+      ],
+      "repo_artifacts": [
+        "data/fla-transfer-gate-result.json",
+        "data/fla-class2-transfer-gate-result.json",
+        "docs/fla-transfer-gate.md",
+        "docs/fla-class2-transfer-gate.md"
+      ],
+      "reproduce_command": "python scripts/fla_transfer_gate.py --selftest && python scripts/fla_class2_pseudoseq_and_gate.py --selftest",
+      "proposed_wetlab_test": "Random-peptide LC-MS/MS immunopeptidomics or synthetic peptide-binding benchmark comparing NetMHCpan/DLA-88 predicted top binders vs experimentally eluted ligands across the 10-allele classical FLA-I and 8-allele FLA-DRB minimax panels.",
+      "natural_partners": [
+        "Feline MHC structural biology groups (e.g., Jun Liu lab, China Agricultural University; veterinary immunogenetics labs)"
+      ],
+      "caveats": [
+        "Pseudosequence nearest-neighbor distance tests interpolation support rather than proving zero predictive signal for every individual allele; however, independent 2025 crystal elution data (7XQS/7XQT) already confirmed catastrophic P2 motif hallucination on FLA-K."
+      ]
+    },
+    {
+      "id": "FC-08",
+      "project": "Project 2 (Feline Immunoinformatics)",
+      "domain": "Veterinary vaccine literature quality audit",
+      "status": "FALSIFIED_PRIOR_HYPOTHESIS",
+      "title": "Quantitative audit of 2023-2026 published ungated feline in silico vaccine designs exposes anchor-incompatible and low-conservation epitope picks",
+      "claim": "Auditing three recent feline multi-epitope vaccine papers against empirical FLA crystal anchors (5XMF, 7XQT, 7XQU) and 367 field viral sequences reveals systematic failure modes from ungated cross-species predictors: 0/11 FLAI-E*01801 basic P9 anchor matches in Chawla et al. 2023 (DLA-88 surrogate), >80% hallucinated Pro@P2 on FLA-K in Buonocore et al. 2024 (contradicting Qiao et al. 2025 crystal/elution), and 2/50 (4.0%) FIV Gag field conservation in Michalka et al. Mar 2026.",
+      "quantitative_evidence": {
+        "chawla_2023_p9_basic_anchor_match_for_5xmf": "0 / 11 (0.0%)",
+        "chawla_2023_field_fcov_spike_ge_50pct": "0 / 11 (0.0%)",
+        "buonocore_2024_flak_pro_at_p2_artifact": ">80% (excluded in 7XQS/7XQT elution)",
+        "michalka_2026_fiv_gag_field_conservation": "2 / 50 (4.0%)"
+      },
+      "source_datasets": [
+        "PMC10773687 (Chawla 2023), PMC10971392 (Buonocore 2024), PMC13029239 (Michalka Mar 2026)",
+        "PDB 5XMF (Liang 2018), PDB 7XQS/7XQT/7XQU (Qiao 2025)",
+        "367 curated GenBank/RefSeq viral field sequences"
+      ],
+      "repo_artifacts": [
+        "data/fcov23-and-field-epitope-survival.json",
+        "docs/project2-v2-fcov23-and-fla-population.md"
+      ],
+      "reproduce_command": "python scripts/feline_v2_fcov23_and_fla_pop.py --selftest",
+      "proposed_wetlab_test": "Head-to-head in vitro FLAI-E*01801 / FLAI-K*00701 refolding and thermal stability assay comparing Chawla/Buonocore ungated picks against crystal-anchor-matched S2/N conserved candidates.",
+      "natural_partners": [
+        "Veterinary vaccine reviewers & feline coronavirus / FIV immunology labs"
+      ],
+      "caveats": [
+        "An epitope incompatible with FLAI-E*01801 could still bind an uncharacterized FLA allele; the audit specifically falsifies the claimed FLA-E*01801/FLA-K binding match and field strain breadth."
+      ]
+    },
+    {
+      "id": "FC-09",
+      "project": "Project 2 (Feline Immunoinformatics)",
+      "domain": "FCoV-23 outbreak & pan-feline-virus T-cell vaccine design",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "FCoV-23 Cyprus recombination wipes out S1/Domain-0 epitopes (0/59) while preserving S2/N cores and a three-way S2 fusion-peptide switch (RSAIEDLLF) compatible with FLAI-K*00701",
+      "claim": "Across 20 clinical FCoV-23 Cyprus outbreak genomes (PQ133176-PQ133195; 19 carrying 202-247 aa Domain-0 deletions), 0/59 S1 and exact Type I fusion-peptide candidates survive identically, whereas S2/N cores (YVALQTDVL, QVDRLITGR, LVANGNAAK) survive 20/20, and FCoV-23's V964I S2 fusion-peptide variant RSAIEDLLF (20/20 FCoV-23, 12/50 global field) preserves both FLAI-K*00701 (7XQT) primary anchors (Ser@P2, Phe@P9). A trivalent fusion-peptide + conserved S2/N T-cell cassette spans Type I, Type II, and FCoV-23 without relying on hypervariable S1.",
+      "quantitative_evidence": {
+        "fcov23_genomes_audited": 20,
+        "fcov23_domain0_deleted_genomes": 19,
+        "s1_and_exact_type1_fp_survival": "0 / 59 (0.0%)",
+        "rsai_edllf_fcov23_survival": "20 / 20 (100%)",
+        "yvalqtdvl_and_lvangnaak_survival": "20 / 20 FCoV-23 & 50 / 50 global field",
+        "flgqidayk_fcov23_n_homolog_survival": "18 / 20 (90%)",
+        "total_4_pathogen_field_sequences": 367,
+        "pan_conserved_ge_80pct_fla_motif_9mers": 281
+      },
+      "source_datasets": [
+        "GenBank PQ133176.1-PQ133195.1 (FCoV-23 Cyprus; Attipa 2023 / Terret 2024)",
+        "367 field sequences across FCoV, FeLV, FIV, and FCV + IEDB feline T-cell dataset"
+      ],
+      "repo_artifacts": [
+        "data/fcov23-and-field-epitope-survival.json",
+        "data/feline-multipathogen-epitope-atlas.json",
+        "docs/project2-v2-fcov23-and-fla-population.md"
+      ],
+      "reproduce_command": "python scripts/feline_v2_fcov23_and_fla_pop.py --selftest && python scripts/feline_multipathogen_epitope_atlas.py --selftest",
+      "proposed_wetlab_test": "FLAI-K*00701 refolding and T-cell cross-reactivity ELISPOT testing whether cats primed with Type I RSAVEDLLF cross-recognize FCoV-23 RSAIEDLLF (P4 V->I substitution) and invariant S2/N peptides YVALQTDVL, QVDRLITGR, and LVANGNAAK.",
+      "natural_partners": [
+        "Dr. Christine Tait-Burkard (The Roslin Institute, University of Edinburgh)",
+        "FIP immunology & coronavirus vaccine labs"
+      ],
+      "caveats": [
+        "Conserved crystal-motif compatibility does not guarantee in vivo CD8+ immunogenicity or protective immunity, and any FCoV vaccine platform must explicitly avoid spike-directed antibody-dependent enhancement (ADE) of FIP.",
+        "A P4 V->I switch preserves primary MHC anchors but may still alter TCR recognition, which is why cross-reactivity testing is required."
+      ]
+    },
+    {
+      "id": "FC-10",
+      "project": "Project 2 (Feline Immunoinformatics)",
+      "domain": "Feline MHC population genetics & structural prioritization",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "Diploid polygenic FLA expression lifts empirical crystal-motif cat coverage 10x (5.85% -> 58.3%), and solving three priority alleles (K*00302, K*00501, H*00601) reaches 91.7%",
+      "claim": "Integrating Holmes 2013 (n=12 typed cats + 8-organ RT-PCR) and Okano 2020 (n=25 cats NGS cDNA) shows classical FLA-E/H/K out-express non-classical FLA-J/O/L/A by 3.2x-78.3x, 7/12 (58.3%) diploid cats already carry an exact 34/34 crystal-solved groove (driven by E*00302/00303 and K*00701), FLAI-K*00401 is silent in 5/5 non-lymphoid parenchymal organs, and solving just three high-frequency ubiquitously expressed alleles—FLAI-K*00302, FLAI-K*00501, and FLAI-H*00601 (closing the 0/12 FLAI-H structural gap)—lifts diploid carrier coverage to 11/12 (91.7%).",
+      "quantitative_evidence": {
+        "unweighted_allele_coverage_pct": 5.85,
+        "diploid_cat_carrier_coverage": "7 / 12 (58.3%; Wilson 95% CI 32.0%-80.7%)",
+        "classical_vs_nonclassical_ngs_ratio_max": 78.3,
+        "flai_k00401_non_lymphoid_organs_expressed": "0 / 5",
+        "flai_h_current_crystal_coverage": "0 / 12 (0.0%)",
+        "top_3_priority_alleles": [
+          "FLAI-K*00302",
+          "FLAI-K*00501",
+          "FLAI-H*00601"
+        ],
+        "projected_diploid_coverage_after_top3": "11 / 12 (91.7%)"
+      },
+      "source_datasets": [
+        "Holmes et al. 2013 (Immunogenetics 65:675-689, PMC3777221, n=12 cats)",
+        "Okano et al. 2020 (Front Genet 11:750, PMC7375346, n=25 cats, LC534228-LC534248)"
+      ],
+      "repo_artifacts": [
+        "data/fla-population-frequency-coverage.json",
+        "docs/project2-v2-fcov23-and-fla-population.md"
+      ],
+      "reproduce_command": "python scripts/feline_v2_fcov23_and_fla_pop.py --selftest",
+      "proposed_wetlab_test": "Prioritize X-ray crystallography or random-library LC-MS/MS peptide elution on FLAI-K*00302, FLAI-K*00501, and FLAI-H*00601, and expand multi-locus long-read FLA typing across geographically diverse random-bred DSH cohorts (n >= 100).",
+      "natural_partners": [
+        "Feline immunogenetics & MHC crystallography groups"
+      ],
+      "caveats": [
+        "Published multi-locus typed feline cohorts remain very small (n=12-25 cats); allele frequencies carry wide Wilson 95% confidence intervals and may shift across broader geographic/random-bred populations."
+      ]
+    },
+    {
+      "id": "FC-11",
+      "project": "Project 1b (Feline HCM & Cardiorenal Genomics)",
+      "domain": "Feline cardiology pharmacogenomics & CYP2C contraction",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "Feline HCM PD-vs.-PK asymmetry: 100% cardiac drug-pocket conservation (67/67 sites) contrasts with severe Fca126 CYP2C contraction (absent CYP2C19/CYP2C9), flagging mavacamten and torsemide accumulation",
+      "claim": "Across 10 major HCM and cardiorenal drug targets (MYH7 98.09%, MYBPC3 91.37%, FKBP1A 99.07%, MTOR FRB 100%, P2RY12 94.44%, F10 S1/S4 8/8 despite 72.54% full identity, ADRB1 7/7, PDE3A 5/5, NR3C2 4/4, SLC12A1 4/4), 67/67 verified drug-binding residues are conserved in Felis catus. Conversely, Fca126 (Chr D2) lacks CYP2C19 and CYP2C9 completely, retaining only CYP2C41 (RefSeq XP_044896383.1 missing 70 N-terminal ER membrane-anchor residues aa 4-73; 62.86% id to human CYP2C19) and LOC101089804/CYP2C21 (65.56% id, SRS-6 F476V) — predicting acute feline poor-metabolizer accumulation for CYP2C19-cleared mavacamten (74% CYP2C19 in humans) and CYP2C9-cleared torsemide (~80%).",
+      "quantitative_evidence": {
+        "targets_aligned": 10,
+        "key_pocket_sites_conserved_in_cat": "67 / 67 (100%)",
+        "myh7_human_vs_cat_identity_pct": 98.09,
+        "mtor_frb_domain_identity_pct": 100.0,
+        "f10_full_vs_pocket_conservation": "72.54% full / 8 of 8 catalytic & S1/S4 sites",
+        "human_vs_cat_functional_cyp2c": "4 human (CYP2C8/9/18/19) vs 2 cat (CYP2C41 [420 aa, 70-aa N-term gap] + CYP2C21 [F476V])"
+      },
+      "source_datasets": [
+        "NCBI RefSeq Fca126 vs Human (9606) & Dog (9615) 10 HCM targets + CYP2C locus census"
+      ],
+      "repo_artifacts": [
+        "data/feline-hcm-cardiorenal-triage.json",
+        "docs/project1b-feline-hcm-cardiorenal.md"
+      ],
+      "reproduce_command": "python scripts/feline_hcm_cardiorenal_triage.py --selftest",
+      "proposed_wetlab_test": "Head-to-head feline vs canine vs human liver microsome/hepatocyte intrinsic clearance (CLint) and metabolite-ID comparing mavacamten vs multi-CYP aficamten and torsemide, plus long-read liver cDNA verification of feline CYP2C41 exon 1.",
+      "natural_partners": [
+        "WSU Program in Individualized Medicine (Dr. Michael Court / Dr. Katrina Mealey)",
+        "Feline Cardiology groups (NC State / UC Davis / Royal Veterinary College)"
+      ],
+      "caveats": [
+        "XP_044896383.1's 70-aa N-terminal truncation should be checked against feline liver full-length cDNA to distinguish RefSeq annotation splicing from genomic exon loss.",
+        "Alternative feline CYPs (e.g., CYP3A131/CYP1A) may partially compensate in vivo, as occurs clinically for clopidogrel bioactivation."
+      ]
+    },
+    {
+      "id": "FC-12",
+      "project": "Project 1b (Feline HCM & Cardiorenal Genomics)",
+      "domain": "Feline Phase I pro-metabolite trapping & cardiorenal PBPK",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "Parent-only ADME screeners miss feline Phase I phenolic pro-metabolite UGT1A6 traps (pimobendan -> O-desmethylpimobendan UD-CG 212)",
+      "claim": "Parent pimobendan (C19H18N4O2) carries a methoxy aryl ether (0 phenolic OH) and scores low conjugation risk in parent-only models, whereas its active hepatic O-demethylated metabolite O-desmethylpimobendan (UD-CG 212, C18H16N4O2) exposes a planar phenolic OH that immediately triggers feline UGT1A6_planar_or_polyphenol — explaining its ~3-4x prolonged exposure in cats vs dogs and demonstrating that feline drug-safety screening must evaluate major O-dealkylated Phase I metabolites alongside parent structures.",
+      "quantitative_evidence": {
+        "pimobendan_parent_phenolic_oh": 0,
+        "udcg212_active_metabolite_phenolic_oh": 1,
+        "udcg212_triggered_flag": "UGT1A6_planar_or_polyphenol",
+        "atenolol_cation_vs_furosemide_anion_s3_auc_ratio": "1.472x (OCT2 x MATE2) vs 2.002x (OAT1)"
+      },
+      "source_datasets": [
+        "15-compound Feline HCM & Cardiorenal formula-verified panel",
+        "Hanzlicek et al. 2012 feline pimobendan PK benchmark"
+      ],
+      "repo_artifacts": [
+        "data/feline-hcm-cardiorenal-triage.json",
+        "docs/project1b-feline-hcm-cardiorenal.md"
+      ],
+      "reproduce_command": "python scripts/feline_hcm_cardiorenal_triage.py --selftest",
+      "proposed_wetlab_test": "Systematic feline hepatocyte Phase I -> Phase II glucuronidation/sulfation screen of O-methylated veterinary/human cardiac drugs (pimobendan, diltiazem, apixaban, metoprolol) to quantify hidden phenolic metabolite accumulation.",
+      "natural_partners": [
+        "WSU Program in Individualized Medicine (Dr. Michael Court / Dr. Katrina Mealey)"
+      ],
+      "caveats": [
+        "At low clinical pimobendan doses (0.25 mg/kg PO q12h), feline sulfation reserve partially compensates for UGT1A6 loss; toxicity/over-exposure risk scales with dose and concurrent hepatic disease."
+      ]
+    }
+  ]
+}

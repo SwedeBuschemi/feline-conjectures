@@ -1,0 +1,656 @@
+{
+  "metadata": {
+    "description": "Population-frequency, diploid polygenic carrier, and tissue/NGS-expression-weighted feline MHC (FLA) coverage analysis",
+    "version": "2.0.0",
+    "created": "2026-11-27",
+    "script": "scripts/feline_v2_fcov23_and_fla_pop.py",
+    "cohorts_integrated": [
+      "Holmes et al. 2013, Immunogenetics 65:675-689 (PMC3777221): 12 cats typed across FLAI-E, FLAI-H, FLAI-K + 8-organ RT-PCR clone counts",
+      "Okano et al. 2020, Front Genet 11:750 (PMC7375346; LC534228-LC534248): 25 cats NGS cDNA genotyping + locus read-depth hierarchy",
+      "Kennedy et al. 2002, Immunogenetics 54:348-352 (PMID 12185538): 33 UK cats FLA-DRB exon-2 cohort context"
+    ],
+    "caveat": "Published multi-locus sequence-based FLA Class I genotyping with phased/locus-resolved E/H/K calls remains small globally (Holmes 2013 n=12 unrelated cats; Okano 2020 n=20 cats across 2 pedigrees + 5 unrelated). Wilson 95% confidence intervals are reported explicitly to prevent over-precision."
+  },
+  "polygenic_diploid_carrier_vs_unweighted_allele_coverage": {
+    "unweighted_catalog_allele_bf_coverage_v0": 0.0585,
+    "holmes_2013_typed_cats_n": 12,
+    "cats_carrying_exact_34pos_solved_crystal_groove": 7,
+    "exact_34pos_diploid_carrier_fraction": 0.5833,
+    "exact_34pos_wilson_95ci": [
+      0.3195,
+      0.8067
+    ],
+    "cats_carrying_exact_BF_pocket_solved_motif": 7,
+    "exact_BF_diploid_carrier_fraction": 0.5833,
+    "exact_BF_wilson_95ci": [
+      0.3195,
+      0.8067
+    ],
+    "random_bred_dsh_dlh_carrier_fraction": "3/7 (42.9%)",
+    "cats_carrying_exact_groove_in_v0_10_allele_panel": 8,
+    "why_per_cat_coverage_is_10x_higher_than_allele_count": "1. Polygenic inheritance: each cat expresses up to 6 classical FLA-E/H/K alleles (2-4 per haplotype, Okano 2020), multiplying per-individual hit probability; 2. Skewed allele frequency: FLAI-E*00302 and FLAI-E*00303 (exact 34/34 groove matches to crystal FLAI-E*00301 [7XQU]) are carried by 6/12 (50.0%) of typed cats, plus FLAI-K*00701 [7XQT] in DSH7 -> 7/12 (58.3%) total carrier coverage.",
+    "critical_remaining_gap_fla_h": "0/12 cats have solved motif coverage at the FLAI-H locus (0 crystal structures exist for FLA-H). Solving just the top-3 frequent/expressed unsolved alleles (FLAI-K*00302, FLAI-K*00501, FLAI-H*00601) raises diploid carrier coverage in Holmes 2013 from 7/12 (58.3%) to 11/12 (91.7%).",
+    "per_cat_evaluations": [
+      {
+        "cat_id": "DSH1",
+        "breed_group": "random_bred",
+        "n_distinct_classical_alleles": 6,
+        "genotype": {
+          "FLAI-E": [
+            "FLAI-E*00101",
+            "FLAI-E*00701"
+          ],
+          "FLAI-H": [
+            "FLAI-H*00701",
+            "FLAI-H*008011"
+          ],
+          "FLAI-K": [
+            "FLAI-K*00302",
+            "FLAI-K*00303"
+          ]
+        },
+        "carries_exact_34pos_solved_crystal_groove": false,
+        "matched_exact_34pos_alleles": [],
+        "carries_exact_BF_pocket_solved_motif": false,
+        "matched_exact_BF_alleles": [],
+        "carries_near_31of34_solved_groove": false,
+        "carries_exact_groove_in_v0_10_allele_panel": false,
+        "best_allele_34pos_identity_to_10_allele_panel": 0.8235
+      },
+      {
+        "cat_id": "DSH2",
+        "breed_group": "random_bred",
+        "n_distinct_classical_alleles": 4,
+        "genotype": {
+          "FLAI-E": [
+            "FLAI-E*00303",
+            "FLAI-E*01001"
+          ],
+          "FLAI-H": [
+            "FLAI-H*00101"
+          ],
+          "FLAI-K": [
+            "FLAI-K*00801"
+          ]
+        },
+        "carries_exact_34pos_solved_crystal_groove": true,
+        "matched_exact_34pos_alleles": [
+          "FLAI-E*00303"
+        ],
+        "carries_exact_BF_pocket_solved_motif": true,
+        "matched_exact_BF_alleles": [
+          "FLAI-E*00303"
+        ],
+        "carries_near_31of34_solved_groove": true,
+        "carries_exact_groove_in_v0_10_allele_panel": true,
+        "best_allele_34pos_identity_to_10_allele_panel": 1.0
+      },
+      {
+        "cat_id": "DSH3",
+        "breed_group": "random_bred",
+        "n_distinct_classical_alleles": 6,
+        "genotype": {
+          "FLAI-E": [
+            "FLAI-E*00902",
+            "FLAI-E*01101"
+          ],
+          "FLAI-H": [
+            "FLAI-H*003011",
+            "FLAI-H*00601"
+          ],
+          "FLAI-K": [
+            "FLAI-K*00401",
+            "FLAI-K*00602n"
+          ]
+        },
+        "carries_exact_34pos_solved_crystal_groove": false,
+        "matched_exact_34pos_alleles": [],
+        "carries_exact_BF_pocket_solved_motif": false,
+        "matched_exact_BF_alleles": [],
+        "carries_near_31of34_solved_groove": false,
+        "carries_exact_groove_in_v0_10_allele_panel": false,
+        "best_allele_34pos_identity_to_10_allele_panel": 0.9118
+      },
+      {
+        "cat_id": "DSH4",
+        "breed_group": "random_bred",
+        "n_distinct_classical_alleles": 5,
+        "genotype": {
+          "FLAI-E": [
+            "FLAI-E*01401"
+          ],
+          "FLAI-H": [
+            "FLAI-H*003011",
+            "FLAI-H*00601"
+          ],
+          "FLAI-K": [
+            "FLAI-K*00101",
+            "FLAI-K*00501"
+          ]
+        },
+        "carries_exact_34pos_solved_crystal_groove": false,
+        "matched_exact_34pos_alleles": [],
+        "carries_exact_BF_pocket_solved_motif": false,
+        "matched_exact_BF_alleles": [],
+        "carries_near_31of34_solved_groove": false,
+        "carries_exact_groove_in_v0_10_allele_panel": false,
+        "best_allele_34pos_identity_to_10_allele_panel": 0.9118
+      },
+      {
+        "cat_id": "DSH5",
+        "breed_group": "random_bred",
+        "n_distinct_classical_alleles": 6,
+        "genotype": {
+          "FLAI-E": [
+            "FLAI-E*00303",
+            "FLAI-E*01001"
+          ],
+          "FLAI-H": [
+            "FLAI-H*00101",
+            "FLAI-H*00102"
+          ],
+          "FLAI-K": [
+            "FLAI-K*00501",
+            "FLAI-K*00801"
+          ]
+        },
+        "carries_exact_34pos_solved_crystal_groove": true,
+        "matched_exact_34pos_alleles": [
+          "FLAI-E*00303"
+        ],
+        "carries_exact_BF_pocket_solved_motif": true,
+        "matched_exact_BF_alleles": [
+          "FLAI-E*00303"
+        ],
+        "carries_near_31of34_solved_groove": true,
+        "carries_exact_groove_in_v0_10_allele_panel": true,
+        "best_allele_34pos_identity_to_10_allele_panel": 1.0
+      },
+      {
+        "cat_id": "DSH7",
+        "breed_group": "random_bred",
+        "n_distinct_classical_alleles": 5,
+        "genotype": {
+          "FLAI-E": [
+            "FLAI-E*00501",
+            "FLAI-E*01401"
+          ],
+          "FLAI-H": [
+            "FLAI-H*003012"
+          ],
+          "FLAI-K": [
+            "FLAI-K*00401",
+            "FLAI-K*00701"
+          ]
+        },
+        "carries_exact_34pos_solved_crystal_groove": true,
+        "matched_exact_34pos_alleles": [
+          "FLAI-K*00701"
+        ],
+        "carries_exact_BF_pocket_solved_motif": true,
+        "matched_exact_BF_alleles": [
+          "FLAI-K*00701"
+        ],
+        "carries_near_31of34_solved_groove": true,
+        "carries_exact_groove_in_v0_10_allele_panel": true,
+        "best_allele_34pos_identity_to_10_allele_panel": 1.0
+      },
+      {
+        "cat_id": "DLH",
+        "breed_group": "random_bred",
+        "n_distinct_classical_alleles": 4,
+        "genotype": {
+          "FLAI-E": [
+            "FLAI-E*00501"
+          ],
+          "FLAI-H": [
+            "FLAI-H*00101"
+          ],
+          "FLAI-K": [
+            "FLAI-K*00601n",
+            "FLAI-K*00801"
+          ]
+        },
+        "carries_exact_34pos_solved_crystal_groove": false,
+        "matched_exact_34pos_alleles": [],
+        "carries_exact_BF_pocket_solved_motif": false,
+        "matched_exact_BF_alleles": [],
+        "carries_near_31of34_solved_groove": false,
+        "carries_exact_groove_in_v0_10_allele_panel": false,
+        "best_allele_34pos_identity_to_10_allele_panel": 0.8235
+      },
+      {
+        "cat_id": "Tonkinese",
+        "breed_group": "pedigree",
+        "n_distinct_classical_alleles": 4,
+        "genotype": {
+          "FLAI-E": [
+            "FLAI-E*01301"
+          ],
+          "FLAI-H": [
+            "FLAI-H*00501"
+          ],
+          "FLAI-K": [
+            "FLAI-K*00201",
+            "FLAI-K*00302"
+          ]
+        },
+        "carries_exact_34pos_solved_crystal_groove": false,
+        "matched_exact_34pos_alleles": [],
+        "carries_exact_BF_pocket_solved_motif": false,
+        "matched_exact_BF_alleles": [],
+        "carries_near_31of34_solved_groove": false,
+        "carries_exact_groove_in_v0_10_allele_panel": true,
+        "best_allele_34pos_identity_to_10_allele_panel": 1.0
+      },
+      {
+        "cat_id": "Himalayan",
+        "breed_group": "pedigree",
+        "n_distinct_classical_alleles": 6,
+        "genotype": {
+          "FLAI-E": [
+            "FLAI-E*00302",
+            "FLAI-E*01001"
+          ],
+          "FLAI-H": [
+            "FLAI-H*00201",
+            "FLAI-H*00401"
+          ],
+          "FLAI-K": [
+            "FLAI-K*00302",
+            "FLAI-K*00501"
+          ]
+        },
+        "carries_exact_34pos_solved_crystal_groove": true,
+        "matched_exact_34pos_alleles": [
+          "FLAI-E*00302"
+        ],
+        "carries_exact_BF_pocket_solved_motif": true,
+        "matched_exact_BF_alleles": [
+          "FLAI-E*00302"
+        ],
+        "carries_near_31of34_solved_groove": true,
+        "carries_exact_groove_in_v0_10_allele_panel": true,
+        "best_allele_34pos_identity_to_10_allele_panel": 1.0
+      },
+      {
+        "cat_id": "Persian",
+        "breed_group": "pedigree",
+        "n_distinct_classical_alleles": 6,
+        "genotype": {
+          "FLAI-E": [
+            "FLAI-E*00302",
+            "FLAI-E*00303"
+          ],
+          "FLAI-H": [
+            "FLAI-H*00201",
+            "FLAI-H*00401"
+          ],
+          "FLAI-K": [
+            "FLAI-K*00302",
+            "FLAI-K*00501"
+          ]
+        },
+        "carries_exact_34pos_solved_crystal_groove": true,
+        "matched_exact_34pos_alleles": [
+          "FLAI-E*00302",
+          "FLAI-E*00303"
+        ],
+        "carries_exact_BF_pocket_solved_motif": true,
+        "matched_exact_BF_alleles": [
+          "FLAI-E*00302",
+          "FLAI-E*00303"
+        ],
+        "carries_near_31of34_solved_groove": true,
+        "carries_exact_groove_in_v0_10_allele_panel": true,
+        "best_allele_34pos_identity_to_10_allele_panel": 1.0
+      },
+      {
+        "cat_id": "Savannah",
+        "breed_group": "pedigree",
+        "n_distinct_classical_alleles": 4,
+        "genotype": {
+          "FLAI-E": [
+            "FLAI-E*00303",
+            "FLAI-E*00601"
+          ],
+          "FLAI-H": [
+            "FLAI-H*00601"
+          ],
+          "FLAI-K": [
+            "FLAI-K*00101"
+          ]
+        },
+        "carries_exact_34pos_solved_crystal_groove": true,
+        "matched_exact_34pos_alleles": [
+          "FLAI-E*00303"
+        ],
+        "carries_exact_BF_pocket_solved_motif": true,
+        "matched_exact_BF_alleles": [
+          "FLAI-E*00303",
+          "FLAI-E*00601"
+        ],
+        "carries_near_31of34_solved_groove": true,
+        "carries_exact_groove_in_v0_10_allele_panel": true,
+        "best_allele_34pos_identity_to_10_allele_panel": 1.0
+      },
+      {
+        "cat_id": "Siamese",
+        "breed_group": "pedigree",
+        "n_distinct_classical_alleles": 5,
+        "genotype": {
+          "FLAI-E": [
+            "FLAI-E*00303",
+            "FLAI-E*01201"
+          ],
+          "FLAI-H": [
+            "FLAI-H*008012"
+          ],
+          "FLAI-K": [
+            "FLAI-K*00303",
+            "FLAI-K*00602n"
+          ]
+        },
+        "carries_exact_34pos_solved_crystal_groove": true,
+        "matched_exact_34pos_alleles": [
+          "FLAI-E*00303"
+        ],
+        "carries_exact_BF_pocket_solved_motif": true,
+        "matched_exact_BF_alleles": [
+          "FLAI-E*00303"
+        ],
+        "carries_near_31of34_solved_groove": true,
+        "carries_exact_groove_in_v0_10_allele_panel": true,
+        "best_allele_34pos_identity_to_10_allele_panel": 1.0
+      }
+    ]
+  },
+  "expression_hierarchy_and_tissue_ubiquity": {
+    "okano_2020_ngs_cdna_read_hierarchy": {
+      "FLA-E/H/K_classical": {
+        "mean_reads": 16444,
+        "class_type": "classical_Ia",
+        "relative_vs_classical": 1.0
+      },
+      "FLA-E/H/K_Rec_chimeric": {
+        "mean_reads": 11820,
+        "class_type": "classical_Ia_recombinant",
+        "relative_vs_classical": 0.7188
+      },
+      "FLA-J_nonclassical": {
+        "mean_reads": 5069,
+        "class_type": "nonclassical_Ib",
+        "relative_vs_classical": 0.3083
+      },
+      "FLA-O_nonclassical": {
+        "mean_reads": 878,
+        "class_type": "nonclassical_Ib_splice_variant",
+        "relative_vs_classical": 0.0534
+      },
+      "FLA-L_nonclassical": {
+        "mean_reads": 248,
+        "class_type": "nonclassical_Ib_truncated_exon7",
+        "relative_vs_classical": 0.0151
+      },
+      "FLA-A_nonclassical": {
+        "mean_reads": 210,
+        "class_type": "nonclassical_Ib_truncated_exon5",
+        "relative_vs_classical": 0.0128
+      }
+    },
+    "classical_vs_nonclassical_fold_ratio": 78.3,
+    "holmes_2013_8_organ_transcript_recovery": {
+      "FLAI-E*00501": {
+        "total_cDNA_clones_recovered": 25,
+        "organs_transcribed_of_8": 8,
+        "non_lymphoid_epithelial_parenchymal_organs_of_5": 5,
+        "organ_expression_ubiquity_fraction": 1.0,
+        "expression_tier": "UBIQUITOUS_CLASSICAL_IA",
+        "per_organ_clones": {
+          "Heart": 4,
+          "Kidney": 4,
+          "Lymph_Node": 1,
+          "Lung": 5,
+          "PBMC": 2,
+          "Ovary": 1,
+          "Jejunum": 4,
+          "Spleen": 4
+        }
+      },
+      "FLAI-E*01401": {
+        "total_cDNA_clones_recovered": 28,
+        "organs_transcribed_of_8": 8,
+        "non_lymphoid_epithelial_parenchymal_organs_of_5": 5,
+        "organ_expression_ubiquity_fraction": 1.0,
+        "expression_tier": "UBIQUITOUS_CLASSICAL_IA",
+        "per_organ_clones": {
+          "Heart": 3,
+          "Kidney": 2,
+          "Lymph_Node": 6,
+          "Lung": 3,
+          "PBMC": 6,
+          "Ovary": 1,
+          "Jejunum": 3,
+          "Spleen": 4
+        }
+      },
+      "FLAI-H*003012": {
+        "total_cDNA_clones_recovered": 20,
+        "organs_transcribed_of_8": 7,
+        "non_lymphoid_epithelial_parenchymal_organs_of_5": 4,
+        "organ_expression_ubiquity_fraction": 0.875,
+        "expression_tier": "UBIQUITOUS_CLASSICAL_IA",
+        "per_organ_clones": {
+          "Heart": 3,
+          "Kidney": 5,
+          "Lymph_Node": 1,
+          "Lung": 1,
+          "PBMC": 3,
+          "Ovary": 5,
+          "Jejunum": 0,
+          "Spleen": 2
+        }
+      },
+      "FLAI-K*00401": {
+        "total_cDNA_clones_recovered": 3,
+        "organs_transcribed_of_8": 2,
+        "non_lymphoid_epithelial_parenchymal_organs_of_5": 0,
+        "organ_expression_ubiquity_fraction": 0.25,
+        "expression_tier": "LYMPHOID_RESTRICTED_LOW_PARENChYMAL",
+        "per_organ_clones": {
+          "Heart": 0,
+          "Kidney": 0,
+          "Lymph_Node": 1,
+          "Lung": 0,
+          "PBMC": 2,
+          "Ovary": 0,
+          "Jejunum": 0,
+          "Spleen": 0
+        }
+      },
+      "FLAI-K*00701": {
+        "total_cDNA_clones_recovered": 22,
+        "organs_transcribed_of_8": 8,
+        "non_lymphoid_epithelial_parenchymal_organs_of_5": 5,
+        "organ_expression_ubiquity_fraction": 1.0,
+        "expression_tier": "UBIQUITOUS_CLASSICAL_IA",
+        "per_organ_clones": {
+          "Heart": 3,
+          "Kidney": 4,
+          "Lymph_Node": 1,
+          "Lung": 1,
+          "PBMC": 5,
+          "Ovary": 3,
+          "Jejunum": 3,
+          "Spleen": 2
+        }
+      }
+    },
+    "vaccine_panel_expression_lesson": "Non-classical FLA-A (210 reads, truncated exon 5), FLA-L (248 reads, truncated exon 7), and FLA-O (878 reads, 38-bp frameshift splice variants) are transcribed at 19-78x lower levels than classical FLA-E/H/K (16,444 reads), validating our v0 decision to restrict the 10-allele vaccine panel to classical FLA-E/H/K. Furthermore, within classical FLA-K, FLAI-K*00401 was absent from all 5 non-lymphoid organs (Heart, Kidney, Lung, Ovary, Jejunum = 0 clones) despite PBMC/LN transcription, warning against relying solely on K*00401 for mucosal/epithelial viral clearance."
+  },
+  "okano_2020_novel_alleles_mapped": {
+    "n_novel_fla_i_amplicons": 14,
+    "n_novel_fla_drb_alleles": 7,
+    "novel_fla_drb_unique_21pos_grooves_not_in_v1_catalog": 0,
+    "fla_drb_records": [
+      {
+        "accession": "LC534242.1",
+        "allele": "FLA-DRB_001",
+        "protein_length_aa": 124,
+        "pseudosequence_21": "TWFEFAYFPDYFGKARYHVVF",
+        "n_covered_of_21": 21,
+        "matches_existing_v1_catalog_groove": true
+      },
+      {
+        "accession": "LC534243.1",
+        "allele": "FLA-DRB_002",
+        "protein_length_aa": 124,
+        "pseudosequence_21": "TWFEFAYFPDYFGKATYHVVF",
+        "n_covered_of_21": 21,
+        "matches_existing_v1_catalog_groove": true
+      },
+      {
+        "accession": "LC534244.1",
+        "allele": "FLA-DRB_003",
+        "protein_length_aa": 124,
+        "pseudosequence_21": "TWFEFAFFPDYFGKARYHVFF",
+        "n_covered_of_21": 21,
+        "matches_existing_v1_catalog_groove": true
+      },
+      {
+        "accession": "LC534245.1",
+        "allele": "FLA-DRB_004",
+        "protein_length_aa": 124,
+        "pseudosequence_21": "LWSELEHFPIYFQKETVHVGF",
+        "n_covered_of_21": 21,
+        "matches_existing_v1_catalog_groove": true
+      },
+      {
+        "accession": "LC534246.1",
+        "allele": "FLA-DRB_005",
+        "protein_length_aa": 124,
+        "pseudosequence_21": "VGAEFAYFPDYHQAARIHVVF",
+        "n_covered_of_21": 21,
+        "matches_existing_v1_catalog_groove": true
+      },
+      {
+        "accession": "LC534247.1",
+        "allele": "FLA-DRB_006",
+        "protein_length_aa": 124,
+        "pseudosequence_21": "TWFEYVYYPDYVRKETVHVVF",
+        "n_covered_of_21": 21,
+        "matches_existing_v1_catalog_groove": true
+      },
+      {
+        "accession": "LC534248.1",
+        "allele": "FLA-DRB_007",
+        "protein_length_aa": 124,
+        "pseudosequence_21": "NLAEFVCFPDYHQAARIHVFF",
+        "n_covered_of_21": 21,
+        "matches_existing_v1_catalog_groove": true
+      }
+    ]
+  },
+  "next_wetlab_crystal_elution_priority_ranking": [
+    {
+      "allele": "FLAI-K*00302",
+      "locus": "FLAI-K",
+      "pseudosequence_34": "YYAMYEQNENNIFVDTMYITYSDYTWAVENYTWY",
+      "holmes_2013_carrier_cats_of_12": 4,
+      "carrier_frequency": 0.3333,
+      "tissue_ubiquity_note": "Classical FLA-E/H/K transcription tier (Okano 2020: 16,444 mean reads)",
+      "nearest_solved_crystal_34pos_identity": 0.7059,
+      "frequency_x_expression_priority_score": 0.2157
+    },
+    {
+      "allele": "FLAI-K*00501",
+      "locus": "FLAI-K",
+      "pseudosequence_34": "YYAMYRNNENNIFVDTMYITYSDYTWAVENYTWY",
+      "holmes_2013_carrier_cats_of_12": 4,
+      "carrier_frequency": 0.3333,
+      "tissue_ubiquity_note": "Classical FLA-E/H/K transcription tier (Okano 2020: 16,444 mean reads)",
+      "nearest_solved_crystal_34pos_identity": 0.7353,
+      "frequency_x_expression_priority_score": 0.2108
+    },
+    {
+      "allele": "FLAI-H*00601",
+      "locus": "FLAI-H",
+      "pseudosequence_34": "YYAMYRNNENNIFLNTAYIRYSDYTWAVINYTSY",
+      "holmes_2013_carrier_cats_of_12": 3,
+      "carrier_frequency": 0.25,
+      "tissue_ubiquity_note": "Classical FLA-E/H/K transcription tier (Okano 2020: 16,444 mean reads)",
+      "nearest_solved_crystal_34pos_identity": 0.6765,
+      "frequency_x_expression_priority_score": 0.1654
+    },
+    {
+      "allele": "FLAI-K*00801",
+      "locus": "FLAI-K",
+      "pseudosequence_34": "YYAEYRNIYDTIFVSNTYFTYSMYTWAELNYTWY",
+      "holmes_2013_carrier_cats_of_12": 3,
+      "carrier_frequency": 0.25,
+      "tissue_ubiquity_note": "Classical FLA-E/H/K transcription tier (Okano 2020: 16,444 mean reads)",
+      "nearest_solved_crystal_34pos_identity": 0.6765,
+      "frequency_x_expression_priority_score": 0.1654
+    },
+    {
+      "allele": "FLAI-H*00101",
+      "locus": "FLAI-H",
+      "pseudosequence_34": "YYAMYRNNADNISVNTLYIRYSDYTWAVINYTSY",
+      "holmes_2013_carrier_cats_of_12": 3,
+      "carrier_frequency": 0.25,
+      "tissue_ubiquity_note": "Classical FLA-E/H/K transcription tier (Okano 2020: 16,444 mean reads)",
+      "nearest_solved_crystal_34pos_identity": 0.7059,
+      "frequency_x_expression_priority_score": 0.1618
+    },
+    {
+      "allele": "FLAI-E*01001",
+      "locus": "FLAI-E",
+      "pseudosequence_34": "YYSMYRENMNTIFVDTMYIRYREYTWAVENYTWY",
+      "holmes_2013_carrier_cats_of_12": 3,
+      "carrier_frequency": 0.25,
+      "tissue_ubiquity_note": "Classical FLA-E/H/K transcription tier (Okano 2020: 16,444 mean reads)",
+      "nearest_solved_crystal_34pos_identity": 0.7647,
+      "frequency_x_expression_priority_score": 0.1544
+    },
+    {
+      "allele": "FLAI-H*003011",
+      "locus": "FLAI-H",
+      "pseudosequence_34": "YYAMYEQNENNISVNTLYITYRDYTWAVINYTSY",
+      "holmes_2013_carrier_cats_of_12": 2,
+      "carrier_frequency": 0.1667,
+      "tissue_ubiquity_note": "Classical FLA-E/H/K transcription tier (Okano 2020: 16,444 mean reads)",
+      "nearest_solved_crystal_34pos_identity": 0.6471,
+      "frequency_x_expression_priority_score": 0.1127
+    },
+    {
+      "allele": "FLAI-H*00201",
+      "locus": "FLAI-H",
+      "pseudosequence_34": "YYAMYEQNENNISVNTLYIRYSDYTWAVINYTSY",
+      "holmes_2013_carrier_cats_of_12": 2,
+      "carrier_frequency": 0.1667,
+      "tissue_ubiquity_note": "Classical FLA-E/H/K transcription tier (Okano 2020: 16,444 mean reads)",
+      "nearest_solved_crystal_34pos_identity": 0.6765,
+      "frequency_x_expression_priority_score": 0.1103
+    },
+    {
+      "allele": "FLAI-E*01401",
+      "locus": "FLAI-E",
+      "pseudosequence_34": "YYAMYQEIANHIFVDTMYIRYREYTWAEENYLSY",
+      "holmes_2013_carrier_cats_of_12": 2,
+      "carrier_frequency": 0.1667,
+      "tissue_ubiquity_note": "Classical FLA-E/H/K transcription tier (Okano 2020: 16,444 mean reads)",
+      "nearest_solved_crystal_34pos_identity": 0.7059,
+      "frequency_x_expression_priority_score": 0.1078
+    },
+    {
+      "allele": "FLAI-K*00303",
+      "locus": "FLAI-K",
+      "pseudosequence_34": "YYAMYEQNENNIFVDTMYITYSDYTWAVENYTWY",
+      "holmes_2013_carrier_cats_of_12": 2,
+      "carrier_frequency": 0.1667,
+      "tissue_ubiquity_note": "Classical FLA-E/H/K transcription tier (Okano 2020: 16,444 mean reads)",
+      "nearest_solved_crystal_34pos_identity": 0.7059,
+      "frequency_x_expression_priority_score": 0.1078
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Python & caches
+__pycache__/
+*.pyc
+.venv/
+.cache/
+cache/
+data/.ncbi_cache_pathogen/

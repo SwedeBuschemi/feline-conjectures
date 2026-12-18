@@ -1,0 +1,517 @@
+{
+  "metadata": {
+    "description": "Catalog of computational immunoinformatics tools assessed for applicability to the domestic cat (Felis catus) FLA system",
+    "version": "0.1.0",
+    "created": "2026-10-22",
+    "purpose": "Inventory tools for feline MHC binding prediction, epitope analysis, and related tasks as part of Project 2 (feline immunoinformatics for vaccines)",
+    "fla_context": "FLA class I has 3 classical loci (E, H, K) with 516 cataloged alleles; class II is DRA/DRB only (no DQ — cats lack DQ genes per Yuhki 2003, Plasil 2022). No FLA alleles appear in any tool's training data. No large-scale feline allele-frequency data exists.",
+    "applicability_scale": {
+      "DIRECTLY_APPLICABLE": "Accepts arbitrary MHC sequences as input; FLA alleles can be supplied without modification to the tool",
+      "ADAPTABLE": "Could work with FLA given modification (e.g. retraining, custom template, format conversion) but does not accept arbitrary sequences out of the box",
+      "NAME_LOCKED": "Requires allele names from a fixed list; will not accept FLA alleles",
+      "SPECIES_AGNOSTIC": "Tool operates on protein sequence features that are not MHC-specific; applies to any species",
+      "UNKNOWN": "Could not verify input format or custom-allele support from available documentation"
+    },
+    "caveats": [
+      "No tool has been validated on FLA alleles. 'DIRECTLY_APPLICABLE' means the tool mechanically accepts FLA input, not that its output is reliable for FLA.",
+      "Pan-specific models trained only on human/mouse data are extrapolating when applied to FLA. The fla-transfer-gate (docs/fla-transfer-gate.md) tests whether this extrapolation is defensible.",
+      "Tool versions, URLs, and availability were checked via web search on 2026-10-22. Software evolves; verify before use.",
+      "License terms for academic tools (DTU, IEDB) typically restrict commercial use. Check each tool's license for your use case."
+    ]
+  },
+  "mhc_class_I_binding_prediction": [
+    {
+      "tool": "NetMHCpan-4.1",
+      "version": "4.1",
+      "description": "Pan-specific MHC class I binding predictor using neural networks trained on binding affinity (BA) and eluted ligand (EL) data. The foundational tool in the field.",
+      "custom_sequence_input": true,
+      "input_format": "Full-length MHC class I protein sequence in FASTA format. Web server: paste or upload. Standalone: -mhcfsa flag (IEDB wrapper: -m flag with FASTA file).",
+      "training_species": ["human (HLA-A, B, C, E)", "mouse (H-2)", "cattle (BoLA)", "primates (Patr, Mamu, Gogo)", "swine (SLA)", "equine (Eqca)"],
+      "training_data_size": "~250 MHC molecules, BA + EL data",
+      "fla_applicability": "DIRECTLY_APPLICABLE",
+      "fla_applicability_notes": "Accepts arbitrary MHC sequence via -mhcfsa / FASTA upload. No feline alleles in training data — predictions are extrapolations. Existing FLA catalog entry (fla-allele-catalog.json) already notes this with the same caveat.",
+      "license": "Academic free; commercial license required from DTU",
+      "url": "https://services.healthtech.dtu.dk/services/NetMHCpan-4.1/",
+      "standalone": true,
+      "standalone_platforms": ["Linux", "macOS"],
+      "citations": [
+        {
+          "authors": "Reynisson B, Alvarez B, Paul S, Peters B, Nielsen M",
+          "year": 2020,
+          "title": "NetMHCpan-4.1 and NetMHCIIpan-4.0: improved predictions of MHC antigen presentation by concurrent motif deconvolution and integration of MS eluted ligand data",
+          "source": "Nucleic Acids Res 48:W449-W454",
+          "doi": "10.1093/nar/gkaa379"
+        }
+      ]
+    },
+    {
+      "tool": "NetMHCpan-4.2",
+      "version": "4.2",
+      "description": "Updated pan-specific MHC-I predictor with transfer learning from epitope data, structural features, and context encoding. Extends 4.1 with fine-tuning on pathogen-derived epitopes and neoepitopes.",
+      "custom_sequence_input": true,
+      "input_format": "Same as 4.1: full-length MHC protein sequence in FASTA format.",
+      "training_species": ["human", "mouse", "cattle", "primates", "swine", "equine", "dog"],
+      "training_data_size": ">1,000,000 BA + EL datapoints covering 171 BA molecules and 201 EL molecules. Fine-tuned on ~43,000 pathogen epitopes + ~5,200 neoepitopes.",
+      "fla_applicability": "DIRECTLY_APPLICABLE",
+      "fla_applicability_notes": "Same custom-sequence interface as 4.1 but with expanded training data including dog (canine) alleles — phylogenetically closer to cat than the other non-primate species. The dog alleles may improve interpolation toward FLA, but this is speculative and untested.",
+      "license": "Academic free; commercial license required from DTU",
+      "url": "https://services.healthtech.dtu.dk/services/NetMHCpan-4.2/",
+      "standalone": true,
+      "standalone_platforms": ["Linux", "macOS"],
+      "citations": [
+        {
+          "authors": "Nielsen M et al.",
+          "year": 2025,
+          "title": "NetMHCpan-4.2: improved prediction of CD8+ epitopes by use of transfer learning and structural features",
+          "source": "PMC12367478",
+          "doi": "pending"
+        }
+      ]
+    },
+    {
+      "tool": "MHCflurry 2.x",
+      "version": "2.0+",
+      "description": "Open-source pan-allele MHC-I binding predictor from the OpenVax project. Integrates binding affinity prediction with antigen processing (cleavage, TAP transport) into a presentation score.",
+      "custom_sequence_input": true,
+      "input_format": "Pan-allele models accept any MHC-I allele of known sequence. The allele-specific models are limited to ~170 HLA alleles. Pan-allele models must be downloaded separately (mhcflurry-downloads fetch models_class1_pan). Exact API for supplying a custom sequence (vs allele name) requires checking current source — older docs show allele-name input; pan-allele mode encodes alleles as pseudosequences internally.",
+      "training_species": ["human (HLA)"],
+      "training_data_size": "BA + MS eluted ligand data for HLA alleles",
+      "fla_applicability": "DIRECTLY_APPLICABLE",
+      "fla_applicability_notes": "Pan-allele mode encodes alleles via pseudosequence, so any MHC-I sequence is in principle accepted. Human-only training data means FLA is extrapolation. Open-source (Apache 2.0) so the allele-encoding layer can be inspected and the pseudosequence positions extracted programmatically.",
+      "license": "Apache 2.0 (open source)",
+      "url": "https://github.com/openvax/mhcflurry",
+      "pypi": "https://pypi.org/project/mhcflurry/",
+      "standalone": true,
+      "standalone_platforms": ["any (Python package)"],
+      "citations": [
+        {
+          "authors": "O'Donnell TJ, Rubinsteyn A, Laserson U",
+          "year": 2020,
+          "title": "MHCflurry 2.0: Improved pan-allele prediction of MHC class I-presented peptides by incorporating antigen processing",
+          "source": "Cell Syst 11:42-48.e7",
+          "doi": "10.1016/j.cels.2020.06.010"
+        }
+      ]
+    },
+    {
+      "tool": "MixMHCpred 3.0",
+      "version": "3.0",
+      "description": "Pan-allele MHC-I ligand predictor from Gfeller Lab (UNIL/Ludwig). Version 3.0 extends to cross-species predictions using MHC-I binding site sequences as allele encoding.",
+      "custom_sequence_input": true,
+      "input_format": "Uses MHC-I binding site sequence as input (not full-length). Exact input format for custom alleles not confirmed from documentation — check GitHub README at https://github.com/GfellerLab/MixMHCpred.",
+      "training_species": ["human", "mouse", "other species (per 2024 preprint: cross-species training)"],
+      "training_data_size": "Large collection of MHC-I ligands across multiple species (per 2024 bioRxiv / 2025 Genome Medicine)",
+      "fla_applicability": "DIRECTLY_APPLICABLE",
+      "fla_applicability_notes": "The 2024/2025 pan-allele version explicitly aims at cross-species prediction. However, the authors report 'high prediction accuracy for most MHC-I alleles in human and in laboratory mouse strains, but significantly lower accuracy in other species.' This is an honest and important caveat for FLA use.",
+      "license": "Academic use (check GitHub for terms)",
+      "url": "https://github.com/GfellerLab/MixMHCpred",
+      "standalone": true,
+      "standalone_platforms": ["Linux", "macOS"],
+      "citations": [
+        {
+          "authors": "Gfeller D et al.",
+          "year": 2025,
+          "title": "Predicting MHC-I ligands across alleles and species: How far can we go?",
+          "source": "Genome Medicine",
+          "doi": "10.1186/s13073-025-01450-8"
+        }
+      ]
+    },
+    {
+      "tool": "TransPHLA-AOMP",
+      "version": "1.0 (2022)",
+      "description": "Transformer-based model for peptide-HLA class I binding prediction with an attached mutant peptide optimizer (AOMP). Published in Nature Machine Intelligence.",
+      "custom_sequence_input": true,
+      "input_format": "Takes HLA amino acid sequence as input (pan-specific design). Web tool provides 112 common HLA sequences for selection; users can input custom sequences. Trained on peptide lengths 8-14.",
+      "training_species": ["human (HLA)"],
+      "training_data_size": "Not confirmed from search results",
+      "fla_applicability": "DIRECTLY_APPLICABLE",
+      "fla_applicability_notes": "Pan-specific design accepts arbitrary MHC sequences. Human-only training. The AOMP peptide-optimization component is irrelevant for our use case (we want binding prediction, not peptide engineering).",
+      "license": "Academic (check with authors at SJTU)",
+      "url": "https://issubmission.sjtu.edu.cn/TransPHLA-AOMP/",
+      "standalone": false,
+      "standalone_platforms": [],
+      "citations": [
+        {
+          "authors": "Chu Y et al.",
+          "year": 2022,
+          "title": "A transformer-based model to predict peptide-HLA class I binding and optimize mutated peptides for vaccine design",
+          "source": "Nat Mach Intell 4:300-311",
+          "doi": "10.1038/s42256-022-00459-7"
+        }
+      ]
+    },
+    {
+      "tool": "HLAthena",
+      "version": "1.0 (2020)",
+      "description": "MHC-I ligand predictor trained on a large-scale mass spectrometry dataset (185,000+ peptides from 95 mono-allelic HLA cell lines). Provides both allele-specific and pan-allele-pan-length models.",
+      "custom_sequence_input": false,
+      "input_format": "Allele-specific models trained per allele; pan-allele model details not confirmed. The tool was developed from HLA cell-line data and appears to use allele names rather than sequences as input.",
+      "training_species": ["human (HLA-A, B, C, G)"],
+      "training_data_size": "185,000+ eluted peptides from 95 mono-allelic HLA cell lines",
+      "fla_applicability": "UNKNOWN",
+      "fla_applicability_notes": "Could not confirm whether the pan-allele model accepts custom MHC sequences. The allele-specific models are locked to their training alleles. If the pan-allele model uses pseudosequence encoding, it could in principle accept FLA; if it uses allele-name lookup, it cannot. Check the web tool at the Broad Institute or the paper's supplementary methods.",
+      "license": "Academic (Broad Institute / MGH / Dana-Farber)",
+      "url": "https://hlathena.tools/",
+      "standalone": false,
+      "standalone_platforms": [],
+      "citations": [
+        {
+          "authors": "Sarkizova S, Klaeger S, Le PM, Li LW, Hartmann G, Keshishian H, Hartmann C, ... Keskin DB, Hacohen N, Carr SA, Wu CJ",
+          "year": 2020,
+          "title": "A large peptidome dataset improves HLA class I epitope prediction across most of the human population",
+          "source": "Nat Biotechnol 38:199-209",
+          "doi": "10.1038/s41587-019-0322-9"
+        }
+      ]
+    },
+    {
+      "tool": "ACME",
+      "version": "preprint (2018)",
+      "description": "Attention-based convolutional network for pan-specific peptide-MHC-I binding prediction. Reported up to 23% improvement in Pearson correlation over other methods.",
+      "custom_sequence_input": true,
+      "input_format": "Pan-specific design implies MHC sequence input, but no usable tool or web server was found.",
+      "training_species": ["human (presumed)"],
+      "training_data_size": "Not confirmed",
+      "fla_applicability": "UNKNOWN",
+      "fla_applicability_notes": "Only a 2018 bioRxiv preprint was found — no published paper, no web server, no maintained code repository identified. The pan-specific architecture should accept custom sequences in principle, but no usable implementation could be confirmed. Consider this tool defunct unless evidence of a maintained release is found.",
+      "license": "Unknown",
+      "url": "https://www.biorxiv.org/content/10.1101/468363v1",
+      "standalone": false,
+      "standalone_platforms": [],
+      "citations": [
+        {
+          "authors": "Hu Y, Wang Z, Hu H, Wan F, Chen L, Xiong Y, Wang X, Zhao D, Huang W, Zeng J",
+          "year": 2018,
+          "title": "ACME: Pan-specific peptide-MHC class I binding prediction through attention-based deep neural networks",
+          "source": "bioRxiv 468363",
+          "doi": "10.1101/468363"
+        }
+      ]
+    },
+    {
+      "tool": "HLApollo",
+      "version": "2024",
+      "description": "Pan-allelic transformer model from Genentech. Flags whether input allele was in training set, with accuracy caveat for unseen alleles.",
+      "custom_sequence_input": true,
+      "input_format": "Accepts HLA protein sequences; flags training-set membership per allele.",
+      "training_species": ["human (HLA)"],
+      "training_data_size": "Not confirmed from search",
+      "fla_applicability": "DIRECTLY_APPLICABLE",
+      "fla_applicability_notes": "Accepts custom sequences and explicitly flags out-of-training alleles. The built-in honesty about training coverage is valuable — FLA alleles would be flagged as unseen, and the user knows predictions are extrapolation. However, could not confirm availability of standalone download vs. Genentech-internal tool.",
+      "license": "Check Genentech GitHub",
+      "url": "https://github.com/genentech/HLApollo",
+      "standalone": true,
+      "standalone_platforms": ["Python"],
+      "citations": []
+    }
+  ],
+  "mhc_class_II_binding_prediction": [
+    {
+      "tool": "NetMHCIIpan-4.3",
+      "version": "4.3",
+      "description": "Pan-specific MHC class II binding predictor. Accepts custom MHC-II sequences. Training includes human HLA-DR/DQ/DP, mouse H-2, and bovine BoLA-DRB3.",
+      "custom_sequence_input": true,
+      "input_format": "Full-length MHC-II alpha and beta chain sequences in FASTA format. Web: paste or upload. Standalone available for Linux/macOS.",
+      "training_species": ["human (HLA-DR, DQ, DP)", "mouse (H-2)", "cattle (BoLA-DRB3)"],
+      "training_data_size": "Expanded EL data relative to 4.0, including BoLA-DRB3",
+      "fla_applicability": "DIRECTLY_APPLICABLE",
+      "fla_applicability_notes": "Accepts custom alpha+beta chain sequences. For FLA: cat has DRA (monomorphic) + DRB (polymorphic) — matches the DR model architecture. No DQ (cats lack DQ) so the DQ predictor is irrelevant. Bovine DRB3 in training is the closest non-human relative to FLA-DRB. However, no feline class II binding data exists for validation.",
+      "fla_class_II_notes": "FLA class II = DRA + DRB only. DRA is essentially monomorphic in cats. DRB has 84 cataloged alleles (5 lineages: DRB*01-*05). No DQ genes exist in cats (Yuhki 2003, Plasil 2022).",
+      "license": "Academic free; commercial license required from DTU",
+      "url": "https://services.healthtech.dtu.dk/services/NetMHCIIpan-4.3/",
+      "standalone": true,
+      "standalone_platforms": ["Linux", "macOS"],
+      "citations": [
+        {
+          "authors": "Reynisson B, Barra C, Kaabinejadian S, Hildebrand WH, Peters B, Nielsen M",
+          "year": 2020,
+          "title": "Improved prediction of MHC II antigen presentation through integration and motif deconvolution of mass spectrometry MHC eluted ligand data",
+          "source": "J Proteome Res 19:2304-2315",
+          "doi": "10.1021/acs.jproteome.9b00874"
+        }
+      ]
+    },
+    {
+      "tool": "MixMHC2pred",
+      "version": "2.0",
+      "description": "MHC class II ligand predictor from Gfeller Lab. Predicts binding for HLA-DR, DQ, and DP alleles. A 2023/2024 preprint describes prediction for new alleles from sequence.",
+      "custom_sequence_input": true,
+      "input_format": "Accepts MHC-II alpha and beta chain amino acid sequences for new allele prediction (per 2023 bioRxiv preprint). Also accepts allele names for known alleles.",
+      "training_species": ["human (HLA-DR, DQ, DP)"],
+      "training_data_size": "Not confirmed from search",
+      "fla_applicability": "DIRECTLY_APPLICABLE",
+      "fla_applicability_notes": "The 2023 preprint explicitly addresses prediction for new alleles from sequence, which is the FLA use case. Human-only training. Same cross-species accuracy caveat as MixMHCpred 3.0.",
+      "license": "Academic use (check GitHub for terms)",
+      "url": "https://github.com/GfellerLab/MixMHC2pred",
+      "standalone": true,
+      "standalone_platforms": ["Linux", "macOS"],
+      "citations": [
+        {
+          "authors": "Gfeller D et al.",
+          "year": 2023,
+          "title": "How to predict binding specificity and ligands for new MHC-II alleles with MixMHC2pred",
+          "source": "bioRxiv",
+          "doi": "10.1101/2023.12.18.572125"
+        }
+      ]
+    },
+    {
+      "tool": "NeonMHC2 (NEON)",
+      "version": "patented",
+      "description": "MHC class II binding predictor developed by Neon Therapeutics (now part of BioNTech). Allele-specific models trained per HLA-II allele.",
+      "custom_sequence_input": false,
+      "input_format": "Allele-specific models — a separate model is built per MHC-II allele. Not a pan-specific approach.",
+      "training_species": ["human (HLA)"],
+      "training_data_size": "MS eluted ligand data (per patent US11183272)",
+      "fla_applicability": "NAME_LOCKED",
+      "fla_applicability_notes": "Allele-specific architecture means each allele needs its own trained model. Cannot accept FLA sequences without retraining from scratch, which requires feline binding data that does not exist. Additionally, the tool appears to be proprietary/patented rather than publicly available.",
+      "license": "Proprietary (BioNTech / formerly Neon Therapeutics)",
+      "url": null,
+      "standalone": false,
+      "standalone_platforms": [],
+      "citations": [
+        {
+          "authors": "Bonsack M et al.",
+          "year": 2019,
+          "title": "Performance evaluation of MHC class-I binding prediction tools based on an experimentally validated MHC-peptide binding data set",
+          "source": "Cancer Immunol Res 7:719-726",
+          "doi": "10.1158/2326-6066.CIR-18-0584"
+        }
+      ]
+    }
+  ],
+  "structure_based_approaches": [
+    {
+      "tool": "AlphaFold / AlphaFold Multimer",
+      "version": "2.x / 3.x",
+      "description": "Deep-learning protein structure predictor. Can model peptide-MHC complexes from sequence alone. Template-free, so applicable to any MHC allele including FLA.",
+      "custom_sequence_input": true,
+      "input_format": "Amino acid sequences of all chains (MHC heavy chain, beta-2-microglobulin, peptide). No allele-name requirement.",
+      "fla_applicability": "DIRECTLY_APPLICABLE",
+      "fla_applicability_notes": "Sequence-only input makes it inherently species-agnostic. Three experimental FLA structures exist (5XMF/5XMM for FLA-E*01801, plus Qiao 2025 structures for K*00701 and E*00301) which can serve as validation targets. MHC-Fine (Glukhov et al. 2024, Biophys J) fine-tunes AlphaFold specifically for pMHC-I complexes with median peptide Cα RMSD 0.66 Å, but was validated only on human structures.",
+      "license": "Apache 2.0 (AlphaFold code); server use terms vary",
+      "url": "https://github.com/google-deepmind/alphafold",
+      "standalone": true,
+      "standalone_platforms": ["Linux (GPU recommended)"],
+      "citations": [
+        {
+          "authors": "Jumper J, Evans R, Pritzel A et al.",
+          "year": 2021,
+          "title": "Highly accurate protein structure prediction with AlphaFold",
+          "source": "Nature 596:583-589",
+          "doi": "10.1038/s41586-021-03819-2"
+        },
+        {
+          "authors": "Glukhov SA, Hall-Swan S, Jain A, Kavraki LE",
+          "year": 2024,
+          "title": "MHC-Fine: Fine-tuned AlphaFold for Precise MHC-Peptide Complex Prediction",
+          "source": "Biophys J 123:2902-2909",
+          "doi": "10.1016/j.bpj.2024.05.013"
+        }
+      ]
+    },
+    {
+      "tool": "Rosetta FlexPepDock",
+      "version": "current (Rosetta suite)",
+      "description": "Physics-based peptide docking protocol within Rosetta. Simultaneously folds and docks peptides onto receptor structures. Demonstrated on peptide-MHC complexes including mouse H-2Db.",
+      "custom_sequence_input": true,
+      "input_format": "Requires a 3D structure of the MHC receptor (PDB) as the docking template, plus the peptide sequence. The MHC groove backbone serves as the receptor model.",
+      "fla_applicability": "ADAPTABLE",
+      "fla_applicability_notes": "Species-agnostic in principle — operates on structures, not allele names. However, requires a structural template for the FLA groove. Options: (1) use the 3 experimental FLA structures (5XMF, Qiao 2025); (2) generate AlphaFold models of other FLA alleles as templates. The Bloodworth et al. 2022 benchmark recovered near-native structures in 20/25 cases, with correlation to experimental affinities (r=0.59 for influenza peptides on human HLA). Slow: each docking run requires thousands of Rosetta decoys.",
+      "license": "Academic free (RosettaCommons license); commercial license available",
+      "url": "https://www.rosettacommons.org/",
+      "standalone": true,
+      "standalone_platforms": ["Linux", "macOS"],
+      "citations": [
+        {
+          "authors": "Raveh B, London N, Schueler-Furman O",
+          "year": 2011,
+          "title": "Sub-angstrom modeling of complexes between flexible peptides and globular proteins",
+          "source": "Proteins 78:2029-2040",
+          "doi": "10.1002/prot.22716"
+        },
+        {
+          "authors": "Bloodworth N, Bhatt NP, Engel BJ, Hanna CH, Straub A, Adams JJ",
+          "year": 2022,
+          "title": "Rosetta FlexPepDock to predict peptide-MHC binding: An approach for non-canonical amino acids",
+          "source": "PLoS ONE 17:e0275759",
+          "doi": "10.1371/journal.pone.0275759"
+        }
+      ]
+    },
+    {
+      "tool": "HADDOCK 2.4",
+      "version": "2.4",
+      "description": "Information-driven docking platform for biomolecular complexes. Can dock peptides to protein receptors using ambiguous interaction restraints. General-purpose, not MHC-specific.",
+      "custom_sequence_input": true,
+      "input_format": "PDB structures of receptor and ligand (or peptide sequence + receptor structure). Requires defining interaction restraints (active/passive residues). No MHC-specific protocol exists — user must define groove restraints manually.",
+      "fla_applicability": "ADAPTABLE",
+      "fla_applicability_notes": "General peptide-protein docking tool. Applicable to FLA if: (1) an FLA groove structure is available (experimental or modeled); (2) groove contact residues are defined as restraints. No built-in MHC workflow — requires expertise to set up. HPEPDOCK benchmark reported 72.6% success rate on unbound peptide docking vs 45.2% for HADDOCK, suggesting HADDOCK is not the top choice for peptide docking specifically.",
+      "license": "Free for academic use",
+      "url": "https://wenmr.science.uu.nl/haddock2.4/",
+      "standalone": false,
+      "standalone_platforms": [],
+      "citations": [
+        {
+          "authors": "van Zundert GCP et al.",
+          "year": 2024,
+          "title": "The HADDOCK2.4 web server: A leap forward in integrative modelling of biomolecular complexes",
+          "source": "Nat Protoc",
+          "doi": "pending"
+        }
+      ]
+    },
+    {
+      "tool": "AutoDock Vina",
+      "version": "1.2.x",
+      "description": "Fast molecular docking program. Originally for small molecules; can dock peptides but performance degrades with peptide length. Not optimized for peptide-MHC.",
+      "custom_sequence_input": true,
+      "input_format": "PDBQT format structures of receptor and ligand.",
+      "fla_applicability": "ADAPTABLE",
+      "fla_applicability_notes": "Technically applicable to any receptor-ligand pair with a 3D structure. For 8-11mer peptides in MHC grooves, the conformational search space is large and Vina was not designed for it. FlexPepDock or AlphaFold are better choices for peptide-MHC. Listed for completeness.",
+      "license": "Apache 2.0 (open source)",
+      "url": "https://github.com/ccsb-scripps/AutoDock-Vina",
+      "standalone": true,
+      "standalone_platforms": ["Linux", "macOS", "Windows"],
+      "citations": [
+        {
+          "authors": "Eberhardt J, Santos-Martins D, Tillack AF, Forli S",
+          "year": 2021,
+          "title": "AutoDock Vina 1.2.0: New docking methods, expanded force field, and Python bindings",
+          "source": "J Chem Inf Model 61:3891-3898",
+          "doi": "10.1021/acs.jcim.1c00203"
+        }
+      ]
+    }
+  ],
+  "epitope_analysis": [
+    {
+      "tool": "NetChop 3.1",
+      "version": "3.1",
+      "description": "Predicts proteasomal cleavage sites in protein sequences using neural networks trained on human proteasome data.",
+      "custom_sequence_input": true,
+      "input_format": "Protein sequence (species-agnostic input). No MHC allele needed.",
+      "species_model": "human-trained only",
+      "fla_applicability": "SPECIES_AGNOSTIC",
+      "fla_applicability_notes": "Takes protein sequence, not MHC allele. Trained on human proteasome data. DTU/IEDB documentation states: 'the tool has been trained only on human data, but since the proteasome structure is quite conserved, the developers believe that the tool is capable of making reliable predictions for at least the other mammalian proteasomes.' Feline proteasome subunits are highly conserved with human, so this is plausible but unvalidated for cat. ~70% C-terminal accuracy on human benchmarks.",
+      "license": "Academic free (DTU)",
+      "url": "https://services.healthtech.dtu.dk/services/NetChop-3.1/",
+      "standalone": true,
+      "citations": [
+        {
+          "authors": "Nielsen M, Lundegaard C, Lund O, Kesmir C",
+          "year": 2005,
+          "title": "The role of the proteasome in generating cytotoxic T-cell epitopes: insights obtained from improved predictions of proteasomal cleavage",
+          "source": "Immunogenetics 57:33-41",
+          "doi": "10.1007/s00251-005-0781-7"
+        }
+      ]
+    },
+    {
+      "tool": "NetCTLpan 1.1",
+      "version": "1.1",
+      "description": "Integrated epitope prediction combining MHC binding (NetMHCpan), proteasomal cleavage (NetChop), and TAP transport predictions. Pan-allele.",
+      "custom_sequence_input": true,
+      "input_format": "Protein sequence + MHC allele (by name or custom sequence via NetMHCpan interface).",
+      "species_model": "MHC binding: pan-allele (see NetMHCpan); proteasome + TAP: human-trained",
+      "fla_applicability": "DIRECTLY_APPLICABLE",
+      "fla_applicability_notes": "The MHC binding component inherits NetMHCpan's custom-sequence capability. Proteasome and TAP components are human-trained. DTU documentation notes 'there are known to be some species dependent differences in specificity, at least for TAP.' For cats: proteasome is conserved; TAP specificity may differ from human but no feline TAP data exists. Treat the TAP component as uncertain for FLA.",
+      "license": "Academic free (DTU)",
+      "url": "https://services.healthtech.dtu.dk/services/NetCTLpan-1.1/",
+      "standalone": true,
+      "citations": [
+        {
+          "authors": "Stranzl T, Larsen MV, Lundegaard C, Nielsen M",
+          "year": 2010,
+          "title": "NetCTLpan: pan-specific MHC class I pathway epitope predictions",
+          "source": "Immunogenetics 62:357-368",
+          "doi": "10.1007/s00251-010-0441-4"
+        }
+      ]
+    },
+    {
+      "tool": "IEDB Immunogenicity Predictor",
+      "version": "current",
+      "description": "Predicts immunogenicity of peptide-MHC complexes based on amino acid properties at TCR-facing positions. Part of the IEDB Analysis Resource.",
+      "custom_sequence_input": true,
+      "input_format": "Peptide sequence + MHC class (I or II). Does not require allele identity — works on the peptide alone.",
+      "species_model": "Trained on human data; position-based model (species-agnostic in principle)",
+      "fla_applicability": "SPECIES_AGNOSTIC",
+      "fla_applicability_notes": "Predicts whether a peptide-MHC complex will elicit a T-cell response based on the peptide's TCR-facing residues. Does not use the MHC allele sequence, so it applies to any species in principle. However, T-cell repertoire differences between species are real and unaccounted for. Treat as a rough filter, not a validated predictor for feline T-cell responses.",
+      "license": "Free (IEDB / NIAID)",
+      "url": "https://tools.iedb.org/immunogenicity/",
+      "standalone": false,
+      "citations": [
+        {
+          "authors": "Calis JJ, Maybeno M, Greenbaum JA, Weiskopf D, De Silva AD, Sette A, Kesmir C, Peters B",
+          "year": 2013,
+          "title": "Properties of MHC class I presented peptides that enhance immunogenicity",
+          "source": "PLoS Comput Biol 9:e1003266",
+          "doi": "10.1371/journal.pcbi.1003266"
+        }
+      ]
+    }
+  ],
+  "population_coverage": [
+    {
+      "tool": "IEDB Population Coverage",
+      "version": "current",
+      "description": "Calculates the fraction of a human population predicted to respond to a set of epitopes based on HLA allele frequencies from the Allele Frequency Net Database.",
+      "custom_sequence_input": false,
+      "input_format": "Epitope + HLA restriction (allele name from AFND). Population/ethnicity selection from AFND database.",
+      "fla_applicability": "NAME_LOCKED",
+      "fla_applicability_notes": "Entirely dependent on human HLA allele-frequency data from AFND. No feline allele-frequency data exists in AFND or anywhere else — there have been no large-scale FLA typing studies in domestic cat populations. This tool is NOT applicable to FLA. Feline population coverage analysis would require: (1) large-scale FLA typing of cat populations (hundreds of cats), which is a wet-lab project; (2) building a custom population-coverage calculator using those frequencies.",
+      "license": "Free (IEDB / NIAID)",
+      "url": "https://tools.iedb.org/population/",
+      "standalone": false,
+      "citations": [
+        {
+          "authors": "Bui HH, Sidney J, Dinh K, Southwood S, Newman MJ, Sette A",
+          "year": 2006,
+          "title": "Predicting population coverage of T-cell epitope-based diagnostics and vaccines",
+          "source": "BMC Bioinformatics 7:153",
+          "doi": "10.1186/1471-2105-7-153"
+        }
+      ]
+    }
+  ],
+  "feline_epitope_databases": [
+    {
+      "tool": "IEDB (Immune Epitope Database)",
+      "version": "current",
+      "description": "Comprehensive database of experimentally characterized immune epitopes. Contains some feline entries, primarily FIV T-cell epitopes from the Flynn, Beatty, and Hosie groups.",
+      "fla_applicability": "DIRECTLY_APPLICABLE",
+      "fla_applicability_notes": "The database is searchable by host species. Feline epitope data is sparse — mostly FIV gag/env CD8+ T-cell epitopes with FLA restriction data from a small number of studies. FCoV/FIP epitope data is very limited. This is the primary source for experimental feline epitope benchmarks, however small.",
+      "url": "https://www.iedb.org/",
+      "citations": [
+        {
+          "authors": "Vita R, Mahajan S, Overton JA et al.",
+          "year": 2019,
+          "title": "The Immune Epitope Database (IEDB): 2018 update",
+          "source": "Nucleic Acids Res 47:D339-D343",
+          "doi": "10.1093/nar/gky1006"
+        }
+      ]
+    }
+  ],
+  "landscape_summary": {
+    "key_finding": "Multiple pan-specific MHC-I binding predictors (NetMHCpan-4.1/4.2, MHCflurry 2.x, MixMHCpred 3.0, TransPHLA) mechanically accept custom MHC sequences, making FLA input technically possible. However, NONE have been trained on or validated against feline data. The critical question is not 'can these tools accept FLA?' (they can) but 'do the predictions mean anything?' (unknown, and the subject of the transfer gate at docs/fla-transfer-gate.md).",
+    "best_candidates_class_I": [
+      "NetMHCpan-4.2 — widest species coverage in training (includes dog); most validated; standalone available",
+      "MHCflurry 2.x — open source (Apache 2.0); inspectable pseudosequence encoding; pan-allele mode",
+      "MixMHCpred 3.0 — explicitly cross-species design; honest about lower accuracy on non-human/non-mouse species"
+    ],
+    "best_candidates_class_II": [
+      "NetMHCIIpan-4.3 — only pan-specific class II tool with non-human training data (bovine DRB3); FLA class II is DRA/DRB only, matching the DR model"
+    ],
+    "structure_based_route": "AlphaFold is the most promising structure-based approach — template-free, species-agnostic, with 3 experimental FLA structures for validation. Slower than sequence-based predictors but does not depend on HLA training data. MHC-Fine (AlphaFold fine-tuned for pMHC) is worth testing.",
+    "hard_blockers": [
+      "No feline allele-frequency data → population coverage analysis impossible",
+      "No feline TAP specificity data → TAP transport predictions are uncertain",
+      "Essentially zero experimental feline peptide-MHC binding data → no validation set",
+      "3 solved FLA structures (E*01801, K*00701, E*00301) are the only structural benchmarks available"
+    ],
+    "recommended_approach": "Run the fla-transfer-gate first. If it passes: use NetMHCpan-4.2 and MHCflurry (pan-allele) in parallel, cross-check predictions against each other and against the 3 known FLA structural motifs (Liang 2018, Qiao 2025). If it fails: pivot to AlphaFold-based structure modeling of FLA-peptide complexes (slower but does not require transfer from HLA training data)."
+  }
+}

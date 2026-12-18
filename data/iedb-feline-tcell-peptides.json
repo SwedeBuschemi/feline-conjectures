@@ -1,0 +1,3206 @@
+{
+  "metadata": {
+    "description": "Distilled experimental Felis catus T-cell assay peptides from IEDB (NCBITaxon:9685)",
+    "created": "2026-11-26",
+    "total_raw_iedb_records": 306,
+    "unique_clean_peptides": 211,
+    "unique_cat_positive_peptides_excluding_mouse_h2": 73,
+    "fcov_satoh_takano_unique_peptides": 169,
+    "fcov_satoh_takano_positive_peptides": 44
+  },
+  "peptides": [
+    {
+      "peptide": "ADAQVDRLITGRLTALNAFV",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "ADKKPEELSVTLVEAYTDVF",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "ADMLEQYNPNYTTPELNLLL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "ADNLTTIAHELQQYIDNLNK",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "AGAVVTFALWMMYFVRSIQL",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "AGDYSTEARTDNLSEHEKLL",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "AKTSQFLEQIDAYKRPSQVA",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "ALADVHFEIAQANGSVTNVT",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "ALGKLAAIKAKSPRA",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "ALKYLGTLPPSVKEIAISKW",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "AMQVQARLNYVALQTDVLQE",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "ANLNNGFYPVASSEVGFVNK",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "ASSEVGFVNKSVVLLPSFFT",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "ATYLNLTGEIDDLEFRSEKL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "AVAVQARLNYVALQTDVLNK",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "AVVGLLNMTVSTAAA",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "AWIEFGCHRNKSKLH",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "CAADKEILDE",
+      "length": 10,
+      "n_assays": 3,
+      "n_positive_assays": 2,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "8057464"
+      ],
+      "studies": [
+        "Flynn et al. 1994 (FIV Gag CTL)"
+      ],
+      "mhc_annotations": [
+        "mouse"
+      ]
+    },
+    {
+      "peptide": "CAADKEILDESLKWKQR",
+      "length": 17,
+      "n_assays": 4,
+      "n_positive_assays": 2,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "8057464"
+      ],
+      "studies": [
+        "Flynn et al. 1994 (FIV Gag CTL)"
+      ],
+      "mhc_annotations": [
+        "mouse"
+      ]
+    },
+    {
+      "peptide": "CAMQDAVSTSCVNKTDNSCQ",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "CAMQDSGLQCINGTNSRCQT",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "CIRSNQFSVYVHSTCKSSLW",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "CVNKTDNSCQTCFERGDLIW",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "DMAIVTLKVFAVVGL",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "DNIFNQDCTDVLEATAVIKT",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "DRLFAQIDQEQNTAE",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "DSDLVANGNAAKCYPQIAEC",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "DSKSRDTTPKNANKHTWKKT",
+      "length": 20,
+      "n_assays": 3,
+      "n_positive_assays": 0,
+      "n_negative_assays": 3,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "DTCGNTQNVSGANPV",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "DVQLTLFRNLDDKFYLTPRTMY",
+      "length": 22,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "DVTNFFGARSASANFGDSDL",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "EALSQLTSQLQKNFQAISSS",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "EALVQVENTAIKNVTYCNSH",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "EDWVGWIGNIPQYLK",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "EFTLDIFNATYLNLTGEIDD",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "EHLPKYVMIATPSRTIVYTL",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "EIDDLEFRSEKLHNTTVELA",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "EIDQLEQRADNLTTIAHELQ",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "EIMGIGLTQEQQAEA",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "EIPERPTLNELQKLA",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "EIPFGITDGPRYCYVLYNGT",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "ELDIYQYMDDIYIGS",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "EPLRFDGKIPPQFQLEVNRS",
+      "length": 20,
+      "n_assays": 5,
+      "n_positive_assays": 3,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312",
+        "24530149"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)",
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "EYDRTHPPDGPRPLP",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "FFHTVLLPTEWEEVTAWSGIC",
+      "length": 21,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "FNLTTGVSGAFWTIAYTSYT",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "FNNQNNNVEDITIV",
+      "length": 14,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21376481"
+      ],
+      "studies": [
+        "Rossi et al. 2011 (FCoV N whole-blood IFN-g)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "FSLANAAPNGMIFFHTVLLPTAYETVTAW",
+      "length": 29,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "FSLVNSAPEGLLFFHTVLLPTEWEEVTA",
+      "length": 28,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "FSTFPIGCISFNLTTGVSGA",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "FWTIAYTSYTEALVQVENTA",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "FYYWQLQSTLSITTA",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "GAKEDYSSFIDRLFA",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "GCKWSLVHDVQWRTQFATIT",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "GFKMAGGLTIEHLPKYVMIA",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "GHFYINGYNFFSTFPIGCIS",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "GKVNDAIHQTSQGLATVAKA",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "GKVSNAITTTSDGFNSMASA",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "GMKLSGYGQPIASTLSNITL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "GPNQTCMWNTSQIQD",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "GQRKELPERWFFYFLGTGPH",
+      "length": 20,
+      "n_assays": 5,
+      "n_positive_assays": 3,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312",
+        "24530149"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)",
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": [
+        "mouse"
+      ]
+    },
+    {
+      "peptide": "GTCPFSFDKLNNYLTFNKFC",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "GWVLSPLIYQSTLDN",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "HELQQYIDNLNKTLVDLDWL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "HFCFANFSHSIVSRQFLGIL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "HLANWNFSWSVILIVFITVL",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "IAECVPSVSSVLFGSQWSAE",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "IASTLSNITLPMQDNNTDVY",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "IFNAYSEYQVSRYVMFGFSV",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "IGNITLALGKVSNAITTTSD",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312",
+        "24530149"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)",
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "IGNITQAFGKVNDAIHQTSQ",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "IIACVYGERYCAMQDSGLQC",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "IILAKAPELAALADVHFEIA",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "IIQPFIRQNPELDIY",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "IKNVTYCNSHINNIKCSQLT",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "ILACAFGERYCAMQDAVSTS",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "INNIKCSQLTANLNNGFYPV",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "IPPQFQLEVNRSRNNSRSGS",
+      "length": 20,
+      "n_assays": 4,
+      "n_positive_assays": 2,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312",
+        "24530149"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)",
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "ISSSIAEIYNRLEKVEADAQ",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "ISSSISDIYNRLDELSADAQ",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "ITGRLAALNAYVSQTLTQY",
+      "length": 19,
+      "n_assays": 3,
+      "n_positive_assays": 2,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312",
+        "24530149"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)",
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "ITGRLTALNAFVSQTLTRQA",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "IVAVLQKLGVTDKQRSRSKS",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "IVSRQFLGILPPTVREFAFG",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "IYEEGDNIVGVPSDNSGLHD",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "IYIGSNLSKKEHKEK",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "KEILDESLKW",
+      "length": 10,
+      "n_assays": 3,
+      "n_positive_assays": 2,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "8057464"
+      ],
+      "studies": [
+        "Flynn et al. 1994 (FIV Gag CTL)"
+      ],
+      "mhc_annotations": [
+        "mouse"
+      ]
+    },
+    {
+      "peptide": "KFDVAARTRTNEQVVRSLYV",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "KKGIQQLQKWEDWVG",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "KLGVTDKLRS",
+      "length": 10,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21376481"
+      ],
+      "studies": [
+        "Rossi et al. 2011 (FCoV N whole-blood IFN-g)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "KLGVTDKQRS",
+      "length": 10,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21376481"
+      ],
+      "studies": [
+        "Rossi et al. 2011 (FCoV N whole-blood IFN-g)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "KYFSLPAIRSVNFSISSVEE",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "LANAFNNAIGNITLALGKVS",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "LANAFNQAIGNITQAFGKVN",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "LCFDVNPAVAGCKWSLVHDV",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "LDEELKQLTAEYDRT",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "LDGTPTGVTLTLLSGNLYAE",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "LDWLNRIETYVKWPWYVWLL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "LEWLNRIETYVKWPWYVWLL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "LFYKYTSLQGLYTYSNLVEL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "LKHELPDGFYSASMLVKKDL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "LLWPIVLALTIFNAYSEYQV",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "LSFFNPTTLEQGAKFWYVCP",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "LSLSPVGANCKFDVAARTRT",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "LSVLHLDSCTDYNIYGRTGV",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "LYTYSNLVELQNYDCPFSPQ",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "MACPNNQGILRNWYN",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "MASALTKIQSVVNQQGEALS",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "MKYILLILACIIACVYGERY",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "MKYVVFILACILACAFGERY",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "MMYFVRSIQLYRRTKSWWSF",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "NAFVSQTLTRQAEVRASRQL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "NAVGRSYVLPLDGTPTGVTL",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "NEQVVRSLYVIYEEGDNIVG",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "NINNTLVNLEWLNRIETYVK",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "NLLLDIFNQTKLNLTAEIDQ",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "NLNKTLVDLDWLNRIETYVK",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "NNYLTFNKFCLSLSPVGANC",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "NPETNAILCVNAVGRSYVLP",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "NWGDEPSKRRDRSNSRGRKN",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "NYVALQTDVLNKNQQILANA",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "NYVALQTDVLQENQKILANA",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "PDYIDINQTVQDILENYRPN",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "PKTFVTMPQFYHWMNVTLHV",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "PLIYQSTLDNIIQPF",
+      "length": 15,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "PMQDNNTDVYCIRSNQFSVY",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "PNNQNNNVDTIV",
+      "length": 12,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21376481"
+      ],
+      "studies": [
+        "Rossi et al. 2011 (FCoV N whole-blood IFN-g)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "PNYTTPELNLLLDIFNQTKL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "PPTVREFAFGRDGSIFVNGY",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "PSKRRGSN",
+      "length": 8,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21376481"
+      ],
+      "studies": [
+        "Rossi et al. 2011 (FCoV N whole-blood IFN-g)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "PSKSGRSNS",
+      "length": 9,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21376481"
+      ],
+      "studies": [
+        "Rossi et al. 2011 (FCoV N whole-blood IFN-g)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QALSHLTVQLQNNFQAISSS",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312",
+        "24530149"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)",
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QANGSVTNVTSLCVQARQLA",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QARFRIVKGQRKELPERWFF",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QDVVNTQGQALSHLTVQLQN",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QFNNYLQFETLCFDVNPAVA",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QIDQEQNTAEVKLYL",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QLQKNFQAISSSIAEIYNRL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QLQNNFQAISSSISDIYNRL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QNTNVEDTIVAVLQKLGVTD",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QNYDCPFSPQQFNNYLQFET",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QQIGYWNRQARFRIVKGQRK",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QRAYYKNCKWEKTDV",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QRNRWEWRPD",
+      "length": 10,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "7543872"
+      ],
+      "studies": [
+        "Flynn et al. 1995 (FIV Env V3 CTL)"
+      ],
+      "mhc_annotations": [
+        "mouse"
+      ]
+    },
+    {
+      "peptide": "QSVVNQQGEALSQLTSQLQK",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QTKLNLTAEIDQLEQRADNL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QTSQGLATVAKALAKVQDVV",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QWRTQFATITVSYKHGSMIT",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QYGRPQFSWLVYGIKMLIMW",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "QYHQVLATHQEAIEK",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "RAISSWKQRN",
+      "length": 10,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "7543872"
+      ],
+      "studies": [
+        "Flynn et al. 1995 (FIV Env V3 CTL)"
+      ],
+      "mhc_annotations": [
+        "mouse"
+      ]
+    },
+    {
+      "peptide": "RDGSIFVNGYKYFSLPAIRS",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "RLGVTSDNKQ",
+      "length": 10,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21376481"
+      ],
+      "studies": [
+        "Rossi et al. 2011 (FCoV N whole-blood IFN-g)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "RNWYNPVAGLRQSLE",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "RRDRSNSRGRKNNNIPLSFF",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "RYCYVLYNGTALKYLGTLPP",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "SASMLVKKDLPKTFVTMPQF",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "SEKLHNTTVELAILIDNINN",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "SLCVQARQLALFYKYTSLQG",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "SNNQNNVEDTIV",
+      "length": 12,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21376481"
+      ],
+      "studies": [
+        "Rossi et al. 2011 (FCoV N whole-blood IFN-g)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "SPLNRIKCQQLKHELPDGFY",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "SQVAKEQRKPKPRSKSADKK",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "SRSGSRNRSQSRGRQQSNNQ",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "SRYVMFGFSVAGAVVTFALW",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "SSVLFGSQWSAEEAGDQVKV",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "STLDNIIQPFIRQNP",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "SVKEIAISKWGHFYINGYNF",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "SVTLVEAYTDVFDDTQVEMI",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "SVVLLPSFFTYTAVNITIDL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "SWKQRNRWEW",
+      "length": 10,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "7543872"
+      ],
+      "studies": [
+        "Flynn et al. 1995 (FIV Env V3 CTL)"
+      ],
+      "mhc_annotations": [
+        "mouse"
+      ]
+    },
+    {
+      "peptide": "TAITRLFYCDSPLNRIKCQQ",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "TCFERGDLIWHLANWNFSWS",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "TFQEIVIDYIDINKTIADML",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "TGWAYYVKSKAGDYSTEART",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "THAKGHSWGFQDTSVLVKDE",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "TLFNKVTKKLEKEKA",
+      "length": 15,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "TLLSGNLYAEGFKMAGGLTI",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "TPSRTIVYTLVGKQLKATTA",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "TRQAEVRASRQLAKDKVNEC",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "TSAVAVPFAMQVQARLNYVA",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "TTSDGFNSMASALTKIQSVV",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "TVQDILENYRPNWTVPEFTL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "TYYLPKGDAKTSQFLEQIDA",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "VAKALAKVQDVVNTQGQALS",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "VELAILIDNINNTLVNLEWL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "VGKQLKATTATGWAYYVKSK",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 0,
+      "n_negative_assays": 2,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "VHSTCKSSLWDNIFNQDCTD",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "VILIVFITVLQYGRPQFSWL",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "VLEATAVIKTGTCPFSFDKL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "VLNDTEKKYDIILAKAPELA",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "VLNKNQQILANAFNQAIGNI",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "VLQENQKILANAFNNAIGNI",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312",
+        "24530149"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)",
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "VNFSISSVEEYGFWTIAYTN",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "VPSDNSGLHDLSVLHLDSCT",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "VSHIPFGKTAHFCFANFSHS",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "VSYKHGSMITTHAKGHSWGF",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "VTDFQPANNSVSHIPFGKTA",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "VTKKLEKEKAIRIFV",
+      "length": 15,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "15182995"
+      ],
+      "studies": [
+        "Dean et al. 2004 (FIV 15-mer IFN-g ELISPOT)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "VYGIKMLIMWLLWPIVLALT",
+      "length": 20,
+      "n_assays": 3,
+      "n_positive_assays": 3,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "WSGICASDGDRTFGLVVKDVQLTLFRNLDDKF",
+      "length": 32,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "WSGICVNDTYAYVLKDFDHSIFSYNGTY",
+      "length": 28,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "YGFWTIAYTNYTDVMVDVNG",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "YHWMNVTLHVVLNDTEKKYD",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "YIDINKTIADMLEQYNPNYT",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "YNRLDELSADAQVDRLITGR",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "YNRLEKVEADAQVDRLITGR",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "YRPNWTVPEFTLDIFNATYL",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "YRRTKSWWSFNPETNAILCV",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 1,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "YTAVNITIDLGMKLSGYGQP",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 1,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "YTDVMVDVNGTAITRLFYCD",
+      "length": 20,
+      "n_assays": 1,
+      "n_positive_assays": 0,
+      "n_negative_assays": 1,
+      "has_cat_positive_excluding_mouse_h2": false,
+      "pmids": [
+        "24530149"
+      ],
+      "studies": [
+        "Takano et al. 2014 (FIPV S1 & NSP 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    },
+    {
+      "peptide": "YVCPRDFVPKGIGNKDQQIG",
+      "length": 20,
+      "n_assays": 2,
+      "n_positive_assays": 2,
+      "n_negative_assays": 0,
+      "has_cat_positive_excluding_mouse_h2": true,
+      "pmids": [
+        "21216312"
+      ],
+      "studies": [
+        "Satoh et al. 2011 (FIPV S2 & N 20-mer Th1)"
+      ],
+      "mhc_annotations": []
+    }
+  ]
+}

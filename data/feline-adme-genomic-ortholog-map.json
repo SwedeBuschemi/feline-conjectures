@@ -1,0 +1,1577 @@
+{
+  "metadata": {
+    "description": "Genome-wide Felis catus (Fca126) vs Homo sapiens and Canis lupus familiaris ADME gene/pseudogene repertoire and unknown-toxicant active-site ortholog scan",
+    "version": "2.0.0",
+    "created": "2026-11-27",
+    "script": "scripts/feline_adme_genomic_scan.py",
+    "merged_ncbi_gene_counts": {
+      "cat": 200,
+      "human": 383,
+      "dog": 205
+    },
+    "ortholog_alignments_evaluated": 16,
+    "caveat": "Genomic and RefSeq protein sequence analysis generates mechanistic hypotheses and falsifies coding-loss explanations; intact coding sequence does not exclude hepatic promoter/enhancer silencing, tissue-specific splicing, or post-translational kinetic differences, which require experimental feline hepatocyte/microsome validation."
+  },
+  "unknown_mechanism_toxicant_hypotheses": {
+    "5_fluorouracil": {
+      "clinical_phenotype": "Uniformly lethal acute feline neurotoxicity (seizures, cerebellar ataxia, death) from systemic dosing or grooming topical 5% cream.",
+      "null_coding_result": "FALSIFIED DPYD/DPYS/UPB1 CODING LOSS: Feline DPYD (XP_011283146.1) is 93.17% identical to human NP_000101.2 (higher than dog 92.49%, where dogs tolerate systemic 5-FU at 150 mg/m2!) and conserves 9/9 catalytic/cofactor/clinical deficiency residues including catalytic Cys671. DPYS (94.80%) and UPB1 (90.62%) are likewise 100% conserved at catalytic sites.",
+      "positive_mechanistic_lead": "Rather than parent 5-FU accumulation from DPYD deficiency (human myelosuppressive phenotype), feline cerebellar seizure toxicity matches rapid catabolic flux through intact DPYD -> DPYS -> UPB1 to alpha-fluoro-beta-alanine (FBAL) and neurotoxic fluoroacetate/fluorocitrate (aconitase poison). Notably, healthy feline kidney expresses massive DPYS (1,689 CPM) and UPB1 (217 CPM), and in feline CKD UPB1 mRNA drops 80% alongside 6.68x serum accumulation of endogenous UPB1 substrate 4-ureidobutyrate."
+    },
+    "alpha_lipoic_acid": {
+      "clinical_phenotype": "10-fold lower toxic threshold in cats (~30 mg/kg -> acute hepatocellular injury, ataxia, hypoglycemia) than humans, dogs, or rats (Hill et al. 2004).",
+      "null_coding_result": "FALSIFIED ENDOGENOUS LIPOYLATION DEFECT: Feline DLD (98.23% identity to human), LIAS (92.47%, 6/6 [4Fe-4S]/radical-SAM cysteines conserved), LIPT1 (89.01%, catalytic Lys123 conserved), and LIPT2 (85.71%) are completely intact.",
+      "positive_mechanistic_lead": "Exogenous dietary/supplemental (R/S)-alpha-lipoic acid (a C8 dithiolane medium-chain carboxylate) is cleared in mammalian liver via mitochondrial medium-chain beta-oxidation (to bisnorlipoate and tetranorlipoate), which requires initial ATP-dependent activation to lipoyl-CoA by xenobiotic medium-chain acyl-CoA synthetases (ACSM1/ACSM2A/ACSM2B), plus glycine/glucuronide conjugation. Felis catus lacks ACSM1, ACSM2A, and ACSM2B AND lacks UGT2B acyl-glucuronidation \u2014 providing a testable dual bottleneck (impaired lipoate beta-oxidation entry / mitochondrial CoA trapping) that requires wet-lab feline hepatocyte acyl-CoA profiling to validate."
+    },
+    "salicylate_and_benzoate_glycine_paradox": {
+      "clinical_phenotype": "Prolonged feline salicylate t1/2 (~38 h vs ~8 h dog, ~3-4 h human) and severe benzoic acid toxicity (~300 mg/kg lethal in cats) traditionally attributed vaguely to 'deficient glycine conjugation'.",
+      "resolved_genomic_mechanism": "Cats possess intact, strongly expressed mitochondrial GLYAT (78.72% identity, 721 CPM in renal cortex + detected protein), GLYATL2, GLYATL3, and phenylacetyl-glycine transferase LOC101098257, plus intact taurine-conjugating BAAT. The genomic block lies one step UPSTREAM: complete absence of human hepatic xenobiotic benzoate-CoA ligases ACSM2A and ACSM2B (and ACSM1), leaving only short/medium-chain fatty-acid-preferring ACSM3 and ACSM5."
+    },
+    "cisplatin": {
+      "clinical_phenotype": "Fatal acute feline pulmonary edema and hydrothorax within 48-96 h at standard canine 60 mg/m2 IV doses (Knapp et al. 1987).",
+      "genomic_finding": "Platinum uptake/efflux transporters SLC31A1/CTR1, SLC22A2/OCT2 (85.38% identity), ATP7A, and ATP7B are intact in Felis catus, supporting non-metabolic pulmonary intravascular macrophage (PIM) / microvascular endothelial barrier injury rather than a hepatic/renal ADME defect."
+    }
+  },
+  "comparative_13_family_repertoire": [
+    {
+      "family_id": "UGT1A_planar_and_phenolic_glucuronidation",
+      "chromosomal_synteny": "Chr C1 (cat) / 2q37 (human)",
+      "human": {
+        "n_functional_annotated": 9,
+        "n_pseudogene_annotated": 4,
+        "functional_genes": [
+          "UGT1A1",
+          "UGT1A10",
+          "UGT1A3",
+          "UGT1A4",
+          "UGT1A5",
+          "UGT1A6",
+          "UGT1A7",
+          "UGT1A8",
+          "UGT1A9"
+        ],
+        "pseudogenes": [
+          "UGT1A11P",
+          "UGT1A12P",
+          "UGT1A13P",
+          "UGT1A2P"
+        ]
+      },
+      "dog": {
+        "n_functional_annotated": 26,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "LOC100688473 (UDP-glucuronosyltransferase 1A8-like)",
+          "LOC100688694 (UDP-glucuronosyltransferase 1A9-like)",
+          "LOC102154742 (UDP-glucuronosyltransferase 1A3-like)",
+          "LOC102154822 (UDP-glucuronosyltransferase 1A3-like)",
+          "LOC111092480 (UDP-glucuronosyltransferase 1A8-like)",
+          "LOC119865816 (UDP-glucuronosyltransferase 1A8-like)",
+          "LOC119865817 (UDP-glucuronosyltransferase 1A8-like)",
+          "LOC119865818 (UDP-glucuronosyltransferase 1A9-like)",
+          "LOC119865819 (UDP-glucuronosyltransferase 1A8-like)",
+          "LOC119865858 (UDP-glucuronosyltransferase 1A8-like)",
+          "LOC119865859 (UDP-glucuronosyltransferase 1A9-like)",
+          "LOC119875119 (UDP-glucuronosyltransferase 1A9-like)",
+          "LOC119877513 (UDP-glucuronosyltransferase 1A9-like)",
+          "LOC119877524 (UDP-glucuronosyltransferase 1A9-like)",
+          "LOC119877525 (UDP-glucuronosyltransferase 1A9-like)",
+          "LOC119878156 (UDP-glucuronosyltransferase 1A9-like)",
+          "LOC119878157 (UDP-glucuronosyltransferase 1A8-like)",
+          "LOC119879199 (UDP-glucuronosyltransferase 1A9-like)",
+          "LOC119879200 (UDP-glucuronosyltransferase 1A9-like)",
+          "LOC119879201 (UDP-glucuronosyltransferase 1A8-like)",
+          "LOC119879203 (UDP-glucuronosyltransferase 1A9-like)",
+          "LOC119879204 (UDP-glucuronosyltransferase 1A8-like)",
+          "LOC119879205 (UDP-glucuronosyltransferase 1A9-like)",
+          "LOC119879482 (UDP-glucuronosyltransferase 1A9-like)",
+          "LOC119879483 (UDP-glucuronosyltransferase 1A9-like)",
+          "UGT1A6"
+        ],
+        "pseudogenes": []
+      },
+      "cat": {
+        "n_functional_annotated": 2,
+        "n_pseudogene_annotated": 1,
+        "functional_genes": [
+          "UGT1A1",
+          "UGT1A3"
+        ],
+        "pseudogenes": [
+          "UGT1A6 [frameshift/nonsense pseudogene in Felidae, Court 2000]"
+        ]
+      },
+      "mechanistic_interpretation": "Severe Felidae contraction: UGT1A6 carries fixed frameshift/nonsense pseudogene mutations (Court & Greenblatt 2000; Shrestha 2011), leaving only bilirubin/steroid UGT1A1 and UGT1A3-like."
+    },
+    {
+      "family_id": "UGT2B_acyl_and_xenobiotic_glucuronidation",
+      "chromosomal_synteny": "Chr B1 (cat) / 4q13 (human)",
+      "human": {
+        "n_functional_annotated": 11,
+        "n_pseudogene_annotated": 5,
+        "functional_genes": [
+          "LOC101927264 (UDP-glucuronosyltransferase 2B10-like)",
+          "LOC101929773 (UDP-glucuronosyltransferase 2B10-like)",
+          "LOC101930041 (UDP-glucuronosyltransferase 2B10-like)",
+          "LOC124906468 (UDP-glucuronosyltransferase 2B17-like)",
+          "UGT2B10",
+          "UGT2B11",
+          "UGT2B15",
+          "UGT2B17",
+          "UGT2B28",
+          "UGT2B4",
+          "UGT2B7"
+        ],
+        "pseudogenes": [
+          "UGT2B24P",
+          "UGT2B25P",
+          "UGT2B26P",
+          "UGT2B27P",
+          "UGT2B29P"
+        ]
+      },
+      "dog": {
+        "n_functional_annotated": 18,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "LOC119874416 (UDP-glucuronosyltransferase 2B31-like)",
+          "LOC119874417 (UDP-glucuronosyltransferase 2B31-like)",
+          "LOC119874419 (UDP-glucuronosyltransferase 2B31-like)",
+          "LOC119874461 (UDP-glucuronosyltransferase 2B31-like)",
+          "LOC119874462 (UDP-glucuronosyltransferase 2B31)",
+          "LOC119874463 (UDP-glucuronosyltransferase 2B31-like)",
+          "LOC119874466 (UDP-glucuronosyltransferase 2B31-like)",
+          "LOC119875738 (UDP-glucuronosyltransferase 2B31-like)",
+          "LOC119876914 (UDP-glucuronosyltransferase 2B31-like)",
+          "LOC119876915 (UDP-glucuronosyltransferase 2B31-like)",
+          "LOC119876916 (UDP-glucuronosyltransferase 2B31-like)",
+          "LOC119876945 (UDP-glucuronosyltransferase 2B31-like)",
+          "LOC119876946 (UDP-glucuronosyltransferase 2B31-like)",
+          "LOC119876947 (UDP-glucuronosyltransferase 2B31-like)",
+          "LOC119880287 (UDP-glucuronosyltransferase 2B31-like)",
+          "LOC119880318 (UDP-glucuronosyltransferase 2B31-like)",
+          "LOC119881697 (UDP-glucuronosyltransferase 2B31-like)",
+          "UGT2B31"
+        ],
+        "pseudogenes": []
+      },
+      "cat": {
+        "n_functional_annotated": 0,
+        "n_pseudogene_annotated": 1,
+        "functional_genes": [],
+        "pseudogenes": [
+          "LOC101098790 (UDP-glucuronosyltransferase 2B31-like) [nonsense pseudogene in Felidae, Kondo 2017]"
+        ]
+      },
+      "mechanistic_interpretation": "Complete loss of functional xenobiotic UGT2B repertoire in cats: sole UGT2B31-like locus (LOC101098790) is a nonsense pseudogene across Felidae (Kondo et al. 2017), vs 11 annotated human functional records (7 canonical UGT2B4/7/10/11/15/17/28 genes + 4 alt-loci LOC duplicates)."
+    },
+    {
+      "family_id": "UGT3A_udp_glcnac_glycosylation",
+      "chromosomal_synteny": "Chr A1 (cat) / 5p13 (human)",
+      "human": {
+        "n_functional_annotated": 2,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "UGT3A1",
+          "UGT3A2"
+        ],
+        "pseudogenes": []
+      },
+      "dog": {
+        "n_functional_annotated": 4,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "LOC100688904 (UDP-glucuronosyltransferase 3A2-like)",
+          "LOC111095753 (UDP-glucuronosyltransferase 3A1-like)",
+          "LOC489233 (UDP-glucuronosyltransferase 3A1-like)",
+          "UGT3A1"
+        ],
+        "pseudogenes": []
+      },
+      "cat": {
+        "n_functional_annotated": 4,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "LOC101081204 (UDP-glucuronosyltransferase 3A1-like)",
+          "LOC101087045 (UDP-glucuronosyltransferase 3A1-like)",
+          "LOC101097701 (UDP-glucuronosyltransferase 3A2)",
+          "LOC101099779 (UDP-glucuronosyltransferase 3A1)"
+        ],
+        "pseudogenes": []
+      },
+      "mechanistic_interpretation": "Preserved and duplicated in cats (LOC101099779, LOC101081204, LOC101087045, LOC101097701; expressed in feline kidney proteomics), but uses UDP-GlcNAc / UDP-Glc rather than UDP-glucuronic acid."
+    },
+    {
+      "family_id": "AOX_aldehyde_oxidase",
+      "chromosomal_synteny": "Chr C1 (cat) / 2q33 (human)",
+      "human": {
+        "n_functional_annotated": 1,
+        "n_pseudogene_annotated": 3,
+        "functional_genes": [
+          "AOX1"
+        ],
+        "pseudogenes": [
+          "AOX2P",
+          "AOX3P",
+          "AOX3P-AOX2P"
+        ]
+      },
+      "dog": {
+        "n_functional_annotated": 2,
+        "n_pseudogene_annotated": 1,
+        "functional_genes": [
+          "AOX2",
+          "AOX4"
+        ],
+        "pseudogenes": [
+          "AOX1P"
+        ]
+      },
+      "cat": {
+        "n_functional_annotated": 1,
+        "n_pseudogene_annotated": 3,
+        "functional_genes": [
+          "AOX2"
+        ],
+        "pseudogenes": [
+          "AOX1P",
+          "AOX3P",
+          "AOX4P"
+        ]
+      },
+      "mechanistic_interpretation": "Inverted mammalian evolution: humans retain hepatic AOX1 and pseudogenized AOX2P/AOX3P; cats pseudogenized AOX1P, AOX3P, and AOX4P, retaining only olfactory/exocrine AOX2 (explaining poor feline famciclovir activation)."
+    },
+    {
+      "family_id": "NAT_arylamine_N_acetyltransferase",
+      "chromosomal_synteny": "Chr B1 (cat) / 8p22 (human)",
+      "human": {
+        "n_functional_annotated": 2,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "NAT1",
+          "NAT2"
+        ],
+        "pseudogenes": []
+      },
+      "dog": {
+        "n_functional_annotated": 0,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [],
+        "pseudogenes": []
+      },
+      "cat": {
+        "n_functional_annotated": 1,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "LOC101095575 (arylamine N-acetyltransferase 1-like)"
+        ],
+        "pseudogenes": []
+      },
+      "mechanistic_interpretation": "Cats lack NAT2 and retain only a single low-activity NAT1-like locus (LOC101095575; Trepanier 1998), whereas dogs lack both NAT1 and NAT2 (0 genes)."
+    },
+    {
+      "family_id": "ACSM_mitochondrial_xenobiotic_acyl_CoA_synthetase",
+      "chromosomal_synteny": "Chr E3 (cat) / 16p12 (human)",
+      "human": {
+        "n_functional_annotated": 7,
+        "n_pseudogene_annotated": 3,
+        "functional_genes": [
+          "ACSM1",
+          "ACSM2A",
+          "ACSM2B",
+          "ACSM3",
+          "ACSM4",
+          "ACSM5",
+          "ACSM6"
+        ],
+        "pseudogenes": [
+          "ACSM5P1",
+          "LOC100420983 (acyl-CoA synthetase medium chain family member 6 pseudogene)",
+          "LOC100887080 (acyl-CoA synthetase medium chain family member 4 pseudogene)"
+        ]
+      },
+      "dog": {
+        "n_functional_annotated": 3,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "ACSM3",
+          "ACSM5",
+          "LOC479822 (acyl-coenzyme A synthetase ACSM2A, mitochondrial)"
+        ],
+        "pseudogenes": []
+      },
+      "cat": {
+        "n_functional_annotated": 3,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "ACSM3",
+          "ACSM5",
+          "LOC101083228 (acyl-coenzyme A synthetase ACSM4, mitochondrial)"
+        ],
+        "pseudogenes": []
+      },
+      "mechanistic_interpretation": "Genomic root of the feline glycine-conjugation bottleneck: cats lack human hepatic benzoate/salicylate/medium-chain xenobiotic ligases ACSM1, ACSM2A, and ACSM2B, retaining only C4-C6-preferring ACSM3, ACSM5, and olfactory ACSM4."
+    },
+    {
+      "family_id": "GLYAT_BAAT_amino_acid_N_acyltransferase",
+      "chromosomal_synteny": "Chr D1 & D4 (cat) / 11q12 & 9q31 (human)",
+      "human": {
+        "n_functional_annotated": 6,
+        "n_pseudogene_annotated": 5,
+        "functional_genes": [
+          "BAAT",
+          "GLYAT",
+          "GLYATL1",
+          "GLYATL1B",
+          "GLYATL2",
+          "GLYATL3"
+        ],
+        "pseudogenes": [
+          "GLYATL1P1",
+          "GLYATL1P2",
+          "GLYATL1P4",
+          "LOC100287485 (glycine-N-acyltransferase like 2 pseudogene)",
+          "LOC100420019 (glycine-N-acyltransferase pseudogene)"
+        ]
+      },
+      "dog": {
+        "n_functional_annotated": 4,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "BAAT",
+          "GLYAT",
+          "GLYATL3",
+          "LOC483462 (glycine N-phenylacetyltransferase-like)"
+        ],
+        "pseudogenes": []
+      },
+      "cat": {
+        "n_functional_annotated": 6,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "ACNAT",
+          "BAAT",
+          "GLYAT",
+          "GLYATL2",
+          "GLYATL3",
+          "LOC101098257 (glycine N-phenylacetyltransferase)"
+        ],
+        "pseudogenes": []
+      },
+      "mechanistic_interpretation": "Step-2 transferases are completely intact in cats (GLYAT, GLYATL2, GLYATL3, LOC101098257, plus taurine-conjugating BAAT and ACNAT), proving feline salicylate/benzoate conjugation failure is NOT due to GLYAT loss."
+    },
+    {
+      "family_id": "CES_carboxylesterase_and_cauxin",
+      "chromosomal_synteny": "Chr E2 (cat) / 16q12-22 (human)",
+      "human": {
+        "n_functional_annotated": 6,
+        "n_pseudogene_annotated": 3,
+        "functional_genes": [
+          "CES1",
+          "CES2",
+          "CES3",
+          "CES4A",
+          "CES5A",
+          "LOC107987423 (liver carboxylesterase 1-like)"
+        ],
+        "pseudogenes": [
+          "CES1P1",
+          "CES1P2",
+          "CES5AP1"
+        ]
+      },
+      "dog": {
+        "n_functional_annotated": 3,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "CES1",
+          "CES2",
+          "CES5A"
+        ],
+        "pseudogenes": []
+      },
+      "cat": {
+        "n_functional_annotated": 5,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "CES1",
+          "CES2",
+          "CES3",
+          "CES4A",
+          "CES5A"
+        ],
+        "pseudogenes": []
+      },
+      "mechanistic_interpretation": "Cats retain CES1, CES2, CES3, CES4A, and massively express feline urinary CES5A (cauxin, 19,356 CPM in renal cortex \u2014 10x higher than CES1/CES2)."
+    },
+    {
+      "family_id": "SULT1_SULT2_cytosolic_sulfotransferase",
+      "chromosomal_synteny": "Multiple (Chr E3, B1, A3, E2)",
+      "human": {
+        "n_functional_annotated": 6,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "SULT1A1",
+          "SULT1A2",
+          "SULT1B1",
+          "SULT1E1",
+          "SULT2A1",
+          "SULT2B1"
+        ],
+        "pseudogenes": []
+      },
+      "dog": {
+        "n_functional_annotated": 4,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "SULT1A1",
+          "SULT1B1",
+          "SULT1D1",
+          "SULT1E1"
+        ],
+        "pseudogenes": []
+      },
+      "cat": {
+        "n_functional_annotated": 8,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "LOC101088902 (sulfotransferase 1A1)",
+          "SULT1B1",
+          "SULT1C2",
+          "SULT1C3",
+          "SULT1C4",
+          "SULT1D1",
+          "SULT1E1",
+          "SULT2B1"
+        ],
+        "pseudogenes": []
+      },
+      "mechanistic_interpretation": "Cats retain 8 cytosolic phenol/estrogen/thyroid/steroid SULT1/SULT2 genes (SULT1A1 [LOC101088902], SULT1B1, SULT1C2/3/4, SULT1D1, SULT1E1, SULT2B1), but lack canonical human hepatic SULT2A1 (bile-alcohol/DHEA sulfotransferase) in NCBI Gene; PAPS cofactor supply (PAPSS1/PAPSS2) rather than SULT1 loss limits phenolic sulfation."
+    },
+    {
+      "family_id": "DPYD_DPYS_UPB1_fluoropyrimidine_catabolism",
+      "chromosomal_synteny": "Chr C1, F2, D3 (cat)",
+      "human": {
+        "n_functional_annotated": 3,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "DPYD",
+          "DPYS",
+          "UPB1"
+        ],
+        "pseudogenes": []
+      },
+      "dog": {
+        "n_functional_annotated": 3,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "DPYD",
+          "DPYS",
+          "UPB1"
+        ],
+        "pseudogenes": []
+      },
+      "cat": {
+        "n_functional_annotated": 3,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "DPYD",
+          "DPYS",
+          "UPB1"
+        ],
+        "pseudogenes": []
+      },
+      "mechanistic_interpretation": "All three canonical pyrimidine degradation genes are 1:1 intact coding orthologs in cats (90.6-94.8% AA identity to human), falsifying a DPYD/DPYS/UPB1 gene-loss explanation for feline 5-FU neurotoxicity."
+    },
+    {
+      "family_id": "LIAS_LIPT1_LIPT2_DLD_lipoyl_pathway",
+      "chromosomal_synteny": "Chr B1, A3, D1, A2 (cat)",
+      "human": {
+        "n_functional_annotated": 4,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "DLD",
+          "LIAS",
+          "LIPT1",
+          "LIPT2"
+        ],
+        "pseudogenes": []
+      },
+      "dog": {
+        "n_functional_annotated": 4,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "DLD",
+          "LIAS",
+          "LIPT1",
+          "LIPT2"
+        ],
+        "pseudogenes": []
+      },
+      "cat": {
+        "n_functional_annotated": 4,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "DLD",
+          "LIAS",
+          "LIPT1",
+          "LIPT2"
+        ],
+        "pseudogenes": []
+      },
+      "mechanistic_interpretation": "All four endogenous mitochondrial lipoic-acid synthesis and transfer enzymes are 1:1 intact in cats (85.7-98.2% AA identity), focusing exogenous lipoate toxicity on contracted hepatic ACSM medium-chain beta-oxidation entry."
+    },
+    {
+      "family_id": "SLC22_OAT_OCT_OCTN_organic_ion_transporters",
+      "chromosomal_synteny": "Chr D1, B2, A1, C2 (cat)",
+      "human": {
+        "n_functional_annotated": 20,
+        "n_pseudogene_annotated": 2,
+        "functional_genes": [
+          "SLC22A1",
+          "SLC22A11",
+          "SLC22A12",
+          "SLC22A13",
+          "SLC22A14",
+          "SLC22A15",
+          "SLC22A16",
+          "SLC22A17",
+          "SLC22A2",
+          "SLC22A23",
+          "SLC22A24",
+          "SLC22A25",
+          "SLC22A3",
+          "SLC22A31",
+          "SLC22A4",
+          "SLC22A5",
+          "SLC22A6",
+          "SLC22A7",
+          "SLC22A8",
+          "SLC22A9"
+        ],
+        "pseudogenes": [
+          "SLC22A10",
+          "SLC22A20P"
+        ]
+      },
+      "dog": {
+        "n_functional_annotated": 22,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "LOC106559979 (solute carrier family 22 member 9-like)",
+          "LOC476047 (solute carrier family 22 member 9)",
+          "LOC612036 (solute carrier family 22 member 20-like)",
+          "LOC612044 (solute carrier family 22 member 20)",
+          "SLC22A1",
+          "SLC22A10",
+          "SLC22A11",
+          "SLC22A12",
+          "SLC22A13",
+          "SLC22A14",
+          "SLC22A15",
+          "SLC22A16",
+          "SLC22A17",
+          "SLC22A2",
+          "SLC22A23",
+          "SLC22A3",
+          "SLC22A31",
+          "SLC22A4",
+          "SLC22A5",
+          "SLC22A6",
+          "SLC22A7",
+          "SLC22A8"
+        ],
+        "pseudogenes": []
+      },
+      "cat": {
+        "n_functional_annotated": 20,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "LOC101084417 (solute carrier family 22 member 5)",
+          "LOC101084573 (solute carrier family 22 member 20)",
+          "LOC101089464 (solute carrier family 22 member 10)",
+          "LOC101094449 (solute carrier family 22 member 9)",
+          "LOC101095395 (solute carrier family 22 member 4)",
+          "SLC22A1",
+          "SLC22A11",
+          "SLC22A12",
+          "SLC22A13",
+          "SLC22A14",
+          "SLC22A15",
+          "SLC22A16",
+          "SLC22A17",
+          "SLC22A2",
+          "SLC22A23",
+          "SLC22A3",
+          "SLC22A31",
+          "SLC22A6",
+          "SLC22A7",
+          "SLC22A8"
+        ],
+        "pseudogenes": []
+      },
+      "mechanistic_interpretation": "Genomically present (20 loci including SLC22A6/OAT1 and SLC22A8/OAT3 on Chr D1), but SLC22A8 is marked LOW QUALITY PROTEIN in RefSeq and is transcriptionally silent (<0.07% of OAT1) in feline kidney."
+    },
+    {
+      "family_id": "SLC47_MATE_apical_cation_extrusion",
+      "chromosomal_synteny": "Chr E1 (cat) / 17p11 (human)",
+      "human": {
+        "n_functional_annotated": 2,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "SLC47A1",
+          "SLC47A2"
+        ],
+        "pseudogenes": []
+      },
+      "dog": {
+        "n_functional_annotated": 2,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "SLC47A1",
+          "SLC47A2"
+        ],
+        "pseudogenes": []
+      },
+      "cat": {
+        "n_functional_annotated": 2,
+        "n_pseudogene_annotated": 0,
+        "functional_genes": [
+          "LOC101084495 (multidrug and toxin extrusion protein 2)",
+          "SLC47A1"
+        ],
+        "pseudogenes": []
+      },
+      "mechanistic_interpretation": "Both SLC47A1 (MATE1) and LOC101084495 (SLC47A2/MATE2) exist on feline Chr E1, but feline kidney silences MATE1 and expresses MATE2 at 542.8 CPM."
+    }
+  ],
+  "residue_level_ortholog_alignments": [
+    {
+      "gene": "DPYD",
+      "pathway_group": "unknown_tox_5_fluorouracil",
+      "protein_name": "Dihydropyrimidine dehydrogenase [NADP(+)]",
+      "accessions": {
+        "human": "NP_000101.2",
+        "cat": "XP_011283146.1",
+        "dog": "XP_038525952.1"
+      },
+      "hypothesis_tested": "Is feline 5-FU lethal neurotoxicity caused by a feline DPYD coding loss or active-site mutation?",
+      "verdict": "FALSIFIED_CODING_DEFECT_INTACT_ENZYME",
+      "human_length_aa": 1025,
+      "cat_length_aa": 1026,
+      "dog_length_aa": 1026,
+      "aligned_columns_human_cat": 1025,
+      "identical_residues_human_cat": 955,
+      "percent_identity_human_cat": 93.17,
+      "percent_identity_human_dog": 92.49,
+      "n_sites_conserved_human_eq_dog_mutated_in_cat": 12,
+      "cat_unique_substitutions_vs_human_and_dog": [
+        "A165T",
+        "N173D",
+        "N242H",
+        "N264D",
+        "E265D",
+        "K384R",
+        "K430R",
+        "L521V",
+        "V857M",
+        "Q885R",
+        "K915R",
+        "N940H"
+      ],
+      "key_functional_sites": [
+        {
+          "human_pos_1based": 235,
+          "human_aa": "R",
+          "cat_aa": "R",
+          "cat_pos_1based": 235,
+          "dog_aa": "R",
+          "conserved_cat_vs_human": true,
+          "annotation": "Arg235 (DPYD*2A region / FAD domain)"
+        },
+        {
+          "human_pos_1based": 560,
+          "human_aa": "I",
+          "cat_aa": "I",
+          "cat_pos_1based": 560,
+          "dog_aa": "I",
+          "conserved_cat_vs_human": true,
+          "annotation": "Ile560 (DPYD*13 clinical deficiency locus)"
+        },
+        {
+          "human_pos_1based": 609,
+          "human_aa": "N",
+          "cat_aa": "N",
+          "cat_pos_1based": 609,
+          "dog_aa": "N",
+          "conserved_cat_vs_human": true,
+          "annotation": "Asn609 (uracil/5-FU pyrimidine H-bond anchor)"
+        },
+        {
+          "human_pos_1based": 668,
+          "human_aa": "N",
+          "cat_aa": "N",
+          "cat_pos_1based": 668,
+          "dog_aa": "N",
+          "conserved_cat_vs_human": true,
+          "annotation": "Asn668 (uracil O4/N3 active-site pocket)"
+        },
+        {
+          "human_pos_1based": 670,
+          "human_aa": "S",
+          "cat_aa": "S",
+          "cat_pos_1based": 670,
+          "dog_aa": "S",
+          "conserved_cat_vs_human": true,
+          "annotation": "Ser670 (catalytic loop flanking Cys671)"
+        },
+        {
+          "human_pos_1based": 671,
+          "human_aa": "C",
+          "cat_aa": "C",
+          "cat_pos_1based": 671,
+          "dog_aa": "C",
+          "conserved_cat_vs_human": true,
+          "annotation": "Cys671 (ESSENTIAL catalytic proton donor to C5=C6)"
+        },
+        {
+          "human_pos_1based": 736,
+          "human_aa": "N",
+          "cat_aa": "N",
+          "cat_pos_1based": 736,
+          "dog_aa": "N",
+          "conserved_cat_vs_human": true,
+          "annotation": "Asn736 (uracil O2 active-site H-bond anchor)"
+        },
+        {
+          "human_pos_1based": 737,
+          "human_aa": "T",
+          "cat_aa": "T",
+          "cat_pos_1based": 737,
+          "dog_aa": "T",
+          "conserved_cat_vs_human": true,
+          "annotation": "Thr737 (active-site pyrimidine stacking)"
+        },
+        {
+          "human_pos_1based": 949,
+          "human_aa": "D",
+          "cat_aa": "D",
+          "cat_pos_1based": 949,
+          "dog_aa": "D",
+          "conserved_cat_vs_human": true,
+          "annotation": "Asp949 (DPYD c.2846A>T clinical deficiency locus)"
+        }
+      ]
+    },
+    {
+      "gene": "DPYS",
+      "pathway_group": "unknown_tox_5_fluorouracil",
+      "protein_name": "Dihydropyrimidinase",
+      "accessions": {
+        "human": "NP_001376.1",
+        "cat": "XP_023103998.2",
+        "dog": "XP_038540756.1"
+      },
+      "hypothesis_tested": "Is feline dihydropyrimidinase (step 2 of 5-FU -> FBAL catabolism) mutated?",
+      "verdict": "FALSIFIED_CODING_DEFECT_INTACT_ENZYME",
+      "human_length_aa": 519,
+      "cat_length_aa": 519,
+      "dog_length_aa": 518,
+      "aligned_columns_human_cat": 519,
+      "identical_residues_human_cat": 492,
+      "percent_identity_human_cat": 94.8,
+      "percent_identity_human_dog": 92.86,
+      "n_sites_conserved_human_eq_dog_mutated_in_cat": 6,
+      "cat_unique_substitutions_vs_human_and_dog": [
+        "S77A",
+        "E288D",
+        "K409E",
+        "K417R",
+        "F453L",
+        "S502T"
+      ],
+      "key_functional_sites": [
+        {
+          "human_pos_1based": 67,
+          "human_aa": "H",
+          "cat_aa": "H",
+          "cat_pos_1based": 67,
+          "dog_aa": "H",
+          "conserved_cat_vs_human": true,
+          "annotation": "His67 (binuclear Zn2+ catalytic ligand 1)"
+        },
+        {
+          "human_pos_1based": 69,
+          "human_aa": "H",
+          "cat_aa": "H",
+          "cat_pos_1based": 69,
+          "dog_aa": "H",
+          "conserved_cat_vs_human": true,
+          "annotation": "His69 (binuclear Zn2+ catalytic ligand 2)"
+        },
+        {
+          "human_pos_1based": 192,
+          "human_aa": "H",
+          "cat_aa": "H",
+          "cat_pos_1based": 192,
+          "dog_aa": "H",
+          "conserved_cat_vs_human": true,
+          "annotation": "His192 (binuclear Zn2+ catalytic ligand 3)"
+        },
+        {
+          "human_pos_1based": 248,
+          "human_aa": "H",
+          "cat_aa": "H",
+          "cat_pos_1based": 248,
+          "dog_aa": "H",
+          "conserved_cat_vs_human": true,
+          "annotation": "His248 (binuclear Zn2+ catalytic ligand 4)"
+        },
+        {
+          "human_pos_1based": 326,
+          "human_aa": "D",
+          "cat_aa": "D",
+          "cat_pos_1based": 326,
+          "dog_aa": "D",
+          "conserved_cat_vs_human": true,
+          "annotation": "Asp326 (catalytic general base/acid)"
+        }
+      ]
+    },
+    {
+      "gene": "UPB1",
+      "pathway_group": "unknown_tox_5_fluorouracil",
+      "protein_name": "Beta-ureidopropionase 1",
+      "accessions": {
+        "human": "NP_057411.1",
+        "cat": "XP_003994884.1",
+        "dog": "XP_038293346.1"
+      },
+      "hypothesis_tested": "Is feline UPB1 (step 3 generating alpha-fluoro-beta-alanine -> fluoroacetate) intact?",
+      "verdict": "INTACT_CODING_SEQUENCE_SHARP_CKD_RENAL_LOSS",
+      "human_length_aa": 384,
+      "cat_length_aa": 384,
+      "dog_length_aa": 384,
+      "aligned_columns_human_cat": 384,
+      "identical_residues_human_cat": 348,
+      "percent_identity_human_cat": 90.62,
+      "percent_identity_human_dog": 89.58,
+      "n_sites_conserved_human_eq_dog_mutated_in_cat": 5,
+      "cat_unique_substitutions_vs_human_and_dog": [
+        "A2E",
+        "E63K",
+        "V72M",
+        "V104A",
+        "A321G"
+      ],
+      "key_functional_sites": [
+        {
+          "human_pos_1based": 85,
+          "human_aa": "A",
+          "cat_aa": "A",
+          "cat_pos_1based": 85,
+          "dog_aa": "A",
+          "conserved_cat_vs_human": true,
+          "annotation": "Ala85 (human BUP-1 deficiency polymorphism site)"
+        },
+        {
+          "human_pos_1based": 233,
+          "human_aa": "C",
+          "cat_aa": "C",
+          "cat_pos_1based": 233,
+          "dog_aa": "C",
+          "conserved_cat_vs_human": true,
+          "annotation": "Cys233 (essential catalytic nucleophile in nitrilase triad Glu-Lys-Cys)"
+        }
+      ]
+    },
+    {
+      "gene": "LIAS",
+      "pathway_group": "unknown_tox_alpha_lipoic_acid",
+      "protein_name": "Lipoyl synthase, mitochondrial",
+      "accessions": {
+        "human": "NP_006850.2",
+        "cat": "XP_003985482.2",
+        "dog": "XP_038517890.1"
+      },
+      "hypothesis_tested": "Is feline sensitivity to alpha-lipoic acid caused by mutated endogenous lipoyl synthase?",
+      "verdict": "FALSIFIED_CODING_DEFECT_INTACT_ENZYME",
+      "human_length_aa": 372,
+      "cat_length_aa": 373,
+      "dog_length_aa": 390,
+      "aligned_columns_human_cat": 372,
+      "identical_residues_human_cat": 344,
+      "percent_identity_human_cat": 92.47,
+      "percent_identity_human_dog": 91.94,
+      "n_sites_conserved_human_eq_dog_mutated_in_cat": 9,
+      "cat_unique_substitutions_vs_human_and_dog": [
+        "R10C",
+        "C22Y",
+        "D33E",
+        "K34E",
+        "D44N",
+        "S50T",
+        "P153G",
+        "S158N",
+        "K263Q"
+      ],
+      "key_functional_sites": [
+        {
+          "human_pos_1based": 106,
+          "human_aa": "C",
+          "cat_aa": "C",
+          "cat_pos_1based": 106,
+          "dog_aa": "C",
+          "conserved_cat_vs_human": true,
+          "annotation": "Cys106 (auxiliary [4Fe-4S] sulfur-donor cluster)"
+        },
+        {
+          "human_pos_1based": 111,
+          "human_aa": "C",
+          "cat_aa": "C",
+          "cat_pos_1based": 111,
+          "dog_aa": "C",
+          "conserved_cat_vs_human": true,
+          "annotation": "Cys111 (auxiliary [4Fe-4S] cluster)"
+        },
+        {
+          "human_pos_1based": 117,
+          "human_aa": "C",
+          "cat_aa": "C",
+          "cat_pos_1based": 117,
+          "dog_aa": "C",
+          "conserved_cat_vs_human": true,
+          "annotation": "Cys117 (auxiliary [4Fe-4S] cluster)"
+        },
+        {
+          "human_pos_1based": 137,
+          "human_aa": "C",
+          "cat_aa": "C",
+          "cat_pos_1based": 137,
+          "dog_aa": "C",
+          "conserved_cat_vs_human": true,
+          "annotation": "Cys137 (radical SAM CxxxCxxC motif)"
+        },
+        {
+          "human_pos_1based": 141,
+          "human_aa": "C",
+          "cat_aa": "C",
+          "cat_pos_1based": 141,
+          "dog_aa": "C",
+          "conserved_cat_vs_human": true,
+          "annotation": "Cys141 (radical SAM CxxxCxxC motif)"
+        },
+        {
+          "human_pos_1based": 144,
+          "human_aa": "C",
+          "cat_aa": "C",
+          "cat_pos_1based": 144,
+          "dog_aa": "C",
+          "conserved_cat_vs_human": true,
+          "annotation": "Cys144 (radical SAM CxxxCxxC motif)"
+        }
+      ]
+    },
+    {
+      "gene": "LIPT1",
+      "pathway_group": "unknown_tox_alpha_lipoic_acid",
+      "protein_name": "Lipoyl amidotransferase LIPT1, mitochondrial",
+      "accessions": {
+        "human": "NP_001191759.1",
+        "cat": "XP_019682616.2",
+        "dog": "XP_038536256.1"
+      },
+      "hypothesis_tested": "Is feline mitochondrial lipoyltransferase 1 (LIPT1) structurally defective?",
+      "verdict": "FALSIFIED_CODING_DEFECT_INTACT_ENZYME",
+      "human_length_aa": 373,
+      "cat_length_aa": 373,
+      "dog_length_aa": 373,
+      "aligned_columns_human_cat": 373,
+      "identical_residues_human_cat": 332,
+      "percent_identity_human_cat": 89.01,
+      "percent_identity_human_dog": 90.35,
+      "n_sites_conserved_human_eq_dog_mutated_in_cat": 16,
+      "cat_unique_substitutions_vs_human_and_dog": [
+        "I3V",
+        "M55V",
+        "D125N",
+        "V140I",
+        "R201K",
+        "V231I",
+        "E290G",
+        "H293Y",
+        "F299V",
+        "L321V",
+        "N328K",
+        "S329A",
+        "S330G",
+        "N346S",
+        "L349H",
+        "R350K"
+      ],
+      "key_functional_sites": [
+        {
+          "human_pos_1based": 123,
+          "human_aa": "K",
+          "cat_aa": "K",
+          "cat_pos_1based": 123,
+          "dog_aa": "K",
+          "conserved_cat_vs_human": true,
+          "annotation": "Lys123 (essential lipoyl-AMP/amidotransferase catalytic lysine)"
+        }
+      ]
+    },
+    {
+      "gene": "LIPT2",
+      "pathway_group": "unknown_tox_alpha_lipoic_acid",
+      "protein_name": "Octanoyl-[ACP]:protein N-octanoyltransferase LIPT2",
+      "accessions": {
+        "human": "NP_001138341.1",
+        "cat": "XP_003992777.2",
+        "dog": null
+      },
+      "hypothesis_tested": "Is feline mitochondrial octanoyltransferase LIPT2 conserved?",
+      "verdict": "FALSIFIED_CODING_DEFECT_INTACT_ENZYME",
+      "human_length_aa": 231,
+      "cat_length_aa": 231,
+      "dog_length_aa": null,
+      "aligned_columns_human_cat": 231,
+      "identical_residues_human_cat": 198,
+      "percent_identity_human_cat": 85.71,
+      "percent_identity_human_dog": null,
+      "n_sites_conserved_human_eq_dog_mutated_in_cat": 0,
+      "cat_unique_substitutions_vs_human_and_dog": [],
+      "key_functional_sites": []
+    },
+    {
+      "gene": "DLD",
+      "pathway_group": "unknown_tox_alpha_lipoic_acid",
+      "protein_name": "Dihydrolipoamide dehydrogenase, mitochondrial (E3)",
+      "accessions": {
+        "human": "NP_000099.2",
+        "cat": "XP_003982694.1",
+        "dog": "NP_001003294.1"
+      },
+      "hypothesis_tested": "Does feline DLD carry mutations sensitizing PDH/OGDH complexes to exogenous lipoate?",
+      "verdict": "FALSIFIED_98PCT_IDENTICAL_TO_HUMAN",
+      "human_length_aa": 509,
+      "cat_length_aa": 509,
+      "dog_length_aa": 509,
+      "aligned_columns_human_cat": 509,
+      "identical_residues_human_cat": 500,
+      "percent_identity_human_cat": 98.23,
+      "percent_identity_human_dog": 98.04,
+      "n_sites_conserved_human_eq_dog_mutated_in_cat": 2,
+      "cat_unique_substitutions_vs_human_and_dog": [
+        "M438L",
+        "V464I"
+      ],
+      "key_functional_sites": [
+        {
+          "human_pos_1based": 80,
+          "human_aa": "C",
+          "cat_aa": "C",
+          "cat_pos_1based": 80,
+          "dog_aa": "C",
+          "conserved_cat_vs_human": true,
+          "annotation": "Cys80 (redox-active disulfide C80-C85)"
+        },
+        {
+          "human_pos_1based": 85,
+          "human_aa": "C",
+          "cat_aa": "C",
+          "cat_pos_1based": 85,
+          "dog_aa": "C",
+          "conserved_cat_vs_human": true,
+          "annotation": "Cys85 (redox-active disulfide C80-C85)"
+        },
+        {
+          "human_pos_1based": 487,
+          "human_aa": "H",
+          "cat_aa": "H",
+          "cat_pos_1based": 487,
+          "dog_aa": "H",
+          "conserved_cat_vs_human": true,
+          "annotation": "His487 (essential general base catalyst)"
+        }
+      ]
+    },
+    {
+      "gene": "ABCG2",
+      "pathway_group": "confirmed_feline_defect_control",
+      "protein_name": "ATP-binding cassette sub-family G member 2 (BCRP)",
+      "accessions": {
+        "human": "NP_001335918.1",
+        "cat": "XP_023108715.2",
+        "dog": "XP_038300019.1"
+      },
+      "hypothesis_tested": "Positive control: recover feline-specific ABCG2 substitutions (Ramirez et al. 2011) driving fluoroquinolone retinal toxicity.",
+      "verdict": "CONFIRMED_17_CAT_UNIQUE_SUBSTITUTIONS_VS_HUMAN_AND_DOG",
+      "human_length_aa": 655,
+      "cat_length_aa": 655,
+      "dog_length_aa": 723,
+      "aligned_columns_human_cat": 654,
+      "identical_residues_human_cat": 563,
+      "percent_identity_human_cat": 86.09,
+      "percent_identity_human_dog": 83.9,
+      "n_sites_conserved_human_eq_dog_mutated_in_cat": 17,
+      "cat_unique_substitutions_vs_human_and_dog": [
+        "Q14R",
+        "K49T",
+        "H155N",
+        "E159M",
+        "S279L",
+        "H283Q",
+        "E310Q",
+        "K314E",
+        "T316K",
+        "Q351E",
+        "K365G",
+        "V403I",
+        "L475I",
+        "M483L",
+        "L621I",
+        "T642I",
+        "Y654F"
+      ],
+      "key_functional_sites": [
+        {
+          "human_pos_1based": 403,
+          "human_aa": "V",
+          "cat_aa": "I",
+          "cat_pos_1based": 403,
+          "dog_aa": "V",
+          "conserved_cat_vs_human": false,
+          "annotation": "Val403 -> Ile403 (TMH1b pore-lining; Human=Val, Dog=Val, Cat=Ile)"
+        },
+        {
+          "human_pos_1based": 475,
+          "human_aa": "L",
+          "cat_aa": "I",
+          "cat_pos_1based": 475,
+          "dog_aa": "L",
+          "conserved_cat_vs_human": false,
+          "annotation": "Leu475 -> Ile475 (TMH3; Human=Leu, Dog=Leu, Cat=Ile)"
+        },
+        {
+          "human_pos_1based": 482,
+          "human_aa": "R",
+          "cat_aa": "R",
+          "cat_pos_1based": 482,
+          "dog_aa": "R",
+          "conserved_cat_vs_human": true,
+          "annotation": "Arg482 (canonical substrate-specificity gate; conserved)"
+        },
+        {
+          "human_pos_1based": 483,
+          "human_aa": "M",
+          "cat_aa": "L",
+          "cat_pos_1based": 483,
+          "dog_aa": "M",
+          "conserved_cat_vs_human": false,
+          "annotation": "Met483 -> Leu483 (TMH3 immediately adjacent to Arg482; Human=Met, Dog=Met, Cat=Leu)"
+        },
+        {
+          "human_pos_1based": 642,
+          "human_aa": "T",
+          "cat_aa": "I",
+          "cat_pos_1based": 642,
+          "dog_aa": "T",
+          "conserved_cat_vs_human": false,
+          "annotation": "Thr642 -> Ile642 (TMH6; Human=Thr, Dog=Thr, Cat=Ile; Ramirez 2011)"
+        },
+        {
+          "human_pos_1based": 654,
+          "human_aa": "Y",
+          "cat_aa": "F",
+          "cat_pos_1based": 654,
+          "dog_aa": "Y",
+          "conserved_cat_vs_human": false,
+          "annotation": "Tyr654 -> Phe654 (C-terminal TMH6; Human=Tyr, Dog=Tyr, Cat=Phe; Ramirez 2011)"
+        }
+      ]
+    },
+    {
+      "gene": "TPMT",
+      "pathway_group": "confirmed_feline_defect_control",
+      "protein_name": "Thiopurine S-methyltransferase",
+      "accessions": {
+        "human": "NP_000358.1",
+        "cat": "NP_001009836.1",
+        "dog": "NP_001003015.1"
+      },
+      "hypothesis_tested": "Positive control: recover feline TPMT coding divergence explaining azathioprine myelosuppression.",
+      "verdict": "CONFIRMED_9_CAT_UNIQUE_SUBSTITUTIONS_PLUS_R215H",
+      "human_length_aa": 245,
+      "cat_length_aa": 245,
+      "dog_length_aa": 245,
+      "aligned_columns_human_cat": 245,
+      "identical_residues_human_cat": 202,
+      "percent_identity_human_cat": 82.45,
+      "percent_identity_human_dog": 81.22,
+      "n_sites_conserved_human_eq_dog_mutated_in_cat": 9,
+      "cat_unique_substitutions_vs_human_and_dog": [
+        "R5S",
+        "L8I",
+        "Q30R",
+        "G62V",
+        "S85C",
+        "S134N",
+        "I158V",
+        "A167T",
+        "I211T"
+      ],
+      "key_functional_sites": [
+        {
+          "human_pos_1based": 30,
+          "human_aa": "Q",
+          "cat_aa": "R",
+          "cat_pos_1based": 30,
+          "dog_aa": "Q",
+          "conserved_cat_vs_human": false,
+          "annotation": "Gln30 -> Arg30 (Human=Gln, Dog=Gln, Cat=Arg; Salavaggione 2004)"
+        },
+        {
+          "human_pos_1based": 62,
+          "human_aa": "G",
+          "cat_aa": "V",
+          "cat_pos_1based": 62,
+          "dog_aa": "G",
+          "conserved_cat_vs_human": false,
+          "annotation": "Gly62 -> Val62 (SAM/substrate pocket loop; Human=Gly, Dog=Gly, Cat=Val)"
+        },
+        {
+          "human_pos_1based": 85,
+          "human_aa": "S",
+          "cat_aa": "C",
+          "cat_pos_1based": 85,
+          "dog_aa": "S",
+          "conserved_cat_vs_human": false,
+          "annotation": "Ser85 -> Cys85 (Human=Ser, Dog=Ser, Cat=Cys)"
+        },
+        {
+          "human_pos_1based": 215,
+          "human_aa": "R",
+          "cat_aa": "H",
+          "cat_pos_1based": 215,
+          "dog_aa": "H",
+          "conserved_cat_vs_human": false,
+          "annotation": "Arg215 -> His215 (matches human TPMT*8 reduced-activity codon!)"
+        }
+      ]
+    },
+    {
+      "gene": "GLYAT",
+      "pathway_group": "glycine_conjugation_paradox",
+      "protein_name": "Glycine N-acyltransferase, mitochondrial",
+      "accessions": {
+        "human": "NP_964011.2",
+        "cat": "XP_011285214.3",
+        "dog": "XP_038280183.1"
+      },
+      "hypothesis_tested": "Is feline GLYAT pseudogenized, or is the salicylate/benzoate glycine-conjugation bottleneck upstream at ACSM2A/2B?",
+      "verdict": "GLYAT_INTACT_AND_EXPRESSED_UPSTREAM_ACSM2_ABSENT",
+      "human_length_aa": 296,
+      "cat_length_aa": 361,
+      "dog_length_aa": 294,
+      "aligned_columns_human_cat": 296,
+      "identical_residues_human_cat": 233,
+      "percent_identity_human_cat": 78.72,
+      "percent_identity_human_dog": 76.19,
+      "n_sites_conserved_human_eq_dog_mutated_in_cat": 16,
+      "cat_unique_substitutions_vs_human_and_dog": [
+        "K16R",
+        "E88K",
+        "F89C",
+        "G91V",
+        "Q130H",
+        "P155L",
+        "G157S",
+        "N164C",
+        "L170P",
+        "Q202R",
+        "T203N",
+        "V243I",
+        "Q252H",
+        "M275V",
+        "S276C",
+        "Y277K"
+      ],
+      "key_functional_sites": []
+    },
+    {
+      "gene": "ACSM3",
+      "pathway_group": "glycine_conjugation_paradox",
+      "protein_name": "Acyl-CoA synthetase medium-chain family member 3",
+      "accessions": {
+        "human": "NP_005613.2",
+        "cat": "XP_044903371.1",
+        "dog": "XP_038524901.1"
+      },
+      "hypothesis_tested": "Verify intact ACSM3 alongside complete genomic absence of xenobiotic benzoate-activating ACSM1/ACSM2A/ACSM2B.",
+      "verdict": "ACSM3_INTACT_ACSM1_ACSM2A_ACSM2B_ABSENT_IN_CAT",
+      "human_length_aa": 586,
+      "cat_length_aa": 586,
+      "dog_length_aa": 580,
+      "aligned_columns_human_cat": 586,
+      "identical_residues_human_cat": 504,
+      "percent_identity_human_cat": 86.01,
+      "percent_identity_human_dog": 87.93,
+      "n_sites_conserved_human_eq_dog_mutated_in_cat": 19,
+      "cat_unique_substitutions_vs_human_and_dog": [
+        "T34I",
+        "I54T",
+        "V64I",
+        "N89K",
+        "Q118K",
+        "I124M",
+        "K157R",
+        "N174D",
+        "H214Q",
+        "K317E",
+        "P395S",
+        "V412I",
+        "Q421E",
+        "F435L",
+        "T439A",
+        "V442I",
+        "P528H",
+        "T549I",
+        "T585M"
+      ],
+      "key_functional_sites": []
+    },
+    {
+      "gene": "SULT1A1",
+      "pathway_group": "sulfation_shunt",
+      "protein_name": "Sulfotransferase 1A1 (LOC101088902 in cat)",
+      "accessions": {
+        "human": "NP_001381350.1",
+        "cat": "XP_019676288.1",
+        "dog": "NP_001003223.1"
+      },
+      "hypothesis_tested": "Confirm intact feline SULT1A1 catalytic apparatus carrying the phenol-clearance shunt (and PAPS-depletion bottleneck).",
+      "verdict": "CONFIRMED_INTACT_CATALYTIC_CORE_87PCT_IDENTITY",
+      "human_length_aa": 295,
+      "cat_length_aa": 295,
+      "dog_length_aa": 295,
+      "aligned_columns_human_cat": 295,
+      "identical_residues_human_cat": 257,
+      "percent_identity_human_cat": 87.12,
+      "percent_identity_human_dog": 85.76,
+      "n_sites_conserved_human_eq_dog_mutated_in_cat": 10,
+      "cat_unique_substitutions_vs_human_and_dog": [
+        "I4V",
+        "P38S",
+        "L104I",
+        "Q177R",
+        "S214T",
+        "V224T",
+        "H226Q",
+        "I252V",
+        "D279H",
+        "S290R"
+      ],
+      "key_functional_sites": [
+        {
+          "human_pos_1based": 48,
+          "human_aa": "K",
+          "cat_aa": "K",
+          "cat_pos_1based": 48,
+          "dog_aa": "K",
+          "conserved_cat_vs_human": true,
+          "annotation": "Lys48 (5'-phosphosulfate-binding PSB loop TYPKSGT)"
+        },
+        {
+          "human_pos_1based": 108,
+          "human_aa": "H",
+          "cat_aa": "H",
+          "cat_pos_1based": 108,
+          "dog_aa": "H",
+          "conserved_cat_vs_human": true,
+          "annotation": "His108 (essential catalytic general base)"
+        },
+        {
+          "human_pos_1based": 149,
+          "human_aa": "H",
+          "cat_aa": "H",
+          "cat_pos_1based": 149,
+          "dog_aa": "H",
+          "conserved_cat_vs_human": true,
+          "annotation": "His149 (active-site stabilization)"
+        }
+      ]
+    },
+    {
+      "gene": "AOX2_vs_AOX1",
+      "pathway_group": "aldehyde_oxidase_inversion",
+      "protein_name": "Cat AOX2 (sole functional paralog) vs Human hepatic AOX1",
+      "accessions": {
+        "human": "NP_001150.3",
+        "cat": "NP_001277167.1",
+        "dog": "NP_001041597.2"
+      },
+      "hypothesis_tested": "Quantify sequence divergence between sole remaining feline AOX2 (nasal/exocrine) and human hepatic AOX1 (pseudogenized as AOX1P in cat).",
+      "verdict": "PARALOG_INVERSION_ONLY_64PCT_IDENTITY_AOX1P_3P_4P_PSEUDOGENIZED",
+      "human_length_aa": 1338,
+      "cat_length_aa": 1320,
+      "dog_length_aa": 1343,
+      "aligned_columns_human_cat": 1316,
+      "identical_residues_human_cat": 843,
+      "percent_identity_human_cat": 64.06,
+      "percent_identity_human_dog": 64.09,
+      "n_sites_conserved_human_eq_dog_mutated_in_cat": 27,
+      "cat_unique_substitutions_vs_human_and_dog": [
+        "V21A",
+        "Y59H",
+        "K108R",
+        "P133L",
+        "T141M",
+        "A203V",
+        "E227K",
+        "K228N",
+        "F281V",
+        "V296M",
+        "I359V",
+        "A373V",
+        "L381V",
+        "E394D",
+        "N442S",
+        "G452A",
+        "G454D",
+        "I461L",
+        "K511R",
+        "R619K",
+        "L759I",
+        "K949E",
+        "V1010I",
+        "G1192C",
+        "R1291C",
+        "T1301I",
+        "I1311V"
+      ],
+      "key_functional_sites": []
+    },
+    {
+      "gene": "SLC22A6",
+      "pathway_group": "renal_transporters",
+      "protein_name": "Solute carrier family 22 member 6 (OAT1)",
+      "accessions": {
+        "human": "XP_054226506.1",
+        "cat": "XP_019668123.2",
+        "dog": "XP_038281188.1"
+      },
+      "hypothesis_tested": "Confirm structural conservation of feline OAT1 (sole major basolateral renal organic anion uptake transporter).",
+      "verdict": "HIGHLY_CONSERVED_91PCT_IDENTITY",
+      "human_length_aa": 551,
+      "cat_length_aa": 550,
+      "dog_length_aa": 550,
+      "aligned_columns_human_cat": 549,
+      "identical_residues_human_cat": 501,
+      "percent_identity_human_cat": 91.26,
+      "percent_identity_human_dog": 91.62,
+      "n_sites_conserved_human_eq_dog_mutated_in_cat": 17,
+      "cat_unique_substitutions_vs_human_and_dog": [
+        "L57F",
+        "R71G",
+        "Q85R",
+        "G93S",
+        "A101X",
+        "G201S",
+        "N210S",
+        "V211L",
+        "M214L",
+        "R286K",
+        "A287T",
+        "I422M",
+        "A437T",
+        "M459L",
+        "L482I",
+        "E533D",
+        "Q546R"
+      ],
+      "key_functional_sites": []
+    },
+    {
+      "gene": "SLC5A2",
+      "pathway_group": "renal_transporters",
+      "protein_name": "Sodium/glucose cotransporter 2 (SGLT2)",
+      "accessions": {
+        "human": "XP_054169720.1",
+        "cat": "XP_003998677.1",
+        "dog": "NP_001007143.2"
+      },
+      "hypothesis_tested": "Confirm SGLT2 sequence conservation across human, cat, and dog.",
+      "verdict": "HIGHLY_CONSERVED_92PCT_IDENTITY",
+      "human_length_aa": 698,
+      "cat_length_aa": 673,
+      "dog_length_aa": 673,
+      "aligned_columns_human_cat": 672,
+      "identical_residues_human_cat": 619,
+      "percent_identity_human_cat": 92.11,
+      "percent_identity_human_dog": 92.86,
+      "n_sites_conserved_human_eq_dog_mutated_in_cat": 15,
+      "cat_unique_substitutions_vs_human_and_dog": [
+        "T5M",
+        "K17R",
+        "V203L",
+        "I214V",
+        "P269A",
+        "T411M",
+        "L494F",
+        "Q513R",
+        "L521F",
+        "G523R",
+        "T541I",
+        "E569Q",
+        "A629T",
+        "L632M",
+        "G646S"
+      ],
+      "key_functional_sites": []
+    },
+    {
+      "gene": "SLC22A2",
+      "pathway_group": "unknown_tox_cisplatin_and_renal_cations",
+      "protein_name": "Solute carrier family 22 member 2 (OCT2)",
+      "accessions": {
+        "human": "NP_003049.2",
+        "cat": "XP_003986743.3",
+        "dog": "NP_001273890.1"
+      },
+      "hypothesis_tested": "Confirm feline OCT2 sequence conservation for cisplatin/organic-cation transport.",
+      "verdict": "CONSERVED_ORTHOLOG_COMPENSATORY_UPREGULATION_IN_CKD",
+      "human_length_aa": 555,
+      "cat_length_aa": 554,
+      "dog_length_aa": 533,
+      "aligned_columns_human_cat": 554,
+      "identical_residues_human_cat": 473,
+      "percent_identity_human_cat": 85.38,
+      "percent_identity_human_dog": 84.62,
+      "n_sites_conserved_human_eq_dog_mutated_in_cat": 20,
+      "cat_unique_substitutions_vs_human_and_dog": [
+        "T4S",
+        "V75A",
+        "P80A",
+        "R87H",
+        "V104A",
+        "N145S",
+        "V192L",
+        "M194L",
+        "R231L",
+        "V243M",
+        "A253V",
+        "S313P",
+        "A316T",
+        "I376F",
+        "I401L",
+        "A416V",
+        "Q429R",
+        "S436A",
+        "I491V",
+        "G509V"
+      ],
+      "key_functional_sites": []
+    }
+  ]
+}

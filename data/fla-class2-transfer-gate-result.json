@@ -1,0 +1,399 @@
+{
+  "metadata": {
+    "description": "Evaluation of pre-registered FLA Class II (DRA/DRB) transfer gate (docs/fla-class2-transfer-gate.md)",
+    "evaluated_date": "2026-11-26",
+    "script": "scripts/fla_class2_pseudoseq_and_gate.py",
+    "pre_registered_rule": "Stage 1: >=20 FLA-DRB alleles with >=19/21 contact positions covered. Stage 2: PASS iff median(D_FLA_DRB) >= P10(D_HLA_DRB) on identity."
+  },
+  "verdict": "FAIL",
+  "stage1_coverage": {
+    "cataloged_fla_drb_alleles": 81,
+    "qualifying_fla_drb_alleles_ge_19_of_21": 81,
+    "alleles_with_21_of_21_covered": 14,
+    "alleles_with_20_of_21_covered": 67,
+    "alleles_with_19_of_21_covered": 0,
+    "alleles_excluded_lt_19_of_21": 0,
+    "unique_qualifying_fla_drb_grooves": 51,
+    "hla_drb_2field_functional_alleles": 2793,
+    "unique_hla_drb_21aa_grooves": 920,
+    "coverage_gate_cleared": true
+  },
+  "alpha_chain_dra_conservation_check": [
+    {
+      "allele": "DRA*0101",
+      "accession": "U51576",
+      "protein_length": 254,
+      "protein_sequence": "MAVSRVPVLGFCIMALLMGPQESLAIKEEHVIIQAEFYLKPDSSGEFMFDFDGDEIFHVDMEKKETVWRLEEFGRFASFEAQGALANIAVDKANLDILIKRSNNTPNTNEPPEVTVLSNSPVELGEPNILICFIDKFSPPVINVTWLRNGKPVTTGVSETVFLPREDHLFRKFHYLPFLPSTEDVYDCKVEHWGLDEPLLKHWEFDAPTPLPETTENVVCALGLIVGLVGIIVGTIFIIKGMRKVNAGERQGPL",
+      "pseudosequence_18_groove": "IQEFFIFWFSFENVDNIR",
+      "hla_dra_0101_18_groove": "IQEFFIFWFSFENVDNIR",
+      "n_covered_of_18": 18,
+      "groove_contact_identity_18_stern_1994": 1.0,
+      "differing_positions_18_stern_1994": [],
+      "pseudosequence_15_netmhciipan": "QEFFIASGAAVDAIL",
+      "hla_dra_0101_15_netmhciipan": "QEFFIASGAAVDAIM",
+      "n_covered_of_15": 15,
+      "groove_contact_identity_15_karosiene_2013": 0.9333,
+      "differing_positions_15_karosiene_2013": [
+        "M73L"
+      ],
+      "alpha1_domain_1_84_substitutions_vs_hla_dra": [
+        "N15K",
+        "Q18S",
+        "A37E",
+        "E71D",
+        "M73L",
+        "T74I",
+        "Y79N",
+        "I82N"
+      ],
+      "alpha1_domain_identity_to_hla_dra": 0.8947
+    },
+    {
+      "allele": "DRA*0102",
+      "accession": "U51577",
+      "protein_length": 218,
+      "protein_sequence": "FYLKPDSSGEFMFDFDGDEIFHVDMEKKETVWRLEEFGRFASFEAQGALANIAVDKANLDILIKRSNNTPNTNEPPEVTVLSNSPVELGEPNILICFIDKFSPPVINVTWLRNGKPVTTGVSETVFLPREDHLFRKFHYLPFLPSTEDVYDCKVEHWGLDEPLLKHWVFDAPTPLPETTENVVCALGLVVGLVGIIVGTIFIIKGMRKVNARERRGAL",
+      "pseudosequence_18_groove": "---FFIFWFSFENVDNIR",
+      "hla_dra_0101_18_groove": "IQEFFIFWFSFENVDNIR",
+      "n_covered_of_18": 15,
+      "groove_contact_identity_18_stern_1994": 1.0,
+      "differing_positions_18_stern_1994": [],
+      "pseudosequence_15_netmhciipan": "--FFIASGAAVDAIL",
+      "hla_dra_0101_15_netmhciipan": "QEFFIASGAAVDAIM",
+      "n_covered_of_15": 13,
+      "groove_contact_identity_15_karosiene_2013": 0.9231,
+      "differing_positions_15_karosiene_2013": [
+        "M73L"
+      ],
+      "alpha1_domain_1_84_substitutions_vs_hla_dra": [
+        "N15K",
+        "Q18S",
+        "A37E",
+        "E71D",
+        "M73L",
+        "T74I",
+        "Y79N",
+        "I82N"
+      ],
+      "alpha1_domain_identity_to_hla_dra": 0.881
+    },
+    {
+      "allele": "DRA*0103",
+      "accession": "U51578",
+      "protein_length": 254,
+      "protein_sequence": "MTINGVLVLGFLIVAFLMCPQESGAIKEEHVIIQAEFYLKPDSSGEFMFDFDGDEIFHVDMEKKETVWRLEEFGRFASFEAQGALANIAVDKANLDILIKRSNNTPNTNEPPEVTVLSNSPVELGEPNILICFIDKFSPPVINVTWLRNGKPVTTGVSETVFLPREDHLFRKFHYLPFLPSAEDVYDCKVEHWGLDEPLLKHWEFDAPTPLPETTENVVCALGLVVGLVGIIVGTIFIIKGMRKVNAGERRGAL",
+      "pseudosequence_18_groove": "IQEFFIFWFSFENVDNIR",
+      "hla_dra_0101_18_groove": "IQEFFIFWFSFENVDNIR",
+      "n_covered_of_18": 18,
+      "groove_contact_identity_18_stern_1994": 1.0,
+      "differing_positions_18_stern_1994": [],
+      "pseudosequence_15_netmhciipan": "QEFFIASGAAVDAIL",
+      "hla_dra_0101_15_netmhciipan": "QEFFIASGAAVDAIM",
+      "n_covered_of_15": 15,
+      "groove_contact_identity_15_karosiene_2013": 0.9333,
+      "differing_positions_15_karosiene_2013": [
+        "M73L"
+      ],
+      "alpha1_domain_1_84_substitutions_vs_hla_dra": [
+        "N15K",
+        "Q18S",
+        "A37E",
+        "E71D",
+        "M73L",
+        "T74I",
+        "Y79N",
+        "I82N"
+      ],
+      "alpha1_domain_identity_to_hla_dra": 0.8947
+    }
+  ],
+  "stage2_primary_distance_gate": {
+    "d_hla_drb_unique_loo_identity": {
+      "n": 920,
+      "min": 0.8095,
+      "p10": 0.9524,
+      "q1": 0.9524,
+      "median": 0.9524,
+      "mean": 0.9507,
+      "q3": 0.9524,
+      "p90": 0.9524,
+      "max": 0.9524
+    },
+    "d_fla_drb_unique_to_hla_identity": {
+      "n": 51,
+      "min": 0.45,
+      "p10": 0.55,
+      "q1": 0.55,
+      "median": 0.6,
+      "mean": 0.6168,
+      "q3": 0.6667,
+      "p90": 0.7,
+      "max": 0.7619
+    },
+    "d_fla_drb_all_qualifying_to_hla_identity": {
+      "n": 81,
+      "min": 0.45,
+      "p10": 0.55,
+      "q1": 0.55,
+      "median": 0.6,
+      "mean": 0.6177,
+      "q3": 0.6667,
+      "p90": 0.7,
+      "max": 0.7619
+    },
+    "d_hla_drb_unique_loo_blosum62": {
+      "n": 920,
+      "min": 0.8226,
+      "p10": 0.9392,
+      "q1": 0.9536,
+      "median": 0.966,
+      "mean": 0.9614,
+      "q3": 0.9719,
+      "p90": 0.9829,
+      "max": 0.9924
+    },
+    "d_fla_drb_unique_to_hla_blosum62": {
+      "n": 51,
+      "min": 0.4103,
+      "p10": 0.4753,
+      "q1": 0.5405,
+      "median": 0.5773,
+      "mean": 0.5769,
+      "q3": 0.6217,
+      "p90": 0.6845,
+      "max": 0.7257
+    },
+    "unique_fla_grooves_in_hla_iqr": 0,
+    "unique_fla_grooves_ge_hla_p10": 0,
+    "identity_gate_passed": false,
+    "blosum62_gate_passed": false
+  },
+  "non_gating_sensitivity_checks": {
+    "leave_one_2digit_hla_drb_family_out_identity": {
+      "n": 920,
+      "min": 0.5714,
+      "p10": 0.7619,
+      "q1": 0.8571,
+      "median": 0.9048,
+      "mean": 0.8763,
+      "q3": 0.9524,
+      "p90": 0.9524,
+      "max": 0.9524
+    },
+    "exact_20pos_matched_9_to_86_hla_loo_identity": {
+      "n": 918,
+      "min": 0.8,
+      "p10": 0.95,
+      "q1": 0.95,
+      "median": 0.95,
+      "mean": 0.9482,
+      "q3": 0.95,
+      "p90": 0.95,
+      "max": 0.95
+    },
+    "exact_20pos_matched_9_to_86_fla_to_hla_identity": {
+      "n": 45,
+      "min": 0.45,
+      "p10": 0.55,
+      "q1": 0.55,
+      "median": 0.6,
+      "mean": 0.6089,
+      "q3": 0.65,
+      "p90": 0.7,
+      "max": 0.75
+    }
+  },
+  "top_10_closest_fla_to_hla_drb_pairs": [
+    {
+      "fla_representative": "FLA-DRB_002",
+      "fla_member_count": 1,
+      "fla_pseudoseq_21": "TWFEFAYFPDYFGKATYHVVF",
+      "nearest_hla_allele": "HLA-DRB1*11:353",
+      "hla_pseudoseq_21": "ESSEFDYFPDYFDKATYHVVF",
+      "co_covered_positions": 21,
+      "identity": 0.7619,
+      "blosum62_norm": 0.6916
+    },
+    {
+      "fla_representative": "DRB*0403",
+      "fla_member_count": 3,
+      "fla_pseudoseq_21": "LWSELDYFPDYYESATYHVV-",
+      "nearest_hla_allele": "HLA-DRB1*13:223",
+      "hla_pseudoseq_21": "ESSEFDYFPDYIEEATYHVVF",
+      "co_covered_positions": 20,
+      "identity": 0.75,
+      "blosum62_norm": 0.6967
+    },
+    {
+      "fla_representative": "DRB*n06",
+      "fla_member_count": 2,
+      "fla_pseudoseq_21": "TWFEFAYFPDYFGKARYHVVF",
+      "nearest_hla_allele": "HLA-DRB1*11:353",
+      "hla_pseudoseq_21": "ESSEFDYFPDYFDKATYHVVF",
+      "co_covered_positions": 21,
+      "identity": 0.7143,
+      "blosum62_norm": 0.6422
+    },
+    {
+      "fla_representative": "DRB1-rr2",
+      "fla_member_count": 1,
+      "fla_pseudoseq_21": "FGAELDYFPDYFQKETVHVG-",
+      "nearest_hla_allele": "HLA-DRB1*11:53",
+      "hla_pseudoseq_21": "ESSEFDYFPDYFQKQTYHVGF",
+      "co_covered_positions": 20,
+      "identity": 0.7,
+      "blosum62_norm": 0.7257
+    },
+    {
+      "fla_representative": "DRB*0506",
+      "fla_member_count": 1,
+      "fla_pseudoseq_21": "FGAELDYFPDYFQKETLHVV-",
+      "nearest_hla_allele": "HLA-DRB1*11:362",
+      "hla_pseudoseq_21": "ESSEFDYFPDYFQKRTYHVVF",
+      "co_covered_positions": 20,
+      "identity": 0.7,
+      "blosum62_norm": 0.7027
+    },
+    {
+      "fla_representative": "DRB*0503",
+      "fla_member_count": 1,
+      "fla_pseudoseq_21": "SGSEFDCYPDYFQKETVHVG-",
+      "nearest_hla_allele": "HLA-DRB1*04:66",
+      "hla_pseudoseq_21": "EASEFDYYPDYLQKATYHVGF",
+      "co_covered_positions": 20,
+      "identity": 0.7,
+      "blosum62_norm": 0.6785
+    },
+    {
+      "fla_representative": "DRB*0217",
+      "fla_member_count": 1,
+      "fla_pseudoseq_21": "TWFEFAYFPDYFGKARYHVG-",
+      "nearest_hla_allele": "HLA-DRB1*11:93",
+      "hla_pseudoseq_21": "ESSEFDYFPDYFDKATYHVGF",
+      "co_covered_positions": 20,
+      "identity": 0.7,
+      "blosum62_norm": 0.6301
+    },
+    {
+      "fla_representative": "DRB*0213",
+      "fla_member_count": 4,
+      "fla_pseudoseq_21": "TWFEFAYFPDYFGKARYHVV-",
+      "nearest_hla_allele": "HLA-DRB1*11:353",
+      "hla_pseudoseq_21": "ESSEFDYFPDYFDKATYHVVF",
+      "co_covered_positions": 20,
+      "identity": 0.7,
+      "blosum62_norm": 0.6237
+    },
+    {
+      "fla_representative": "DRB*0501",
+      "fla_member_count": 2,
+      "fla_pseudoseq_21": "LWSEFDCYPDYFQKETVHVG-",
+      "nearest_hla_allele": "HLA-DRB1*04:66",
+      "hla_pseudoseq_21": "EASEFDYYPDYLQKATYHVGF",
+      "co_covered_positions": 20,
+      "identity": 0.7,
+      "blosum62_norm": 0.6124
+    },
+    {
+      "fla_representative": "FLA-DRB_005",
+      "fla_member_count": 1,
+      "fla_pseudoseq_21": "VGAEFAYFPDYHQAARIHVVF",
+      "nearest_hla_allele": "HLA-DRB1*13:09",
+      "hla_pseudoseq_21": "ESSEFDYFPDYIQAATYHVVF",
+      "co_covered_positions": 21,
+      "identity": 0.6667,
+      "blosum62_norm": 0.6228
+    }
+  ],
+  "recommended_8_allele_minimax_fla_drb_panel": [
+    {
+      "representative_allele": "DRB*0107",
+      "pseudosequence_21": "NLAEFVCFPTYHQEARIHVG-",
+      "n_covered": 20,
+      "member_count": 5,
+      "member_alleles": [
+        "DRB*0107",
+        "DRB*0109",
+        "DRB*0110",
+        "DRB*0112",
+        "DRB*0113"
+      ],
+      "panel_role": "seed_largest_cluster"
+    },
+    {
+      "representative_allele": "DRB*n04",
+      "pseudosequence_21": "TWFEYVYYPDYVRKETVHVFF",
+      "n_covered": 21,
+      "member_count": 1,
+      "member_alleles": [
+        "DRB*n04"
+      ],
+      "panel_role": "greedy_minimax (prior_panel_identity=0.3000)"
+    },
+    {
+      "representative_allele": "DRB*040101",
+      "pseudosequence_21": "FGTELDYFPIYYESATYHVG-",
+      "n_covered": 20,
+      "member_count": 2,
+      "member_alleles": [
+        "DRB*040101",
+        "DRB*0402"
+      ],
+      "panel_role": "greedy_minimax (prior_panel_identity=0.4000)"
+    },
+    {
+      "representative_allele": "DRB*0306",
+      "pseudosequence_21": "NWAEYEHYPDYYETAWFRVG-",
+      "n_covered": 20,
+      "member_count": 1,
+      "member_alleles": [
+        "DRB*0306"
+      ],
+      "panel_role": "greedy_minimax (prior_panel_identity=0.4000)"
+    },
+    {
+      "representative_allele": "DRB*020501",
+      "pseudosequence_21": "IGAEFAYFPDHFQTAWLHVF-",
+      "n_covered": 20,
+      "member_count": 2,
+      "member_alleles": [
+        "DRB*020501",
+        "DRB*0206"
+      ],
+      "panel_role": "greedy_minimax (prior_panel_identity=0.4500)"
+    },
+    {
+      "representative_allele": "DRB*0509",
+      "pseudosequence_21": "FGAELICYRIYFQRETVHVG-",
+      "n_covered": 20,
+      "member_count": 1,
+      "member_alleles": [
+        "DRB*0509"
+      ],
+      "panel_role": "greedy_minimax (prior_panel_identity=0.5000)"
+    },
+    {
+      "representative_allele": "DRB*0213",
+      "pseudosequence_21": "TWFEFAYFPDYFGKARYHVV-",
+      "n_covered": 20,
+      "member_count": 4,
+      "member_alleles": [
+        "DRB*0213",
+        "DRB*0214",
+        "DRB*0215",
+        "DRB*0216"
+      ],
+      "panel_role": "greedy_minimax (prior_panel_identity=0.5500)"
+    },
+    {
+      "representative_allele": "DRB*0218",
+      "pseudosequence_21": "TWFEYVFSPDHFQTAWFHVG-",
+      "n_covered": 20,
+      "member_count": 1,
+      "member_alleles": [
+        "DRB*0218"
+      ],
+      "panel_role": "greedy_minimax (prior_panel_identity=0.5500)"
+    }
+  ]
+}
