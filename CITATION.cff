@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, conjecture catalog, or datasets, please cite it as below."
 title: "Feline Conjectures (NioLiv Project): Open Feline Pharmacology, Cardiology Genomics, and Immunoinformatics Resource"
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-17
 authors:
   - family-names: Balsvik
