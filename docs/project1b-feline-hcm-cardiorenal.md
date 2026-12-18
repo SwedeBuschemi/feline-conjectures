@@ -1,6 +1,6 @@
-# Project 1b (Front 3 v0) — Feline Hypertrophic Cardiomyopathy (HCM) & Cardiorenal Comorbidity: Target-Pocket Genomics, `CYP2C` Contraction, & Drug Triage (2026-12-17)
+# Project 1b (Front 3 v1) — Feline Hypertrophic Cardiomyopathy (HCM) & Cardiorenal Comorbidity: Target-Pocket Genomics, `CYP2C` Contraction, Clinical Myocardial Omics (`GSE275971` + `GSE296746`), & 16-Drug Triage (2026-12-17)
 
-**Status: v0 COMPLETE (`scripts/feline_hcm_cardiorenal_triage.py`, `--selftest` 7/7; `data/feline-hcm-cardiorenal-triage.json`).** Extends the Project 1 feline pharmacology framework to **feline hypertrophic cardiomyopathy (HCM)** and **comorbid feline cardiorenal syndrome (HCM + CKD)** via global BLOSUM62 RefSeq alignments of 10 cardiac/renal drug targets (`Fca126` vs. human and dog), a comparative `CYP2C` gene-family audit, and 15-compound `v2` pharmacology + charge-selective Stage 3 CKD PBPK triage.
+**Status: v1 COMPLETE (`scripts/feline_hcm_cardiorenal_triage.py`, `--selftest` 9/9; `data/feline-hcm-cardiorenal-triage.json`).** Extends Project 1 to **feline hypertrophic cardiomyopathy (HCM)** and **comorbid feline cardiorenal syndrome (HCM + CKD)** via global BLOSUM62 RefSeq alignments of 10 cardiac/renal drug targets (`Fca126` vs. human and dog), a comparative `CYP2C` gene-family audit, full 4-cohort sex- & chamber-stratified clinical feline HCM myocardial RNA-seq (**`GSE275971`** + **`GSE296746`** PromethION cross-check), and a 16-compound `v2` pharmacology + charge-selective Stage 3 CKD PBPK triage (including PubChem-verified **`aficamten`** `CID 139331495` head-to-head against **`mavacamten`**).
 
 > **Scope & validation caveat:** Intact target-pocket sequence conservation does not guarantee identical *in vivo* cardiac hemodynamics (such as dynamic left ventricular outflow tract obstruction, LVOTO), and feline hepatic `CYP2C` clearance of mavacamten, clopidogrel, or torsemide requires direct feline liver microsome/hepatocyte intrinsic-clearance kinetics.
 
@@ -39,3 +39,26 @@ Across all **10 major HCM and cardiorenal drug targets**, **67/67 (`100%`)** ver
 3. **Comorbid HCM + CKD charge-selective renal dosing:**
    - **Positive clinical anchors verified:** Delayed-release **sirolimus** (`Felycin-CA1`, FDA conditionally approved 2025 for subclinical feline HCM: `10/10` `FKBP1A`, `9/9` `MTOR` FRB, `0` conjugation alerts), **apixaban** / **rivaroxaban** (`8/8` `F10` S1/S4 pocket), **diltiazem**, and **telmisartan** avoid feline conjugation traps, whereas **aspirin** hits both absent `UGT1A6` and absent upstream `ACSM1/2A/2B`.
    - In comorbid feline CHF + IRIS Stage 3 CKD, hydrophilic cationic **atenolol** routes via the `OCT2 × MATE2` axis (`Stage 3` unbound AUC `1.472×` vs. `OAT1`-dependent anionic **furosemide** `2.002×` with collapsed medullary `OAT1` delivery).
+   - **Head-to-head cardiac myosin inhibitors:** Both **mavacamten** (`C15H19N3O2`) and PubChem-verified **aficamten** (`CID 139331495`, `C18H19N5O2`) share `10/10` conserved `MYH7` binding-pocket residues and `0` phenolic/`-COOH` alerts, but aficamten bypasses mavacamten's `74%` human `CYP2C19` clearance bottleneck (now independently reinforced by `9.0×` lower feline liver `CYP2C21` in `GSE162142`).
+
+---
+
+## 3. Clinical Feline HCM Myocardial Multi-Cohort RNA-seq (`GSE275971` + `GSE296746` — `FC-14`)
+
+Integrating all four sex- and chamber-stratified clinical feline HCM vs. adult healthy cohorts in **`GSE275971`** (`Male LV n=12`, `Female LV n=10`, `Male LA n=12`, `Female LA n=10` — **`729`** concordant Male+Female LV DEGs and **`1,925`** concordant Male+Female LA DEGs at `FDR < 0.05`) reveals a direct molecular bridge between **feline HCM** and **feline CKD (`GSE303653`)** plus stark drug-target erosion:
+
+| Gene / Pathway | Male HCM LV | Female HCM LV | Male HCM LA | Female HCM LA | Feline CKD Kidney (`GSE303653`) | Pharmacological / Biological Meaning |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| **`IL11`** | **6.80×*** | **7.00×*** | **3.55×*** | **13.14×*** | **6.16×** | **Shared cross-organ feline cardiorenal profibrotic senescence hub** (`FDR < 0.05` in 4/4 HCM cohorts + CKD!). |
+| **`CDKN1A` (p21)** | **8.97×*** | **10.70×*** | — | — | — | Concordant LV cellular senescence (`FDR <= 1.3e-6`). |
+| **`THBS4`** | **88.03×*** | **32.82×*** | **67.84×*** | **38.75×*** | — | Pan-chamber HCM extracellular-matrix stress marker. |
+| **`NPPB` (BNP)** | **33.85×*** | **35.45×*** | 1.35× | 1.66× | — | Classic LV wall-stress positive control (`2,336.5` mean counts in `GSE296746` LV). |
+| **`POSTN`** | **4.71×*** | 2.68× | **11.87×*** | **10.80×*** | — | Atrial-dominant myofibroblast fibrosis. |
+| **`PPARA`** | **0.48×*** | **0.35×*** | 0.62× | 0.58× | **0.38×** (`0.22×` med) | **Shared HCM + CKD fatty-acid oxidation collapse** (yet fibrate agonists hit feline `UGT2B31`, `FC-04`). |
+| **`PDE3A`** *(pimobendan)* | **0.34×*** | **0.36×*** | **0.53×*** | **0.13×*** | — | **Concordant 4/4-cohort target erosion (`47%–87%` loss).** |
+| **`CACNA1C`** *(diltiazem)* | **0.33×*** | **0.38×*** | **0.35×*** | **0.36×*** | — | **Concordant 4/4-cohort target erosion (`62%–67%` loss).** |
+| **`NR3C2`** *(spironolactone)* | **0.48×*** | **0.33×*** | **0.44×*** | **0.20×*** | — | **Concordant 4/4-cohort target erosion (`52%–80%` loss).** |
+| **`MTOR`** *(`Felycin-CA1`)* | **1.00×** | **0.88×** | **1.26×** | **1.26×** | — | **Preserved target across all 4 HCM chambers/sexes** (supporting delayed-release rapamycin `Felycin-CA1`). |
+| **`ACE2` / `EDN1`** | 1.07× / 1.32× | 1.70× / 0.83× | **3.08×* / 2.50×*** | **5.54×* / 3.98×*** | — | Left-atrium-specific remodeling alongside `EDNRA` (`0.22×`/`0.13×`) & `ATP2A2` (`0.39×`/`0.28×`) loss. |
+
+*(Asterisk `*` indicates `FDR < 0.05` in `GSE275971`.)*

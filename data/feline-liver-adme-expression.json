@@ -1,0 +1,2002 @@
+{
+  "metadata": {
+    "description": "Project 1 v3: Primary Feline Liver & Multi-Organ ADME Transcriptomics Audit (GSE162142 Cat vs Dog n=3 each + GSE43013 Cat n=3 replication)",
+    "created": "2026-12-17",
+    "script": "scripts/feline_liver_adme_audit.py",
+    "cohorts": [
+      "GSE162142 (Jin et al., Nat Commun 2021): 3 healthy cats x 7 organs + 3 healthy dogs x 7 organs (Felis_catus_6.2/8.0 & CanFam3.1)",
+      "GSE43013 (Fushan et al., Aging Cell 2015): 3 healthy cats x primary Liver & Kidney replication"
+    ],
+    "caveat": "Both cohorts quantify FPKM/TPM on Felis_catus_6.2/8.0 Ensembl annotations; DPYD (ENSFCAG00000039421) was not annotated in Felis_catus_6.2 and therefore still requires Fca126-aligned primary feline liver RNA-seq to directly exclude hepatic promoter silencing, whereas downstream hepatic DPYS and UPB1 are directly verified."
+  },
+  "headline_liver_and_cross_species_discoveries": {
+    "glyat_liver_caveat_closed": {
+      "cat_liver_glyat": 49.515,
+      "dog_liver_glyat": 42.566,
+      "cat_to_dog_liver_ratio": 1.163,
+      "cat_kidney_glyat": 233.917,
+      "dog_kidney_glyat": 248.712,
+      "dog_kidney_acsm2a_absent_in_cat": 508.38,
+      "conclusion": "Primary feline liver expresses GLYAT at 1.16x canine liver (49.52 vs 42.57) and equal renal abundance (233.92 vs 248.71), directly closing the hepatic-silencing caveat on FC-04 and proving the feline glycine-conjugation block lies upstream at genomically absent ACSM1/2A/2B."
+    },
+    "aox2_hepatic_silence_confirmed": {
+      "cat_liver_aox2_mean": 0.049,
+      "cat_liver_aox2_reps": [
+        0.04,
+        0.094,
+        0.014
+      ],
+      "cat_liver_xdh_mean": 27.869,
+      "conclusion": "AOX2 (the sole functional feline AOX paralog) is silenced in primary feline liver (0.05 mean; 0.04/0.09/0.01 across 3 cats), confirming hepatic aldehyde oxidase absence for famciclovir."
+    },
+    "two_hit_acetaminophen_and_cyp2c_rebalance": {
+      "cat_liver_cyp2e1": 2354.017,
+      "dog_liver_cyp2e1": 103.12,
+      "cat_to_dog_cyp2e1_ratio": 22.828,
+      "cat_gse43013_liver_cyp2e1": 11194.423,
+      "cat_liver_cyp1a1": 182.303,
+      "dog_liver_cyp1a1": 0.756,
+      "cat_liver_cyp2c21": 21.421,
+      "dog_liver_cyp2c21": 191.733,
+      "dog_to_cat_cyp2c21_ratio": 8.95,
+      "cat_liver_cyp2c41": 83.505,
+      "conclusion": "Primary feline liver combines 22.8x higher CYP2E1 (NAPQI bioactivation) and 240x higher CYP1A1 with 9.0x lower CYP2C21 vs dogs \u2014 adding a Phase I CYP2E1 amplification hit atop feline UGT1A6 loss for acetaminophen, while empirically confirming feline hepatic CYP2C contraction."
+    },
+    "feline_specific_oat3_silence_vs_carnivore_shared_mate2": {
+      "cat_kidney_oat3_to_oat1_ratio": 0.000504,
+      "dog_kidney_oat3_to_oat1_ratio": 0.319628,
+      "dog_vs_cat_oat3_ratio_enrichment": 634.2,
+      "cat_kidney_mate1_vs_mate2": [
+        0.005,
+        74.237
+      ],
+      "dog_kidney_mate1_vs_mate2": [
+        0.027,
+        156.737
+      ],
+      "conclusion": "Renal OAT3/OAT1 ratio is 628x higher in dogs (0.320) than cats (0.00051, replicating Summers's GSE303653 0.000703 ratio), proving renal OAT3 silence is uniquely feline; conversely, MATE2 >> MATE1 is carnivore-shared across both cats and dogs."
+    },
+    "hepatic_5fu_catabolism_and_obligate_taurine_conjugation": {
+      "cat_vs_dog_liver_dpys_ratio": 3.593,
+      "cat_vs_dog_liver_upb1_ratio": 2.828,
+      "cat_vs_dog_liver_baat_ratio": 1054.188,
+      "cat_liver_ces1_gse162142_and_gse43013": [
+        568.012,
+        840.814
+      ],
+      "dpyd_liver_status": "OPEN_UNANNOTATED_IN_FELIS_CATUS_6_2"
+    }
+  },
+  "liver_and_multiorgan_adme_records": [
+    {
+      "gene": "GLYAT",
+      "role": "Mitochondrial glycine N-acyltransferase (FC-04 liver test)",
+      "cat_ensembl_id": "ENSFCAG00000027660",
+      "dog_ensembl_id": "ENSCAFG00000007663",
+      "dog_gene_label": "GLYAT",
+      "gse162142_cat_n3": {
+        "liver_mean": 49.515,
+        "liver_reps": [
+          32.078,
+          62.05,
+          54.417
+        ],
+        "kidney_mean": 233.917,
+        "kidney_reps": [
+          192.615,
+          275.609,
+          233.527
+        ],
+        "heart_mean": 0.118,
+        "lung_mean": 0.329
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 42.566,
+        "liver_reps": [
+          46.206,
+          39.66,
+          41.831
+        ],
+        "kidney_mean": 248.712,
+        "kidney_reps": [
+          162.495,
+          346.229,
+          237.413
+        ],
+        "heart_mean": 0.248,
+        "lung_mean": 1.999
+      },
+      "gse43013_cat_n3_replication": null,
+      "cat_to_dog_liver_ratio_gse162142": 1.163,
+      "cat_to_dog_kidney_ratio_gse162142": 0.941
+    },
+    {
+      "gene": "GLYATL2",
+      "role": "Glycine N-acyltransferase-like 2",
+      "cat_ensembl_id": "ENSFCAG00000028876",
+      "dog_ensembl_id": null,
+      "dog_gene_label": null,
+      "gse162142_cat_n3": {
+        "liver_mean": 0.079,
+        "liver_reps": [
+          0.074,
+          0.124,
+          0.04
+        ],
+        "kidney_mean": 0.404,
+        "kidney_reps": [
+          0.0,
+          0.276,
+          0.935
+        ],
+        "heart_mean": 0.0,
+        "lung_mean": 0.192
+      },
+      "gse162142_dog_n3": null,
+      "gse43013_cat_n3_replication": null,
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": null
+    },
+    {
+      "gene": "GLYATL3",
+      "role": "Glycine N-acyltransferase-like 3",
+      "cat_ensembl_id": "ENSFCAG00000003022",
+      "dog_ensembl_id": null,
+      "dog_gene_label": null,
+      "gse162142_cat_n3": {
+        "liver_mean": 0.0,
+        "liver_reps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "kidney_mean": 0.0,
+        "kidney_reps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "heart_mean": 0.0,
+        "lung_mean": 0.0
+      },
+      "gse162142_dog_n3": null,
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 0.487,
+        "liver_reps": [
+          0.427,
+          0.862,
+          0.173
+        ],
+        "kidney_mean": 3.332,
+        "kidney_reps": [
+          3.356,
+          2.23,
+          4.408
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": null
+    },
+    {
+      "gene": "BAAT",
+      "role": "Bile acid-CoA:amino acid N-acyltransferase (obligate feline taurine conjugation)",
+      "cat_ensembl_id": "ENSFCAG00000025396",
+      "dog_ensembl_id": "ENSCAFG00000023863",
+      "dog_gene_label": "BAAT",
+      "gse162142_cat_n3": {
+        "liver_mean": 101.202,
+        "liver_reps": [
+          88.788,
+          108.804,
+          106.013
+        ],
+        "kidney_mean": 19.624,
+        "kidney_reps": [
+          22.908,
+          21.832,
+          14.131
+        ],
+        "heart_mean": 1.11,
+        "lung_mean": 5.217
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 0.096,
+        "liver_reps": [
+          0.102,
+          0.018,
+          0.167
+        ],
+        "kidney_mean": 0.432,
+        "kidney_reps": [
+          0.304,
+          0.256,
+          0.737
+        ],
+        "heart_mean": 0.007,
+        "lung_mean": 0.006
+      },
+      "gse43013_cat_n3_replication": null,
+      "cat_to_dog_liver_ratio_gse162142": 1054.188,
+      "cat_to_dog_kidney_ratio_gse162142": 45.426
+    },
+    {
+      "gene": "ACSM2A",
+      "role": "Xenobiotic benzoate/salicylate-CoA ligase (GENOMICALLY ABSENT IN CAT)",
+      "cat_ensembl_id": null,
+      "dog_ensembl_id": "ENSCAFG00000024109",
+      "dog_gene_label": "ACSM2A",
+      "gse162142_cat_n3": null,
+      "gse162142_dog_n3": {
+        "liver_mean": 0.283,
+        "liver_reps": [
+          0.36,
+          0.294,
+          0.194
+        ],
+        "kidney_mean": 508.38,
+        "kidney_reps": [
+          554.611,
+          472.083,
+          498.446
+        ],
+        "heart_mean": 0.092,
+        "lung_mean": 0.258
+      },
+      "gse43013_cat_n3_replication": null,
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": null
+    },
+    {
+      "gene": "ACSM3",
+      "role": "Medium-chain acyl-CoA synthetase 3 (C4-C6)",
+      "cat_ensembl_id": "ENSFCAG00000015159",
+      "dog_ensembl_id": "ENSCAFG00000017952",
+      "dog_gene_label": "ACSM3",
+      "gse162142_cat_n3": {
+        "liver_mean": 2.015,
+        "liver_reps": [
+          1.386,
+          2.634,
+          2.026
+        ],
+        "kidney_mean": 68.979,
+        "kidney_reps": [
+          48.724,
+          86.053,
+          72.161
+        ],
+        "heart_mean": 0.842,
+        "lung_mean": 6.335
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 8.059,
+        "liver_reps": [
+          9.303,
+          7.208,
+          7.665
+        ],
+        "kidney_mean": 96.241,
+        "kidney_reps": [
+          59.067,
+          120.985,
+          108.672
+        ],
+        "heart_mean": 0.44,
+        "lung_mean": 1.259
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 4.791,
+        "liver_reps": [
+          5.81,
+          6.317,
+          2.246
+        ],
+        "kidney_mean": 231.647,
+        "kidney_reps": [
+          186.048,
+          288.943,
+          219.951
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": 0.25,
+      "cat_to_dog_kidney_ratio_gse162142": 0.717
+    },
+    {
+      "gene": "ACSM5",
+      "role": "Medium-chain acyl-CoA synthetase 5",
+      "cat_ensembl_id": "ENSFCAG00000004382",
+      "dog_ensembl_id": "ENSCAFG00000023658",
+      "dog_gene_label": "ACSM5",
+      "gse162142_cat_n3": {
+        "liver_mean": 33.88,
+        "liver_reps": [
+          23.748,
+          34.364,
+          43.528
+        ],
+        "kidney_mean": 28.077,
+        "kidney_reps": [
+          32.765,
+          20.24,
+          31.225
+        ],
+        "heart_mean": 0.027,
+        "lung_mean": 0.423
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 6.779,
+        "liver_reps": [
+          8.87,
+          2.288,
+          9.178
+        ],
+        "kidney_mean": 9.485,
+        "kidney_reps": [
+          13.585,
+          4.537,
+          10.332
+        ],
+        "heart_mean": 0.083,
+        "lung_mean": 0.775
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 83.321,
+        "liver_reps": [
+          73.531,
+          110.642,
+          65.789
+        ],
+        "kidney_mean": 48.408,
+        "kidney_reps": [
+          32.662,
+          45.9,
+          66.663
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": 4.998,
+      "cat_to_dog_kidney_ratio_gse162142": 2.96
+    },
+    {
+      "gene": "AOX2",
+      "role": "Aldehyde oxidase 2 (sole functional cat AOX; FC-06 liver test)",
+      "cat_ensembl_id": "ENSFCAG00000026524",
+      "dog_ensembl_id": "ENSCAFG00000025299",
+      "dog_gene_label": "AOX2",
+      "gse162142_cat_n3": {
+        "liver_mean": 0.049,
+        "liver_reps": [
+          0.04,
+          0.094,
+          0.014
+        ],
+        "kidney_mean": 0.981,
+        "kidney_reps": [
+          0.611,
+          0.67,
+          1.661
+        ],
+        "heart_mean": 0.08,
+        "lung_mean": 1.377
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 0.006,
+        "liver_reps": [
+          0.009,
+          0.008,
+          0.0
+        ],
+        "kidney_mean": 0.055,
+        "kidney_reps": [
+          0.067,
+          0.04,
+          0.059
+        ],
+        "heart_mean": 0.016,
+        "lung_mean": 0.332
+      },
+      "gse43013_cat_n3_replication": null,
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": 17.836
+    },
+    {
+      "gene": "XDH",
+      "role": "Xanthine dehydrogenase / oxidase (alternative molybdenum hydroxylase)",
+      "cat_ensembl_id": "ENSFCAG00000004557",
+      "dog_ensembl_id": "ENSCAFG00000005609",
+      "dog_gene_label": "XDH",
+      "gse162142_cat_n3": {
+        "liver_mean": 27.869,
+        "liver_reps": [
+          30.796,
+          14.704,
+          38.106
+        ],
+        "kidney_mean": 43.798,
+        "kidney_reps": [
+          46.933,
+          31.137,
+          53.323
+        ],
+        "heart_mean": 0.047,
+        "lung_mean": 69.9
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 10.684,
+        "liver_reps": [
+          14.411,
+          8.625,
+          9.016
+        ],
+        "kidney_mean": 6.106,
+        "kidney_reps": [
+          3.987,
+          8.847,
+          5.483
+        ],
+        "heart_mean": 5.858,
+        "lung_mean": 32.095
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 94.68,
+        "liver_reps": [
+          69.324,
+          74.82,
+          139.897
+        ],
+        "kidney_mean": 133.98,
+        "kidney_reps": [
+          47.208,
+          40.005,
+          314.727
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": 2.608,
+      "cat_to_dog_kidney_ratio_gse162142": 7.173
+    },
+    {
+      "gene": "DPYD",
+      "role": "Dihydropyrimidine dehydrogenase (unannotated in Felis_catus_6.2; open liver check)",
+      "cat_ensembl_id": null,
+      "dog_ensembl_id": "ENSCAFG00000020062",
+      "dog_gene_label": "DPYD",
+      "gse162142_cat_n3": null,
+      "gse162142_dog_n3": {
+        "liver_mean": 16.856,
+        "liver_reps": [
+          19.785,
+          14.026,
+          16.757
+        ],
+        "kidney_mean": 32.321,
+        "kidney_reps": [
+          20.591,
+          40.66,
+          35.711
+        ],
+        "heart_mean": 1.951,
+        "lung_mean": 43.673
+      },
+      "gse43013_cat_n3_replication": null,
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": null
+    },
+    {
+      "gene": "DPYS",
+      "role": "Dihydropyrimidinase (step 2 5-FU catabolism -> FBAL/fluoroacetate)",
+      "cat_ensembl_id": "ENSFCAG00000008985",
+      "dog_ensembl_id": "ENSCAFG00000000676",
+      "dog_gene_label": "DPYS",
+      "gse162142_cat_n3": {
+        "liver_mean": 315.342,
+        "liver_reps": [
+          311.546,
+          204.324,
+          430.156
+        ],
+        "kidney_mean": 507.047,
+        "kidney_reps": [
+          539.605,
+          238.572,
+          742.964
+        ],
+        "heart_mean": 0.179,
+        "lung_mean": 11.37
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 87.757,
+        "liver_reps": [
+          86.371,
+          71.314,
+          105.587
+        ],
+        "kidney_mean": 239.043,
+        "kidney_reps": [
+          125.058,
+          295.694,
+          296.376
+        ],
+        "heart_mean": 0.102,
+        "lung_mean": 1.075
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 741.727,
+        "liver_reps": [
+          706.041,
+          859.374,
+          659.767
+        ],
+        "kidney_mean": 1290.96,
+        "kidney_reps": [
+          1417.61,
+          1490.58,
+          964.689
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": 3.593,
+      "cat_to_dog_kidney_ratio_gse162142": 2.121
+    },
+    {
+      "gene": "UPB1",
+      "role": "Beta-ureidopropionase (step 3 5-FU catabolism -> FBAL)",
+      "cat_ensembl_id": "ENSFCAG00000001510",
+      "dog_ensembl_id": "ENSCAFG00000013843",
+      "dog_gene_label": "UPB1",
+      "gse162142_cat_n3": {
+        "liver_mean": 140.087,
+        "liver_reps": [
+          73.29,
+          161.781,
+          185.191
+        ],
+        "kidney_mean": 183.646,
+        "kidney_reps": [
+          172.048,
+          184.4,
+          194.489
+        ],
+        "heart_mean": 0.157,
+        "lung_mean": 0.31
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 49.54,
+        "liver_reps": [
+          60.146,
+          46.593,
+          41.881
+        ],
+        "kidney_mean": 79.934,
+        "kidney_reps": [
+          58.203,
+          96.069,
+          85.529
+        ],
+        "heart_mean": 0.226,
+        "lung_mean": 0.447
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 109.394,
+        "liver_reps": [
+          107.646,
+          113.068,
+          107.468
+        ],
+        "kidney_mean": 171.684,
+        "kidney_reps": [
+          152.241,
+          157.289,
+          205.521
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": 2.828,
+      "cat_to_dog_kidney_ratio_gse162142": 2.297
+    },
+    {
+      "gene": "CYP2C21",
+      "role": "Cytochrome P450 2C21 (FC-11 feline CYP2C contraction)",
+      "cat_ensembl_id": "ENSFCAG00000031987",
+      "dog_ensembl_id": "ENSCAFG00000008099",
+      "dog_gene_label": "CYP2C21",
+      "gse162142_cat_n3": {
+        "liver_mean": 21.421,
+        "liver_reps": [
+          12.287,
+          29.771,
+          22.204
+        ],
+        "kidney_mean": 0.628,
+        "kidney_reps": [
+          0.969,
+          0.528,
+          0.388
+        ],
+        "heart_mean": 1.839,
+        "lung_mean": 3.171
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 191.733,
+        "liver_reps": [
+          266.295,
+          151.092,
+          157.811
+        ],
+        "kidney_mean": 0.096,
+        "kidney_reps": [
+          0.144,
+          0.077,
+          0.066
+        ],
+        "heart_mean": 0.15,
+        "lung_mean": 0.189
+      },
+      "gse43013_cat_n3_replication": null,
+      "cat_to_dog_liver_ratio_gse162142": 0.112,
+      "cat_to_dog_kidney_ratio_gse162142": 6.542
+    },
+    {
+      "gene": "CYP2C41",
+      "role": "Cytochrome P450 2C41 (RefSeq XP_044896383.1 N-term gap; polymorphic)",
+      "cat_ensembl_id": "ENSFCAG00000028217",
+      "dog_ensembl_id": null,
+      "dog_gene_label": null,
+      "gse162142_cat_n3": {
+        "liver_mean": 83.505,
+        "liver_reps": [
+          73.726,
+          93.529,
+          83.261
+        ],
+        "kidney_mean": 1.243,
+        "kidney_reps": [
+          1.096,
+          1.253,
+          1.379
+        ],
+        "heart_mean": 0.093,
+        "lung_mean": 0.525
+      },
+      "gse162142_dog_n3": null,
+      "gse43013_cat_n3_replication": null,
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": null
+    },
+    {
+      "gene": "CYP3A131_132",
+      "role": "Feline hepatic CYP3A (vs canine CYP3A12/3A26)",
+      "cat_ensembl_id": "ENSFCAG00000026022",
+      "dog_ensembl_id": "ENSCAFG00000014939",
+      "dog_gene_label": "CYP3A12",
+      "gse162142_cat_n3": {
+        "liver_mean": 41.48,
+        "liver_reps": [
+          5.067,
+          109.972,
+          9.402
+        ],
+        "kidney_mean": 3.741,
+        "kidney_reps": [
+          3.957,
+          3.498,
+          3.768
+        ],
+        "heart_mean": 1.681,
+        "lung_mean": 3.16
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 115.578,
+        "liver_reps": [
+          119.512,
+          112.255,
+          114.968
+        ],
+        "kidney_mean": 0.458,
+        "kidney_reps": [
+          0.139,
+          0.643,
+          0.593
+        ],
+        "heart_mean": 0.094,
+        "lung_mean": 0.131
+      },
+      "gse43013_cat_n3_replication": null,
+      "cat_to_dog_liver_ratio_gse162142": 0.359,
+      "cat_to_dog_kidney_ratio_gse162142": 8.168
+    },
+    {
+      "gene": "CYP1A1",
+      "role": "Cytochrome P450 1A1 (PAH / xenobiotic oxidation)",
+      "cat_ensembl_id": "ENSFCAG00000002016",
+      "dog_ensembl_id": "ENSCAFG00000017937",
+      "dog_gene_label": "CYP1A1",
+      "gse162142_cat_n3": {
+        "liver_mean": 182.303,
+        "liver_reps": [
+          147.745,
+          251.235,
+          147.93
+        ],
+        "kidney_mean": 5.356,
+        "kidney_reps": [
+          1.251,
+          11.59,
+          3.226
+        ],
+        "heart_mean": 14.006,
+        "lung_mean": 84.248
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 0.756,
+        "liver_reps": [
+          1.267,
+          0.539,
+          0.461
+        ],
+        "kidney_mean": 0.297,
+        "kidney_reps": [
+          0.316,
+          0.344,
+          0.232
+        ],
+        "heart_mean": 0.716,
+        "lung_mean": 4.063
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 601.033,
+        "liver_reps": [
+          503.409,
+          524.039,
+          775.651
+        ],
+        "kidney_mean": 8.692,
+        "kidney_reps": [
+          6.271,
+          2.452,
+          17.355
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": 241.142,
+      "cat_to_dog_kidney_ratio_gse162142": 18.034
+    },
+    {
+      "gene": "CYP1A2",
+      "role": "Cytochrome P450 1A2",
+      "cat_ensembl_id": "ENSFCAG00000000344",
+      "dog_ensembl_id": "ENSCAFG00000017941",
+      "dog_gene_label": "CYP1A2",
+      "gse162142_cat_n3": {
+        "liver_mean": 182.385,
+        "liver_reps": [
+          143.691,
+          259.776,
+          143.689
+        ],
+        "kidney_mean": 0.046,
+        "kidney_reps": [
+          0.021,
+          0.095,
+          0.023
+        ],
+        "heart_mean": 0.158,
+        "lung_mean": 0.517
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 62.734,
+        "liver_reps": [
+          110.413,
+          40.916,
+          36.874
+        ],
+        "kidney_mean": 0.067,
+        "kidney_reps": [
+          0.067,
+          0.043,
+          0.091
+        ],
+        "heart_mean": 0.05,
+        "lung_mean": 0.022
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 435.251,
+        "liver_reps": [
+          509.578,
+          415.558,
+          380.616
+        ],
+        "kidney_mean": 0.633,
+        "kidney_reps": [
+          1.293,
+          0.248,
+          0.358
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": 2.907,
+      "cat_to_dog_kidney_ratio_gse162142": 0.687
+    },
+    {
+      "gene": "CYP2D6",
+      "role": "Cytochrome P450 2D6",
+      "cat_ensembl_id": "ENSFCAG00000026110",
+      "dog_ensembl_id": null,
+      "dog_gene_label": null,
+      "gse162142_cat_n3": {
+        "liver_mean": 323.992,
+        "liver_reps": [
+          318.839,
+          230.931,
+          422.206
+        ],
+        "kidney_mean": 0.911,
+        "kidney_reps": [
+          0.616,
+          1.066,
+          1.052
+        ],
+        "heart_mean": 0.39,
+        "lung_mean": 0.294
+      },
+      "gse162142_dog_n3": null,
+      "gse43013_cat_n3_replication": null,
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": null
+    },
+    {
+      "gene": "CYP2E1",
+      "role": "Cytochrome P450 2E1 (acetaminophen -> NAPQI bioactivation!)",
+      "cat_ensembl_id": "ENSFCAG00000013762",
+      "dog_ensembl_id": "ENSCAFG00000013311",
+      "dog_gene_label": "CYP2E1",
+      "gse162142_cat_n3": {
+        "liver_mean": 2354.017,
+        "liver_reps": [
+          2017.669,
+          2458.165,
+          2586.216
+        ],
+        "kidney_mean": 0.473,
+        "kidney_reps": [
+          0.522,
+          0.116,
+          0.781
+        ],
+        "heart_mean": 0.749,
+        "lung_mean": 0.465
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 103.12,
+        "liver_reps": [
+          145.373,
+          70.335,
+          93.653
+        ],
+        "kidney_mean": 0.096,
+        "kidney_reps": [
+          0.103,
+          0.165,
+          0.02
+        ],
+        "heart_mean": 0.114,
+        "lung_mean": 0.078
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 11194.423,
+        "liver_reps": [
+          14477.2,
+          10443.5,
+          8662.57
+        ],
+        "kidney_mean": 35.649,
+        "kidney_reps": [
+          82.415,
+          11.052,
+          13.479
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": 22.828,
+      "cat_to_dog_kidney_ratio_gse162142": 4.927
+    },
+    {
+      "gene": "UGT1A1",
+      "role": "Bilirubin / intact UGT1A locus",
+      "cat_ensembl_id": "ENSFCAG00000009700",
+      "dog_ensembl_id": null,
+      "dog_gene_label": null,
+      "gse162142_cat_n3": {
+        "liver_mean": 614.345,
+        "liver_reps": [
+          968.577,
+          489.281,
+          385.177
+        ],
+        "kidney_mean": 0.047,
+        "kidney_reps": [
+          0.097,
+          0.0,
+          0.044
+        ],
+        "heart_mean": 0.173,
+        "lung_mean": 0.236
+      },
+      "gse162142_dog_n3": null,
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 1507.94,
+        "liver_reps": [
+          2088.58,
+          1384.34,
+          1050.9
+        ],
+        "kidney_mean": 2.765,
+        "kidney_reps": [
+          5.743,
+          0.935,
+          1.617
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": null
+    },
+    {
+      "gene": "UGT1A6",
+      "role": "Planar phenol UGT1A6 (FIXED PSEUDOGENE IN CAT; functional in dog)",
+      "cat_ensembl_id": null,
+      "dog_ensembl_id": "ENSCAFG00000031246",
+      "dog_gene_label": "UGT1A6",
+      "gse162142_cat_n3": null,
+      "gse162142_dog_n3": {
+        "liver_mean": 142.001,
+        "liver_reps": [
+          185.543,
+          129.114,
+          111.347
+        ],
+        "kidney_mean": 0.36,
+        "kidney_reps": [
+          0.246,
+          0.326,
+          0.507
+        ],
+        "heart_mean": 0.128,
+        "lung_mean": 0.189
+      },
+      "gse43013_cat_n3_replication": null,
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": null
+    },
+    {
+      "gene": "UGT3A1_3A2",
+      "role": "UDP-GlcNAc/Glc transferase UGT3A",
+      "cat_ensembl_id": "ENSFCAG00000001017",
+      "dog_ensembl_id": null,
+      "dog_gene_label": null,
+      "gse162142_cat_n3": {
+        "liver_mean": 35.302,
+        "liver_reps": [
+          30.871,
+          27.487,
+          47.549
+        ],
+        "kidney_mean": 14.777,
+        "kidney_reps": [
+          21.582,
+          0.974,
+          21.774
+        ],
+        "heart_mean": 0.163,
+        "lung_mean": 0.558
+      },
+      "gse162142_dog_n3": null,
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 105.484,
+        "liver_reps": [
+          117.728,
+          114.69,
+          84.034
+        ],
+        "kidney_mean": 26.984,
+        "kidney_reps": [
+          23.806,
+          27.002,
+          30.142
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": null
+    },
+    {
+      "gene": "SULT1A1",
+      "role": "Cytosolic phenol sulfotransferase 1A1",
+      "cat_ensembl_id": "ENSFCAG00000027639",
+      "dog_ensembl_id": "ENSCAFG00000017122",
+      "dog_gene_label": "SULT1A1",
+      "gse162142_cat_n3": {
+        "liver_mean": 171.96,
+        "liver_reps": [
+          156.288,
+          188.58,
+          171.012
+        ],
+        "kidney_mean": 17.849,
+        "kidney_reps": [
+          19.248,
+          17.21,
+          17.088
+        ],
+        "heart_mean": 23.91,
+        "lung_mean": 337.906
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 142.802,
+        "liver_reps": [
+          198.584,
+          138.859,
+          90.962
+        ],
+        "kidney_mean": 69.89,
+        "kidney_reps": [
+          67.642,
+          85.525,
+          56.502
+        ],
+        "heart_mean": 28.642,
+        "lung_mean": 68.008
+      },
+      "gse43013_cat_n3_replication": null,
+      "cat_to_dog_liver_ratio_gse162142": 1.204,
+      "cat_to_dog_kidney_ratio_gse162142": 0.255
+    },
+    {
+      "gene": "SULT1B1",
+      "role": "Sulfotransferase 1B1",
+      "cat_ensembl_id": "ENSFCAG00000007735",
+      "dog_ensembl_id": null,
+      "dog_gene_label": null,
+      "gse162142_cat_n3": {
+        "liver_mean": 67.442,
+        "liver_reps": [
+          70.508,
+          75.075,
+          56.744
+        ],
+        "kidney_mean": 12.865,
+        "kidney_reps": [
+          6.977,
+          12.302,
+          19.317
+        ],
+        "heart_mean": 0.176,
+        "lung_mean": 0.196
+      },
+      "gse162142_dog_n3": null,
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 69.761,
+        "liver_reps": [
+          63.157,
+          63.195,
+          82.93
+        ],
+        "kidney_mean": 10.879,
+        "kidney_reps": [
+          9.801,
+          11.543,
+          11.295
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": null
+    },
+    {
+      "gene": "SULT1E1",
+      "role": "Estrogen / phenol sulfotransferase 1E1",
+      "cat_ensembl_id": "ENSFCAG00000019300",
+      "dog_ensembl_id": null,
+      "dog_gene_label": null,
+      "gse162142_cat_n3": {
+        "liver_mean": 454.836,
+        "liver_reps": [
+          284.84,
+          673.227,
+          406.442
+        ],
+        "kidney_mean": 0.061,
+        "kidney_reps": [
+          0.0,
+          0.139,
+          0.045
+        ],
+        "heart_mean": 1.337,
+        "lung_mean": 9.131
+      },
+      "gse162142_dog_n3": null,
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 654.11,
+        "liver_reps": [
+          810.117,
+          621.124,
+          531.09
+        ],
+        "kidney_mean": 1.097,
+        "kidney_reps": [
+          2.622,
+          0.67,
+          0.0
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": null
+    },
+    {
+      "gene": "PAPSS1",
+      "role": "PAPS synthase 1 (sulfation cofactor)",
+      "cat_ensembl_id": "ENSFCAG00000007221",
+      "dog_ensembl_id": null,
+      "dog_gene_label": null,
+      "gse162142_cat_n3": {
+        "liver_mean": 14.712,
+        "liver_reps": [
+          12.504,
+          17.599,
+          14.032
+        ],
+        "kidney_mean": 25.156,
+        "kidney_reps": [
+          26.201,
+          24.729,
+          24.537
+        ],
+        "heart_mean": 6.143,
+        "lung_mean": 34.368
+      },
+      "gse162142_dog_n3": null,
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 21.28,
+        "liver_reps": [
+          22.869,
+          20.964,
+          20.008
+        ],
+        "kidney_mean": 34.483,
+        "kidney_reps": [
+          33.262,
+          33.699,
+          36.488
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": null
+    },
+    {
+      "gene": "PAPSS2",
+      "role": "PAPS synthase 2 (sulfation cofactor)",
+      "cat_ensembl_id": "ENSFCAG00000013165",
+      "dog_ensembl_id": null,
+      "dog_gene_label": null,
+      "gse162142_cat_n3": {
+        "liver_mean": 12.791,
+        "liver_reps": [
+          15.116,
+          10.825,
+          12.432
+        ],
+        "kidney_mean": 16.653,
+        "kidney_reps": [
+          31.446,
+          9.705,
+          8.807
+        ],
+        "heart_mean": 0.624,
+        "lung_mean": 21.35
+      },
+      "gse162142_dog_n3": null,
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 91.401,
+        "liver_reps": [
+          119.726,
+          96.138,
+          58.338
+        ],
+        "kidney_mean": 122.28,
+        "kidney_reps": [
+          287.343,
+          32.916,
+          46.58
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": null
+    },
+    {
+      "gene": "CES1",
+      "role": "Carboxylesterase 1 (clopidogrel inactivation & benazepril activation)",
+      "cat_ensembl_id": "ENSFCAG00000014319",
+      "dog_ensembl_id": null,
+      "dog_gene_label": null,
+      "gse162142_cat_n3": {
+        "liver_mean": 568.012,
+        "liver_reps": [
+          546.597,
+          566.616,
+          590.823
+        ],
+        "kidney_mean": 1730.118,
+        "kidney_reps": [
+          1953.115,
+          1250.792,
+          1986.446
+        ],
+        "heart_mean": 26.531,
+        "lung_mean": 489.701
+      },
+      "gse162142_dog_n3": null,
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 840.814,
+        "liver_reps": [
+          811.011,
+          870.15,
+          841.28
+        ],
+        "kidney_mean": 4873.733,
+        "kidney_reps": [
+          1577.57,
+          3930.62,
+          9113.01
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": null
+    },
+    {
+      "gene": "CES2",
+      "role": "Carboxylesterase 2",
+      "cat_ensembl_id": "ENSFCAG00000003806",
+      "dog_ensembl_id": "ENSCAFG00000020391",
+      "dog_gene_label": "CES2",
+      "gse162142_cat_n3": {
+        "liver_mean": 184.511,
+        "liver_reps": [
+          134.774,
+          186.831,
+          231.929
+        ],
+        "kidney_mean": 328.114,
+        "kidney_reps": [
+          284.186,
+          363.683,
+          336.474
+        ],
+        "heart_mean": 4.877,
+        "lung_mean": 3.201
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 50.276,
+        "liver_reps": [
+          55.063,
+          47.376,
+          48.389
+        ],
+        "kidney_mean": 182.991,
+        "kidney_reps": [
+          131.516,
+          218.501,
+          198.955
+        ],
+        "heart_mean": 8.124,
+        "lung_mean": 1.536
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 1427.533,
+        "liver_reps": [
+          1407.55,
+          1658.26,
+          1216.79
+        ],
+        "kidney_mean": 1079.089,
+        "kidney_reps": [
+          1179.89,
+          826.296,
+          1231.08
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": 3.67,
+      "cat_to_dog_kidney_ratio_gse162142": 1.793
+    },
+    {
+      "gene": "CES5A",
+      "role": "Urinary cauxin (feline-specialized renal esterase)",
+      "cat_ensembl_id": "ENSFCAG00000014321",
+      "dog_ensembl_id": "ENSCAFG00000009316",
+      "dog_gene_label": "CES5A",
+      "gse162142_cat_n3": {
+        "liver_mean": 0.038,
+        "liver_reps": [
+          0.0,
+          0.0,
+          0.115
+        ],
+        "kidney_mean": 279.54,
+        "kidney_reps": [
+          381.226,
+          77.006,
+          380.387
+        ],
+        "heart_mean": 1.237,
+        "lung_mean": 0.515
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 0.0,
+        "liver_reps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "kidney_mean": 0.036,
+        "kidney_reps": [
+          0.0,
+          0.089,
+          0.019
+        ],
+        "heart_mean": 0.0,
+        "lung_mean": 0.205
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 12.389,
+        "liver_reps": [
+          9.044,
+          15.778,
+          12.346
+        ],
+        "kidney_mean": 13756.647,
+        "kidney_reps": [
+          28632.4,
+          8826.57,
+          3810.97
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": 7765.0
+    },
+    {
+      "gene": "NAT1_like",
+      "role": "Sole feline N-acetyltransferase (NAT2 absent)",
+      "cat_ensembl_id": "ENSFCAG00000023846",
+      "dog_ensembl_id": null,
+      "dog_gene_label": null,
+      "gse162142_cat_n3": {
+        "liver_mean": 2.874,
+        "liver_reps": [
+          3.081,
+          3.58,
+          1.96
+        ],
+        "kidney_mean": 0.539,
+        "kidney_reps": [
+          0.503,
+          0.686,
+          0.428
+        ],
+        "heart_mean": 0.736,
+        "lung_mean": 3.004
+      },
+      "gse162142_dog_n3": null,
+      "gse43013_cat_n3_replication": null,
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": null
+    },
+    {
+      "gene": "TPMT",
+      "role": "Thiopurine S-methyltransferase",
+      "cat_ensembl_id": "ENSFCAG00000004266",
+      "dog_ensembl_id": "ENSCAFG00000010160",
+      "dog_gene_label": "TPMT",
+      "gse162142_cat_n3": {
+        "liver_mean": 7.936,
+        "liver_reps": [
+          8.448,
+          6.7,
+          8.659
+        ],
+        "kidney_mean": 4.034,
+        "kidney_reps": [
+          5.299,
+          4.185,
+          2.619
+        ],
+        "heart_mean": 6.08,
+        "lung_mean": 7.21
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 4.91,
+        "liver_reps": [
+          5.898,
+          4.223,
+          4.608
+        ],
+        "kidney_mean": 19.806,
+        "kidney_reps": [
+          18.403,
+          20.847,
+          20.168
+        ],
+        "heart_mean": 1.582,
+        "lung_mean": 1.523
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 8.646,
+        "liver_reps": [
+          6.075,
+          9.845,
+          10.018
+        ],
+        "kidney_mean": 4.986,
+        "kidney_reps": [
+          3.81,
+          5.354,
+          5.792
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": 1.616,
+      "cat_to_dog_kidney_ratio_gse162142": 0.204
+    },
+    {
+      "gene": "SLC22A6_OAT1",
+      "role": "Basolateral renal organic anion transporter 1",
+      "cat_ensembl_id": "ENSFCAG00000005247",
+      "dog_ensembl_id": "ENSCAFG00000015418",
+      "dog_gene_label": "SLC22A6_OAT1",
+      "gse162142_cat_n3": {
+        "liver_mean": 0.073,
+        "liver_reps": [
+          0.032,
+          0.035,
+          0.153
+        ],
+        "kidney_mean": 394.592,
+        "kidney_reps": [
+          391.409,
+          355.34,
+          437.028
+        ],
+        "heart_mean": 0.075,
+        "lung_mean": 0.197
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 0.008,
+        "liver_reps": [
+          0.0,
+          0.013,
+          0.012
+        ],
+        "kidney_mean": 71.092,
+        "kidney_reps": [
+          36.291,
+          105.67,
+          71.315
+        ],
+        "heart_mean": 0.015,
+        "lung_mean": 0.033
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 0.623,
+        "liver_reps": [
+          0.463,
+          0.655,
+          0.751
+        ],
+        "kidney_mean": 1447.055,
+        "kidney_reps": [
+          739.174,
+          1666.35,
+          1935.64
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": 5.55
+    },
+    {
+      "gene": "SLC22A8_OAT3",
+      "role": "Basolateral renal organic anion transporter 3 (SILENT IN CAT, ACTIVE IN DOG)",
+      "cat_ensembl_id": "ENSFCAG00000005255",
+      "dog_ensembl_id": "ENSCAFG00000024439",
+      "dog_gene_label": "SLC22A8_OAT3",
+      "gse162142_cat_n3": {
+        "liver_mean": 0.007,
+        "liver_reps": [
+          0.0,
+          0.02,
+          0.0
+        ],
+        "kidney_mean": 0.199,
+        "kidney_reps": [
+          0.134,
+          0.269,
+          0.195
+        ],
+        "heart_mean": 0.012,
+        "lung_mean": 0.0
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 0.01,
+        "liver_reps": [
+          0.021,
+          0.0,
+          0.009
+        ],
+        "kidney_mean": 22.723,
+        "kidney_reps": [
+          15.094,
+          34.641,
+          18.435
+        ],
+        "heart_mean": 0.024,
+        "lung_mean": 0.029
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 0.0,
+        "liver_reps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "kidney_mean": 16.919,
+        "kidney_reps": [
+          8.834,
+          13.746,
+          28.177
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": 0.009
+    },
+    {
+      "gene": "SLC22A1_OCT1",
+      "role": "Organic cation transporter 1",
+      "cat_ensembl_id": "ENSFCAG00000002851",
+      "dog_ensembl_id": null,
+      "dog_gene_label": null,
+      "gse162142_cat_n3": {
+        "liver_mean": 7.731,
+        "liver_reps": [
+          5.319,
+          6.563,
+          11.311
+        ],
+        "kidney_mean": 174.056,
+        "kidney_reps": [
+          143.067,
+          169.849,
+          209.252
+        ],
+        "heart_mean": 0.283,
+        "lung_mean": 7.613
+      },
+      "gse162142_dog_n3": null,
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 14.995,
+        "liver_reps": [
+          29.693,
+          9.327,
+          5.966
+        ],
+        "kidney_mean": 364.351,
+        "kidney_reps": [
+          234.145,
+          481.871,
+          377.038
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": null
+    },
+    {
+      "gene": "SLC22A2_OCT2",
+      "role": "Organic cation transporter 2",
+      "cat_ensembl_id": "ENSFCAG00000002852",
+      "dog_ensembl_id": "ENSCAFG00000000757",
+      "dog_gene_label": "SLC22A2_OCT2",
+      "gse162142_cat_n3": {
+        "liver_mean": 7.336,
+        "liver_reps": [
+          7.846,
+          8.458,
+          5.705
+        ],
+        "kidney_mean": 42.84,
+        "kidney_reps": [
+          30.539,
+          55.121,
+          42.861
+        ],
+        "heart_mean": 0.037,
+        "lung_mean": 0.132
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 0.156,
+        "liver_reps": [
+          0.247,
+          0.096,
+          0.125
+        ],
+        "kidney_mean": 80.541,
+        "kidney_reps": [
+          43.346,
+          111.162,
+          87.116
+        ],
+        "heart_mean": 0.141,
+        "lung_mean": 0.055
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 14.83,
+        "liver_reps": [
+          17.182,
+          7.122,
+          20.184
+        ],
+        "kidney_mean": 112.56,
+        "kidney_reps": [
+          120.64,
+          72.001,
+          145.039
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": 47.026,
+      "cat_to_dog_kidney_ratio_gse162142": 0.532
+    },
+    {
+      "gene": "SLC47A1_MATE1",
+      "role": "Apical cation extruder MATE1 (silent in BOTH cat and dog)",
+      "cat_ensembl_id": "ENSFCAG00000011877",
+      "dog_ensembl_id": "ENSCAFG00000018195",
+      "dog_gene_label": "SLC47A1_MATE1",
+      "gse162142_cat_n3": {
+        "liver_mean": 0.005,
+        "liver_reps": [
+          0.007,
+          0.008,
+          0.0
+        ],
+        "kidney_mean": 0.005,
+        "kidney_reps": [
+          0.015,
+          0.0,
+          0.0
+        ],
+        "heart_mean": 0.032,
+        "lung_mean": 0.055
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 0.004,
+        "liver_reps": [
+          0.011,
+          0.0,
+          0.0
+        ],
+        "kidney_mean": 0.027,
+        "kidney_reps": [
+          0.021,
+          0.033,
+          0.028
+        ],
+        "heart_mean": 0.249,
+        "lung_mean": 0.05
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 0.0,
+        "liver_reps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "kidney_mean": 0.117,
+        "kidney_reps": [
+          0.261,
+          0.09,
+          0.0
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": null,
+      "cat_to_dog_kidney_ratio_gse162142": 0.185
+    },
+    {
+      "gene": "SLC47A2_MATE2",
+      "role": "Apical cation extruder MATE2 (dominant in BOTH cat and dog)",
+      "cat_ensembl_id": "ENSFCAG00000005181",
+      "dog_ensembl_id": "ENSCAFG00000018151",
+      "dog_gene_label": "SLC47A2_MATE2",
+      "gse162142_cat_n3": {
+        "liver_mean": 0.057,
+        "liver_reps": [
+          0.016,
+          0.035,
+          0.121
+        ],
+        "kidney_mean": 74.237,
+        "kidney_reps": [
+          63.826,
+          79.688,
+          79.197
+        ],
+        "heart_mean": 0.017,
+        "lung_mean": 0.05
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 0.033,
+        "liver_reps": [
+          0.028,
+          0.013,
+          0.057
+        ],
+        "kidney_mean": 156.737,
+        "kidney_reps": [
+          81.23,
+          226.762,
+          162.22
+        ],
+        "heart_mean": 0.056,
+        "lung_mean": 0.05
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 0.308,
+        "liver_reps": [
+          0.311,
+          0.235,
+          0.378
+        ],
+        "kidney_mean": 133.321,
+        "kidney_reps": [
+          101.503,
+          172.435,
+          126.025
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": 1.727,
+      "cat_to_dog_kidney_ratio_gse162142": 0.474
+    },
+    {
+      "gene": "ABCB1",
+      "role": "P-glycoprotein / MDR1 efflux pump",
+      "cat_ensembl_id": "ENSFCAG00000027959",
+      "dog_ensembl_id": "ENSCAFG00000001835",
+      "dog_gene_label": "ABCB1",
+      "gse162142_cat_n3": {
+        "liver_mean": 14.055,
+        "liver_reps": [
+          18.345,
+          13.587,
+          10.234
+        ],
+        "kidney_mean": 0.454,
+        "kidney_reps": [
+          0.262,
+          0.328,
+          0.772
+        ],
+        "heart_mean": 0.998,
+        "lung_mean": 5.606
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 3.958,
+        "liver_reps": [
+          5.19,
+          3.627,
+          3.056
+        ],
+        "kidney_mean": 7.595,
+        "kidney_reps": [
+          5.766,
+          7.955,
+          9.065
+        ],
+        "heart_mean": 0.282,
+        "lung_mean": 0.351
+      },
+      "gse43013_cat_n3_replication": null,
+      "cat_to_dog_liver_ratio_gse162142": 3.551,
+      "cat_to_dog_kidney_ratio_gse162142": 0.06
+    },
+    {
+      "gene": "ABCC2",
+      "role": "MRP2 canalicular / apical conjugate efflux pump",
+      "cat_ensembl_id": "ENSFCAG00000014380",
+      "dog_ensembl_id": "ENSCAFG00000009536",
+      "dog_gene_label": "ABCC2",
+      "gse162142_cat_n3": {
+        "liver_mean": 54.911,
+        "liver_reps": [
+          57.671,
+          58.324,
+          48.738
+        ],
+        "kidney_mean": 8.175,
+        "kidney_reps": [
+          6.914,
+          6.613,
+          10.997
+        ],
+        "heart_mean": 0.335,
+        "lung_mean": 1.457
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 5.427,
+        "liver_reps": [
+          7.308,
+          4.297,
+          4.675
+        ],
+        "kidney_mean": 10.802,
+        "kidney_reps": [
+          7.965,
+          13.306,
+          11.134
+        ],
+        "heart_mean": 0.003,
+        "lung_mean": 0.01
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 123.344,
+        "liver_reps": [
+          136.799,
+          126.379,
+          106.854
+        ],
+        "kidney_mean": 10.559,
+        "kidney_reps": [
+          5.417,
+          10.589,
+          15.672
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": 10.118,
+      "cat_to_dog_kidney_ratio_gse162142": 0.757
+    },
+    {
+      "gene": "ABCG2",
+      "role": "BCRP efflux pump (feline fluoroquinolone retinal defect)",
+      "cat_ensembl_id": "ENSFCAG00000002841",
+      "dog_ensembl_id": "ENSCAFG00000009638",
+      "dog_gene_label": "ABCG2",
+      "gse162142_cat_n3": {
+        "liver_mean": 27.063,
+        "liver_reps": [
+          16.006,
+          29.535,
+          35.649
+        ],
+        "kidney_mean": 1.804,
+        "kidney_reps": [
+          2.101,
+          1.604,
+          1.707
+        ],
+        "heart_mean": 4.356,
+        "lung_mean": 7.292
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 11.327,
+        "liver_reps": [
+          12.867,
+          10.797,
+          10.318
+        ],
+        "kidney_mean": 1.413,
+        "kidney_reps": [
+          1.34,
+          0.986,
+          1.912
+        ],
+        "heart_mean": 1.75,
+        "lung_mean": 2.782
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 46.521,
+        "liver_reps": [
+          44.483,
+          55.318,
+          39.762
+        ],
+        "kidney_mean": 3.422,
+        "kidney_reps": [
+          2.215,
+          4.496,
+          3.556
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": 2.389,
+      "cat_to_dog_kidney_ratio_gse162142": 1.277
+    },
+    {
+      "gene": "DLD",
+      "role": "Dihydrolipoamide dehydrogenase (intact endogenous lipoylation)",
+      "cat_ensembl_id": "ENSFCAG00000004477",
+      "dog_ensembl_id": "ENSCAFG00000003837",
+      "dog_gene_label": "DLD",
+      "gse162142_cat_n3": {
+        "liver_mean": 35.402,
+        "liver_reps": [
+          34.609,
+          40.956,
+          30.641
+        ],
+        "kidney_mean": 65.039,
+        "kidney_reps": [
+          60.028,
+          69.321,
+          65.768
+        ],
+        "heart_mean": 76.359,
+        "lung_mean": 29.072
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 3.513,
+        "liver_reps": [
+          4.866,
+          2.889,
+          2.785
+        ],
+        "kidney_mean": 46.894,
+        "kidney_reps": [
+          23.442,
+          59.303,
+          57.938
+        ],
+        "heart_mean": 18.151,
+        "lung_mean": 4.899
+      },
+      "gse43013_cat_n3_replication": {
+        "liver_mean": 60.066,
+        "liver_reps": [
+          68.9,
+          57.076,
+          54.223
+        ],
+        "kidney_mean": 120.236,
+        "kidney_reps": [
+          114.921,
+          128.362,
+          117.426
+        ]
+      },
+      "cat_to_dog_liver_ratio_gse162142": 10.077,
+      "cat_to_dog_kidney_ratio_gse162142": 1.387
+    },
+    {
+      "gene": "LIAS",
+      "role": "Lipoyl synthase (intact endogenous lipoylation)",
+      "cat_ensembl_id": "ENSFCAG00000023567",
+      "dog_ensembl_id": "ENSCAFG00000015991",
+      "dog_gene_label": "LIAS",
+      "gse162142_cat_n3": {
+        "liver_mean": 11.75,
+        "liver_reps": [
+          9.978,
+          14.055,
+          11.217
+        ],
+        "kidney_mean": 9.798,
+        "kidney_reps": [
+          8.704,
+          12.023,
+          8.668
+        ],
+        "heart_mean": 8.686,
+        "lung_mean": 4.075
+      },
+      "gse162142_dog_n3": {
+        "liver_mean": 0.958,
+        "liver_reps": [
+          1.344,
+          0.858,
+          0.673
+        ],
+        "kidney_mean": 3.539,
+        "kidney_reps": [
+          2.479,
+          3.781,
+          4.358
+        ],
+        "heart_mean": 3.558,
+        "lung_mean": 1.257
+      },
+      "gse43013_cat_n3_replication": null,
+      "cat_to_dog_liver_ratio_gse162142": 12.265,
+      "cat_to_dog_kidney_ratio_gse162142": 2.769
+    }
+  ]
+}

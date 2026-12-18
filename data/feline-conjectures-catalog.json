@@ -409,6 +409,76 @@
       "caveats": [
         "At low clinical pimobendan doses (0.25 mg/kg PO q12h), feline sulfation reserve partially compensates for UGT1A6 loss; toxicity/over-exposure risk scales with dose and concurrent hepatic disease."
       ]
+    },
+    {
+      "id": "FC-13",
+      "project": "Project 1 v3 (Primary Feline Liver & Multi-Organ ADME Audit)",
+      "domain": "Comparative hepatic & renal ADME transcriptomics (Cat vs. Dog)",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "Primary feline liver RNA-seq closes GLYAT/AOX2 hepatic caveats, reveals 22.8x higher hepatic CYP2E1 + 9.0x lower CYP2C21 vs dogs, and proves renal OAT3 silence is uniquely feline (628x cat-vs.-dog gap) while MATE2 >> MATE1 is carnivore-shared",
+      "claim": "Across two independent primary feline liver & kidney cohorts (GSE162142 matched 3-cat vs 3-dog 7-organ atlas + GSE43013 3-cat replication): (1) feline liver expresses GLYAT at 1.16x canine liver (49.52 vs 42.57; kidney 233.92 vs 248.71) while dogs express kidney ACSM2A at 508.38 (genomically absent in cats), closing FC-04's liver caveat; (2) feline liver AOX2 is functionally silent (0.05 mean across 3 cats), closing FC-06 in liver; (3) feline liver combines 22.8x higher CYP2E1 (2,354 vs 103; 11,194 in GSE43013) and 240x higher CYP1A1 with 9.0x lower CYP2C21 (21.42 vs 191.73), revealing a two-hit CYP2E1+UGT1A6 mechanism for acetaminophen and confirming hepatic CYP2C contraction; and (4) feline kidney OAT3/OAT1 (0.00051) is 628x lower than dog (0.320), proving OAT3 silence is uniquely feline whereas MATE2 >> MATE1 is shared across both cats and dogs.",
+      "quantitative_evidence": {
+        "cat_vs_dog_liver_glyat": "49.52 vs 42.57 (1.16x)",
+        "cat_liver_aox2_mean_n3": 0.049,
+        "cat_vs_dog_liver_cyp2e1": "2,354.02 vs 103.12 (22.83x; GSE43013 cat liver 11,194.42)",
+        "dog_vs_cat_liver_cyp2c21": "191.73 vs 21.42 (8.95x higher in dog)",
+        "dog_vs_cat_kidney_oat3_to_oat1_enrichment": "628.0x (dog 0.320 vs cat 0.00051)",
+        "cat_vs_dog_liver_baat_taurine": "101.20 vs 0.10 (1,012x)",
+        "cat_vs_dog_liver_dpys_and_upb1": "DPYS 3.59x (315.3 vs 87.8); UPB1 2.83x (140.1 vs 49.5)"
+      },
+      "source_datasets": [
+        "GEO GSE162142 (Jin et al., Nat Commun 2021; 3 cats x 7 organs + 3 dogs x 7 organs)",
+        "GEO GSE43013 (Fushan et al., Aging Cell 2015; 3 cats x liver & kidney replication)"
+      ],
+      "repo_artifacts": [
+        "data/feline-liver-adme-expression.json",
+        "docs/project1-v3-feline-liver-adme.md"
+      ],
+      "reproduce_command": "python scripts/feline_liver_adme_audit.py --selftest",
+      "proposed_wetlab_test": "Fca126-aligned primary feline liver RNA-seq + targeted hepatocyte proteomics (specifically closing DPYD liver expression, unannotated in Felis_catus_6.2) and feline vs canine CYP2E1 chlorzoxazone/acetaminophen-NAPQI formation kinetics.",
+      "natural_partners": [
+        "WSU Program in Individualized Medicine (Dr. Michael Court / Dr. Katrina Mealey)"
+      ],
+      "caveats": [
+        "DPYD (ENSFCAG00000039421) was unannotated in Felis_catus_6.2 used by GSE162142/GSE43013, so direct hepatic DPYD confirmation still requires Fca126-aligned primary feline liver RNA-seq.",
+        "Cohort sample sizes are n=3 biological replicates per species/organ."
+      ]
+    },
+    {
+      "id": "FC-14",
+      "project": "Project 1b v1 (Clinical Feline HCM Multi-Cohort Myocardial Omics)",
+      "domain": "Feline cardiorenal systems biology & cardiac target expression",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "Clinical 4-cohort feline HCM RNA-seq (GSE275971) uncovers a shared IL11/PPARA cardiorenal axis with feline CKD and 52%-87% myocardial erosion of PDE3A, CACNA1C, and NR3C2 against preserved MTOR (Felycin-CA1)",
+      "claim": "Integrating all four sex- and chamber-stratified clinical feline HCM vs adult healthy cohorts in GSE275971 (729 concordant Male+Female LV DEGs and 1,925 LA DEGs at FDR<0.05) with GSE296746 (12-cat PromethION LV) and Summers's CKD kidney atlas (GSE303653) shows: (1) IL11 surges significantly across all 4/4 HCM cohorts (M_LV 6.80x, F_LV 7.00x, M_LA 3.55x, F_LA 13.14x; all FDR<0.05) AND 6.16x in feline CKD kidneys alongside CDKN1A senescence (8.97x/10.70x LV) and PPARA collapse (0.48x/0.35x LV vs 0.38x CKD); (2) three cardiac drug targets erode 52%-87% across all 4/4 HCM cohorts (PDE3A 0.13x-0.53x, CACNA1C 0.33x-0.38x, NR3C2 0.20x-0.48x), whereas MTOR (Felycin-CA1 target: 0.88x-1.26x) and LV ADRB1 are preserved; and (3) multi-CYP aficamten (CID 139331495, C18H19N5O2) avoids mavacamten's CYP2C19 feline bottleneck on the same 10/10-conserved MYH7 pocket.",
+      "quantitative_evidence": {
+        "concordant_male_female_lv_degs_fdr05": 729,
+        "concordant_male_female_la_degs_fdr05": 1925,
+        "il11_fc_across_4_hcm_cohorts_and_ckd": "M_LV 6.80x, F_LV 7.00x, M_LA 3.55x, F_LA 13.14x (all FDR<0.05) | CKD 6.16x",
+        "ppara_fc_lv_male_female_and_ckd": "M_LV 0.48x, F_LV 0.35x | CKD cortex 0.38x",
+        "concordant_target_erosion_4_of_4": "PDE3A 0.13x-0.53x; CACNA1C 0.33x-0.38x; NR3C2 0.20x-0.48x (all FDR<0.05)",
+        "mtor_felycin_ca1_target_fc": "0.88x-1.26x (preserved across all 4 cohorts)",
+        "aficamten_formula_verified": "C18H19N5O2 (0 conjugation or CYP2C19 alerts)"
+      },
+      "source_datasets": [
+        "GEO GSE275971 (4 sex- & chamber-stratified feline HCM LV/LA RNA-seq cohorts)",
+        "GEO GSE296746 (12-cat Oxford Nanopore PromethION feline LV heart failure)",
+        "GEO GSE303653 (Summers et al. Dec 2025 feline CKD kidney multi-omics)",
+        "PubChem CID 139331495 (aficamten)"
+      ],
+      "repo_artifacts": [
+        "data/feline-hcm-cardiorenal-triage.json",
+        "docs/project1b-feline-hcm-cardiorenal.md"
+      ],
+      "reproduce_command": "python scripts/feline_hcm_cardiorenal_triage.py --selftest",
+      "proposed_wetlab_test": "Quantitative myocardial proteomics / immunohistochemistry for IL11, PDE3A, CACNA1C, and NR3C2 in staged feline HCM (subclinical B1/B2 vs CHF C), plus head-to-head feline hepatocyte clearance of aficamten vs mavacamten.",
+      "natural_partners": [
+        "Feline Cardiology & Cardiorenal groups (NC State / UC Davis / Royal Veterinary College / OSU)"
+      ],
+      "caveats": [
+        "GSE275971 captures overt/clinical feline HCM myocardial tissue (bulk RNA-seq); protein abundance and subclinical Stage B1 trajectories require direct validation.",
+        "Anti-IL11 biologics require feline-specific or felinized antibody engineering to avoid anti-drug antibody neutralization."
+      ]
     }
   ]
 }

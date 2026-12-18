@@ -24,6 +24,8 @@
 | **FC-10** | P2 (FLA Population) | `TESTABLE_CONJECTURE` | Diploid `FLA` coverage is `58.3%` (`10x` unweighted allele fraction); 3 structures (`K*00302`, `K*00501`, `H*00601`) reach `91.7%` | `7/12` diploid cats covered (95% CI `32%–81%`); `78.3x` classical/non-classical expression; `K*00401` `0/5` parenchymal | Crystal/elution on `K*00302`, `K*00501`, `H*00601` + larger multi-locus DSH typing cohort (`n >= 100`) |
 | **FC-11** | P1b (Feline HCM) | `TESTABLE_CONJECTURE` | HCM PD-vs.-PK asymmetry: `67/67` cardiac drug-pocket sites conserved vs. severe `Fca126` `CYP2C` contraction (`CYP2C19`/`2C9` absent) | `MYH7` `98.09%`, `MTOR` FRB `100%`, `F10` `8/8` pocket; cat has only `CYP2C41` (70-aa N-term gap) + `CYP2C21` (`F476V`) | Feline vs. canine hepatocyte `CLint` comparing `mavacamten` vs. `aficamten` & `torsemide` |
 | **FC-12** | P1b (Feline HCM) | `TESTABLE_CONJECTURE` | Parent-only ADME screeners miss Phase I phenolic pro-metabolite `UGT1A6` traps (`pimobendan` $\to$ `UD-CG 212`) | Parent `0` phenolic OH vs. active `UD-CG 212` `1` phenolic OH (`UGT1A6` alert); cardiorenal `atenolol` `1.47x` vs `furosemide` `2.00x` | Feline hepatocyte Phase I $\to$ II conjugation screen of *O*-methylated cardiac drugs |
+| **FC-13** | P1 v3 (Liver Omics) | `TESTABLE_CONJECTURE` | Primary feline liver RNA-seq closes `GLYAT`/`AOX2` caveats, shows `22.8x` `CYP2E1` & `9.0x` lower `CYP2C21`, and proves `OAT3` silence is uniquely feline (`628x` vs dog) while `MATE2 >> MATE1` is carnivore-shared | Cat liver `GLYAT` `1.16x` dog; `AOX2` `0.05`; `CYP2E1` `22.8x` dog; `CYP2C21` `0.11x` dog; kidney `OAT3/OAT1` `628x` lower than dog | `Fca126`-aligned primary feline liver RNA-seq (for `DPYD`) + `CYP2E1` NAPQI kinetics |
+| **FC-14** | P1b v1 (HCM Omics) | `TESTABLE_CONJECTURE` | Clinical 4-cohort feline HCM RNA-seq (`GSE275971`) uncovers shared `IL11`/`PPARA` cardiorenal axis + 4/4-cohort `PDE3A`/`CACNA1C`/`NR3C2` erosion vs preserved `MTOR` (`Felycin-CA1`) + `aficamten` contrast | `IL11` `3.55x–13.14x` (4/4 HCM + `6.16x` CKD); `PDE3A`/`CACNA1C`/`NR3C2` down `52%–87%`; `MTOR` `0.88x–1.26x`; `aficamten` `C18H19N5O2` clean | Staged feline HCM proteomics/IHC (`IL11`, `PDE3A`, `CACNA1C`) + `aficamten` vs `mavacamten` hepatocyte `CLint` |
 
 ---
 
@@ -33,11 +35,12 @@
 
 ---
 
-## Reproducing All 12 Entries Locally
+## Reproducing All 14 Entries Locally
 
 ```bash
 python scripts/feline_ckd_omics_integration.py --selftest
 python scripts/feline_adme_genomic_scan.py --selftest
+python scripts/feline_liver_adme_audit.py --selftest
 python scripts/feline_ckd_pbpk.py --selftest
 python scripts/feline_hcm_cardiorenal_triage.py --selftest
 python scripts/fla_transfer_gate.py --selftest

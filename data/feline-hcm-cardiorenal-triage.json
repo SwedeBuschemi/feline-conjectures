@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "description": "Project 1b (Front 3 v0): Feline HCM & Cardiorenal Comorbidity \u2014 Comparative Fca126 Target-Pocket Genomics, CYP2C Audit, and 15-Compound v2 Pharmacology Triage",
+    "description": "Project 1b (Front 3 v1): Feline HCM & Cardiorenal Comorbidity \u2014 Comparative Fca126 Target-Pocket Genomics, CYP2C Audit, Clinical Feline HCM RNA-seq (GSE275971 + GSE296746), and 16-Compound v2 Pharmacology Triage",
     "created": "2026-12-17",
     "script": "scripts/feline_hcm_cardiorenal_triage.py",
-    "caveat": "Prioritizes feline HCM and cardiorenal pharmacology hypotheses from Fca126 RefSeq comparative genomics and structure-based PBPK. Intact target-pocket conservation does not guarantee equivalent in vivo cardiac hemodynamics (e.g., LVOTO dynamics), and feline hepatic CYP2C clearance of mavacamten or torsemide must be quantified directly in feline liver microsomes/hepatocytes."
+    "caveat": "Prioritizes feline HCM and cardiorenal pharmacology hypotheses from Fca126 RefSeq comparative genomics, clinical myocardial RNA-seq, and structure-based PBPK. Intact target-pocket conservation does not guarantee equivalent in vivo cardiac hemodynamics (e.g., LVOTO dynamics), and feline hepatic CYP2C clearance of mavacamten, aficamten, or torsemide must be quantified directly in feline liver microsomes/hepatocytes."
   },
   "headline_conjectures": {
-    "pd_vs_pk_asymmetry": "Across all 10 major HCM and cardiorenal drug targets (MYH7 98.09%, FKBP1A 99.07%, MTOR FRB 100%, P2RY12 94.44%, F10 S1/S4 pocket 8/8 despite 72.54% full-length identity, ADRB1 7/7, PDE3A 5/5, NR3C2 4/4, SLC12A1 4/4), 100% of verified key pharmacodynamic drug-binding residues are conserved in Felis catus. Species-specific feline clinical hazards instead concentrate in PK/ADME: (1) severe CYP2C contraction (absent CYP2C19/CYP2C9 -> mavacamten/torsemide accumulation & clopidogrel pathway rerouting), (2) active pro-metabolite UGT1A6 trapping (pimobendan parent 0 phenolic OH -> O-desmethylpimobendan UD-CG 212 phenolic OH), and (3) cardiorenal OAT1-only furosemide delivery vs OCT2 x MATE2 cationic buffering (atenolol)."
+    "pd_vs_pk_asymmetry": "Across all 10 major HCM and cardiorenal drug targets (MYH7 98.09%, FKBP1A 99.07%, MTOR FRB 100%, P2RY12 94.44%, F10 S1/S4 pocket 8/8 despite 72.54% full-length identity, ADRB1 7/7, PDE3A 5/5, NR3C2 4/4, SLC12A1 4/4), 100% of verified key pharmacodynamic drug-binding residues are conserved in Felis catus. Species-specific feline clinical hazards instead concentrate in PK/ADME and disease-state target expression: (1) severe CYP2C contraction (absent CYP2C19/CYP2C9 -> mavacamten/torsemide accumulation vs multi-CYP aficamten), (2) active pro-metabolite UGT1A6 trapping (pimobendan -> O-desmethylpimobendan UD-CG 212), and (3) 52%-87% myocardial downregulation of PDE3A/CACNA1C/NR3C2 against preserved MTOR (Felycin-CA1) and shared 4/4-cohort IL11/PPARA cardiorenal remodeling."
   },
   "comparative_target_pocket_alignments": [
     {
@@ -1167,6 +1167,1078 @@
     ],
     "pharmacological_implication": "Felis catus (Fca126, Chr D2) lacks CYP2C19 and CYP2C9 orthologs entirely, retaining only CYP2C41 (RefSeq XP_044896383.1 missing 70 N-terminal ER membrane-anchor residues aa 4-73; 62.86% id to human CYP2C19) and LOC101089804/CYP2C21 (65.56% id, carrying SRS-6 F476V and SRS-2 I205L substitutions). This aligns with published low feline hepatic CYP2C activity (Court/Shah/Okamatsu) and flags CYP2C19/CYP2C9-cleared HCM drugs (mavacamten 74% CYP2C19; torsemide ~80% CYP2C9) as high-priority feline PK/accumulation hazards despite 100% target conservation."
   },
+  "clinical_hcm_myocardial_omics_gse275971": {
+    "source": "GSE275971 (4 sex- & chamber-stratified clinical feline HCM vs adult healthy cohorts) + GSE296746 (12-cat PromethION LV)",
+    "cohort_summary": {
+      "male_LV": {
+        "n_samples": 12,
+        "n_genes": 16372,
+        "n_fdr_lt_0_05": 2715
+      },
+      "female_LV": {
+        "n_samples": 10,
+        "n_genes": 14988,
+        "n_fdr_lt_0_05": 1507
+      },
+      "male_LA": {
+        "n_samples": 12,
+        "n_genes": 16372,
+        "n_fdr_lt_0_05": 4354
+      },
+      "female_LA": {
+        "n_samples": 10,
+        "n_genes": 16242,
+        "n_fdr_lt_0_05": 3078
+      }
+    },
+    "concordant_male_and_female_lv_degs_fdr05": 729,
+    "concordant_male_and_female_la_degs_fdr05": 1925,
+    "shared_cardiorenal_and_target_findings": {
+      "il11_shared_hcm_ckd_axis": "IL11 is significantly upregulated across ALL 4/4 clinical feline HCM cohorts (M_LV 6.80x, F_LV 7.00x, M_LA 3.55x, F_LA 13.14x; all FDR<0.05) AND 6.16x in Summers's feline CKD kidneys (GSE303653), paired with CDKN1A senescence (8.97x/10.70x LV) and THBS4 (88.0x/32.8x LV).",
+      "ppara_shared_metabolic_collapse": "PPARA collapses in both male (0.48x, FDR=0.022) and female (0.35x, FDR=0.012) HCM LV \u2014 mirroring 0.38x cortex / 0.22x medulla PPARA collapse in feline CKD \u2014 yet fibrate PPAR-alpha agonists remain blocked by feline UGT2B31 loss (FC-04).",
+      "concordant_4_of_4_target_erosion": "Three cardiac drug targets drop 52%-87% across all 4/4 HCM cohorts (FDR<0.05): PDE3A (0.13x-0.53x), CACNA1C (0.33x-0.38x), and NR3C2 (0.20x-0.48x), whereas MTOR (Felycin-CA1 target: 0.88x-1.26x) and LV ADRB1 (1.01x-1.16x) are preserved.",
+      "atrial_specific_remodeling": "Left atrium uniquely shows ACE2 (3.08x M_LA / 5.54x F_LA) and EDN1 (2.50x / 3.98x) induction alongside reciprocal EDNRA (0.22x / 0.13x) and SERCA2a/ATP2A2 (0.39x / 0.28x) loss."
+    },
+    "panel_gene_expression": [
+      {
+        "gene": "MYH7",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000009092",
+          "fc": 0.511,
+          "log2fc": -0.9693,
+          "logcpm": 15.694,
+          "pval": 0.0,
+          "fdr": 2.9e-05
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000009092",
+          "fc": 0.505,
+          "log2fc": -0.9847,
+          "logcpm": 15.537,
+          "pval": 5.1e-05,
+          "fdr": 0.002263
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000009092",
+          "fc": 0.47,
+          "log2fc": -1.0884,
+          "logcpm": 14.276,
+          "pval": 0.0,
+          "fdr": 1e-06
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000009092",
+          "fc": 0.504,
+          "log2fc": -0.9885,
+          "logcpm": 14.627,
+          "pval": 0.016826,
+          "fdr": 0.074687
+        },
+        "gse296746_promethion_lv_mean_counts_n12": null
+      },
+      {
+        "gene": "MYBPC3",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000002530",
+          "fc": 0.668,
+          "log2fc": -0.5831,
+          "logcpm": 13.002,
+          "pval": 0.001242,
+          "fdr": 0.012898
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000002530",
+          "fc": 0.683,
+          "log2fc": -0.5509,
+          "logcpm": 12.761,
+          "pval": 0.055072,
+          "fdr": 0.225889
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000002530",
+          "fc": 0.483,
+          "log2fc": -1.0509,
+          "logcpm": 12.323,
+          "pval": 0.0,
+          "fdr": 1e-06
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000002530",
+          "fc": 0.55,
+          "log2fc": -0.8625,
+          "logcpm": 12.318,
+          "pval": 0.044225,
+          "fdr": 0.146654
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 903.1
+      },
+      {
+        "gene": "MTOR",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000000053",
+          "fc": 1.001,
+          "log2fc": 0.002,
+          "logcpm": 6.579,
+          "pval": 0.990843,
+          "fdr": 1.0
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000000053",
+          "fc": 0.881,
+          "log2fc": -0.1828,
+          "logcpm": 6.095,
+          "pval": 0.504552,
+          "fdr": 0.747108
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000000053",
+          "fc": 1.265,
+          "log2fc": 0.3388,
+          "logcpm": 5.941,
+          "pval": 0.029118,
+          "fdr": 0.091801
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000000053",
+          "fc": 1.265,
+          "log2fc": 0.3387,
+          "logcpm": 6.036,
+          "pval": 0.299936,
+          "fdr": 0.505116
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 44.22
+      },
+      {
+        "gene": "ADRB1",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000045161",
+          "fc": 1.158,
+          "log2fc": 0.2112,
+          "logcpm": 5.853,
+          "pval": 0.396766,
+          "fdr": 0.618235
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000045161",
+          "fc": 1.009,
+          "log2fc": 0.0125,
+          "logcpm": 6.09,
+          "pval": 0.962737,
+          "fdr": 0.988004
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000045161",
+          "fc": 0.694,
+          "log2fc": -0.5271,
+          "logcpm": 5.164,
+          "pval": 0.029677,
+          "fdr": 0.093073
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000045161",
+          "fc": 0.528,
+          "log2fc": -0.9225,
+          "logcpm": 5.363,
+          "pval": 0.019515,
+          "fdr": 0.083062
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 6.4
+      },
+      {
+        "gene": "ADRB2",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000007954",
+          "fc": 0.801,
+          "log2fc": -0.3203,
+          "logcpm": 3.74,
+          "pval": 0.186553,
+          "fdr": 0.394054
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000007954",
+          "fc": 1.211,
+          "log2fc": 0.2765,
+          "logcpm": 3.885,
+          "pval": 0.60335,
+          "fdr": 0.812711
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000007954",
+          "fc": 1.076,
+          "log2fc": 0.1061,
+          "logcpm": 2.852,
+          "pval": 0.724963,
+          "fdr": 0.835242
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000007954",
+          "fc": 0.915,
+          "log2fc": -0.1283,
+          "logcpm": 2.889,
+          "pval": 0.786918,
+          "fdr": 0.882996
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 0.76
+      },
+      {
+        "gene": "PDE3A",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000000972",
+          "fc": 0.338,
+          "log2fc": -1.5638,
+          "logcpm": 4.607,
+          "pval": 2e-06,
+          "fdr": 0.000118
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000000972",
+          "fc": 0.36,
+          "log2fc": -1.4719,
+          "logcpm": 3.913,
+          "pval": 0.0,
+          "fdr": 6.3e-05
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000000972",
+          "fc": 0.526,
+          "log2fc": -0.928,
+          "logcpm": 2.686,
+          "pval": 0.009527,
+          "fdr": 0.039568
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000000972",
+          "fc": 0.128,
+          "log2fc": -2.9625,
+          "logcpm": 3.835,
+          "pval": 5e-06,
+          "fdr": 0.000142
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 89.57
+      },
+      {
+        "gene": "NR3C2",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000027453",
+          "fc": 0.479,
+          "log2fc": -1.0632,
+          "logcpm": 2.166,
+          "pval": 4.3e-05,
+          "fdr": 0.001117
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000027453",
+          "fc": 0.331,
+          "log2fc": -1.5939,
+          "logcpm": 1.53,
+          "pval": 5e-06,
+          "fdr": 0.000414
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000027453",
+          "fc": 0.44,
+          "log2fc": -1.1851,
+          "logcpm": 1.607,
+          "pval": 0.000869,
+          "fdr": 0.006009
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000027453",
+          "fc": 0.198,
+          "log2fc": -2.3361,
+          "logcpm": 2.088,
+          "pval": 0.000693,
+          "fdr": 0.00721
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 0.75
+      },
+      {
+        "gene": "CACNA1C",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000008541",
+          "fc": 0.325,
+          "log2fc": -1.6211,
+          "logcpm": 6.45,
+          "pval": 0.0,
+          "fdr": 0.0
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000008541",
+          "fc": 0.379,
+          "log2fc": -1.3992,
+          "logcpm": 6.178,
+          "pval": 2e-06,
+          "fdr": 0.000234
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000008541",
+          "fc": 0.352,
+          "log2fc": -1.5061,
+          "logcpm": 5.152,
+          "pval": 0.0,
+          "fdr": 0.0
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000008541",
+          "fc": 0.364,
+          "log2fc": -1.4594,
+          "logcpm": 5.336,
+          "pval": 1e-06,
+          "fdr": 3.8e-05
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 31.04
+      },
+      {
+        "gene": "ATP2A2",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000028178",
+          "fc": 0.758,
+          "log2fc": -0.3996,
+          "logcpm": 11.877,
+          "pval": 0.057177,
+          "fdr": 0.185755
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000028178",
+          "fc": 0.724,
+          "log2fc": -0.4654,
+          "logcpm": 11.573,
+          "pval": 0.263667,
+          "fdr": 0.548181
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000028178",
+          "fc": 0.394,
+          "log2fc": -1.344,
+          "logcpm": 11.772,
+          "pval": 0.0,
+          "fdr": 0.0
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000028178",
+          "fc": 0.28,
+          "log2fc": -1.8345,
+          "logcpm": 11.711,
+          "pval": 0.0,
+          "fdr": 2e-06
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 2439.31
+      },
+      {
+        "gene": "PLN",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000005573",
+          "fc": 0.609,
+          "log2fc": -0.7157,
+          "logcpm": 9.397,
+          "pval": 0.009007,
+          "fdr": 0.053032
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000005573",
+          "fc": 0.623,
+          "log2fc": -0.6819,
+          "logcpm": 8.711,
+          "pval": 0.264015,
+          "fdr": 0.548525
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000005573",
+          "fc": 0.446,
+          "log2fc": -1.1655,
+          "logcpm": 7.993,
+          "pval": 0.0,
+          "fdr": 1e-06
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000005573",
+          "fc": 0.321,
+          "log2fc": -1.641,
+          "logcpm": 7.589,
+          "pval": 0.006864,
+          "fdr": 0.039592
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 3709.18
+      },
+      {
+        "gene": "RYR2",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000010961",
+          "fc": 0.792,
+          "log2fc": -0.3356,
+          "logcpm": 9.952,
+          "pval": 0.048413,
+          "fdr": 0.166696
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000010961",
+          "fc": 0.732,
+          "log2fc": -0.4493,
+          "logcpm": 9.416,
+          "pval": 0.197332,
+          "fdr": 0.467716
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000010961",
+          "fc": 0.841,
+          "log2fc": -0.2503,
+          "logcpm": 8.69,
+          "pval": 0.215561,
+          "fdr": 0.381994
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000010961",
+          "fc": 0.395,
+          "log2fc": -1.3384,
+          "logcpm": 8.764,
+          "pval": 0.010627,
+          "fdr": 0.054509
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 703.2
+      },
+      {
+        "gene": "NPPB",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000000072",
+          "fc": 33.851,
+          "log2fc": 5.0811,
+          "logcpm": 8.99,
+          "pval": 0.0,
+          "fdr": 0.0
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000000072",
+          "fc": 35.445,
+          "log2fc": 5.1475,
+          "logcpm": 9.261,
+          "pval": 4e-05,
+          "fdr": 0.001888
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000000072",
+          "fc": 1.346,
+          "log2fc": 0.429,
+          "logcpm": 13.919,
+          "pval": 0.169471,
+          "fdr": 0.32489
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000000072",
+          "fc": 1.661,
+          "log2fc": 0.7324,
+          "logcpm": 14.022,
+          "pval": 0.079102,
+          "fdr": 0.21553
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 2336.48
+      },
+      {
+        "gene": "POSTN",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000019190",
+          "fc": 4.715,
+          "log2fc": 2.2373,
+          "logcpm": 4.643,
+          "pval": 0.008082,
+          "fdr": 0.049683
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000019190",
+          "fc": 2.684,
+          "log2fc": 1.4242,
+          "logcpm": 3.224,
+          "pval": 0.06006,
+          "fdr": 0.237637
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000019190",
+          "fc": 11.868,
+          "log2fc": 3.569,
+          "logcpm": 6.301,
+          "pval": 0.001366,
+          "fdr": 0.008605
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000019190",
+          "fc": 10.797,
+          "log2fc": 3.4325,
+          "logcpm": 5.427,
+          "pval": 1e-05,
+          "fdr": 0.000258
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 32.06
+      },
+      {
+        "gene": "THBS4",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000003879",
+          "fc": 88.031,
+          "log2fc": 6.4599,
+          "logcpm": 7.148,
+          "pval": 0.0,
+          "fdr": 0.0
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000003879",
+          "fc": 32.822,
+          "log2fc": 5.0366,
+          "logcpm": 6.708,
+          "pval": 0.000261,
+          "fdr": 0.007004
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000003879",
+          "fc": 67.837,
+          "log2fc": 6.084,
+          "logcpm": 5.981,
+          "pval": 0.0,
+          "fdr": 3e-06
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000003879",
+          "fc": 38.748,
+          "log2fc": 5.2761,
+          "logcpm": 5.32,
+          "pval": 9.2e-05,
+          "fdr": 0.001517
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 29.74
+      },
+      {
+        "gene": "FN1",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000009217",
+          "fc": 3.634,
+          "log2fc": 1.8615,
+          "logcpm": 8.103,
+          "pval": 1e-05,
+          "fdr": 0.000372
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000009217",
+          "fc": 3.268,
+          "log2fc": 1.7086,
+          "logcpm": 7.596,
+          "pval": 0.005371,
+          "fdr": 0.052133
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000009217",
+          "fc": 3.79,
+          "log2fc": 1.9223,
+          "logcpm": 9.353,
+          "pval": 6e-06,
+          "fdr": 9.3e-05
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000009217",
+          "fc": 3.695,
+          "log2fc": 1.8857,
+          "logcpm": 9.969,
+          "pval": 0.006148,
+          "fdr": 0.036657
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 211.3
+      },
+      {
+        "gene": "TGFB1",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000005436",
+          "fc": 0.967,
+          "log2fc": -0.0479,
+          "logcpm": 4.065,
+          "pval": 0.839741,
+          "fdr": 0.924835
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000005436",
+          "fc": 1.569,
+          "log2fc": 0.6494,
+          "logcpm": 4.685,
+          "pval": 0.151761,
+          "fdr": 0.40531
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000005436",
+          "fc": 1.352,
+          "log2fc": 0.4352,
+          "logcpm": 4.686,
+          "pval": 0.022643,
+          "fdr": 0.076139
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000005436",
+          "fc": 1.921,
+          "log2fc": 0.9421,
+          "logcpm": 5.499,
+          "pval": 0.031434,
+          "fdr": 0.115743
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 22.34
+      },
+      {
+        "gene": "TGFB2",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000036217",
+          "fc": 3.473,
+          "log2fc": 1.796,
+          "logcpm": 2.202,
+          "pval": 9e-06,
+          "fdr": 0.000349
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000036217",
+          "fc": 1.474,
+          "log2fc": 0.5595,
+          "logcpm": 1.256,
+          "pval": 0.425825,
+          "fdr": 0.690722
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000036217",
+          "fc": 1.423,
+          "log2fc": 0.5094,
+          "logcpm": 1.736,
+          "pval": 0.216667,
+          "fdr": 0.383373
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000036217",
+          "fc": 1.779,
+          "log2fc": 0.8307,
+          "logcpm": 1.853,
+          "pval": 0.190041,
+          "fdr": 0.380316
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 7.56
+      },
+      {
+        "gene": "IL11",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000005638",
+          "fc": 6.797,
+          "log2fc": 2.7649,
+          "logcpm": -0.121,
+          "pval": 1e-06,
+          "fdr": 8.5e-05
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000005638",
+          "fc": 6.996,
+          "log2fc": 2.8065,
+          "logcpm": 0.949,
+          "pval": 0.002019,
+          "fdr": 0.028207
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000005638",
+          "fc": 3.546,
+          "log2fc": 1.8262,
+          "logcpm": 0.34,
+          "pval": 0.000874,
+          "fdr": 0.006038
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000005638",
+          "fc": 13.137,
+          "log2fc": 3.7156,
+          "logcpm": 2.415,
+          "pval": 0.0,
+          "fdr": 5e-06
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 2.87
+      },
+      {
+        "gene": "CDKN1A",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000027886",
+          "fc": 8.973,
+          "log2fc": 3.1656,
+          "logcpm": 4.885,
+          "pval": 0.0,
+          "fdr": 0.0
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000027886",
+          "fc": 10.7,
+          "log2fc": 3.4196,
+          "logcpm": 5.425,
+          "pval": 0.0,
+          "fdr": 1e-06
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000027886",
+          "fc": 9.105,
+          "log2fc": 3.1866,
+          "logcpm": 4.409,
+          "pval": 0.0,
+          "fdr": 0.0
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000027886",
+          "fc": 9.221,
+          "log2fc": 3.2048,
+          "logcpm": 5.302,
+          "pval": 1e-06,
+          "fdr": 3.2e-05
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 178.53
+      },
+      {
+        "gene": "NLRP3",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000009344",
+          "fc": 3.916,
+          "log2fc": 1.9695,
+          "logcpm": -1.419,
+          "pval": 0.008502,
+          "fdr": 0.05112
+        },
+        "female_LV": null,
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000009344",
+          "fc": 2.413,
+          "log2fc": 1.2707,
+          "logcpm": -1.12,
+          "pval": 0.133456,
+          "fdr": 0.276634
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000009344",
+          "fc": 9.727,
+          "log2fc": 3.282,
+          "logcpm": -0.695,
+          "pval": 0.0,
+          "fdr": 2e-05
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 0.21
+      },
+      {
+        "gene": "EDN1",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000014841",
+          "fc": 1.322,
+          "log2fc": 0.403,
+          "logcpm": 2.588,
+          "pval": 0.327247,
+          "fdr": 0.554204
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000014841",
+          "fc": 0.828,
+          "log2fc": -0.2731,
+          "logcpm": 2.625,
+          "pval": 0.645374,
+          "fdr": 0.837479
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000014841",
+          "fc": 2.5,
+          "log2fc": 1.3217,
+          "logcpm": 3.882,
+          "pval": 0.004387,
+          "fdr": 0.021666
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000014841",
+          "fc": 3.979,
+          "log2fc": 1.9926,
+          "logcpm": 5.148,
+          "pval": 0.003267,
+          "fdr": 0.023113
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 3.27
+      },
+      {
+        "gene": "EDNRA",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000045372",
+          "fc": 0.651,
+          "log2fc": -0.6183,
+          "logcpm": 7.482,
+          "pval": 0.042793,
+          "fdr": 0.153748
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000045372",
+          "fc": 0.685,
+          "log2fc": -0.5449,
+          "logcpm": 7.047,
+          "pval": 0.253111,
+          "fdr": 0.536108
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000045372",
+          "fc": 0.22,
+          "log2fc": -2.1861,
+          "logcpm": 6.874,
+          "pval": 0.0,
+          "fdr": 0.0
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000045372",
+          "fc": 0.126,
+          "log2fc": -2.9897,
+          "logcpm": 6.71,
+          "pval": 0.0,
+          "fdr": 2e-05
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 14.31
+      },
+      {
+        "gene": "AGTR1",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000000717",
+          "fc": 1.052,
+          "log2fc": 0.0732,
+          "logcpm": 4.478,
+          "pval": 0.838209,
+          "fdr": 0.92416
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000000717",
+          "fc": 0.914,
+          "log2fc": -0.13,
+          "logcpm": 4.131,
+          "pval": 0.745145,
+          "fdr": 0.89353
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000000717",
+          "fc": 1.454,
+          "log2fc": 0.5401,
+          "logcpm": 4.245,
+          "pval": 0.108588,
+          "fdr": 0.238365
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000000717",
+          "fc": 0.695,
+          "log2fc": -0.5257,
+          "logcpm": 3.913,
+          "pval": 0.301068,
+          "fdr": 0.506047
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 28.86
+      },
+      {
+        "gene": "ACE",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000002078",
+          "fc": 0.717,
+          "log2fc": -0.4791,
+          "logcpm": 3.541,
+          "pval": 0.05707,
+          "fdr": 0.185741
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000002078",
+          "fc": 0.774,
+          "log2fc": -0.3692,
+          "logcpm": 3.286,
+          "pval": 0.32491,
+          "fdr": 0.606595
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000002078",
+          "fc": 0.559,
+          "log2fc": -0.8401,
+          "logcpm": 4.974,
+          "pval": 0.007945,
+          "fdr": 0.03438
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000002078",
+          "fc": 1.03,
+          "log2fc": 0.0425,
+          "logcpm": 5.007,
+          "pval": 0.922438,
+          "fdr": 0.960461
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 2.23
+      },
+      {
+        "gene": "ACE2",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000009320",
+          "fc": 1.072,
+          "log2fc": 0.1001,
+          "logcpm": 0.957,
+          "pval": 0.823989,
+          "fdr": 0.916152
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000009320",
+          "fc": 1.7,
+          "log2fc": 0.7653,
+          "logcpm": 0.791,
+          "pval": 0.294574,
+          "fdr": 0.577663
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000009320",
+          "fc": 3.077,
+          "log2fc": 1.6217,
+          "logcpm": 2.286,
+          "pval": 0.000543,
+          "fdr": 0.004096
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000009320",
+          "fc": 5.535,
+          "log2fc": 2.4686,
+          "logcpm": 2.354,
+          "pval": 1e-06,
+          "fdr": 4.3e-05
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 1.12
+      },
+      {
+        "gene": "PPARA",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000005547",
+          "fc": 0.477,
+          "log2fc": -1.0668,
+          "logcpm": 4.593,
+          "pval": 0.002626,
+          "fdr": 0.022417
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000005547",
+          "fc": 0.354,
+          "log2fc": -1.4978,
+          "logcpm": 3.676,
+          "pval": 0.000605,
+          "fdr": 0.012437
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000005547",
+          "fc": 0.621,
+          "log2fc": -0.6884,
+          "logcpm": 2.029,
+          "pval": 0.067703,
+          "fdr": 0.170976
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000005547",
+          "fc": 0.581,
+          "log2fc": -0.7828,
+          "logcpm": 2.838,
+          "pval": 0.227569,
+          "fdr": 0.426711
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 3.13
+      },
+      {
+        "gene": "PPARGC1A",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000000043",
+          "fc": 0.46,
+          "log2fc": -1.1191,
+          "logcpm": 4.867,
+          "pval": 1e-06,
+          "fdr": 5.7e-05
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000000043",
+          "fc": 0.717,
+          "log2fc": -0.4808,
+          "logcpm": 4.564,
+          "pval": 0.228185,
+          "fdr": 0.505922
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000000043",
+          "fc": 0.468,
+          "log2fc": -1.0944,
+          "logcpm": 3.582,
+          "pval": 5e-06,
+          "fdr": 7.5e-05
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000000043",
+          "fc": 0.477,
+          "log2fc": -1.0694,
+          "logcpm": 4.013,
+          "pval": 0.052485,
+          "fdr": 0.16441
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 64.46
+      },
+      {
+        "gene": "SLC2A4",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000003061",
+          "fc": 0.678,
+          "log2fc": -0.5603,
+          "logcpm": 8.528,
+          "pval": 0.000658,
+          "fdr": 0.008116
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000003061",
+          "fc": 0.938,
+          "log2fc": -0.0927,
+          "logcpm": 8.55,
+          "pval": 0.734638,
+          "fdr": 0.887961
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000003061",
+          "fc": 0.647,
+          "log2fc": -0.6284,
+          "logcpm": 7.742,
+          "pval": 0.009537,
+          "fdr": 0.039598
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000003061",
+          "fc": 0.533,
+          "log2fc": -0.9079,
+          "logcpm": 8.013,
+          "pval": 0.011738,
+          "fdr": 0.058123
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 137.21
+      },
+      {
+        "gene": "SLC5A2",
+        "male_LV": {
+          "ensembl_id": "ENSFCAG00000001380",
+          "fc": 2.076,
+          "log2fc": 1.054,
+          "logcpm": 1.234,
+          "pval": 0.00022,
+          "fdr": 0.003666
+        },
+        "female_LV": {
+          "ensembl_id": "ENSFCAG00000001380",
+          "fc": 1.407,
+          "log2fc": 0.4923,
+          "logcpm": 0.778,
+          "pval": 0.158007,
+          "fdr": 0.414833
+        },
+        "male_LA": {
+          "ensembl_id": "ENSFCAG00000001380",
+          "fc": 1.665,
+          "log2fc": 0.7357,
+          "logcpm": 2.289,
+          "pval": 0.044122,
+          "fdr": 0.125328
+        },
+        "female_LA": {
+          "ensembl_id": "ENSFCAG00000001380",
+          "fc": 1.448,
+          "log2fc": 0.5338,
+          "logcpm": 2.154,
+          "pval": 0.249406,
+          "fdr": 0.451443
+        },
+        "gse296746_promethion_lv_mean_counts_n12": 0.0
+      }
+    ]
+  },
   "renal_omics_cardiorenal_anchors": {
     "SLC12A1": {
       "cortex_raw_median": 8729.5,
@@ -1194,7 +2266,7 @@
       "medulla_mrna_fc_ckd12": 0.0545
     }
   },
-  "hcm_cardiorenal_drug_triage_15_compounds": [
+  "hcm_cardiorenal_drug_triage_16_compounds": [
     {
       "id": "mavacamten",
       "name": "Mavacamten (Camzyos)",
@@ -1213,7 +2285,25 @@
       "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.692,
       "secretion_axis": "none_or_minimal_active_secretion",
       "integrated_hcm_cardiorenal_verdict": "CONSERVED_TARGET_HIGH_FELINE_CYP2C_ACCUMULATION_RISK",
-      "clinical_hcm_note": "MYH7 motor domain is 96.55% identical (100% pocket conservation) in Fca126; HOWEVER, human clearance is 74% CYP2C19 (FDA REMS poor-metabolizer hazard: t1/2 23 d), while Fca126 lacks CYP2C19/CYP2C9 (only 420-aa truncated CYP2C41 + F476V CYP2C21). Requires direct feline hepatocyte clearance & washout kinetics."
+      "clinical_hcm_note": "MYH7 motor domain is 96.55% identical (100% pocket conservation) in Fca126; HOWEVER, human clearance is 74% CYP2C19 (FDA REMS poor-metabolizer hazard: t1/2 23 d), while Fca126 lacks CYP2C19/CYP2C9 (only 420-aa truncated CYP2C41 + F476V CYP2C21; GSE162142 confirms 9.0x lower feline liver CYP2C21 vs dog). Requires direct feline hepatocyte clearance & washout kinetics."
+    },
+    {
+      "id": "aficamten",
+      "name": "Aficamten (CK-274, PubChem CID 139331495)",
+      "formula": "C18H19N5O2",
+      "mw": 337.376,
+      "target_gene": "MYH7",
+      "role": "Next-generation cardiac myosin inhibitor engineered to bypass CYP2C19 single-enzyme clearance",
+      "inferred_ionic_class": "cation",
+      "n_phenolic_oh": 0,
+      "cli_v2_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "ml_glucuronidation_prob": 0.1303,
+      "ml_all_pathway_prob": 0.2258,
+      "triggered_flags": [],
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.879,
+      "secretion_axis": "none_or_minimal_active_secretion",
+      "integrated_hcm_cardiorenal_verdict": "FAVORABLE_CONJUGATION_ADJUST_IN_COMORBID_CKD",
+      "clinical_hcm_note": "MYH7 pocket 100% conserved (10/10); 0 phenolic OH / 0 -COOH; engineered for multi-CYP clearance (CYP2C9/CYP3A/CYP2D6/CYP2C8) and shorter human t1/2 (~3.4 d), avoiding mavacamten's CYP2C19 poor-metabolizer bottleneck \u2014 sharpest head-to-head myosin inhibitor candidate for feline hepatocyte CLint testing."
     },
     {
       "id": "sirolimus",

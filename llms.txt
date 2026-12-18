@@ -11,8 +11,8 @@
 
 ## 1. Primary Entrypoints
 - [README.md](README.md): Project overview, headline conjectures, quickstart verification commands.
-- [data/feline-conjectures-catalog.json](data/feline-conjectures-catalog.json): Structured JSON catalog of 12 falsifiable feline conjectures, negative results, evidence numbers, caveats, reproduction commands, and wet-lab tests (`FC-01`–`FC-12`).
-- [docs/feline-conjectures-catalog.md](docs/feline-conjectures-catalog.md): Human-readable version of the 12-entry conjectures catalog.
+- [data/feline-conjectures-catalog.json](data/feline-conjectures-catalog.json): Structured JSON catalog of 14 falsifiable feline conjectures, negative results, evidence numbers, caveats, reproduction commands, and wet-lab tests (`FC-01`–`FC-14`).
+- [docs/feline-conjectures-catalog.md](docs/feline-conjectures-catalog.md): Human-readable version of the 14-entry conjectures catalog.
 - [docs/feline-compute-program-scope.md](docs/feline-compute-program-scope.md): Program scope and version history (`v0` -> `v1` -> `v2`).
 
 ## 2. Project 1 — Feline Pharmacology, CKD PBPK & ADME Genomics
@@ -26,7 +26,8 @@
   - `scripts/feline_pharmacology_cli.py` -> unified v2 CLI (`13/13` selftest; includes `v2` gem-dimethyl fibrate `UGT2B31`, `ACSM`/`UGT2B` dithiolane, `DPYD`-intact fluoropyrimidine, `AOX1P` 6-deoxy-2-aminopurine prodrug alerts, and empirical charge-selective `OAT1` vs `OCT2 x MATE2` CKD PBPK); batch screens `data/feline-vet-otc-screening-panel.json` -> `data/feline-vet-otc-screening-results.json`
   - `scripts/feline_ckd_omics_integration.py` -> `data/feline-ckd-omics-transporter-atlas.json`
   - `scripts/feline_adme_genomic_scan.py` -> `data/feline-adme-genomic-ortholog-map.json`
-  - `scripts/feline_hcm_cardiorenal_triage.py` -> `data/feline-hcm-cardiorenal-triage.json`, `docs/project1b-feline-hcm-cardiorenal.md` (Project 1b v0: 10 HCM target-pocket alignments, `Fca126` `CYP2C` contraction, and 15-compound HCM/cardiorenal triage)
+  - `scripts/feline_liver_adme_audit.py` -> `data/feline-liver-adme-expression.json`, `docs/project1-v3-feline-liver-adme.md` (Project 1 v3: primary feline liver & 7-organ Cat vs Dog ADME audit across `GSE162142` + `GSE43013`)
+  - `scripts/feline_hcm_cardiorenal_triage.py` -> `data/feline-hcm-cardiorenal-triage.json`, `docs/project1b-feline-hcm-cardiorenal.md` (Project 1b v1: 10 HCM target-pocket alignments, `Fca126` `CYP2C` contraction, 4-cohort `GSE275971` clinical HCM RNA-seq + `GSE296746`, and 16-compound HCM/cardiorenal triage incl. `aficamten` vs `mavacamten`)
 
 ## 3. Project 2 — Feline Immunoinformatics & Defensive Vaccine Design
 - [docs/fla-transfer-gate.md](docs/fla-transfer-gate.md): Pre-registered Class I pan-HLA transfer gate (FAIL: median `0.6618` < P10 `0.9706`).

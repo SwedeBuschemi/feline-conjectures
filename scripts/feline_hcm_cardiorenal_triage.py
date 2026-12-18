@@ -1,23 +1,28 @@
 #!/usr/bin/env python3
 """
-Project 1b (Front 3 v0) — Feline Hypertrophic Cardiomyopathy (HCM) & Cardiorenal
-Comorbidity: Comparative Target-Pocket Genomics, CYP2C Repertoire Audit, & Drug Triage.
+Project 1b (Front 3 v1) — Feline Hypertrophic Cardiomyopathy (HCM) & Cardiorenal
+Comorbidity: Comparative Target-Pocket Genomics, CYP2C Repertoire Audit, Clinical
+Feline HCM Myocardial Multi-Cohort RNA-seq (`GSE275971` + `GSE296746`), & Drug Triage.
 
-Integrates three reproducible computational layers:
+Integrates four reproducible computational layers:
   1. Comparative `Fca126` vs. Human (`9606`) & Dog (`9615`) RefSeq global BLOSUM62
      alignments across 10 core HCM / cardiorenal drug targets (`MYH7`, `MYBPC3`,
-     `FKBP1A`, `MTOR`, `P2RY12`, `F10`, `ADRB1`, `PDE3A`, `NR3C2`, `SLC12A1`),
-     testing whether human-to-cat pharmacodynamic drug-binding pockets diverge.
+     `FKBP1A`, `MTOR`, `P2RY12`, `F10`, `ADRB1`, `PDE3A`, `NR3C2`, `SLC12A1`).
   2. Comparative `CYP2C` genomic census & active-site alignment (`Fca126` Chr D2 vs.
      human `CYP2C8/9/18/19`), directly probing the `CYP2C19` metabolic bottleneck
-     governing cardiac myosin inhibitor **mavacamten** (`74%` human `CYP2C19`, FDA REMS
-     poor-metabolizer hazard) vs. multi-CYP **aficamten**, plus **clopidogrel** and
-     **torsemide**.
-  3. Formula-verified triage of 15 HCM & cardiorenal small molecules (14 drugs plus
-     pimobendan's active phenolic metabolite **O-desmethylpimobendan / UD-CG 212**)
-     through Project 1's upgraded `v2` `FelinePharmacologyEngine` (including empirical
-     `GSE303653` charge-selective IRIS Stage 3 CKD PBPK projections for comorbid
-     feline cardiorenal syndrome).
+     governing **mavacamten** (`74%` human `CYP2C19`) vs. PubChem-verified multi-CYP
+     **aficamten** (`CID 139331495`, `C18H19N5O2`), plus **clopidogrel** & **torsemide**.
+  3. Clinical feline HCM myocardial RNA-seq integration across all 4 sex- and
+     chamber-stratified cohorts in **`GSE275971`** (`Male LV n=12`, `Female LV n=10`,
+     `Male LA n=12`, `Female LA n=10`; `729` concordant LV & `1,925` concordant LA DEGs
+     at `FDR < 0.05`) + **`GSE296746`** (`12`-cat PromethION LV heart-failure cohort):
+     revealing 4/4-cohort `IL11` surge (`3.55x-13.14x`, shared with feline CKD `6.16x`),
+     concordant `PPARA` collapse (`0.35x-0.48x`), and 52%-87% downregulation of `PDE3A`,
+     `CACNA1C`, and `NR3C2` against preserved `MTOR` (`Felycin-CA1`) & LV `ADRB1`.
+  4. Formula-verified triage of 16 HCM & cardiorenal small molecules (15 drugs including
+     head-to-head `mavacamten` vs. `aficamten` plus pimobendan's active phenolic
+     metabolite **O-desmethylpimobendan / UD-CG 212**) through Project 1's `v2`
+     `FelinePharmacologyEngine`.
 
 Usage:
     python scripts/feline_hcm_cardiorenal_triage.py --selftest
@@ -26,8 +31,11 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import sys
+import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 from Bio import Align
@@ -42,8 +50,16 @@ from feline_pharmacology_cli import FelinePharmacologyEngine
 
 BASE = SCRIPT_DIR.parent
 DEFAULT_CACHE = BASE / "cache" / "ncbi_hcm" / "hcm_orthologs_and_cyp2c.json"
+DEFAULT_OMICS_DIR = BASE / "cache" / "ncbi_liver_hcm"
 DEFAULT_OUT = BASE / "data" / "feline-hcm-cardiorenal-triage.json"
 OMICS_ATLAS_PATH = BASE / "data" / "feline-ckd-omics-transporter-atlas.json"
+
+HCM_OMICS_PANEL_GENES = [
+    "MYH7", "MYBPC3", "MTOR", "ADRB1", "ADRB2", "PDE3A", "NR3C2", "CACNA1C",
+    "ATP2A2", "PLN", "RYR2", "NPPB", "POSTN", "THBS4", "FN1", "TGFB1", "TGFB2",
+    "IL11", "CDKN1A", "NLRP3", "EDN1", "EDNRA", "AGTR1", "ACE", "ACE2",
+    "PPARA", "PPARGC1A", "SLC2A4", "SLC5A2",
+]
 
 # Exact human 1-based residue sites verified directly on the canonical RefSeq NP_ sequences
 TARGET_POCKET_SPECS: list[dict] = [
@@ -198,7 +214,7 @@ TARGET_POCKET_SPECS: list[dict] = [
     },
 ]
 
-# Formula-verified 15-compound Feline HCM + Cardiorenal Panel (14 drugs + pimobendan active metabolite UD-CG 212)
+# Formula-verified 16-compound Feline HCM + Cardiorenal Panel (15 drugs + pimobendan active metabolite UD-CG 212)
 HCM_CARDIORENAL_PANEL: list[dict] = [
     {
         "id": "mavacamten",
@@ -212,7 +228,23 @@ HCM_CARDIORENAL_PANEL: list[dict] = [
         "clinical_hcm_note": (
             "MYH7 motor domain is 96.55% identical (100% pocket conservation) in Fca126; HOWEVER, human clearance "
             "is 74% CYP2C19 (FDA REMS poor-metabolizer hazard: t1/2 23 d), while Fca126 lacks CYP2C19/CYP2C9 "
-            "(only 420-aa truncated CYP2C41 + F476V CYP2C21). Requires direct feline hepatocyte clearance & washout kinetics."
+            "(only 420-aa truncated CYP2C41 + F476V CYP2C21; GSE162142 confirms 9.0x lower feline liver CYP2C21 vs dog). "
+            "Requires direct feline hepatocyte clearance & washout kinetics."
+        ),
+    },
+    {
+        "id": "aficamten",
+        "name": "Aficamten (CK-274, PubChem CID 139331495)",
+        "smiles": "CCC1=NC(=NO1)C2=CC3=C(C=C2)[C@@H](CC3)NC(=O)C4=CN(N=C4)C",
+        "formula": "C18H19N5O2",
+        "target_gene": "MYH7",
+        "role": "Next-generation cardiac myosin inhibitor engineered to bypass CYP2C19 single-enzyme clearance",
+        "dose_mg_kg": 0.3,
+        "human_cyp2c_liability": False,
+        "clinical_hcm_note": (
+            "MYH7 pocket 100% conserved (10/10); 0 phenolic OH / 0 -COOH; engineered for multi-CYP clearance "
+            "(CYP2C9/CYP3A/CYP2D6/CYP2C8) and shorter human t1/2 (~3.4 d), avoiding mavacamten's CYP2C19 "
+            "poor-metabolizer bottleneck — sharpest head-to-head myosin inhibitor candidate for feline hepatocyte CLint testing."
         ),
     },
     {
@@ -439,7 +471,134 @@ def align_sequences(aligner: Align.PairwiseAligner, seq_h: str, seq_other: str) 
     return pct, matches, h_to_other
 
 
-def build_hcm_analysis(cache_path: Path, out_path: Path) -> dict:
+def _local_tag(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1] if "}" in tag else tag
+
+
+def _read_gse275971_xlsx(path: Path) -> tuple[int, dict[str, dict]]:
+    with zipfile.ZipFile(path, "r") as zf:
+        shared: list[str] = []
+        if "xl/sharedStrings.xml" in zf.namelist():
+            root = ET.fromstring(zf.read("xl/sharedStrings.xml"))
+            for si in root:
+                if _local_tag(si.tag) == "si":
+                    shared.append("".join(el.text or "" for el in si.iter() if _local_tag(el.tag) == "t"))
+        sroot = ET.fromstring(zf.read("xl/worksheets/sheet1.xml"))
+        sheet_data = next(el for el in sroot if _local_tag(el.tag) == "sheetData")
+        n_samples = 0
+        out: dict[str, dict] = {}
+        for r_idx, row in enumerate(sheet_data):
+            if _local_tag(row.tag) != "row":
+                continue
+            vals = []
+            for c in row:
+                if _local_tag(c.tag) != "c":
+                    continue
+                t = c.attrib.get("t")
+                v_el = next((x for x in c if _local_tag(x.tag) == "v"), None)
+                if v_el is None:
+                    is_el = next((x for x in c if _local_tag(x.tag) == "is"), None)
+                    vals.append("".join(x.text or "" for x in is_el.iter() if _local_tag(x.tag) == "t") if is_el is not None else "")
+                elif t == "s":
+                    vals.append(shared[int(v_el.text)])
+                else:
+                    vals.append(v_el.text)
+            if r_idx == 0:
+                n_samples = max(0, len(vals) - 9)
+                continue
+            if len(vals) < 9 or not vals[2]:
+                continue
+            try:
+                logfc = float(vals[4])
+                logcpm = float(vals[5])
+                pval = float(vals[7])
+                fdr = float(vals[8])
+            except ValueError:
+                continue
+            out[vals[2]] = {
+                "ensembl_id": vals[0],
+                "fc": round(2.0 ** logfc, 3),
+                "log2fc": round(logfc, 4),
+                "logcpm": round(logcpm, 3),
+                "pval": round(pval, 6),
+                "fdr": round(fdr, 6),
+            }
+        return n_samples, out
+
+
+def load_clinical_hcm_myocardial_omics(omics_dir: Path) -> dict | None:
+    cohort_files = {
+        "male_LV": omics_dir / "GSE275971_male_HCM_LV_vs_ctrl.xlsx",
+        "female_LV": omics_dir / "GSE275971_female_HCM_LV_vs_ctrl.xlsx",
+        "male_LA": omics_dir / "GSE275971_male_HCM_LA_vs_ctrl.xlsx",
+        "female_LA": omics_dir / "GSE275971_female_HCM_LA_vs_ctrl.xlsx",
+    }
+    if not all(p.exists() for p in cohort_files.values()):
+        return None
+
+    parsed = {}
+    cohort_meta = {}
+    for k, p in cohort_files.items():
+        ns, d = _read_gse275971_xlsx(p)
+        parsed[k] = d
+        cohort_meta[k] = {
+            "n_samples": ns,
+            "n_genes": len(d),
+            "n_fdr_lt_0_05": sum(1 for v in d.values() if v["fdr"] < 0.05),
+        }
+
+    concordant_lv = sum(
+        1 for g in parsed["male_LV"]
+        if g in parsed["female_LV"]
+        and parsed["male_LV"][g]["fdr"] < 0.05 and parsed["female_LV"][g]["fdr"] < 0.05
+        and parsed["male_LV"][g]["log2fc"] * parsed["female_LV"][g]["log2fc"] > 0
+    )
+    concordant_la = sum(
+        1 for g in parsed["male_LA"]
+        if g in parsed["female_LA"]
+        and parsed["male_LA"][g]["fdr"] < 0.05 and parsed["female_LA"][g]["fdr"] < 0.05
+        and parsed["male_LA"][g]["log2fc"] * parsed["female_LA"][g]["log2fc"] > 0
+    )
+
+    # Also cross-check GSE296746 (12-cat PromethION LV heart failure)
+    prom_means = {}
+    prom_p = omics_dir / "GSE296746_CountsPromethion.txt.gz"
+    if prom_p.exists():
+        with gzip.open(prom_p, "rt", encoding="utf-8", errors="replace") as fh:
+            next(fh)
+            for ln in fh:
+                parts = ln.strip().split("\t")
+                if len(parts) == 13 and parts[0] in HCM_OMICS_PANEL_GENES:
+                    vals = [float(x) for x in parts[1:]]
+                    prom_means[parts[0]] = round(sum(vals) / len(vals), 2)
+
+    panel = []
+    for g in HCM_OMICS_PANEL_GENES:
+        panel.append({
+            "gene": g,
+            "male_LV": parsed["male_LV"].get(g),
+            "female_LV": parsed["female_LV"].get(g),
+            "male_LA": parsed["male_LA"].get(g),
+            "female_LA": parsed["female_LA"].get(g),
+            "gse296746_promethion_lv_mean_counts_n12": prom_means.get(g),
+        })
+
+    return {
+        "source": "GSE275971 (4 sex- & chamber-stratified clinical feline HCM vs adult healthy cohorts) + GSE296746 (12-cat PromethION LV)",
+        "cohort_summary": cohort_meta,
+        "concordant_male_and_female_lv_degs_fdr05": concordant_lv,
+        "concordant_male_and_female_la_degs_fdr05": concordant_la,
+        "shared_cardiorenal_and_target_findings": {
+            "il11_shared_hcm_ckd_axis": "IL11 is significantly upregulated across ALL 4/4 clinical feline HCM cohorts (M_LV 6.80x, F_LV 7.00x, M_LA 3.55x, F_LA 13.14x; all FDR<0.05) AND 6.16x in Summers's feline CKD kidneys (GSE303653), paired with CDKN1A senescence (8.97x/10.70x LV) and THBS4 (88.0x/32.8x LV).",
+            "ppara_shared_metabolic_collapse": "PPARA collapses in both male (0.48x, FDR=0.022) and female (0.35x, FDR=0.012) HCM LV — mirroring 0.38x cortex / 0.22x medulla PPARA collapse in feline CKD — yet fibrate PPAR-alpha agonists remain blocked by feline UGT2B31 loss (FC-04).",
+            "concordant_4_of_4_target_erosion": "Three cardiac drug targets drop 52%-87% across all 4/4 HCM cohorts (FDR<0.05): PDE3A (0.13x-0.53x), CACNA1C (0.33x-0.38x), and NR3C2 (0.20x-0.48x), whereas MTOR (Felycin-CA1 target: 0.88x-1.26x) and LV ADRB1 (1.01x-1.16x) are preserved.",
+            "atrial_specific_remodeling": "Left atrium uniquely shows ACE2 (3.08x M_LA / 5.54x F_LA) and EDN1 (2.50x / 3.98x) induction alongside reciprocal EDNRA (0.22x / 0.13x) and SERCA2a/ATP2A2 (0.39x / 0.28x) loss.",
+        },
+        "panel_gene_expression": panel,
+    }
+
+
+def build_hcm_analysis(cache_path: Path, out_path: Path, omics_dir: Path = DEFAULT_OMICS_DIR) -> dict:
     raw = json.loads(cache_path.read_text(encoding="utf-8"))
     aligner = make_aligner()
 
@@ -631,16 +790,19 @@ def build_hcm_analysis(cache_path: Path, out_path: Path) -> dict:
                     "medulla_mrna_fc_ckd12": rec["medulla_rna_log2cpm"]["fold_change_ckd12_vs_ctrl"] if rec["medulla_rna_log2cpm"] else None,
                 }
 
+    hcm_omics = load_clinical_hcm_myocardial_omics(omics_dir)
+
     doc = {
         "metadata": {
-            "description": "Project 1b (Front 3 v0): Feline HCM & Cardiorenal Comorbidity — Comparative Fca126 Target-Pocket Genomics, CYP2C Audit, and 15-Compound v2 Pharmacology Triage",
+            "description": "Project 1b (Front 3 v1): Feline HCM & Cardiorenal Comorbidity — Comparative Fca126 Target-Pocket Genomics, CYP2C Audit, Clinical Feline HCM RNA-seq (GSE275971 + GSE296746), and 16-Compound v2 Pharmacology Triage",
             "created": "2026-12-17",
             "script": "scripts/feline_hcm_cardiorenal_triage.py",
             "caveat": (
                 "Prioritizes feline HCM and cardiorenal pharmacology hypotheses from Fca126 RefSeq comparative "
-                "genomics and structure-based PBPK. Intact target-pocket conservation does not guarantee equivalent "
-                "in vivo cardiac hemodynamics (e.g., LVOTO dynamics), and feline hepatic CYP2C clearance of mavacamten "
-                "or torsemide must be quantified directly in feline liver microsomes/hepatocytes."
+                "genomics, clinical myocardial RNA-seq, and structure-based PBPK. Intact target-pocket conservation "
+                "does not guarantee equivalent in vivo cardiac hemodynamics (e.g., LVOTO dynamics), and feline "
+                "hepatic CYP2C clearance of mavacamten, aficamten, or torsemide must be quantified directly in "
+                "feline liver microsomes/hepatocytes."
             ),
         },
         "headline_conjectures": {
@@ -648,17 +810,18 @@ def build_hcm_analysis(cache_path: Path, out_path: Path) -> dict:
                 "Across all 10 major HCM and cardiorenal drug targets (MYH7 98.09%, FKBP1A 99.07%, MTOR FRB 100%, "
                 "P2RY12 94.44%, F10 S1/S4 pocket 8/8 despite 72.54% full-length identity, ADRB1 7/7, PDE3A 5/5, "
                 "NR3C2 4/4, SLC12A1 4/4), 100% of verified key pharmacodynamic drug-binding residues are conserved "
-                "in Felis catus. Species-specific feline clinical hazards instead concentrate in PK/ADME: "
-                "(1) severe CYP2C contraction (absent CYP2C19/CYP2C9 -> mavacamten/torsemide accumulation & clopidogrel "
-                "pathway rerouting), (2) active pro-metabolite UGT1A6 trapping (pimobendan parent 0 phenolic OH -> "
-                "O-desmethylpimobendan UD-CG 212 phenolic OH), and (3) cardiorenal OAT1-only furosemide delivery vs "
-                "OCT2 x MATE2 cationic buffering (atenolol)."
+                "in Felis catus. Species-specific feline clinical hazards instead concentrate in PK/ADME and disease-state "
+                "target expression: (1) severe CYP2C contraction (absent CYP2C19/CYP2C9 -> mavacamten/torsemide "
+                "accumulation vs multi-CYP aficamten), (2) active pro-metabolite UGT1A6 trapping (pimobendan -> "
+                "O-desmethylpimobendan UD-CG 212), and (3) 52%-87% myocardial downregulation of PDE3A/CACNA1C/NR3C2 "
+                "against preserved MTOR (Felycin-CA1) and shared 4/4-cohort IL11/PPARA cardiorenal remodeling."
             ),
         },
         "comparative_target_pocket_alignments": target_results,
         "cyp2c_family_comparative_audit": cyp2c_summary,
+        "clinical_hcm_myocardial_omics_gse275971": hcm_omics,
         "renal_omics_cardiorenal_anchors": omics_link,
-        "hcm_cardiorenal_drug_triage_15_compounds": drug_triage,
+        "hcm_cardiorenal_drug_triage_16_compounds": drug_triage,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
@@ -676,14 +839,14 @@ def selftest() -> int:
         else:
             print(f"[PASS] {label}" + (f" -- {detail}" if detail else ""))
 
-    # 1. All 15 HCM/cardiorenal SMILES parse cleanly and match exact IUPAC Hill formulas
+    # 1. All 16 HCM/cardiorenal SMILES parse cleanly and match exact IUPAC Hill formulas (incl. aficamten)
     bad = []
     for item in HCM_CARDIORENAL_PANEL:
         m = parse_smiles(item["smiles"])
         if m.hill_formula() != item["formula"]:
             bad.append(f"{item['id']}: {m.hill_formula()} != {item['formula']}")
-    check("1. All 15 HCM/cardiorenal SMILES parse cleanly and match exact IUPAC Hill formulas",
-          len(HCM_CARDIORENAL_PANEL) == 15 and len(bad) == 0, "; ".join(bad))
+    check("1. All 16 HCM/cardiorenal SMILES (incl. PubChem aficamten) parse cleanly and match exact IUPAC Hill formulas",
+          len(HCM_CARDIORENAL_PANEL) == 16 and len(bad) == 0, "; ".join(bad))
 
     # 2. Pro-metabolite contrast: parent pimobendan has 0 phenolic OH while active UD-CG 212 triggers UGT1A6 alert
     eng = FelinePharmacologyEngine()
@@ -749,32 +912,51 @@ def selftest() -> int:
         ]
         check("7. 100% of all 67 residue labels across 10 HCM targets match exact human RefSeq AA and are conserved in Fca126",
               len(bad_labels) == 0, "; ".join(bad_labels[:5]))
+        omics_hcm = saved.get("clinical_hcm_myocardial_omics_gse275971")
+        check("8. Clinical GSE275971 HCM RNA-seq confirms >700 concordant LV DEGs & 4/4-cohort IL11 upregulation + PDE3A/CACNA1C/NR3C2 downregulation",
+              omics_hcm is not None
+              and omics_hcm["concordant_male_and_female_lv_degs_fdr05"] >= 700
+              and all(
+                  next(x for x in omics_hcm["panel_gene_expression"] if x["gene"] == "IL11")[c]["fdr"] < 0.05
+                  and next(x for x in omics_hcm["panel_gene_expression"] if x["gene"] == "IL11")[c]["fc"] > 3.0
+                  for c in ("male_LV", "female_LV", "male_LA", "female_LA")
+              )
+              and all(
+                  next(x for x in omics_hcm["panel_gene_expression"] if x["gene"] == "PDE3A")[c]["fdr"] < 0.05
+                  and next(x for x in omics_hcm["panel_gene_expression"] if x["gene"] == "PDE3A")[c]["fc"] < 0.60
+                  for c in ("male_LV", "female_LV", "male_LA", "female_LA")
+              ))
+        drugs_by_id = {d["id"]: d for d in saved["hcm_cardiorenal_drug_triage_16_compounds"]}
+        check("9. Head-to-head myosin inhibitor contrast: mavacamten carries CYP2C accumulation verdict while aficamten avoids CYP2C flag",
+              drugs_by_id["mavacamten"]["integrated_hcm_cardiorenal_verdict"] == "CONSERVED_TARGET_HIGH_FELINE_CYP2C_ACCUMULATION_RISK"
+              and "CYP2C19_CYP2C9_feline_contraction_watch_v3" not in drugs_by_id["aficamten"]["triggered_flags"])
     else:
         check("5. Saved JSON not yet generated (run script without --selftest to generate)", True)
 
     if errors:
         print(f"\nSELFTEST FAILED ({len(errors)} errors)")
         return 1
-    n_pass = 7 if DEFAULT_OUT.exists() else 5
+    n_pass = 9 if DEFAULT_OUT.exists() else 5
     print(f"\nSELFTEST PASSED ({n_pass}/{n_pass})")
     return 0
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Feline HCM & Cardiorenal Target Genomics and Drug Triage (Project 1b v0)")
+    ap = argparse.ArgumentParser(description="Feline HCM & Cardiorenal Target Genomics, Clinical Omics, and Drug Triage (Project 1b v1)")
     ap.add_argument("--selftest", action="store_true", help="Run offline verification suite")
     ap.add_argument("--cache", type=Path, default=DEFAULT_CACHE, help="Path to cached NCBI orthologs JSON")
+    ap.add_argument("--omics-dir", type=Path, default=DEFAULT_OMICS_DIR, help="Directory with GSE275971 & GSE296746 files")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help="Output JSON path")
     args = ap.parse_args()
 
     if args.selftest:
         return selftest()
 
-    doc = build_hcm_analysis(args.cache, args.out)
+    doc = build_hcm_analysis(args.cache, args.out, omics_dir=args.omics_dir)
     print(
         f"[OK] Wrote {args.out} | targets={len(doc['comparative_target_pocket_alignments'])}, "
         f"cyp2c_cat={len(doc['cyp2c_family_comparative_audit']['cat_fca126_cyp2c_genes'])}, "
-        f"drugs={len(doc['hcm_cardiorenal_drug_triage_15_compounds'])}"
+        f"drugs={len(doc['hcm_cardiorenal_drug_triage_16_compounds'])}"
     )
     return 0
 
