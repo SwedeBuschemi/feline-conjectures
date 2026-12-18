@@ -1,5 +1,7 @@
 # Feline Conjectures — Open Feline Pharmacology, Cardiology Genomics & Immunoinformatics
 
+[![DOI](https://zenodo.org/badge/github/1501360450.svg)](https://doi.org/10.5281/zenodo.25363276)
+
 *A creation of the **NioLiv** project (*nio liv* — Swedish for "nine lives"), started as an independent citizen-science effort to bring open, reproducible computational synthesis to under-resourced feline medicine.*
 
 **Status:** Project 1 (`v0`–`v2`), Project 1b (`v0` Feline HCM), and Project 2 (`v0`–`v2`) complete and locally verified (`2026-12-17`, 12 structured conjectures `FC-01`–`FC-12`).  

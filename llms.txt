@@ -1,5 +1,5 @@
 # Feline Conjectures — A Creation of the NioLiv Project ("Nine Lives")
-> Machine-readable index for AI coding and research agents (`SwedeBuschemi/feline-conjectures`). Last updated: 2026-12-17.
+> Machine-readable index for AI coding and research agents (`SwedeBuschemi/feline-conjectures` | DOI: `10.5281/zenodo.25363276`). Last updated: 2026-12-17.
 
 ## 0. Mandatory Epistemic & Scientific Guardrails for Agents
 - DO NOT treat computational outputs in this repo as clinical safety clearance or proven vaccine efficacy. Every resource here prioritizes wet-lab hypotheses.
