@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.0.0",
-  "catalog_name": "NioLiv Feline Pharmacology & Immunoinformatics Conjectures Catalog",
-  "updated": "2026-12-17",
+  "schema_version": "1.2.0",
+  "catalog_name": "Feline Conjectures (NioLiv Project): Feline Pharmacology, Cardiology, Diabetes & Immunoinformatics Catalog",
+  "updated": "2026-12-19",
   "author": "Jonathan Balsvik (independent computational synthesis; non-wet-lab)",
   "epistemic_notice": "Every entry below is a reproducible computational hypothesis, empirical reanalysis, or falsification audit derived from public datasets. None is a clinical dosing clearance or proven vaccine candidate without prospective wet-lab validation.",
   "conjectures": [
@@ -376,7 +376,7 @@
         "Feline Cardiology groups (NC State / UC Davis / Royal Veterinary College)"
       ],
       "caveats": [
-        "XP_044896383.1's 70-aa N-terminal truncation should be checked against feline liver full-length cDNA to distinguish RefSeq annotation splicing from genomic exon loss.",
+        "RESOLVED & SELF-CORRECTED IN FC-16 (v3c, 2026-12-19): Direct Fca126 RefSeq & cloned liver cDNA auditing (LC184273.1-LC184276.1, Ono et al. 2019) proved canonical CYP2C41 X1/v1 (XP_019669127.3, 490 aa) DOES retain exon 1 while XP_044896383.1 (420 aa Met71) reflects real hepatic intron-1 retention (v2, +425 bp) — AND simultaneously proved Fca126 CYP2C21 (XM_019813570.3) is a genomic pseudogene (CYP2C21P), tightening the functional collapse from 4->2 to 4->1.",
         "Alternative feline CYPs (e.g., CYP3A131/CYP1A) may partially compensate in vivo, as occurs clinically for clopidogrel bioactivation."
       ]
     },
@@ -440,8 +440,8 @@
         "WSU Program in Individualized Medicine (Dr. Michael Court / Dr. Katrina Mealey)"
       ],
       "caveats": [
-        "DPYD (ENSFCAG00000039421) was unannotated in Felis_catus_6.2 used by GSE162142/GSE43013, so direct hepatic DPYD confirmation still requires Fca126-aligned primary feline liver RNA-seq.",
-        "Cohort sample sizes are n=3 biological replicates per species/organ."
+        "RESOLVED IN FC-16 (v3c, 2026-12-19): While 0 Fca126 primary liver RNA-seq matrices exist in GEO, Bgee (Felis_catus_9.0 RNA-Seq re-quantification) directly confirms gold-quality DPYD expression in feline liver (score 94.56/100, p=7.55e-7, #1 of 15 tissues) while internal negative control AOX2 is absent.",
+        "Cohort sample sizes in GSE162142/GSE43013 are n=3 biological replicates per species/organ."
       ]
     },
     {
@@ -476,8 +476,206 @@
         "Feline Cardiology & Cardiorenal groups (NC State / UC Davis / Royal Veterinary College / OSU)"
       ],
       "caveats": [
-        "GSE275971 captures overt/clinical feline HCM myocardial tissue (bulk RNA-seq); protein abundance and subclinical Stage B1 trajectories require direct validation.",
+        "GSE275971 captures overt/clinical feline HCM myocardial tissue (bulk RNA-seq); FC-17 (GSE255296 single-nuclei MYBPC3-HOM colony hearts) shows cardiomyocyte PDE3A/CACNA1C/NR3C2 remain preserved in genetic/earlier stages while fibroblast THBS4 and pan-lineage PPARA/CPT1B decline early.",
         "Anti-IL11 biologics require feline-specific or felinized antibody engineering to avoid anti-drug antibody neutralization."
+      ]
+    },
+    {
+      "id": "FC-15",
+      "project": "Project 1 v3b & v3d (Pro-Metabolite Scanner + Oncology/Clinical Expansion)",
+      "domain": "Phase I pro-metabolite UGT1A6/UGT2B31 unmasking & feline oncology pharmacology",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "Systematic SMILES-graph Phase I audit across 158 unique compounds surfaces 17 hidden Tier 1 UGT1A6/UGT2B31 pro-metabolite blindspots (incl. dapagliflozin vs velagliflozin, bosentan, sildenafil, prazosin) and flags capecitabine as a lethal CES1->5-FU->DPYD feline contraindication",
+      "claim": "Generalizing FC-12 deterministically across 134 deduplicated NioLiv compounds (v3b) plus 24 PubChem-verified feline oncology & clinical drugs (v3d; 158 total unique structures, 0 overlap) identifies 13 Tier 1 hidden blindspots in the core corpus (pimobendan->UD-CG 212, tramadol->M1, codeine->morphine, fenofibrate->fenofibric acid, dapagliflozin aryl-O-deethylation vs clean velagliflozin/canagliflozin, bosentan->Ro 47-8634, atrasentan, apixaban, diltiazem, omeprazole, maropitant, guaifenesin, trimethoprim) plus 4 in the oncology/clinical expansion (sildenafil, prazosin, vincristine, vinblastine), 11 Tier 1 dual-pathway amplifiers (aspirin, naproxen, permethrin->3-PBA, benzyl alcohol, methyl salicylate), 6 phenolic oncology/opioid UGT1A6 alerts (buprenorphine, butorphanol, etoposide, doxorubicin, mitoxantrone, doxycycline), and catches capecitabine (oral 5-FU prodrug activated by abundant feline hepatic CES1 [568/841] -> intact DPYD/DPYS/UPB1 -> neurotoxic fluoroacetate).",
+      "quantitative_evidence": {
+        "core_deduplicated_compounds_scanned": 134,
+        "core_tier1_hidden_blindspots": 13,
+        "core_tier1_amplifiers": 11,
+        "core_tier2_para_hydroxylation_watches": 16,
+        "oncology_clinical_expansion_compounds": 24,
+        "expansion_tier1_hidden_blindspots": 4,
+        "expansion_v3c_cyp2c_watches": "amitriptyline, clomipramine, cyclophosphamide, sildenafil"
+      },
+      "source_datasets": [
+        "134 deduplicated NioLiv compounds + 24 PubChem-verified oncology & clinical drugs (158 total)"
+      ],
+      "repo_artifacts": [
+        "data/feline-prometabolite-traps.json",
+        "data/feline-oncology-clinical-expansion.json",
+        "docs/project1-v3b-prometabolite-traps.md",
+        "docs/project1-v3d-oncology-clinical-panel.md"
+      ],
+      "reproduce_command": "python scripts/feline_prometabolite_scanner.py --selftest && python scripts/feline_oncology_clinical_expansion.py --selftest",
+      "proposed_wetlab_test": "Feline hepatic microsome/hepatocyte LC-MS/MS metabolite-ID (UDPGA + PAPS cofactors) quantifying in vivo fm of O-dealkylated phenolic metabolites for bosentan, atrasentan, dapagliflozin vs velagliflozin, sildenafil, and prazosin.",
+      "natural_partners": [
+        "Veterinary clinical pharmacology & feline oncology groups"
+      ],
+      "caveats": [
+        "Graph rules identify structural metabolic competence, NOT quantitative in vivo fraction metabolized (fm) or sulfation rescue (as illustrated by clinically tolerated omeprazole, maropitant, apixaban, and biliary-cleared vincristine/vinblastine)."
+      ]
+    },
+    {
+      "id": "FC-16",
+      "project": "Project 1 v3c (Modern-Assembly Hepatic DPYD & CYP2C21P/CYP2C41 Splicing Audit)",
+      "domain": "Feline hepatic pharmacogenomics & self-correction audit",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "Fca126 CYP2C21 is a genomic pseudogene (CYP2C21P) reducing functional feline CYP2C loci from 4 human to 1 (CYP2C41) with real +425-bp intron-1 retention (v2/X2-X11), while Bgee Felis_catus_9.0 proves gold-quality hepatic DPYD expression",
+      "claim": "Auditing 15 feline liver GEO series confirms 0 Fca126 primary liver RNA-seq matrices exist in GEO, but Bgee Felis_catus_9.0 RNA-Seq re-quantification resolves DPYD (ENSFCAG00000039421) as gold-quality expressed in feline liver (score 94.56/100, p=7.55e-7, #1 of 15 tissues) alongside DPYS (98.89) and UPB1 (91.58), while internal negative control AOX2 has 0 liver calls (consistent with Saba et al. 2013 showing 77% of 73 cats have intact DPD U:UH2 <= 2). Simultaneously, nucleotide inspection of Fca126 RefSeq XM_019813570.3 (LOW QUALITY PROTEIN: 1 corrected frameshift indel + 1 genomic stop at CDS codon 237) and cloned primary feline liver cDNA LC184274.1 (TAG stop nt 741-743; Ono et al. 2019, PMID:29848168) proves CYP2C21 is a pseudogene (CYP2C21P), leaving cats with only 1 intact CYP2C gene (CYP2C41). Self-correcting FC-11: canonical CYP2C41 X1/v1 (XP_019669127.3 / LC184273.1, 490 aa, 489/490 identity H466D) retains an intact ER anchor, whereas cloned liver cDNA LC184275.1 (v2, +425 bp intron-1 retention at v1 nt 183) produces the exact 420-aa Met71 ER-anchorless ORF (419/420) seen in 10/11 Fca126 RefSeq models (X2-X11).",
+      "quantitative_evidence": {
+        "geo_fca126_primary_liver_matrices": 0,
+        "bgee_cat_liver_dpyd_score_and_p": "94.56 / 100 (p=7.55e-7, gold, #1 tissue)",
+        "bgee_cat_liver_aox2_negative_control": "0 liver calls (absent)",
+        "functional_feline_vs_human_cyp2c_genes": "1 (CYP2C41) vs 4 (CYP2C8/9/18/19)",
+        "cyp2c21p_refseq_and_cdna_defects": "1 frameshift indel + CDS codon 237 genomic stop (LC184274.1 TAG nt 741-743)",
+        "cyp2c41_v1_vs_x1_identity": "489 / 490 aa (99.80%, H466D; intact 70-aa ER anchor)",
+        "cyp2c41_v2_intron1_retention": "+425 bp at v1 nt 183 -> 420-aa Met71 ORF (419/420 vs X11)"
+      },
+      "source_datasets": [
+        "Bgee taxon 9685 (Felis_catus_9.0 RNA-Seq re-quantification)",
+        "NCBI Fca126 RefSeq XM_019813570.3, XM_019813568.3-XM_045040448.1",
+        "GenBank primary cloned feline liver cDNAs LC184273.1-LC184276.1 (Ono et al., Xenobiotica 2019, PMID:29848168)",
+        "Lee, Faus & Court (J Vet Pharmacol Ther 2019, PMID:30251376); Saba et al. (Vet Comp Oncol 2013, PMID:24007333)"
+      ],
+      "repo_artifacts": [
+        "data/feline-liver-adme-expression.json",
+        "docs/project1-v3-feline-liver-adme.md"
+      ],
+      "reproduce_command": "python scripts/feline_liver_adme_audit.py --selftest",
+      "proposed_wetlab_test": "Isoform-specific long-read cDNA (Iso-Seq/Nanopore) + targeted LC-MS/MS proteomics of feline CYP2C41v1 vs v2/v3 across breed-diverse feline livers alongside hepatocyte clearance of mavacamten, glipizide, and amitriptyline.",
+      "natural_partners": [
+        "Feline pharmacogenetics & veterinary clinical pharmacology labs (WSU PrIMe / Rakuno Gakuen / K-State)"
+      ],
+      "caveats": [
+        "Bulk short-read liver RNA-seq (GSE162142 / Bgee) inflates gene-level CYP2C21 and CYP2C41 counts by counting transcribed pseudogene (CYP2C21P) and non-productive intron-1-retained (v2/v3) reads."
+      ]
+    },
+    {
+      "id": "FC-17",
+      "project": "Project 1b v2a (Single-Nuclei MYBPC3-HCM Deconvolution)",
+      "domain": "Feline cardiac single-nuclei transcriptomics & cellular target localization",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "Ambient-corrected snRNA-seq across 10 primary feline MYBPC3-HCM hearts (77,274 nuclei, GSE255296) pinpoints fibroblast THBS4 induction (3.74x), early pan-lineage PPARA/CPT1B decline, endothelial AGTR1 loss, peak macrophage NR3C2 / endothelial FKBP1A, cardiac SLC5A2 absence, and stage-dependent preservation of cardiomyocyte PDE3A/CACNA1C",
+      "claim": "After removing heavy frozen-heart ambient cardiomyocyte TTN/MYH7 RNA soup via sample-specific ambient-enrichment scoring across all 10 Felis catus IVS hearts in GSE255296 (7 MYBPC3-HOM vs 3 WT; 77,274 high-confidence nuclei; cat-level pseudobulk n=7 vs n=3): (1) THBS4 (56.3% FB) is induced 3.74x specifically in MYBPC3-HOM cardiac fibroblasts (16.20 vs 4.33 CPM, Mann-Whitney p=0.0333) alongside 2.3x-3.1x stromal/myeloid SERPINE1 (PAI-1); (2) PPARA, PPARGC1A, and CPT1B decline across all 5 cardiac lineages early in genetic HCM (PC/SMC PPARA p=0.041, CPT1B p=0.026; EC CPT1B p=0.044); (3) endothelial and fibroblast AGTR1 drop significantly (EC log2FC=-0.96, p_t=0.0053, p_U=0.0167); (4) NR3C2 peaks in cardiac macrophages (374.9 CPM) and FKBP1A (Felycin-CA1 presenter) peaks in endothelial cells (101.7 CPM, 37.6% UMI) with uniform MTOR/FKBP1A preservation across all 5 lineages; (5) SLC5A2 (SGLT2) is effectively absent in feline heart (0.91 CPM, <0.7% CM nuclei); and (6) unlike late clinical GSE275971, colony MYBPC3-HOM cardiomyocytes preserve PDE3A (+0.20), CACNA1C (+0.25), and NR3C2 (+0.32), revealing clinical-stage divergence.",
+      "quantitative_evidence": {
+        "cats_and_assigned_nuclei": "10 cats (7 HOM vs 3 WT), 77,274 ambient-corrected nuclei (WT CM 38.3%, EC 22.1%, FB 19.0%, PC/SMC 10.9%, MP 5.4%)",
+        "fibroblast_thbs4_hom_vs_wt": "16.20 vs 4.33 CPM (3.74x, log2FC +1.79, Mann-Whitney p=0.0333)",
+        "endothelial_agtr1_hom_vs_wt": "13.36 vs 26.50 CPM (log2FC -0.96, Welch p=0.0053, Mann-Whitney p=0.0167)",
+        "pan_lineage_metabolic_decline": "PPARA/PPARGC1A/CPT1B down in 5/5 lineages (PC/SMC CPT1B p=0.026, PPARA p=0.041)",
+        "felycin_ca1_fkbp1a_peak_and_mtor": "FKBP1A peaks in EC (101.7 CPM) & MP (61.7 CPM); MTOR preserved (-0.14 to +0.14 across 5/5 lineages)",
+        "cardiac_slc5a2_cm_hom_cpm": "0.91 CPM (<0.7% CM nuclei; effectively absent)",
+        "cm_pde3a_cacna1c_stage_contrast": "Preserved in MYBPC3-HOM colony CM (+0.20/+0.25) vs eroded 52%-87% in late clinical GSE275971"
+      },
+      "source_datasets": [
+        "GEO GSE255296 (Ali SA, Rivas VN, Stern JA, Chin MT et al., J Am Heart Assoc 2025;14(1):e035780, PMID:39719426; GSM8068513-GSM8068522)"
+      ],
+      "repo_artifacts": [
+        "data/feline-hcm-celltype-drivers.json",
+        "docs/project1b-v2a-hcm-snrna-deconvolution.md"
+      ],
+      "reproduce_command": "python scripts/feline_hcm_snrna_audit.py --selftest",
+      "proposed_wetlab_test": "Spatial transcriptomics / multiplex IHC of THBS4, SERPINE1, PPARA, PDE3A, and FKBP1A across staged client-owned feline HCM (ACVIM Stage B1 vs C/D) to separate early genetic vs late decompensated remodeling.",
+      "natural_partners": [
+        "Dr. Joshua A. Stern & Dr. Victor N. Rivas (NC State CVM)",
+        "Feline Cardiology groups (UC Davis / RVC)"
+      ],
+      "caveats": [
+        "GSE255296 profiles interventricular septal nuclei from a genetic MYBPC3-HOM colony (n=7 HOM vs n=3 WT); short/transient cytokines such as IL11 (97 total UMIs) suffer nuclear snRNA-seq dropout compared to bulk whole-cell RNA-seq."
+      ]
+    },
+    {
+      "id": "FC-18",
+      "project": "Project 1b v2b (Comorbid Feline Cardiorenal Syndrome PBPK)",
+      "domain": "Comorbid CHF + CKD translational pharmacokinetics",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "Coupled feline CHF + IRIS Stage 2-4 CKD PBPK predicts 4.2x longer mavacamten vs aficamten half-life, 45%-66% peak loop-diuretic luminal rate collapse, superior apixaban vs rivaroxaban Stage 4 buffering, OCT2xMATE2 atenolol buffering, and GFR-independent Felycin-CA1 (sirolimus)",
+      "claim": "Coupling CHF hemodynamic perfusion decline (CO 65%-52%, Q_H 68%-52%, Q_R 1.02->0.38 L/h/kg) with empirical GSE303653 charge-selective CKD secretion (OAT1 0.30/0.12 vs OCT2xMATE2 0.72/0.35) and v3c feline CYP2C collapse (0.15x) in a 10-state ODE PBPK solver (max mass-balance error 9.14e-14 across 48 trajectories) yields five quantitative head-to-head clinical predictions: (1) mavacamten reaches t1/2 617.5 h (Rac 37.6x) vs aficamten 146.4 h (Rac 9.3x) in CHF+CKD3; (2) furosemide and torsemide peak luminal delivery rates collapse to 54.6%/34.4% and 46.6%/27.0% of healthy in CHF+CKD3/4 (explaining NKCC2 diuretic resistance despite rising plasma exposure); (3) apixaban buffers Stage 4 unbound AUC (2.96x) better than rivaroxaban (4.11x); (4) OCT2xMATE2 scaling buffers Stage 3 atenolol exposure (1.98x vs 3.14x naive uniform OAT1); and (5) sirolimus (Felycin-CA1) has 0.4% renal elimination and only 1.68x/2.04x CHF+CKD3/4 rise.",
+      "quantitative_evidence": {
+        "global_max_mass_balance_error": "9.14e-14",
+        "mavacamten_vs_aficamten_chf_ckd3": "t1/2 617.5 h (Rac 37.6x) vs 146.4 h (Rac 9.3x)",
+        "loop_diuretic_peak_luminal_rate_chf_ckd3_ckd4": "Furosemide 54.6% / 34.4%; Torsemide 46.6% / 27.0%",
+        "rivaroxaban_vs_apixaban_stage4_auc_fold": "4.11x vs 2.96x unbound AUC",
+        "atenolol_stage3_oct2_mate2_vs_naive": "1.98x vs 3.14x unbound AUC",
+        "sirolimus_felycin_ca1_renal_frac_and_stage4": "0.4% renal; 1.68x (Stage 3) / 2.04x (Stage 4)"
+      },
+      "source_datasets": [
+        "8 exact-Hill-formula-verified clinical cardiorenal drugs x 6 feline physiological states",
+        "GSE303653 empirical feline CKD transporter scaling + v3c CYP2C21P/CYP2C41 hepatic collapse"
+      ],
+      "repo_artifacts": [
+        "data/feline-cardiorenal-pbpk.json",
+        "docs/project1b-v2b-cardiorenal-pbpk.md"
+      ],
+      "reproduce_command": "python scripts/feline_cardiorenal_pbpk.py --selftest",
+      "proposed_wetlab_test": "Prospective feline cardiorenal PK/PD sampling comparing unbound plasma and urinary luminal furosemide/torsemide excretion rates, rivaroxaban vs apixaban anti-Xa troughs in azotemic HCM cats, and hepatocyte CLint of mavacamten vs aficamten.",
+      "natural_partners": [
+        "Feline Cardiology & Nephrology groups (NC State / OSU / UC Davis / RVC)"
+      ],
+      "caveats": [
+        "Mechanistic translational PBPK prior to direct feline cardiorenal PK calibration; assumes human-derived non-CYP2C intrinsic clearance scaling for investigational myosin inhibitors."
+      ]
+    },
+    {
+      "id": "FC-19",
+      "project": "Project 2 v3a & v3b (6-Pathogen Empirical Atlas + Top-3 FLA Factorial Scan Kit)",
+      "domain": "Defensive feline vaccine design & structural MHC-I prioritization",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "Six-pathogen empirical feline epitope atlas (689 field sequences incl. 322 FHV-1/FPV -> 451 strictly 100%-conserved crystal 9-mers) paired with a natural 3-allele factorial FLA groove design (K*00302/K*00501/H*00601) and 48-peptide wet-lab scan kit lifting diploid coverage to 91.7%",
+      "claim": "Extending the empirical 3-crystal FLA atlas to DNA viruses FHV-1 (gB/gD/gC) and FPV (VP2/NS1) across 322 QC-passed GenBank field sequences (automatically rejecting 1 misannotated gI contaminant XCO51810.1 via <70% identity QC) yields 530 ultra-conserved (>=95%) and 451 strictly 100%-conserved crystal-anchored 9-mers across 6 feline pathogens (689 total field sequences in feline_vaccine_cli.py). For the top-3 unsolved alleles lifting Holmes 2013 diploid coverage from 7/12 (58.3%) to 11/12 (91.7%) (+25 catalog B+F reach), exact 34-position mapping reveals a natural 3-allele factorial contrast: K*00302 vs K*00501 are 32/34 identical (100% identical acidic q=-2.0 F-pocket DTMYITSDYTW; differing solely at A/B-rim E62R and Q63N), while H*00601 shares K*00501's exact 9/9 B-pocket (YYAMNNENY) while flipping F-pocket charge from -2.0 to 0.0 (D77N, M81A, T97R) and opening the A-pocket wall (W167S) — encapsulated in a pre-registered 48-peptide (16/allele) nanoDSF/refolding scan kit with strictly zero NetMHCpan/HLA extrapolation.",
+      "quantitative_evidence": {
+        "total_pathogens_and_field_sequences": "6 feline pathogens / 689 field sequences (322 FHV-1 & FPV + 367 FCoV/FeLV/FIV/FCV)",
+        "fhv1_fpv_strict_100pct_conserved_9mers": 451,
+        "k00302_vs_k00501_twin_switch": "32/34 identical; exact diffs E62R, Q63N; 100% identical F-pocket (q=-2.0)",
+        "k00501_vs_h00601_factorial_contrast": "9/9 identical B-pocket; F-pocket flips -2.0 -> 0.0 (D77N, M81A, T97R) + A-wall W167S",
+        "holmes_2013_diploid_lift": "7/12 (58.33%) -> 11/12 (91.67%) + 25 catalog B+F alleles",
+        "wetlab_scan_kit_peptides": "48 exact 9-mers (16 per allele incl. RSAIEDLLF, RLQSLQTYV, ADGGGGGGD controls)"
+      },
+      "source_datasets": [
+        "322 NCBI GenBank FHV-1 (gB/gD/gC) & FPV (VP2/NS1) field sequences + 367 FCoV/FeLV/FIV/FCV sequences",
+        "data/fla-pseudosequences.json (432 FLA-I alleles) + Holmes 2013 (n=12 cats)"
+      ],
+      "repo_artifacts": [
+        "data/feline-fhv-fpv-epitope-atlas.json",
+        "data/fla-top3-wetlab-scan-kit.json",
+        "docs/project2-v3-fhv-fpv-atlas.md",
+        "docs/project2-v3b-fla-top3-pocket-panel.md"
+      ],
+      "reproduce_command": "python scripts/feline_fhv_fpv_atlas.py --selftest && python scripts/fla_top3_pocket_panel.py --selftest && python scripts/feline_vaccine_cli.py --selftest",
+      "proposed_wetlab_test": "Execute the pre-registered 16-peptide nanoDSF/thermal-shift refolding screen on recombinant FLAI-K*00302, FLAI-K*00501, and FLAI-H*00601 heavy chains + feline beta2m to test the E62R P1/P2 electrostatic switch and D77N/T97R P9 specificity flip.",
+      "natural_partners": [
+        "Structural MHC crystallography & feline immunology groups (The Roslin Institute / China Agricultural Univ / UC Davis)"
+      ],
+      "caveats": [
+        "Zero proteome-wide binding predictions are made for K*00302, K*00501, or H*00601 until the 48-peptide wet-lab scan empirically establishes their anchor motifs."
+      ]
+    },
+    {
+      "id": "FC-20",
+      "project": "Project 1c (Feline Diabetes Mellitus Comparative Genomics & Drug Triage)",
+      "domain": "Feline endocrinology target genomics & antidiabetic pharmacogenomics",
+      "status": "TESTABLE_CONJECTURE",
+      "title": "Felis catus GLP1R carries W33S (predicting failure of primate-W33 oral small-molecule GLP-1R agonists like orforglipron/danuglipron while peptide incretins stay compatible), cat/dog share identical SNNLGAILSP IAPP cores, and linagliptin outperforms sitagliptin/glipizide in comorbid feline diabetes + CKD",
+      "claim": "4-species RefSeq alignments (Human, Cat Fca126, Dog, Mouse) across 6 feline diabetes targets reveal: (1) Fca126 GLP1R (XP_023109706.1, 92.22% id) carries Ser33 (W33S, matching dog and mouse) rather than primate Trp33 required for oral non-peptide small-molecule GLP-1R agonists (orforglipron, danuglipron), predicting loss of potency for W33-dependent oral small molecules in cats whereas peptide incretins (exenatide, semaglutide, dual tirzepatide) engage 7/8 conserved GLP1R + 8/8 conserved GIPR contacts; (2) cat mature 37-aa IAPP carries SNNLGAILSP (F23L + distal S29P, 0 prolines inside core aa 22-28 vs 3 fibril-breaking prolines in mouse SNNLGPVLPP) and shares this exact core with dog (differing only at I17V/S19T), proving feline islet amyloidosis requires both permissive sequence and Type 2 insulin-resistant hyperamylinemia; (3) SLC5A2 (8/8), DPP4 (6/6), GIPR (8/8), and INSR (5/5) pockets are 100% conserved in Fca126; and (4) among 6 PubChem-verified antidiabetic drugs, hepatobiliary linagliptin (<5% renal) avoids sitagliptin's OAT3/CKD renal retention and glipizide's CYP2C9->v3c CYP2C21P/CYP2C41 collapse.",
+      "quantitative_evidence": {
+        "glp1r_pos33_4species": "Human W33 vs Cat S33, Dog S33, Mouse S33 (plus conservative K197R)",
+        "iapp_core_aa20_29_4species": "Human SNNFGAILSS (0 P), Cat/Dog SNNLGAILSP (1 distal P29), Mouse SNNLGPVLPP (3 P)",
+        "feline_100pct_pocket_conservation": "SLC5A2 8/8, DPP4 6/6, GIPR 8/8, INSR 5/5",
+        "antidiabetic_drug_triage": "velagliflozin/bexagliflozin/linagliptin clean; sitagliptin renal OAT3/CKD; glipizide v3c CYP2C9 collapse; metformin OCT2xMATE2 CKD lactic-acidosis watch"
+      },
+      "source_datasets": [
+        "24 NCBI RefSeq orthologs across Human, Cat (Fca126), Dog, Mouse (IAPP, GLP1R, GIPR, DPP4, SLC5A2, INSR)",
+        "6 PubChem-verified antidiabetic drugs (velagliflozin, bexagliflozin, sitagliptin, linagliptin, metformin, glipizide)"
+      ],
+      "repo_artifacts": [
+        "data/feline-diabetes-comparative-map.json",
+        "docs/project1c-feline-diabetes-iapp-incretin.md"
+      ],
+      "reproduce_command": "python scripts/feline_diabetes_iapp_incretin.py --selftest",
+      "proposed_wetlab_test": "Head-to-head cAMP EC50 assay in HEK293 cells transfected with wild-type feline GLP1R (Ser33) vs site-directed feline GLP1R-S33W mutant comparing semaglutide/exenatide against oral orforglipron/danuglipron.",
+      "natural_partners": [
+        "Feline endocrinology & veterinary pharmacology groups (UC Davis / RVC / Univ of Zurich / Univ of Queensland)"
+      ],
+      "caveats": [
+        "Receptor cAMP assay on cloned feline GLP1R is required to determine whether any novel non-W33-dependent small-molecule chemotype retains partial activity."
       ]
     }
   ]

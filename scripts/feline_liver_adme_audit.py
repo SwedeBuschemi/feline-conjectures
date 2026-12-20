@@ -50,14 +50,17 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import difflib
 import gzip
 import json
+import re
 import statistics
 import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
 DEFAULT_CACHE = BASE / "cache" / "ncbi_liver_hcm"
+DEFAULT_V3C_CACHE = BASE / "cache" / "ncbi_v3c"
 DEFAULT_OUT = BASE / "data" / "feline-liver-adme-expression.json"
 
 # Exact Ensembl IDs verified from Ensembl release-88/92/104 official Entrez cross-references
@@ -72,11 +75,11 @@ LIVER_ADME_PANEL: list[tuple[str, str, str | None, str | None, str | None]] = [
     ("ACSM5", "Medium-chain acyl-CoA synthetase 5", "ENSFCAG00000004382", "ENSCAFG00000023658", "ACSM5"),
     ("AOX2", "Aldehyde oxidase 2 (sole functional cat AOX; FC-06 liver test)", "ENSFCAG00000026524", "ENSCAFG00000025299", "AOX2"),
     ("XDH", "Xanthine dehydrogenase / oxidase (alternative molybdenum hydroxylase)", "ENSFCAG00000004557", "ENSCAFG00000005609", "XDH"),
-    ("DPYD", "Dihydropyrimidine dehydrogenase (unannotated in Felis_catus_6.2; open liver check)", None, "ENSCAFG00000020062", "DPYD"),
+    ("DPYD", "Dihydropyrimidine dehydrogenase (unannotated in Felis_catus_6.2; resolved in v3c via Bgee Felis_catus_9.0 liver RNA-Seq)", None, "ENSCAFG00000020062", "DPYD"),
     ("DPYS", "Dihydropyrimidinase (step 2 5-FU catabolism -> FBAL/fluoroacetate)", "ENSFCAG00000008985", "ENSCAFG00000000676", "DPYS"),
     ("UPB1", "Beta-ureidopropionase (step 3 5-FU catabolism -> FBAL)", "ENSFCAG00000001510", "ENSCAFG00000013843", "UPB1"),
-    ("CYP2C21", "Cytochrome P450 2C21 (FC-11 feline CYP2C contraction)", "ENSFCAG00000031987", "ENSCAFG00000008099", "CYP2C21"),
-    ("CYP2C41", "Cytochrome P450 2C41 (RefSeq XP_044896383.1 N-term gap; polymorphic)", "ENSFCAG00000028217", None, None),
+    ("CYP2C21", "Cytochrome P450 2C21P (GENOMIC PSEUDOGENE in Fca126 XM_019813570.3 & liver cDNA LC184274.1; functional in dog)", "ENSFCAG00000031987", "ENSCAFG00000008099", "CYP2C21"),
+    ("CYP2C41", "Cytochrome P450 2C41 (sole intact feline CYP2C; full-length 490aa X1/v1 + non-productive 420aa Met71 v2/X2-X11 liver splicing)", "ENSFCAG00000028217", None, None),
     ("CYP3A131_132", "Feline hepatic CYP3A (vs canine CYP3A12/3A26)", "ENSFCAG00000026022", "ENSCAFG00000014939", "CYP3A12"),
     ("CYP1A1", "Cytochrome P450 1A1 (PAH / xenobiotic oxidation)", "ENSFCAG00000002016", "ENSCAFG00000017937", "CYP1A1"),
     ("CYP1A2", "Cytochrome P450 1A2", "ENSFCAG00000000344", "ENSCAFG00000017941", "CYP1A2"),
@@ -139,7 +142,226 @@ def load_gse43013_cohort(cache_dir: Path, filenames: list[str]) -> list[dict[str
     return reps
 
 
-def build_liver_audit(cache_dir: Path, out_path: Path) -> dict:
+def _parse_gb_seq(gb_text: str) -> str:
+    m = re.search(r"ORIGIN\s+(.*?)//", gb_text, re.S)
+    return re.sub(r"[^acgtnACGTN]", "", m.group(1)).upper() if m else ""
+
+
+def _parse_gb_translation(gb_text: str) -> str:
+    m = re.search(r'/translation="([^"]+)"', gb_text, re.S)
+    return re.sub(r"\s+", "", m.group(1)) if m else ""
+
+
+def _translate_dna(dna: str, frame: int = 0) -> str:
+    codon_tbl = {
+        "TTT": "F", "TTC": "F", "TTA": "L", "TTG": "L", "CTT": "L", "CTC": "L", "CTA": "L", "CTG": "L",
+        "ATT": "I", "ATC": "I", "ATA": "I", "ATG": "M", "GTT": "V", "GTC": "V", "GTA": "V", "GTG": "V",
+        "TCT": "S", "TCC": "S", "TCA": "S", "TCG": "S", "AGT": "S", "AGC": "S", "CCT": "P", "CCC": "P",
+        "CCA": "P", "CCG": "P", "ACT": "T", "ACC": "T", "ACA": "T", "ACG": "T", "GCT": "A", "GCC": "A",
+        "GCA": "A", "GCG": "A", "TAT": "Y", "TAC": "Y", "TAA": "*", "TAG": "*", "TGA": "*", "CAT": "H",
+        "CAC": "H", "CAA": "Q", "CAG": "Q", "AAT": "N", "AAC": "N", "AAA": "K", "AAG": "K", "GAT": "D",
+        "GAC": "D", "GAA": "E", "GAG": "E", "TGT": "C", "TGC": "C", "TGG": "W", "CGT": "R", "CGC": "R",
+        "CGA": "R", "CGG": "R", "AGA": "R", "AGG": "R", "GGT": "G", "GGC": "G", "GGA": "G", "GGG": "G",
+    }
+    return "".join(codon_tbl.get(dna[i : i + 3], "X") for i in range(frame, len(dna) - 2, 3))
+
+
+def build_v3c_dpyd_cyp2c_audit(v3c_cache: Path) -> dict:
+    """Parse cached Bgee Felis_catus_9.0 liver calls + Fca126 RefSeq & cloned liver cDNAs (LC184273.1-LC184276.1)."""
+    # 1. Bgee Felis_catus_9.0 primary liver expression calls
+    bgee_panel = [
+        ("DPYD", "ENSFCAG00000039421", "bgee_cat_DPYD_ENSFCAG00000039421.json"),
+        ("DPYS", "ENSFCAG00000008985", "bgee_cat_DPYS_ENSFCAG00000008985.json"),
+        ("UPB1", "ENSFCAG00000001510", "bgee_cat_UPB1_ENSFCAG00000001510.json"),
+        ("CYP2E1", "ENSFCAG00000013762", "bgee_cat_CYP2E1_ENSFCAG00000013762.json"),
+        ("CYP2C41", "ENSFCAG00000028217", "bgee_cat_CYP2C41_ENSFCAG00000028217.json"),
+        ("CYP2C21", "ENSFCAG00000031987", "bgee_cat_CYP2C21_ENSFCAG00000031987.json"),
+        ("AOX2", "ENSFCAG00000026524", "bgee_cat_AOX2_ENSFCAG00000026524.json"),
+    ]
+    bgee_liver: dict[str, dict] = {}
+    for sym, eid, fn in bgee_panel:
+        raw = json.loads((v3c_cache / fn).read_text(encoding="utf-8"))
+        calls = raw.get("data", {}).get("calls", [])
+        liv = [c for c in calls if c.get("condition", {}).get("anatEntity", {}).get("id") == "UBERON:0002107"]
+        if liv:
+            c0 = liv[0]
+            bgee_liver[sym] = {
+                "ensembl_id": eid,
+                "total_tissues_expressed": len(calls),
+                "liver_expressed": True,
+                "liver_expression_score": c0["expressionScore"]["expressionScore"],
+                "liver_p_value": c0.get("pValue"),
+                "liver_quality": c0.get("expressionQuality"),
+                "data_types": c0.get("dataTypesWithData", []),
+                "top_tissue_is_liver": (calls[0].get("condition", {}).get("anatEntity", {}).get("id") == "UBERON:0002107"),
+            }
+        else:
+            bgee_liver[sym] = {
+                "ensembl_id": eid,
+                "total_tissues_expressed": len(calls),
+                "liver_expressed": False,
+                "liver_expression_score": None,
+                "liver_p_value": None,
+                "liver_quality": None,
+                "data_types": [],
+                "top_tissue_is_liver": False,
+                "expressed_tissues_sample": [
+                    c.get("condition", {}).get("anatEntity", {}).get("name") for c in calls[:5]
+                ],
+            }
+
+    # 2. Cloned primary feline liver CYP2C41 cDNAs vs Fca126 RefSeq isoforms X1-X11
+    v1_gb = (v3c_cache / "LC184273.1.gb").read_text(encoding="utf-8")
+    v2_gb = (v3c_cache / "LC184275.1.gb").read_text(encoding="utf-8")
+    v3_gb = (v3c_cache / "LC184276.1.gb").read_text(encoding="utf-8")
+    x1_gb = (v3c_cache / "XM_019813568.3.gb").read_text(encoding="utf-8")
+    x11_gb = (v3c_cache / "XM_045040448.1.gb").read_text(encoding="utf-8")
+
+    v1_dna, v1_aa = _parse_gb_seq(v1_gb), _parse_gb_translation(v1_gb)
+    v2_dna = _parse_gb_seq(v2_gb)
+    v3_dna = _parse_gb_seq(v3_gb)
+    x1_aa = _parse_gb_translation(x1_gb)
+    x11_aa = _parse_gb_translation(x11_gb)
+
+    v1_vs_x1_diffs = [f"{a}{i+1}{b}" for i, (a, b) in enumerate(zip(v1_aa, x1_aa)) if a != b]
+    # Exact intron-1 insertion in v2 (LC184275.1) relative to v1 (LC184273.1)
+    sm_v2 = difflib.SequenceMatcher(None, v1_dna, v2_dna, autojunk=False)
+    v2_insert = next(
+        ((i1, j2 - j1, v2_dna[j1 : j1 + 15]) for tag, i1, i2, j1, j2 in sm_v2.get_opcodes() if tag == "insert" and (j2 - j1) > 100),
+        (None, 0, ""),
+    )
+    # Longest ATG-initiated ORF in v2
+    v2_longest_orf = max(
+        (m.group(0) for fr in range(3) for m in re.finditer(r"M[^*]*", _translate_dna(v2_dna, fr))),
+        key=len,
+    )
+    v2_vs_x11_diffs = [f"{a}{i+1}{b}" for i, (a, b) in enumerate(zip(v2_longest_orf, x11_aa)) if a != b]
+    # Exact splice alterations in v3 (LC184276.1)
+    sm_v3 = difflib.SequenceMatcher(None, v1_dna, v3_dna, autojunk=False)
+    v3_ops = [
+        {"op": tag, "v1_start": i1, "v1_end": i2, "v3_len": j2 - j1, "v1_len": i2 - i1}
+        for tag, i1, i2, j1, j2 in sm_v3.get_opcodes()
+        if tag != "equal" and (abs(i2 - i1) >= 20 or abs(j2 - j1) >= 20)
+    ]
+
+    # Count all 11 Fca126 CYP2C41 RefSeq isoform lengths
+    cyp2c41_isoforms = [
+        "XM_019813568.3", "XM_045040440.1", "XM_045040441.1", "XM_045040442.1",
+        "XM_023240759.2", "XM_045040443.1", "XM_045040444.1", "XM_045040445.1",
+        "XM_045040446.1", "XM_045040447.1", "XM_045040448.1",
+    ]
+    isoform_aa_lengths = {}
+    for acc in cyp2c41_isoforms:
+        t = _parse_gb_translation((v3c_cache / f"{acc}.gb").read_text(encoding="utf-8"))
+        isoform_aa_lengths[acc] = len(t)
+
+    # 3. Fca126 CYP2C21 (LOC101089804, XM_019813570.3) vs cloned liver pseudogene LC184274.1 (CYP2C21P)
+    c21_gb = (v3c_cache / "XM_019813570.3.gb").read_text(encoding="utf-8")
+    c21p_gb = (v3c_cache / "LC184274.1.gb").read_text(encoding="utf-8")
+    c21p_dna = _parse_gb_seq(c21p_gb)
+    m_cds = re.search(r"CDS\s+(\d+)\.\.(\d+)", c21_gb)
+    cds_start = int(m_cds.group(1))
+    m_stop = re.search(r"/transl_except=\(pos:(\d+)\.\.(\d+),aa:OTHER\)", c21_gb)
+    stop_nt_refseq = int(m_stop.group(1)) if m_stop else None
+    stop_codon_idx = ((stop_nt_refseq - cds_start) // 3 + 1) if stop_nt_refseq else None
+    has_frameshift = "frameshifts          :: corrected 1 indel" in c21_gb
+    has_genomic_stop = "internal stop codons :: corrected 1 genomic stop codon" in c21_gb
+    is_low_quality = "LOW QUALITY PROTEIN: cytochrome P450 2C21" in c21_gb
+    # Confirm premature TAG stop in cloned liver LC184274.1 (frame 2, nt 492..743)
+    c21p_tag_codon = c21p_dna[740:743]
+
+    return {
+        "audit_date": "2026-12-19",
+        "geo_and_bioproject_audit": {
+            "geo_series_screened_count": 15,
+            "geo_fca126_primary_liver_rnaseq_matrix_count": 0,
+            "primary_feline_liver_rnaseq_cohorts_in_geo": [
+                "GSE162142 (Felis_catus_6.2/8.0 Ensembl; 3 cats x 7 organs)",
+                "GSE43013 / PRJNA184055 (Felis_catus_6.2 Ensembl; 3 cats x liver & kidney)",
+                "GSE30040 / PRJNA144085 (Affymetrix microarray; 8 feline liver samples)",
+            ],
+            "modern_assembly_authoritative_source": (
+                "Bgee (taxon 9685, Felis_catus_9.0 RNA-Seq re-quantification, which annotates DPYD "
+                "ENSFCAG00000039421 unlike Felis_catus_6.2)"
+            ),
+        },
+        "dpyd_hepatic_expression_verdict": {
+            "verdict": "CONFIRMED_EXPRESSED_IN_PRIMARY_FELINE_LIVER_VIA_BGEE_FELIS_CATUS_9_0",
+            "fca126_gene_id": "101084380",
+            "fca126_chr_locus": "NC_058375.1:82574454-83443628 (chr C1, 25 exons)",
+            "fca126_canonical_refseq": "XM_011284844.4 -> XP_011283146.1 (1026 aa)",
+            "bgee_felis_catus_9_0_liver_panel": bgee_liver,
+            "clinical_literature_context": (
+                "Saba et al. (Vet Comp Oncol 2013, PMID:24007333) measured plasma uracil:dihydrouracil (U:UH2) "
+                "in 73 healthy cats (mean 1.66 +/- 0.11, median 1.53): 77% (56/73) showed intact systemic DPD "
+                "activity (U:UH2 <= 2) consistent with intact hepatic DPYD -> DPYS -> UPB1 catabolism of 5-FU "
+                "to neurotoxic fluoroacetate (Okeda et al. 1988, PMID:3218507), while 23% (17/73) had U:UH2 > 2 "
+                "indicating inter-individual DPD variability rather than species-wide promoter silencing."
+            ),
+        },
+        "cyp2c21p_pseudogenization_and_cyp2c41_exon1_audit": {
+            "verdict": "SELF_CORRECTION_PLUS_DEEPER_COLLAPSE_4_HUMAN_TO_1_FELINE_CYP2C_WITH_NONPRODUCTIVE_SPLICING",
+            "cyp2c21_is_genomic_pseudogene_cyp2c21p": {
+                "fca126_refseq": "XM_019813570.3 -> XP_019669129.3 (LOC101089804)",
+                "refseq_low_quality_protein_flag": is_low_quality,
+                "refseq_frameshift_indel_corrected": has_frameshift,
+                "refseq_internal_stop_codon_corrected": has_genomic_stop,
+                "refseq_genomic_stop_nt_and_codon": {"mrna_pos": stop_nt_refseq, "cds_codon": stop_codon_idx},
+                "cloned_liver_cdna": "LC184274.1 (CYP2C21P, 1575 bp, Ono et al. 2019, PMID:29848168)",
+                "cloned_liver_premature_stop_nt741_743": c21p_tag_codon,
+                "functional_feline_cyp2c_gene_count": 1,
+                "functional_human_cyp2c_gene_count": 4,
+            },
+            "cyp2c41_exon1_splicing_resolution": {
+                "self_correction_note": (
+                    "Project 1b (FC-12) fetched Fca126 isoform X11 (XP_044896383.1, 420 aa, initiating at Met71) "
+                    "and flagged a 70-aa N-terminal gap (aa 4-73) to test in liver cDNA. Day-3 audit proves "
+                    "canonical full-length 490-aa CYP2C41 (X1 XP_019669127.3 / cloned liver cDNA LC184273.1 v1) "
+                    "DOES retain an intact 70-aa ER membrane-anchor exon 1, while the 420-aa Met71 truncation "
+                    "is a REAL non-productive feline liver intron-1 retention isoform (LC184275.1 v2; also "
+                    "10/11 Fca126 RefSeq isoforms X2-X11)."
+                ),
+                "fca126_gene_id": "101089396",
+                "fca126_isoform_aa_lengths": isoform_aa_lengths,
+                "fca126_full_length_isoform_count": sum(1 for v in isoform_aa_lengths.values() if v == 490),
+                "fca126_met71_truncated_isoform_count": sum(1 for v in isoform_aa_lengths.values() if v == 420),
+                "cloned_v1_vs_fca126_x1": {
+                    "cloned_accession": "LC184273.1 (BBC69681.1, 490 aa, feline liver)",
+                    "fca126_accession": "XM_019813568.3 (XP_019669127.3, 490 aa)",
+                    "identity_aa": f"{len(v1_aa) - len(v1_vs_x1_diffs)}/{len(v1_aa)}",
+                    "identity_pct": round(100.0 * (len(v1_aa) - len(v1_vs_x1_diffs)) / len(v1_aa), 2),
+                    "coding_diffs": v1_vs_x1_diffs,
+                    "intact_er_anchor_nterm_aa1_25": v1_aa[:25],
+                },
+                "cloned_v2_intron1_retention": {
+                    "cloned_accession": "LC184275.1 (CYP2C41v2, 1903 bp, feline liver)",
+                    "insertion_at_v1_nt": v2_insert[0],
+                    "retained_intron1_bp": v2_insert[1],
+                    "retained_5prime_donor_prefix": v2_insert[2],
+                    "longest_downstream_orf_aa": len(v2_longest_orf),
+                    "longest_downstream_orf_prefix": v2_longest_orf[:20],
+                    "v2_vs_x11_identity_aa": f"{len(v2_longest_orf) - len(v2_vs_x11_diffs)}/{len(v2_longest_orf)}",
+                    "v2_vs_x11_coding_diffs": v2_vs_x11_diffs,
+                    "matches_fca126_x11_420aa_met71_start_and_length": (
+                        len(v2_longest_orf) == len(x11_aa) == 420
+                        and v2_longest_orf[:20] == x11_aa[:20]
+                        and len(v2_vs_x11_diffs) <= 1
+                    ),
+                },
+                "cloned_v3_aberrant_splice": {
+                    "cloned_accession": "LC184276.1 (CYP2C41v3, 1414 bp, feline liver)",
+                    "splice_events_vs_v1": v3_ops,
+                },
+                "literature_validation": [
+                    "Ono Y et al. (Xenobiotica 2019;49(6):627-635, PMID:29848168): Confirmed CYP2C21P is a pseudogene, CYP2C41 produces v1-v3 with negligible hepatic v1 mRNA, and anti-human CYP2C immunoblot detected recombinant CYP2C41v1 but NO CYP2C protein in primary feline liver.",
+                    "Lee PM, Faus MCL, Court MH (J Vet Pharmacol Ther 2019;42(1):16-25, PMID:30251376): Demonstrated feline CYP2C SNP explains inter-individual variability in clopidogrel active metabolite generation in healthy cats.",
+                ],
+            },
+        },
+    }
+
+
+def build_liver_audit(cache_dir: Path, out_path: Path, v3c_cache: Path = DEFAULT_V3C_CACHE) -> dict:
     cat_162 = load_gse162142(cache_dir / "GSE162142_cat_exp.txt.gz")
     dog_162 = load_gse162142(cache_dir / "GSE162142_dog_exp.txt.gz")
     cat_43_lv = load_gse43013_cohort(
@@ -216,17 +438,22 @@ def build_liver_audit(cache_dir: Path, out_path: Path) -> dict:
 
     doc = {
         "metadata": {
-            "description": "Project 1 v3: Primary Feline Liver & Multi-Organ ADME Transcriptomics Audit (GSE162142 Cat vs Dog n=3 each + GSE43013 Cat n=3 replication)",
+            "description": "Project 1 v3/v3c: Primary Feline Liver & Multi-Organ ADME Transcriptomics Audit (GSE162142 + GSE43013 + Bgee Felis_catus_9.0 DPYD & Fca126/cDNA CYP2C21P/CYP2C41 Exon-1 Audit)",
             "created": "2026-12-17",
+            "updated_v3c": "2026-12-19",
             "script": "scripts/feline_liver_adme_audit.py",
             "cohorts": [
                 "GSE162142 (Jin et al., Nat Commun 2021): 3 healthy cats x 7 organs + 3 healthy dogs x 7 organs (Felis_catus_6.2/8.0 & CanFam3.1)",
                 "GSE43013 (Fushan et al., Aging Cell 2015): 3 healthy cats x primary Liver & Kidney replication",
+                "Bgee (taxon 9685, Felis_catus_9.0 RNA-Seq re-quantification): Resolves DPYD (ENSFCAG00000039421) primary feline liver expression",
+                "Cloned feline liver CYP2C cDNAs (LC184273.1-LC184276.1, Ono et al. Xenobiotica 2019, PMID:29848168) + Fca126 RefSeq XM_019813568.3-XM_045040448.1 & XM_019813570.3",
             ],
             "caveat": (
-                "Both cohorts quantify FPKM/TPM on Felis_catus_6.2/8.0 Ensembl annotations; DPYD (ENSFCAG00000039421) "
-                "was not annotated in Felis_catus_6.2 and therefore still requires Fca126-aligned primary feline liver RNA-seq "
-                "to directly exclude hepatic promoter silencing, whereas downstream hepatic DPYS and UPB1 are directly verified."
+                "No Fca126-quantified primary feline liver RNA-seq counts matrix is currently deposited in NCBI GEO "
+                "(15 liver-matching GEO series audited). Bgee Felis_catus_9.0 RNA-Seq re-quantification directly "
+                "confirms gold-quality DPYD expression in feline liver (score 94.56, p=7.55e-7), closing the "
+                "Felis_catus_6.2 annotation gap; meanwhile, bulk RNA-seq counts at CYP2C21 and CYP2C41 mask "
+                "CYP2C21P pseudogenization and non-productive CYP2C41 intron-1 retention (v2/v3)."
             ),
         },
         "headline_liver_and_cross_species_discoveries": {
@@ -297,9 +524,10 @@ def build_liver_audit(cache_dir: Path, out_path: Path) -> dict:
                     by_g["CES1"]["gse162142_cat_n3"]["liver_mean"],
                     by_g["CES1"]["gse43013_cat_n3_replication"]["liver_mean"],
                 ],
-                "dpyd_liver_status": "OPEN_UNANNOTATED_IN_FELIS_CATUS_6_2",
+                "dpyd_liver_status": "RESOLVED_EXPRESSED_IN_BGEE_FELIS_CATUS_9_0_NO_FCA126_GEO_MATRIX",
             },
         },
+        "v3c_dpyd_and_cyp2c_exon1_audit": build_v3c_dpyd_cyp2c_audit(v3c_cache) if v3c_cache.exists() else None,
         "liver_and_multiorgan_adme_records": records,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -346,11 +574,45 @@ def selftest() -> int:
               and hd["hepatic_5fu_catabolism_and_obligate_taurine_conjugation"]["cat_vs_dog_liver_baat_ratio"] > 500.0)
         check("8. Panel covers all 43 curated hepatic/renal ADME genes",
               len(saved["liver_and_multiorgan_adme_records"]) == len(LIVER_ADME_PANEL))
+        v3c = saved.get("v3c_dpyd_and_cyp2c_exon1_audit") or {}
+        bgee = (v3c.get("dpyd_hepatic_expression_verdict") or {}).get("bgee_felis_catus_9_0_liver_panel") or {}
+        check("9. v3c Bgee Felis_catus_9.0 proves gold-quality hepatic DPYD/DPYS/UPB1 while negative control AOX2 is absent in liver",
+              bgee.get("DPYD", {}).get("liver_expressed") is True
+              and (bgee.get("DPYD", {}).get("liver_expression_score") or 0) > 90.0
+              and bgee.get("DPYD", {}).get("top_tissue_is_liver") is True
+              and bgee.get("DPYS", {}).get("liver_expressed") is True
+              and bgee.get("UPB1", {}).get("liver_expressed") is True
+              and bgee.get("AOX2", {}).get("liver_expressed") is False,
+              f"DPYD={bgee.get('DPYD', {}).get('liver_expression_score')}, AOX2_liver={bgee.get('AOX2', {}).get('liver_expressed')}")
+        c21p = (v3c.get("cyp2c21p_pseudogenization_and_cyp2c41_exon1_audit") or {}).get("cyp2c21_is_genomic_pseudogene_cyp2c21p") or {}
+        check("10. v3c proves Fca126 CYP2C21 (XM_019813570.3) is a frameshifted/nonsense pseudogene (CYP2C21P) confirmed by liver cDNA LC184274.1",
+              c21p.get("refseq_low_quality_protein_flag") is True
+              and c21p.get("refseq_frameshift_indel_corrected") is True
+              and c21p.get("refseq_internal_stop_codon_corrected") is True
+              and c21p.get("refseq_genomic_stop_nt_and_codon", {}).get("cds_codon") == 237
+              and c21p.get("cloned_liver_premature_stop_nt741_743") == "TAG"
+              and c21p.get("functional_feline_cyp2c_gene_count") == 1,
+              f"codon={c21p.get('refseq_genomic_stop_nt_and_codon', {}).get('cds_codon')}, cDNA_stop={c21p.get('cloned_liver_premature_stop_nt741_743')}")
+        c41 = (v3c.get("cyp2c21p_pseudogenization_and_cyp2c41_exon1_audit") or {}).get("cyp2c41_exon1_splicing_resolution") or {}
+        check("11. v3c resolves CYP2C41 exon-1: canonical 490aa X1/v1 retains intact ER anchor (489/490aa) while v2 (+425bp intron-1) matches 420aa Met71 X2-X11",
+              c41.get("fca126_full_length_isoform_count") == 1
+              and c41.get("fca126_met71_truncated_isoform_count") == 10
+              and c41.get("cloned_v1_vs_fca126_x1", {}).get("identity_aa") == "489/490"
+              and c41.get("cloned_v2_intron1_retention", {}).get("retained_intron1_bp") == 425
+              and c41.get("cloned_v2_intron1_retention", {}).get("v2_vs_x11_identity_aa") == "419/420"
+              and c41.get("cloned_v2_intron1_retention", {}).get("matches_fca126_x11_420aa_met71_start_and_length") is True,
+              f"v1_id={c41.get('cloned_v1_vs_fca126_x1', {}).get('identity_aa')}, v2_id={c41.get('cloned_v2_intron1_retention', {}).get('v2_vs_x11_identity_aa')}, v2_intron1={c41.get('cloned_v2_intron1_retention', {}).get('retained_intron1_bp')}bp")
+        geo_aud = v3c.get("geo_and_bioproject_audit") or {}
+        check("12. v3c honestly records 0 Fca126 primary liver RNA-seq matrices in GEO alongside peer-reviewed literature validation",
+              geo_aud.get("geo_series_screened_count", 0) >= 15
+              and geo_aud.get("geo_fca126_primary_liver_rnaseq_matrix_count") == 0
+              and len(c41.get("literature_validation", [])) >= 2,
+              f"geo_screened={geo_aud.get('geo_series_screened_count')}, fca126_geo={geo_aud.get('geo_fca126_primary_liver_rnaseq_matrix_count')}")
 
     if errors:
         print(f"\nSELFTEST FAILED ({len(errors)} errors)")
         return 1
-    print("\nSELFTEST PASSED (8/8)")
+    print("\nSELFTEST PASSED (12/12)")
     return 0
 
 

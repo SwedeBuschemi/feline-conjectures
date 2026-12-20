@@ -1,0 +1,751 @@
+{
+  "metadata": {
+    "description": "Project 1c: Feline Diabetes Mellitus (IAPP Amylin, GLP1R/GIPR/DPP4/SLC5A2/INSR Comparative Genomics & Antidiabetic Drug Triage)",
+    "created": "2026-12-19",
+    "script": "scripts/feline_diabetes_iapp_incretin.py",
+    "n_targets": 6,
+    "n_drugs": 6,
+    "caveat": "Target pocket conservation and feline ADME screening are computational/genomic analyses; oral non-peptide GLP-1R agonist activity at feline GLP1R (W33 vs S33) and in vivo feline linagliptin / tirzepatide PK/PD require direct receptor cAMP and feline PK validation."
+  },
+  "headline_discoveries": {
+    "iapp_amylin_4species_comparison": {
+      "human_core_20_29": "SNNFGAILSS",
+      "cat_core_20_29": "SNNLGAILSP",
+      "dog_core_20_29": "SNNLGAILSP",
+      "mouse_core_20_29": "SNNLGPVLPP",
+      "takeaway": "Cat mature IAPP carries SNNLGAILSP (F23L + distal S29P; 0 prolines inside core aa 22-28) vs. mouse SNNLGPVLPP (3 beta-sheet-breaking prolines A25P/S28P/S29P). Notably, dog shares the exact same SNNLGAILSP amyloid core (differing from cat only at mature I17V and S19T), showing feline islet amyloidosis requires BOTH permissive sequence AND insulin-resistant hyperamylinemia (Type 2 feline physiology vs. autoimmune Type 1 canine diabetes)."
+    },
+    "glp1r_trp33_oral_small_molecule_gate": {
+      "human_aa33": "W",
+      "cat_aa33": "S",
+      "dog_aa33": "S",
+      "mouse_aa33": "S",
+      "oral_nonpeptide_glp1r_compatible_in_cat": false,
+      "takeaway": "CRITICAL TRANSLATIONAL GATE: Human GLP1R Trp33 (W33), required for binding of oral non-peptide small-molecule GLP-1R agonists (orforglipron, danuglipron), is 'S33' in Felis catus (vs 'S' in dog and 'S' in mouse). Because cats lack Trp33, oral small-molecule GLP-1R agonists designed for human W33 are predicted to FAIL or lose potency at feline GLP1R, whereas peptide incretins (exenatide, semaglutide, tirzepatide) contact the 100%-conserved orthosteric pocket (Y69/R121/E128/Y152/K197/R299/E364/R380)."
+    },
+    "sglt2_and_dpp4_pocket_conservation": {
+      "SLC5A2_conserved_sites": "8/8",
+      "DPP4_conserved_sites": "6/6",
+      "GIPR_conserved_sites": "8/8",
+      "INSR_conserved_sites": "5/5"
+    }
+  },
+  "iapp_mature_37aa_alignment": {
+    "human": {
+      "mature_37aa": "KCNTATCATQRLANFLVHSSNNFGAILSSTNVGSNTY",
+      "core_aa20_29": "SNNFGAILSS",
+      "proline_count_in_aa20_29": 0,
+      "proline_positions_mature_1based": [],
+      "mature_aa17_18_19": "VHS"
+    },
+    "cat": {
+      "mature_37aa": "KCNTATCATQRLANFLIRSSNNLGAILSPTNVGSNTY",
+      "core_aa20_29": "SNNLGAILSP",
+      "proline_count_in_aa20_29": 1,
+      "proline_positions_mature_1based": [
+        29
+      ],
+      "mature_aa17_18_19": "IRS"
+    },
+    "dog": {
+      "mature_37aa": "KCNTATCATQRLANFLVRTSNNLGAILSPTNVGSNTY",
+      "core_aa20_29": "SNNLGAILSP",
+      "proline_count_in_aa20_29": 1,
+      "proline_positions_mature_1based": [
+        29
+      ],
+      "mature_aa17_18_19": "VRT"
+    },
+    "mouse": {
+      "mature_37aa": "KCNTATCATQRLANFLVRSSNNLGPVLPPTNVGSNTY",
+      "core_aa20_29": "SNNLGPVLPP",
+      "proline_count_in_aa20_29": 3,
+      "proline_positions_mature_1based": [
+        25,
+        28,
+        29
+      ],
+      "mature_aa17_18_19": "VRS"
+    }
+  },
+  "comparative_target_audits": [
+    {
+      "gene": "IAPP",
+      "drug_class": "Islet amyloid polypeptide / amylin (spontaneous feline islet amyloidosis driver)",
+      "accessions": {
+        "human": "NP_000406.1",
+        "cat": "NP_001036803.1",
+        "dog": "NP_001003233.1",
+        "mouse": "NP_034621.1"
+      },
+      "lengths": {
+        "human": 89,
+        "cat": 89,
+        "dog": 89,
+        "mouse": 93
+      },
+      "full_identity_pct": {
+        "human_vs_cat": 80.9,
+        "human_vs_dog": 82.02,
+        "human_vs_mouse": 64.52,
+        "cat_vs_dog": 85.39
+      },
+      "key_sites_conserved_in_cat": "4/7",
+      "key_site_checks": [
+        {
+          "human_pos_1based": 35,
+          "label": "Cys35 (mature Cys2 disulfide bridge 1)",
+          "human_aa": "C",
+          "cat_pos_1based": 35,
+          "cat_aa": "C",
+          "dog_aa": "C",
+          "mouse_aa": "C",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 40,
+          "label": "Cys40 (mature Cys7 disulfide bridge 2)",
+          "human_aa": "C",
+          "cat_pos_1based": 40,
+          "cat_aa": "C",
+          "dog_aa": "C",
+          "mouse_aa": "C",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 51,
+          "label": "His51 (mature His18 pH-dependent fibril switch)",
+          "human_aa": "H",
+          "cat_pos_1based": 51,
+          "cat_aa": "R",
+          "dog_aa": "R",
+          "mouse_aa": "R",
+          "conserved_in_cat": false
+        },
+        {
+          "human_pos_1based": 56,
+          "label": "Phe56 (mature Phe23 amyloid core)",
+          "human_aa": "F",
+          "cat_pos_1based": 56,
+          "cat_aa": "L",
+          "dog_aa": "L",
+          "mouse_aa": "L",
+          "conserved_in_cat": false
+        },
+        {
+          "human_pos_1based": 58,
+          "label": "Ala58 (mature Ala25 \u2014 Pro25 breaks fibrils in mouse!)",
+          "human_aa": "A",
+          "cat_pos_1based": 58,
+          "cat_aa": "A",
+          "dog_aa": "A",
+          "mouse_aa": "P",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 61,
+          "label": "Ser61 (mature Ser28 \u2014 Pro28 breaks fibrils in mouse!)",
+          "human_aa": "S",
+          "cat_pos_1based": 61,
+          "cat_aa": "S",
+          "dog_aa": "S",
+          "mouse_aa": "P",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 62,
+          "label": "Ser62 (mature Ser29 \u2014 Pro29 in cat/dog/mouse)",
+          "human_aa": "S",
+          "cat_pos_1based": 62,
+          "cat_aa": "P",
+          "dog_aa": "P",
+          "mouse_aa": "P",
+          "conserved_in_cat": false
+        }
+      ]
+    },
+    {
+      "gene": "GLP1R",
+      "drug_class": "GLP-1 receptor (peptide agonists semaglutide/exenatide vs oral small-molecule orforglipron/danuglipron)",
+      "accessions": {
+        "human": "NP_002053.3",
+        "cat": "XP_023109706.1",
+        "dog": "XP_038539335.1",
+        "mouse": "NP_067307.2"
+      },
+      "lengths": {
+        "human": 463,
+        "cat": 463,
+        "dog": 486,
+        "mouse": 463
+      },
+      "full_identity_pct": {
+        "human_vs_cat": 92.22,
+        "human_vs_dog": 83.74,
+        "human_vs_mouse": 92.01,
+        "cat_vs_dog": 88.68
+      },
+      "key_sites_conserved_in_cat": "7/9",
+      "key_site_checks": [
+        {
+          "human_pos_1based": 33,
+          "label": "Trp33 (CRITICAL primate small-molecule oral agonist gate \u2014 S33 abolishes danuglipron/orforglipron!)",
+          "human_aa": "W",
+          "cat_pos_1based": 33,
+          "cat_aa": "S",
+          "dog_aa": "S",
+          "mouse_aa": "S",
+          "conserved_in_cat": false
+        },
+        {
+          "human_pos_1based": 69,
+          "label": "Tyr69 (ECD peptide agonist contact)",
+          "human_aa": "Y",
+          "cat_pos_1based": 69,
+          "cat_aa": "Y",
+          "dog_aa": "Y",
+          "mouse_aa": "Y",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 121,
+          "label": "Arg121 (ECD-peptide H-bond)",
+          "human_aa": "R",
+          "cat_pos_1based": 121,
+          "cat_aa": "R",
+          "dog_aa": "R",
+          "mouse_aa": "R",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 128,
+          "label": "Glu128 (ECD peptide interaction)",
+          "human_aa": "E",
+          "cat_pos_1based": 128,
+          "cat_aa": "E",
+          "dog_aa": "E",
+          "mouse_aa": "E",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 152,
+          "label": "Tyr152 (TM1-TM2 orthosteric pocket)",
+          "human_aa": "Y",
+          "cat_pos_1based": 152,
+          "cat_aa": "Y",
+          "dog_aa": "Y",
+          "mouse_aa": "Y",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 197,
+          "label": "Lys197 (TM2 polar network)",
+          "human_aa": "K",
+          "cat_pos_1based": 197,
+          "cat_aa": "R",
+          "dog_aa": "R",
+          "mouse_aa": "K",
+          "conserved_in_cat": false
+        },
+        {
+          "human_pos_1based": 299,
+          "label": "Arg299 (ECL2 peptide H-bond)",
+          "human_aa": "R",
+          "cat_pos_1based": 299,
+          "cat_aa": "R",
+          "dog_aa": "R",
+          "mouse_aa": "R",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 364,
+          "label": "Glu364 (TM6 polar core)",
+          "human_aa": "E",
+          "cat_pos_1based": 364,
+          "cat_aa": "E",
+          "dog_aa": "E",
+          "mouse_aa": "E",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 380,
+          "label": "Arg380 (TM7 orthosteric GLP-1 N-term anchor)",
+          "human_aa": "R",
+          "cat_pos_1based": 380,
+          "cat_aa": "R",
+          "dog_aa": "R",
+          "mouse_aa": "R",
+          "conserved_in_cat": true
+        }
+      ]
+    },
+    {
+      "gene": "GIPR",
+      "drug_class": "GIP receptor (dual incretin agonist tirzepatide target)",
+      "accessions": {
+        "human": "XP_047294556.1",
+        "cat": "XP_023101572.1",
+        "dog": "XP_038512564.1",
+        "mouse": "NP_001074284.1"
+      },
+      "lengths": {
+        "human": 466,
+        "cat": 467,
+        "dog": 466,
+        "mouse": 460
+      },
+      "full_identity_pct": {
+        "human_vs_cat": 85.44,
+        "human_vs_dog": 86.7,
+        "human_vs_mouse": 79.83,
+        "cat_vs_dog": 89.94
+      },
+      "key_sites_conserved_in_cat": "8/8",
+      "key_site_checks": [
+        {
+          "human_pos_1based": 39,
+          "label": "Trp39 (ECD hydrophobic core)",
+          "human_aa": "W",
+          "cat_pos_1based": 40,
+          "cat_aa": "W",
+          "dog_aa": "W",
+          "mouse_aa": "W",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 68,
+          "label": "Tyr68 (ECD ligand binding)",
+          "human_aa": "Y",
+          "cat_pos_1based": 69,
+          "cat_aa": "Y",
+          "dog_aa": "Y",
+          "mouse_aa": "Y",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 113,
+          "label": "Arg113 (ECD-GIP contact)",
+          "human_aa": "R",
+          "cat_pos_1based": 114,
+          "cat_aa": "R",
+          "dog_aa": "R",
+          "mouse_aa": "R",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 183,
+          "label": "Arg183 (TM2 orthosteric pocket)",
+          "human_aa": "R",
+          "cat_pos_1based": 184,
+          "cat_aa": "R",
+          "dog_aa": "R",
+          "mouse_aa": "R",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 190,
+          "label": "Arg190 (TM2 polar anchor)",
+          "human_aa": "R",
+          "cat_pos_1based": 191,
+          "cat_aa": "R",
+          "dog_aa": "R",
+          "mouse_aa": "R",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 289,
+          "label": "Arg289 (ECL2 ligand contact)",
+          "human_aa": "R",
+          "cat_pos_1based": 290,
+          "cat_aa": "R",
+          "dog_aa": "R",
+          "mouse_aa": "R",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 362,
+          "label": "Glu362 (TM6 polar core)",
+          "human_aa": "E",
+          "cat_pos_1based": 363,
+          "cat_aa": "E",
+          "dog_aa": "E",
+          "mouse_aa": "E",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 370,
+          "label": "Arg370 (TM7 GIP N-term anchor)",
+          "human_aa": "R",
+          "cat_pos_1based": 371,
+          "cat_aa": "R",
+          "dog_aa": "R",
+          "mouse_aa": "R",
+          "conserved_in_cat": true
+        }
+      ]
+    },
+    {
+      "gene": "DPP4",
+      "drug_class": "Dipeptidyl peptidase-4 (sitagliptin & linagliptin target)",
+      "accessions": {
+        "human": "NP_001926.2",
+        "cat": "NP_001009838.1",
+        "dog": "XP_038302824.1",
+        "mouse": "NP_034204.1"
+      },
+      "lengths": {
+        "human": 766,
+        "cat": 765,
+        "dog": 764,
+        "mouse": 760
+      },
+      "full_identity_pct": {
+        "human_vs_cat": 87.99,
+        "human_vs_dog": 88.25,
+        "human_vs_mouse": 84.46,
+        "cat_vs_dog": 91.63
+      },
+      "key_sites_conserved_in_cat": "6/6",
+      "key_site_checks": [
+        {
+          "human_pos_1based": 205,
+          "label": "Glu205 (S2 N-terminal amine double-Glu anchor 1)",
+          "human_aa": "E",
+          "cat_pos_1based": 204,
+          "cat_aa": "E",
+          "dog_aa": "E",
+          "mouse_aa": "E",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 206,
+          "label": "Glu206 (S2 N-terminal amine double-Glu anchor 2)",
+          "human_aa": "E",
+          "cat_pos_1based": 205,
+          "cat_aa": "E",
+          "dog_aa": "E",
+          "mouse_aa": "E",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 630,
+          "label": "Ser630 (catalytic triad nucleophile)",
+          "human_aa": "S",
+          "cat_pos_1based": 629,
+          "cat_aa": "S",
+          "dog_aa": "S",
+          "mouse_aa": "S",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 662,
+          "label": "Tyr662 (S1 oxyanion / inhibitor contact)",
+          "human_aa": "Y",
+          "cat_pos_1based": 661,
+          "cat_aa": "Y",
+          "dog_aa": "Y",
+          "mouse_aa": "Y",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 708,
+          "label": "Asp708 (catalytic triad acid)",
+          "human_aa": "D",
+          "cat_pos_1based": 707,
+          "cat_aa": "D",
+          "dog_aa": "D",
+          "mouse_aa": "D",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 740,
+          "label": "His740 (catalytic triad base)",
+          "human_aa": "H",
+          "cat_pos_1based": 739,
+          "cat_aa": "H",
+          "dog_aa": "H",
+          "mouse_aa": "H",
+          "conserved_in_cat": true
+        }
+      ]
+    },
+    {
+      "gene": "SLC5A2",
+      "drug_class": "Sodium/glucose cotransporter 2 (FDA-approved feline velagliflozin & bexagliflozin target)",
+      "accessions": {
+        "human": "NP_003032.1",
+        "cat": "XP_003998677.1",
+        "dog": "NP_001007143.2",
+        "mouse": "NP_573517.1"
+      },
+      "lengths": {
+        "human": 672,
+        "cat": 673,
+        "dog": 673,
+        "mouse": 670
+      },
+      "full_identity_pct": {
+        "human_vs_cat": 91.98,
+        "human_vs_dog": 92.72,
+        "human_vs_mouse": 90.77,
+        "cat_vs_dog": 95.25
+      },
+      "key_sites_conserved_in_cat": "8/8",
+      "key_site_checks": [
+        {
+          "human_pos_1based": 75,
+          "label": "Asn75 (TM1 glucose / gliflozin sugar H-bond)",
+          "human_aa": "N",
+          "cat_pos_1based": 75,
+          "cat_aa": "N",
+          "dog_aa": "N",
+          "mouse_aa": "N",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 80,
+          "label": "His80 (TM1 gliflozin glucose-ring H-bond)",
+          "human_aa": "H",
+          "cat_pos_1based": 80,
+          "cat_aa": "H",
+          "dog_aa": "H",
+          "mouse_aa": "H",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 98,
+          "label": "Phe98 (TM2 aglycone aromatic stacking)",
+          "human_aa": "F",
+          "cat_pos_1based": 98,
+          "cat_aa": "F",
+          "dog_aa": "F",
+          "mouse_aa": "F",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 99,
+          "label": "Glu99 (TM2 glucose/gliflozin H-bond)",
+          "human_aa": "E",
+          "cat_pos_1based": 99,
+          "cat_aa": "E",
+          "dog_aa": "E",
+          "mouse_aa": "E",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 287,
+          "label": "Ser287 (TM6 glucose C6-OH H-bond)",
+          "human_aa": "S",
+          "cat_pos_1based": 287,
+          "cat_aa": "S",
+          "dog_aa": "S",
+          "mouse_aa": "S",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 321,
+          "label": "Lys321 (TM7 glucose H-bond)",
+          "human_aa": "K",
+          "cat_pos_1based": 321,
+          "cat_aa": "K",
+          "dog_aa": "K",
+          "mouse_aa": "K",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 453,
+          "label": "Phe453 (TM10 gliflozin aglycone gate)",
+          "human_aa": "F",
+          "cat_pos_1based": 453,
+          "cat_aa": "F",
+          "dog_aa": "F",
+          "mouse_aa": "F",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 457,
+          "label": "Gln457 (TM10 glucose/gliflozin H-bond)",
+          "human_aa": "Q",
+          "cat_pos_1based": 457,
+          "cat_aa": "Q",
+          "dog_aa": "Q",
+          "mouse_aa": "Q",
+          "conserved_in_cat": true
+        }
+      ]
+    },
+    {
+      "gene": "INSR",
+      "drug_class": "Insulin receptor (endogenous/exogenous glargine & protamine zinc insulin target)",
+      "accessions": {
+        "human": "NP_000199.2",
+        "cat": "XP_023100560.2",
+        "dog": "XP_038284657.2",
+        "mouse": "NP_001316985.1"
+      },
+      "lengths": {
+        "human": 1382,
+        "cat": 1381,
+        "dog": 1381,
+        "mouse": 1384
+      },
+      "full_identity_pct": {
+        "human_vs_cat": 96.02,
+        "human_vs_dog": 96.6,
+        "human_vs_mouse": 95.09,
+        "cat_vs_dog": 98.12
+      },
+      "key_sites_conserved_in_cat": "5/5",
+      "key_site_checks": [
+        {
+          "human_pos_1based": 1057,
+          "label": "Lys1057 (kinase catalytic ATP-binding Lys)",
+          "human_aa": "K",
+          "cat_pos_1based": 1056,
+          "cat_aa": "K",
+          "dog_aa": "K",
+          "mouse_aa": "K",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 1177,
+          "label": "Asp1177 (DFG magnesium-binding motif)",
+          "human_aa": "D",
+          "cat_pos_1based": 1176,
+          "cat_aa": "D",
+          "dog_aa": "D",
+          "mouse_aa": "D",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 1185,
+          "label": "Tyr1185 (activation-loop autophosphorylation site 1)",
+          "human_aa": "Y",
+          "cat_pos_1based": 1184,
+          "cat_aa": "Y",
+          "dog_aa": "Y",
+          "mouse_aa": "Y",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 1189,
+          "label": "Tyr1189 (activation-loop autophosphorylation site 2)",
+          "human_aa": "Y",
+          "cat_pos_1based": 1188,
+          "cat_aa": "Y",
+          "dog_aa": "Y",
+          "mouse_aa": "Y",
+          "conserved_in_cat": true
+        },
+        {
+          "human_pos_1based": 1190,
+          "label": "Tyr1190 (activation-loop autophosphorylation site 3)",
+          "human_aa": "Y",
+          "cat_pos_1based": 1189,
+          "cat_aa": "Y",
+          "dog_aa": "Y",
+          "mouse_aa": "Y",
+          "conserved_in_cat": true
+        }
+      ]
+    }
+  ],
+  "antidiabetic_drug_triage": [
+    {
+      "id": "velagliflozin",
+      "name": "Velagliflozin (Senvelgo)",
+      "drug_class": "FDA-approved feline oral SGLT2 inhibitor",
+      "pubchem_cid": 24862817,
+      "formula": "C23H25NO5",
+      "mw": 395.45,
+      "smiles": "C1CC1C2=CC=C(C=C2)CC3=C(C=CC(=C3)C4C(C(C(C(O4)CO)O)O)O)C#N",
+      "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "parent_triggered_flags": [],
+      "likely_renal_clearance_ckd_adjust_flag": true,
+      "tier1_hidden_prometabolite_blindspot": false,
+      "n_tier2_para_hydroxylation_watches": 0,
+      "human_cyp2c_liability": false,
+      "feline_ckd_and_adme_note": "Positive feline benchmark: 0 phenolic OH, 0 Tier-1 pro-metabolite traps, cyclopropyl-aryl nitrile scaffold avoids dapagliflozin's aryl-ethoxy O-deethylation; cleared predominantly unchanged in feces/urine. Monitor euglycemic DKA and note GSE303653 renal SLC5A2 loss in advanced IRIS Stage 3-4 CKD (FC-02)."
+    },
+    {
+      "id": "bexagliflozin",
+      "name": "Bexagliflozin (Bexacat)",
+      "drug_class": "FDA-approved feline oral SGLT2 inhibitor",
+      "pubchem_cid": 25195624,
+      "formula": "C24H29ClO7",
+      "mw": 464.94,
+      "smiles": "C1CC1OCCOC2=CC=C(C=C2)CC3=C(C=CC(=C3)C4C(C(C(C(O4)CO)O)O)O)Cl",
+      "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "parent_triggered_flags": [],
+      "likely_renal_clearance_ckd_adjust_flag": true,
+      "tier1_hidden_prometabolite_blindspot": false,
+      "n_tier2_para_hydroxylation_watches": 0,
+      "human_cyp2c_liability": false,
+      "feline_ckd_and_adme_note": "Positive feline benchmark: 0 phenolic OH, 0 linear Ar-OMe/Ar-OEt Tier-1 traps (carries a 2-cyclopropyloxyethoxy side chain cleared mainly via UGT1A9/CYP3A in humans -> warrants empirical feline metabolite check for O-dealkylation; same euglycemic DKA & Stage 3-4 CKD SLC5A2 erosion caveats)."
+    },
+    {
+      "id": "sitagliptin",
+      "name": "Sitagliptin (Januvia)",
+      "drug_class": "DPP-4 inhibitor (renal-cleared)",
+      "pubchem_cid": 4369359,
+      "formula": "C16H15F6N5O",
+      "mw": 407.31,
+      "smiles": "C1CN2C(=NN=C2C(F)(F)F)CN1C(=O)CC(CC3=CC(=C(C=C3F)F)F)N",
+      "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "parent_triggered_flags": [],
+      "likely_renal_clearance_ckd_adjust_flag": false,
+      "tier1_hidden_prometabolite_blindspot": false,
+      "n_tier2_para_hydroxylation_watches": 0,
+      "human_cyp2c_liability": false,
+      "feline_ckd_and_adme_note": "DPP4 active site 100% conserved in Fca126; 0 phenolic OH / 0 Tier-1 pro-metabolite traps; HOWEVER ~79% excreted unchanged renally (OAT3 + P-gp + GFR in humans) -> cats silence OAT3 (FC-01) and accumulate sitagliptin in comorbid IRIS Stage 2-4 CKD."
+    },
+    {
+      "id": "linagliptin",
+      "name": "Linagliptin (Tradjenta)",
+      "drug_class": "DPP-4 inhibitor (hepatobiliary CKD-safe)",
+      "pubchem_cid": 10096344,
+      "formula": "C25H28N8O2",
+      "mw": 472.54,
+      "smiles": "CC#CCN1C2=C(N=C1N3CCCC(C3)N)N(C(=O)N(C2=O)CC4=NC5=CC=CC=C5C(=N4)C)C",
+      "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "parent_triggered_flags": [],
+      "likely_renal_clearance_ckd_adjust_flag": false,
+      "tier1_hidden_prometabolite_blindspot": false,
+      "n_tier2_para_hydroxylation_watches": 0,
+      "human_cyp2c_liability": false,
+      "feline_ckd_and_adme_note": "DPP4 active site 100% conserved; 0 phenolic OH / 0 Tier-1 pro-metabolite traps; >80% eliminated unchanged via biliary/fecal route (<5% renal) -> cleanest oral DPP-4 inhibitor candidate for comorbid feline diabetes + IRIS Stage 2-4 CKD."
+    },
+    {
+      "id": "metformin",
+      "name": "Metformin",
+      "drug_class": "Biguanide (hydrophilic OCT2 x MATE2 organic cation)",
+      "pubchem_cid": 4091,
+      "formula": "C4H11N5",
+      "mw": 129.16,
+      "smiles": "CN(C)C(=N)N=C(N)N",
+      "parent_risk_tier": "MODERATE_METABOLIC_CAUTION",
+      "parent_triggered_flags": [],
+      "likely_renal_clearance_ckd_adjust_flag": true,
+      "tier1_hidden_prometabolite_blindspot": false,
+      "n_tier2_para_hydroxylation_watches": 0,
+      "human_cyp2c_liability": false,
+      "feline_ckd_and_adme_note": "Zero hepatic metabolism (100% renal active cation secretion via OCT2 x MATE2); GSE303653 shows cortical OCT2 rises 1.48x while MATE2 drops 0.48x in Stage 3 CKD, yet Stage 3-4 GFR/MATE2 collapse creates lactic-acidosis accumulation risk (plus poor clinical efficacy/GI intolerance in cats)."
+    },
+    {
+      "id": "glipizide",
+      "name": "Glipizide",
+      "drug_class": "Second-generation sulfonylurea (human CYP2C9 cleared)",
+      "pubchem_cid": 3478,
+      "formula": "C21H27N5O4S",
+      "mw": 445.54,
+      "smiles": "CC1=CN=C(C=N1)C(=O)NCCC2=CC=C(C=C2)S(=O)(=O)NC(=O)NC3CCCCC3",
+      "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "parent_triggered_flags": [],
+      "likely_renal_clearance_ckd_adjust_flag": true,
+      "tier1_hidden_prometabolite_blindspot": false,
+      "n_tier2_para_hydroxylation_watches": 0,
+      "human_cyp2c_liability": true,
+      "feline_ckd_and_adme_note": "Legacy oral feline hypoglycemic with poor clinical remission (<15%) and islet-amyloid acceleration concern: human clearance is >85% CYP2C9 -> directly hits feline CYP2C21P pseudogenization + CYP2C41 non-productive splicing (v3c), predicting prolonged/variable feline clearance & hypoglycemia/hepatotoxicity risk."
+    }
+  ]
+}

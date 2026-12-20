@@ -1,0 +1,4487 @@
+{
+  "metadata": {
+    "description": "Project 1b v2a: Ambient-Corrected Single-Nuclei MYBPC3-HCM Cell-Type Deconvolution across 10 Primary Felis catus Hearts (GSE255296)",
+    "created": "2026-12-19",
+    "script": "scripts/feline_hcm_snrna_audit.py",
+    "source_dataset": "GSE255296 (Ali SA, Rivas VN, Stern JA, Chin MT et al., J Am Heart Assoc 2025;14(1):e035780, PMID:39719426)",
+    "cohort": "10 primary Felis catus interventricular septum (IVS) snRNA-seq hearts: 7 homozygous MYBPC3-HCM (HOM) vs. 3 wild-type controls (WT)",
+    "qc_thresholds": {
+      "min_umis": 1500,
+      "max_umis": 25000,
+      "min_genes": 800,
+      "max_genes": 6000,
+      "ambient_soup_quantile": 0.2,
+      "min_ambient_enrichment_log2_score": 0.45,
+      "min_lineage_margin": 0.3
+    },
+    "totals": {
+      "n_cats_hom": 7,
+      "n_cats_wt": 3,
+      "total_raw_barcodes": 263310,
+      "total_qc_passed_nuclei": 178128,
+      "total_confident_assigned_nuclei": 77274,
+      "n_target_genes_audited": 39
+    },
+    "caveat": "GSE255296 profiles interventricular septal (IVS) nuclei from a genetic MYBPC3-HOM feline HCM colony (n=7 HOM vs n=3 WT), whereas bulk GSE275971 profiled diverse clinical/client-owned feline HCM LV/LA cohorts. Cell-type assignment uses orthogonal canonical marker scoring with explicit doublet/ambiguity exclusion; all HOM vs WT tests are computed strictly on cat-level pseudobulk CPM (n=7 vs n=3) to avoid pseudoreplication."
+  },
+  "marker_specificity_audit": {
+    "RYR2_peaks_in_Cardiomyocyte": true,
+    "TTN_peaks_in_Cardiomyocyte": true,
+    "PDGFRA_peaks_in_Fibroblast": true,
+    "DCN_peaks_in_Fibroblast": true,
+    "PECAM1_peaks_in_Endothelial": true,
+    "CD163_peaks_in_Macrophage_Myeloid": true,
+    "PDGFRB_peaks_in_Pericyte_SMC": true
+  },
+  "cell_type_composition_hom_vs_wt": {
+    "Cardiomyocyte": {
+      "hom_n7_mean_pct": 36.81,
+      "hom_n7_sd_pct": 10.64,
+      "wt_n3_mean_pct": 38.26,
+      "wt_n3_sd_pct": 2.17,
+      "delta_pct_points_hom_minus_wt": -1.45,
+      "fold_change_hom_vs_wt": 0.962,
+      "welch_p": 0.74096,
+      "mann_whitney_p": 1.0
+    },
+    "Fibroblast": {
+      "hom_n7_mean_pct": 16.36,
+      "hom_n7_sd_pct": 2.17,
+      "wt_n3_mean_pct": 19.02,
+      "wt_n3_sd_pct": 3.0,
+      "delta_pct_points_hom_minus_wt": -2.66,
+      "fold_change_hom_vs_wt": 0.86,
+      "welch_p": 0.26039,
+      "mann_whitney_p": 0.18333
+    },
+    "Endothelial": {
+      "hom_n7_mean_pct": 20.41,
+      "hom_n7_sd_pct": 7.46,
+      "wt_n3_mean_pct": 22.06,
+      "wt_n3_sd_pct": 1.68,
+      "delta_pct_points_hom_minus_wt": -1.65,
+      "fold_change_hom_vs_wt": 0.925,
+      "welch_p": 0.59714,
+      "mann_whitney_p": 0.26667
+    },
+    "Pericyte_SMC": {
+      "hom_n7_mean_pct": 13.8,
+      "hom_n7_sd_pct": 3.97,
+      "wt_n3_mean_pct": 10.86,
+      "wt_n3_sd_pct": 0.93,
+      "delta_pct_points_hom_minus_wt": 2.94,
+      "fold_change_hom_vs_wt": 1.271,
+      "welch_p": 0.10566,
+      "mann_whitney_p": 0.26667
+    },
+    "Macrophage_Myeloid": {
+      "hom_n7_mean_pct": 7.28,
+      "hom_n7_sd_pct": 1.97,
+      "wt_n3_mean_pct": 5.36,
+      "wt_n3_sd_pct": 1.1,
+      "delta_pct_points_hom_minus_wt": 1.92,
+      "fold_change_hom_vs_wt": 1.359,
+      "welch_p": 0.09146,
+      "mann_whitney_p": 0.18333
+    },
+    "Lymphoid": {
+      "hom_n7_mean_pct": 0.43,
+      "hom_n7_sd_pct": 0.35,
+      "wt_n3_mean_pct": 0.31,
+      "wt_n3_sd_pct": 0.04,
+      "delta_pct_points_hom_minus_wt": 0.11,
+      "fold_change_hom_vs_wt": 1.359,
+      "welch_p": 0.43301,
+      "mann_whitney_p": 0.90899
+    },
+    "Schwann_Neuronal": {
+      "hom_n7_mean_pct": 4.92,
+      "hom_n7_sd_pct": 3.45,
+      "wt_n3_mean_pct": 4.14,
+      "wt_n3_sd_pct": 2.11,
+      "delta_pct_points_hom_minus_wt": 0.79,
+      "fold_change_hom_vs_wt": 1.19,
+      "welch_p": 0.67404,
+      "mann_whitney_p": 1.0
+    }
+  },
+  "per_cat_qc_and_composition": [
+    {
+      "gsm": "GSM8068513",
+      "animal_id": "15-098",
+      "genotype": "HOM",
+      "raw_barcodes": 25933,
+      "qc_passed_nuclei": 13943,
+      "confident_assigned_nuclei": 7961,
+      "ambiguous_or_doublet_excluded": 5982,
+      "median_umis_qc": 3137,
+      "lineage_counts": {
+        "Cardiomyocyte": 2437,
+        "Fibroblast": 1328,
+        "Endothelial": 1617,
+        "Pericyte_SMC": 1484,
+        "Macrophage_Myeloid": 739,
+        "Lymphoid": 69,
+        "Schwann_Neuronal": 287
+      },
+      "lineage_pct_of_assigned": {
+        "Cardiomyocyte": 30.61,
+        "Fibroblast": 16.68,
+        "Endothelial": 20.31,
+        "Pericyte_SMC": 18.64,
+        "Macrophage_Myeloid": 9.28,
+        "Lymphoid": 0.87,
+        "Schwann_Neuronal": 3.61
+      }
+    },
+    {
+      "gsm": "GSM8068514",
+      "animal_id": "15-071",
+      "genotype": "HOM",
+      "raw_barcodes": 25086,
+      "qc_passed_nuclei": 14477,
+      "confident_assigned_nuclei": 9439,
+      "ambiguous_or_doublet_excluded": 5038,
+      "median_umis_qc": 3311,
+      "lineage_counts": {
+        "Cardiomyocyte": 4068,
+        "Fibroblast": 1382,
+        "Endothelial": 2132,
+        "Pericyte_SMC": 1083,
+        "Macrophage_Myeloid": 537,
+        "Lymphoid": 26,
+        "Schwann_Neuronal": 211
+      },
+      "lineage_pct_of_assigned": {
+        "Cardiomyocyte": 43.1,
+        "Fibroblast": 14.64,
+        "Endothelial": 22.59,
+        "Pericyte_SMC": 11.47,
+        "Macrophage_Myeloid": 5.69,
+        "Lymphoid": 0.28,
+        "Schwann_Neuronal": 2.24
+      }
+    },
+    {
+      "gsm": "GSM8068515",
+      "animal_id": "2011-38",
+      "genotype": "HOM",
+      "raw_barcodes": 22684,
+      "qc_passed_nuclei": 15491,
+      "confident_assigned_nuclei": 10362,
+      "ambiguous_or_doublet_excluded": 5129,
+      "median_umis_qc": 3768,
+      "lineage_counts": {
+        "Cardiomyocyte": 5246,
+        "Fibroblast": 1579,
+        "Endothelial": 1359,
+        "Pericyte_SMC": 881,
+        "Macrophage_Myeloid": 1025,
+        "Lymphoid": 99,
+        "Schwann_Neuronal": 173
+      },
+      "lineage_pct_of_assigned": {
+        "Cardiomyocyte": 50.63,
+        "Fibroblast": 15.24,
+        "Endothelial": 13.12,
+        "Pericyte_SMC": 8.5,
+        "Macrophage_Myeloid": 9.89,
+        "Lymphoid": 0.96,
+        "Schwann_Neuronal": 1.67
+      }
+    },
+    {
+      "gsm": "GSM8068516",
+      "animal_id": "2011-35",
+      "genotype": "HOM",
+      "raw_barcodes": 72880,
+      "qc_passed_nuclei": 70605,
+      "confident_assigned_nuclei": 14584,
+      "ambiguous_or_doublet_excluded": 56021,
+      "median_umis_qc": 3407,
+      "lineage_counts": {
+        "Cardiomyocyte": 2794,
+        "Fibroblast": 2058,
+        "Endothelial": 5209,
+        "Pericyte_SMC": 2056,
+        "Macrophage_Myeloid": 714,
+        "Lymphoid": 35,
+        "Schwann_Neuronal": 1718
+      },
+      "lineage_pct_of_assigned": {
+        "Cardiomyocyte": 19.16,
+        "Fibroblast": 14.11,
+        "Endothelial": 35.72,
+        "Pericyte_SMC": 14.1,
+        "Macrophage_Myeloid": 4.9,
+        "Lymphoid": 0.24,
+        "Schwann_Neuronal": 11.78
+      }
+    },
+    {
+      "gsm": "GSM8068517",
+      "animal_id": "2011-28",
+      "genotype": "HOM",
+      "raw_barcodes": 13969,
+      "qc_passed_nuclei": 3992,
+      "confident_assigned_nuclei": 2796,
+      "ambiguous_or_doublet_excluded": 1196,
+      "median_umis_qc": 3124,
+      "lineage_counts": {
+        "Cardiomyocyte": 1122,
+        "Fibroblast": 437,
+        "Endothelial": 528,
+        "Pericyte_SMC": 385,
+        "Macrophage_Myeloid": 219,
+        "Lymphoid": 4,
+        "Schwann_Neuronal": 101
+      },
+      "lineage_pct_of_assigned": {
+        "Cardiomyocyte": 40.13,
+        "Fibroblast": 15.63,
+        "Endothelial": 18.88,
+        "Pericyte_SMC": 13.77,
+        "Macrophage_Myeloid": 7.83,
+        "Lymphoid": 0.14,
+        "Schwann_Neuronal": 3.61
+      }
+    },
+    {
+      "gsm": "GSM8068518",
+      "animal_id": "2011-33",
+      "genotype": "HOM",
+      "raw_barcodes": 17529,
+      "qc_passed_nuclei": 8018,
+      "confident_assigned_nuclei": 5738,
+      "ambiguous_or_doublet_excluded": 2280,
+      "median_umis_qc": 3383,
+      "lineage_counts": {
+        "Cardiomyocyte": 2504,
+        "Fibroblast": 1024,
+        "Endothelial": 992,
+        "Pericyte_SMC": 626,
+        "Macrophage_Myeloid": 309,
+        "Lymphoid": 5,
+        "Schwann_Neuronal": 278
+      },
+      "lineage_pct_of_assigned": {
+        "Cardiomyocyte": 43.64,
+        "Fibroblast": 17.85,
+        "Endothelial": 17.29,
+        "Pericyte_SMC": 10.91,
+        "Macrophage_Myeloid": 5.39,
+        "Lymphoid": 0.09,
+        "Schwann_Neuronal": 4.84
+      }
+    },
+    {
+      "gsm": "GSM8068519",
+      "animal_id": "2011-34",
+      "genotype": "HOM",
+      "raw_barcodes": 10398,
+      "qc_passed_nuclei": 7270,
+      "confident_assigned_nuclei": 4739,
+      "ambiguous_or_doublet_excluded": 2531,
+      "median_umis_qc": 3231,
+      "lineage_counts": {
+        "Cardiomyocyte": 1441,
+        "Fibroblast": 965,
+        "Endothelial": 708,
+        "Pericyte_SMC": 909,
+        "Macrophage_Myeloid": 379,
+        "Lymphoid": 19,
+        "Schwann_Neuronal": 318
+      },
+      "lineage_pct_of_assigned": {
+        "Cardiomyocyte": 30.41,
+        "Fibroblast": 20.36,
+        "Endothelial": 14.94,
+        "Pericyte_SMC": 19.18,
+        "Macrophage_Myeloid": 8.0,
+        "Lymphoid": 0.4,
+        "Schwann_Neuronal": 6.71
+      }
+    },
+    {
+      "gsm": "GSM8068520",
+      "animal_id": "2011-41",
+      "genotype": "WT",
+      "raw_barcodes": 24228,
+      "qc_passed_nuclei": 8327,
+      "confident_assigned_nuclei": 4737,
+      "ambiguous_or_doublet_excluded": 3590,
+      "median_umis_qc": 3097,
+      "lineage_counts": {
+        "Cardiomyocyte": 1702,
+        "Fibroblast": 816,
+        "Endothelial": 1136,
+        "Pericyte_SMC": 563,
+        "Macrophage_Myeloid": 210,
+        "Lymphoid": 14,
+        "Schwann_Neuronal": 296
+      },
+      "lineage_pct_of_assigned": {
+        "Cardiomyocyte": 35.93,
+        "Fibroblast": 17.23,
+        "Endothelial": 23.98,
+        "Pericyte_SMC": 11.89,
+        "Macrophage_Myeloid": 4.43,
+        "Lymphoid": 0.3,
+        "Schwann_Neuronal": 6.25
+      }
+    },
+    {
+      "gsm": "GSM8068521",
+      "animal_id": "2011-26",
+      "genotype": "WT",
+      "raw_barcodes": 27235,
+      "qc_passed_nuclei": 22868,
+      "confident_assigned_nuclei": 9416,
+      "ambiguous_or_doublet_excluded": 13452,
+      "median_umis_qc": 3218,
+      "lineage_counts": {
+        "Cardiomyocyte": 3787,
+        "Fibroblast": 1634,
+        "Endothelial": 2009,
+        "Pericyte_SMC": 951,
+        "Macrophage_Myeloid": 620,
+        "Lymphoid": 26,
+        "Schwann_Neuronal": 389
+      },
+      "lineage_pct_of_assigned": {
+        "Cardiomyocyte": 40.22,
+        "Fibroblast": 17.35,
+        "Endothelial": 21.34,
+        "Pericyte_SMC": 10.1,
+        "Macrophage_Myeloid": 6.58,
+        "Lymphoid": 0.28,
+        "Schwann_Neuronal": 4.13
+      }
+    },
+    {
+      "gsm": "GSM8068522",
+      "animal_id": "2011-29",
+      "genotype": "WT",
+      "raw_barcodes": 23368,
+      "qc_passed_nuclei": 13137,
+      "confident_assigned_nuclei": 7502,
+      "ambiguous_or_doublet_excluded": 5635,
+      "median_umis_qc": 3273,
+      "lineage_counts": {
+        "Cardiomyocyte": 2898,
+        "Fibroblast": 1687,
+        "Endothelial": 1564,
+        "Pericyte_SMC": 794,
+        "Macrophage_Myeloid": 380,
+        "Lymphoid": 27,
+        "Schwann_Neuronal": 152
+      },
+      "lineage_pct_of_assigned": {
+        "Cardiomyocyte": 38.63,
+        "Fibroblast": 22.49,
+        "Endothelial": 20.85,
+        "Pericyte_SMC": 10.58,
+        "Macrophage_Myeloid": 5.07,
+        "Lymphoid": 0.36,
+        "Schwann_Neuronal": 2.03
+      }
+    }
+  ],
+  "gene_celltype_deconvolution": {
+    "IL11": {
+      "role": "Shared 4/4-cohort HCM + CKD profibrotic cytokine (FC-14)",
+      "hom_total_umi_all_lineages": 97,
+      "wt_total_umi_all_lineages": 35,
+      "dominant_umi_source_hom": "Pericyte_SMC",
+      "dominant_umi_source_wt": "Pericyte_SMC",
+      "peak_cpm_lineage_hom": "Pericyte_SMC",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 20.6,
+        "Fibroblast": 21.6,
+        "Endothelial": 17.5,
+        "Pericyte_SMC": 34.0,
+        "Macrophage_Myeloid": 2.1,
+        "Lymphoid": 0.0,
+        "Schwann_Neuronal": 4.1
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 11.4,
+        "Fibroblast": 17.1,
+        "Endothelial": 25.7,
+        "Pericyte_SMC": 34.3,
+        "Macrophage_Myeloid": 2.9,
+        "Lymphoid": 0.0,
+        "Schwann_Neuronal": 8.6
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 0.122,
+          "wt_mean_cpm": 0.068,
+          "log2fc_hom_vs_wt": 0.13,
+          "hom_mean_pct_nuclei": 0.09,
+          "wt_mean_pct_nuclei": 0.04,
+          "welch_log2_p": 0.46481,
+          "mann_whitney_p": 0.42362,
+          "hom_total_umi": 20,
+          "wt_total_umi": 4
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 0.792,
+          "wt_mean_cpm": 0.442,
+          "log2fc_hom_vs_wt": 0.455,
+          "hom_mean_pct_nuclei": 0.26,
+          "wt_mean_pct_nuclei": 0.16,
+          "welch_log2_p": 0.17759,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 21,
+          "wt_total_umi": 6
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 0.46,
+          "wt_mean_cpm": 0.493,
+          "log2fc_hom_vs_wt": -0.048,
+          "hom_mean_pct_nuclei": 0.14,
+          "wt_mean_pct_nuclei": 0.18,
+          "welch_log2_p": 0.82637,
+          "mann_whitney_p": 0.81752,
+          "hom_total_umi": 17,
+          "wt_total_umi": 9
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 1.546,
+          "wt_mean_cpm": 1.365,
+          "log2fc_hom_vs_wt": 0.134,
+          "hom_mean_pct_nuclei": 0.41,
+          "wt_mean_pct_nuclei": 0.5,
+          "welch_log2_p": 0.7815,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 33,
+          "wt_total_umi": 12
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 0.133,
+          "wt_mean_cpm": 0.217,
+          "log2fc_hom_vs_wt": -0.179,
+          "hom_mean_pct_nuclei": 0.05,
+          "wt_mean_pct_nuclei": 0.09,
+          "welch_log2_p": 0.76198,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 2,
+          "wt_total_umi": 1
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 0.0,
+          "wt_mean_cpm": 0.0,
+          "log2fc_hom_vs_wt": 0.0,
+          "hom_mean_pct_nuclei": 0.0,
+          "wt_mean_pct_nuclei": 0.0,
+          "welch_log2_p": 1.0,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 0,
+          "wt_total_umi": 0
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 0.486,
+          "wt_mean_cpm": 0.847,
+          "log2fc_hom_vs_wt": -0.45,
+          "hom_mean_pct_nuclei": 0.17,
+          "wt_mean_pct_nuclei": 0.23,
+          "welch_log2_p": 0.79954,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 4,
+          "wt_total_umi": 3
+        }
+      }
+    },
+    "IL11RA": {
+      "role": "IL-11 cognate receptor alpha subunit",
+      "hom_total_umi_all_lineages": 10396,
+      "wt_total_umi_all_lineages": 4260,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Cardiomyocyte",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 49.0,
+        "Fibroblast": 11.7,
+        "Endothelial": 19.2,
+        "Pericyte_SMC": 9.8,
+        "Macrophage_Myeloid": 4.6,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 5.4
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 54.1,
+        "Fibroblast": 13.0,
+        "Endothelial": 16.2,
+        "Pericyte_SMC": 9.0,
+        "Macrophage_Myeloid": 4.2,
+        "Lymphoid": 0.3,
+        "Schwann_Neuronal": 3.2
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 37.824,
+          "wt_mean_cpm": 43.388,
+          "log2fc_hom_vs_wt": -0.196,
+          "hom_mean_pct_nuclei": 22.84,
+          "wt_mean_pct_nuclei": 23.72,
+          "welch_log2_p": 0.24087,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 5099,
+          "wt_total_umi": 2305
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 33.301,
+          "wt_mean_cpm": 36.754,
+          "log2fc_hom_vs_wt": -0.14,
+          "hom_mean_pct_nuclei": 10.81,
+          "wt_mean_pct_nuclei": 11.99,
+          "welch_log2_p": 0.45017,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 1212,
+          "wt_total_umi": 553
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 29.673,
+          "wt_mean_cpm": 39.005,
+          "log2fc_hom_vs_wt": -0.389,
+          "hom_mean_pct_nuclei": 9.18,
+          "wt_mean_pct_nuclei": 12.77,
+          "welch_log2_p": 0.1271,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 1998,
+          "wt_total_umi": 690
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 32.535,
+          "wt_mean_cpm": 40.695,
+          "log2fc_hom_vs_wt": -0.318,
+          "hom_mean_pct_nuclei": 10.25,
+          "wt_mean_pct_nuclei": 14.19,
+          "welch_log2_p": 0.0988,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 1023,
+          "wt_total_umi": 382
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 29.093,
+          "wt_mean_cpm": 32.43,
+          "log2fc_hom_vs_wt": -0.154,
+          "hom_mean_pct_nuclei": 10.12,
+          "wt_mean_pct_nuclei": 10.84,
+          "welch_log2_p": 0.52167,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 480,
+          "wt_total_umi": 179
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 23.107,
+          "wt_mean_cpm": 51.862,
+          "log2fc_hom_vs_wt": -1.149,
+          "hom_mean_pct_nuclei": 8.45,
+          "wt_mean_pct_nuclei": 14.88,
+          "welch_log2_p": 0.08864,
+          "mann_whitney_p": 0.17016,
+          "hom_total_umi": 23,
+          "wt_total_umi": 14
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 35.277,
+          "wt_mean_cpm": 39.808,
+          "log2fc_hom_vs_wt": -0.172,
+          "hom_mean_pct_nuclei": 10.8,
+          "wt_mean_pct_nuclei": 14.36,
+          "welch_log2_p": 0.35361,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 561,
+          "wt_total_umi": 137
+        }
+      }
+    },
+    "THBS4": {
+      "role": "Thrombospondin-4 mechanical-stress ECM remodeling marker",
+      "hom_total_umi_all_lineages": 835,
+      "wt_total_umi_all_lineages": 103,
+      "dominant_umi_source_hom": "Fibroblast",
+      "dominant_umi_source_wt": "Fibroblast",
+      "peak_cpm_lineage_hom": "Fibroblast",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 16.8,
+        "Fibroblast": 56.3,
+        "Endothelial": 12.3,
+        "Pericyte_SMC": 9.1,
+        "Macrophage_Myeloid": 3.5,
+        "Lymphoid": 0.0,
+        "Schwann_Neuronal": 2.0
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 22.3,
+        "Fibroblast": 49.5,
+        "Endothelial": 14.6,
+        "Pericyte_SMC": 6.8,
+        "Macrophage_Myeloid": 4.9,
+        "Lymphoid": 0.0,
+        "Schwann_Neuronal": 1.9
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 1.054,
+          "wt_mean_cpm": 0.441,
+          "log2fc_hom_vs_wt": 0.724,
+          "hom_mean_pct_nuclei": 0.73,
+          "wt_mean_pct_nuclei": 0.28,
+          "welch_log2_p": 0.03951,
+          "mann_whitney_p": 0.06667,
+          "hom_total_umi": 140,
+          "wt_total_umi": 23
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 16.205,
+          "wt_mean_cpm": 4.331,
+          "log2fc_hom_vs_wt": 1.79,
+          "hom_mean_pct_nuclei": 2.93,
+          "wt_mean_pct_nuclei": 0.71,
+          "welch_log2_p": 0.11292,
+          "mann_whitney_p": 0.03333,
+          "hom_total_umi": 470,
+          "wt_total_umi": 51
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 1.998,
+          "wt_mean_cpm": 0.833,
+          "log2fc_hom_vs_wt": 0.906,
+          "hom_mean_pct_nuclei": 0.63,
+          "wt_mean_pct_nuclei": 0.32,
+          "welch_log2_p": 0.153,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 103,
+          "wt_total_umi": 15
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 2.966,
+          "wt_mean_cpm": 0.59,
+          "log2fc_hom_vs_wt": 1.669,
+          "hom_mean_pct_nuclei": 0.88,
+          "wt_mean_pct_nuclei": 0.18,
+          "welch_log2_p": 0.05053,
+          "mann_whitney_p": 0.03333,
+          "hom_total_umi": 76,
+          "wt_total_umi": 7
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 1.596,
+          "wt_mean_cpm": 0.724,
+          "log2fc_hom_vs_wt": 0.777,
+          "hom_mean_pct_nuclei": 0.6,
+          "wt_mean_pct_nuclei": 0.25,
+          "welch_log2_p": 0.32213,
+          "mann_whitney_p": 0.42362,
+          "hom_total_umi": 29,
+          "wt_total_umi": 5
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 0.0,
+          "wt_mean_cpm": 0.0,
+          "log2fc_hom_vs_wt": 0.0,
+          "hom_mean_pct_nuclei": 0.0,
+          "wt_mean_pct_nuclei": 0.0,
+          "welch_log2_p": 1.0,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 0,
+          "wt_total_umi": 0
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 1.49,
+          "wt_mean_cpm": 0.482,
+          "log2fc_hom_vs_wt": 1.019,
+          "hom_mean_pct_nuclei": 0.47,
+          "wt_mean_pct_nuclei": 0.2,
+          "welch_log2_p": 0.09536,
+          "mann_whitney_p": 0.08642,
+          "hom_total_umi": 17,
+          "wt_total_umi": 2
+        }
+      }
+    },
+    "POSTN": {
+      "role": "Periostin activated myofibroblast marker",
+      "hom_total_umi_all_lineages": 856,
+      "wt_total_umi_all_lineages": 281,
+      "dominant_umi_source_hom": "Pericyte_SMC",
+      "dominant_umi_source_wt": "Pericyte_SMC",
+      "peak_cpm_lineage_hom": "Pericyte_SMC",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 21.3,
+        "Fibroblast": 30.8,
+        "Endothelial": 10.0,
+        "Pericyte_SMC": 32.9,
+        "Macrophage_Myeloid": 1.8,
+        "Lymphoid": 0.1,
+        "Schwann_Neuronal": 3.0
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 23.5,
+        "Fibroblast": 29.2,
+        "Endothelial": 15.3,
+        "Pericyte_SMC": 29.9,
+        "Macrophage_Myeloid": 1.1,
+        "Lymphoid": 0.0,
+        "Schwann_Neuronal": 1.1
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 1.446,
+          "wt_mean_cpm": 1.233,
+          "log2fc_hom_vs_wt": 0.167,
+          "hom_mean_pct_nuclei": 1.0,
+          "wt_mean_pct_nuclei": 0.75,
+          "welch_log2_p": 0.37992,
+          "mann_whitney_p": 0.64751,
+          "hom_total_umi": 182,
+          "wt_total_umi": 66
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 9.507,
+          "wt_mean_cpm": 5.704,
+          "log2fc_hom_vs_wt": 0.69,
+          "hom_mean_pct_nuclei": 2.32,
+          "wt_mean_pct_nuclei": 1.57,
+          "welch_log2_p": 0.09396,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 264,
+          "wt_total_umi": 82
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 1.994,
+          "wt_mean_cpm": 2.298,
+          "log2fc_hom_vs_wt": -0.166,
+          "hom_mean_pct_nuclei": 0.59,
+          "wt_mean_pct_nuclei": 0.78,
+          "welch_log2_p": 0.52407,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 86,
+          "wt_total_umi": 43
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 11.917,
+          "wt_mean_cpm": 9.119,
+          "log2fc_hom_vs_wt": 0.368,
+          "hom_mean_pct_nuclei": 2.99,
+          "wt_mean_pct_nuclei": 3.35,
+          "welch_log2_p": 0.59194,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 282,
+          "wt_total_umi": 84
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 0.944,
+          "wt_mean_cpm": 0.38,
+          "log2fc_hom_vs_wt": 0.714,
+          "hom_mean_pct_nuclei": 0.36,
+          "wt_mean_pct_nuclei": 0.16,
+          "welch_log2_p": 0.2858,
+          "mann_whitney_p": 0.24863,
+          "hom_total_umi": 15,
+          "wt_total_umi": 3
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 5.869,
+          "wt_mean_cpm": 0.0,
+          "log2fc_hom_vs_wt": 3.671,
+          "hom_mean_pct_nuclei": 2.86,
+          "wt_mean_pct_nuclei": 0.0,
+          "welch_log2_p": 0.35592,
+          "mann_whitney_p": 0.66252,
+          "hom_total_umi": 1,
+          "wt_total_umi": 0
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 3.712,
+          "wt_mean_cpm": 0.847,
+          "log2fc_hom_vs_wt": 1.645,
+          "hom_mean_pct_nuclei": 0.94,
+          "wt_mean_pct_nuclei": 0.34,
+          "welch_log2_p": 0.16258,
+          "mann_whitney_p": 0.24863,
+          "hom_total_umi": 26,
+          "wt_total_umi": 3
+        }
+      }
+    },
+    "COL1A1": {
+      "role": "Fibrillar collagen type I alpha 1",
+      "hom_total_umi_all_lineages": 12924,
+      "wt_total_umi_all_lineages": 5383,
+      "dominant_umi_source_hom": "Fibroblast",
+      "dominant_umi_source_wt": "Fibroblast",
+      "peak_cpm_lineage_hom": "Fibroblast",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 15.3,
+        "Fibroblast": 54.5,
+        "Endothelial": 10.1,
+        "Pericyte_SMC": 10.8,
+        "Macrophage_Myeloid": 3.6,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 5.4
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 14.0,
+        "Fibroblast": 57.2,
+        "Endothelial": 9.8,
+        "Pericyte_SMC": 9.6,
+        "Macrophage_Myeloid": 3.5,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 5.7
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 13.315,
+          "wt_mean_cpm": 12.09,
+          "log2fc_hom_vs_wt": 0.134,
+          "hom_mean_pct_nuclei": 8.63,
+          "wt_mean_pct_nuclei": 7.02,
+          "welch_log2_p": 0.67866,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 1982,
+          "wt_total_umi": 753
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 248.982,
+          "wt_mean_cpm": 188.954,
+          "log2fc_hom_vs_wt": 0.397,
+          "hom_mean_pct_nuclei": 49.39,
+          "wt_mean_pct_nuclei": 39.67,
+          "welch_log2_p": 0.47674,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 7039,
+          "wt_total_umi": 3078
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 36.578,
+          "wt_mean_cpm": 27.572,
+          "log2fc_hom_vs_wt": 0.401,
+          "hom_mean_pct_nuclei": 10.47,
+          "wt_mean_pct_nuclei": 8.69,
+          "welch_log2_p": 0.45611,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 1305,
+          "wt_total_umi": 528
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 65.166,
+          "wt_mean_cpm": 52.63,
+          "log2fc_hom_vs_wt": 0.306,
+          "hom_mean_pct_nuclei": 17.66,
+          "wt_mean_pct_nuclei": 17.62,
+          "welch_log2_p": 0.56911,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 1402,
+          "wt_total_umi": 517
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 31.692,
+          "wt_mean_cpm": 31.345,
+          "log2fc_hom_vs_wt": 0.016,
+          "hom_mean_pct_nuclei": 9.99,
+          "wt_mean_pct_nuclei": 10.29,
+          "welch_log2_p": 0.90417,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 462,
+          "wt_total_umi": 186
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 46.612,
+          "wt_mean_cpm": 29.341,
+          "log2fc_hom_vs_wt": 0.659,
+          "hom_mean_pct_nuclei": 11.88,
+          "wt_mean_pct_nuclei": 11.35,
+          "welch_log2_p": 0.55148,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 30,
+          "wt_total_umi": 12
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 104.428,
+          "wt_mean_cpm": 91.785,
+          "log2fc_hom_vs_wt": 0.185,
+          "hom_mean_pct_nuclei": 24.83,
+          "wt_mean_pct_nuclei": 25.07,
+          "welch_log2_p": 0.98759,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 704,
+          "wt_total_umi": 309
+        }
+      }
+    },
+    "COL3A1": {
+      "role": "Fibrillar collagen type III alpha 1",
+      "hom_total_umi_all_lineages": 47808,
+      "wt_total_umi_all_lineages": 19662,
+      "dominant_umi_source_hom": "Fibroblast",
+      "dominant_umi_source_wt": "Fibroblast",
+      "peak_cpm_lineage_hom": "Fibroblast",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 12.9,
+        "Fibroblast": 59.8,
+        "Endothelial": 8.4,
+        "Pericyte_SMC": 11.9,
+        "Macrophage_Myeloid": 3.6,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 3.2
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 10.8,
+        "Fibroblast": 63.1,
+        "Endothelial": 8.8,
+        "Pericyte_SMC": 11.5,
+        "Macrophage_Myeloid": 2.7,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 2.9
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 42.653,
+          "wt_mean_cpm": 34.443,
+          "log2fc_hom_vs_wt": 0.304,
+          "hom_mean_pct_nuclei": 21.55,
+          "wt_mean_pct_nuclei": 17.81,
+          "welch_log2_p": 0.51477,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 6167,
+          "wt_total_umi": 2127
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 993.242,
+          "wt_mean_cpm": 808.649,
+          "log2fc_hom_vs_wt": 0.296,
+          "hom_mean_pct_nuclei": 86.21,
+          "wt_mean_pct_nuclei": 81.85,
+          "welch_log2_p": 0.49446,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 28606,
+          "wt_total_umi": 12405
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 110.467,
+          "wt_mean_cpm": 91.977,
+          "log2fc_hom_vs_wt": 0.263,
+          "hom_mean_pct_nuclei": 23.93,
+          "wt_mean_pct_nuclei": 23.32,
+          "welch_log2_p": 0.5256,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 3997,
+          "wt_total_umi": 1739
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 263.769,
+          "wt_mean_cpm": 231.364,
+          "log2fc_hom_vs_wt": 0.189,
+          "hom_mean_pct_nuclei": 47.15,
+          "wt_mean_pct_nuclei": 46.71,
+          "welch_log2_p": 0.85823,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 5708,
+          "wt_total_umi": 2261
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 110.739,
+          "wt_mean_cpm": 90.261,
+          "log2fc_hom_vs_wt": 0.294,
+          "hom_mean_pct_nuclei": 24.77,
+          "wt_mean_pct_nuclei": 21.27,
+          "welch_log2_p": 0.53182,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 1700,
+          "wt_total_umi": 526
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 123.383,
+          "wt_mean_cpm": 99.955,
+          "log2fc_hom_vs_wt": 0.302,
+          "hom_mean_pct_nuclei": 28.87,
+          "wt_mean_pct_nuclei": 26.36,
+          "welch_log2_p": 0.91804,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 113,
+          "wt_total_umi": 39
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 205.137,
+          "wt_mean_cpm": 161.665,
+          "log2fc_hom_vs_wt": 0.343,
+          "hom_mean_pct_nuclei": 36.82,
+          "wt_mean_pct_nuclei": 35.6,
+          "welch_log2_p": 0.46828,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 1517,
+          "wt_total_umi": 565
+        }
+      }
+    },
+    "TGFB2": {
+      "role": "Transforming growth factor beta-2",
+      "hom_total_umi_all_lineages": 5115,
+      "wt_total_umi_all_lineages": 2571,
+      "dominant_umi_source_hom": "Fibroblast",
+      "dominant_umi_source_wt": "Fibroblast",
+      "peak_cpm_lineage_hom": "Fibroblast",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 20.7,
+        "Fibroblast": 47.3,
+        "Endothelial": 14.9,
+        "Pericyte_SMC": 8.4,
+        "Macrophage_Myeloid": 4.0,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 4.5
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 15.0,
+        "Fibroblast": 61.7,
+        "Endothelial": 11.9,
+        "Pericyte_SMC": 5.4,
+        "Macrophage_Myeloid": 3.0,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 3.0
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 6.928,
+          "wt_mean_cpm": 6.928,
+          "log2fc_hom_vs_wt": -0.0,
+          "hom_mean_pct_nuclei": 3.71,
+          "wt_mean_pct_nuclei": 2.94,
+          "welch_log2_p": 0.84055,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 1060,
+          "wt_total_umi": 385
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 86.991,
+          "wt_mean_cpm": 102.172,
+          "log2fc_hom_vs_wt": -0.231,
+          "hom_mean_pct_nuclei": 20.64,
+          "wt_mean_pct_nuclei": 23.5,
+          "welch_log2_p": 0.41417,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 2417,
+          "wt_total_umi": 1586
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 20.222,
+          "wt_mean_cpm": 17.534,
+          "log2fc_hom_vs_wt": 0.2,
+          "hom_mean_pct_nuclei": 5.19,
+          "wt_mean_pct_nuclei": 4.42,
+          "welch_log2_p": 0.56834,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 762,
+          "wt_total_umi": 305
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 18.883,
+          "wt_mean_cpm": 14.338,
+          "log2fc_hom_vs_wt": 0.385,
+          "hom_mean_pct_nuclei": 4.52,
+          "wt_mean_pct_nuclei": 3.94,
+          "welch_log2_p": 0.54148,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 431,
+          "wt_total_umi": 138
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 12.96,
+          "wt_mean_cpm": 16.122,
+          "log2fc_hom_vs_wt": -0.304,
+          "hom_mean_pct_nuclei": 3.79,
+          "wt_mean_pct_nuclei": 3.97,
+          "welch_log2_p": 0.9861,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 204,
+          "wt_total_umi": 76
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 10.686,
+          "wt_mean_cpm": 9.902,
+          "log2fc_hom_vs_wt": 0.105,
+          "hom_mean_pct_nuclei": 3.11,
+          "wt_mean_pct_nuclei": 3.8,
+          "welch_log2_p": 0.81999,
+          "mann_whitney_p": 0.9064,
+          "hom_total_umi": 12,
+          "wt_total_umi": 4
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 28.685,
+          "wt_mean_cpm": 24.321,
+          "log2fc_hom_vs_wt": 0.234,
+          "hom_mean_pct_nuclei": 6.94,
+          "wt_mean_pct_nuclei": 6.89,
+          "welch_log2_p": 0.76855,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 229,
+          "wt_total_umi": 77
+        }
+      }
+    },
+    "MMP2": {
+      "role": "Matrix metalloproteinase-2",
+      "hom_total_umi_all_lineages": 18696,
+      "wt_total_umi_all_lineages": 6570,
+      "dominant_umi_source_hom": "Fibroblast",
+      "dominant_umi_source_wt": "Fibroblast",
+      "peak_cpm_lineage_hom": "Fibroblast",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 21.3,
+        "Fibroblast": 42.5,
+        "Endothelial": 16.0,
+        "Pericyte_SMC": 11.2,
+        "Macrophage_Myeloid": 4.9,
+        "Lymphoid": 0.4,
+        "Schwann_Neuronal": 3.6
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 16.3,
+        "Fibroblast": 52.6,
+        "Endothelial": 14.4,
+        "Pericyte_SMC": 9.5,
+        "Macrophage_Myeloid": 3.7,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 3.1
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 25.596,
+          "wt_mean_cpm": 18.004,
+          "log2fc_hom_vs_wt": 0.496,
+          "hom_mean_pct_nuclei": 15.33,
+          "wt_mean_pct_nuclei": 10.46,
+          "welch_log2_p": 0.34689,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 3974,
+          "wt_total_umi": 1073
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 273.418,
+          "wt_mean_cpm": 223.37,
+          "log2fc_hom_vs_wt": 0.291,
+          "hom_mean_pct_nuclei": 51.53,
+          "wt_mean_pct_nuclei": 46.88,
+          "welch_log2_p": 0.52652,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 7955,
+          "wt_total_umi": 3458
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 74.937,
+          "wt_mean_cpm": 51.181,
+          "log2fc_hom_vs_wt": 0.546,
+          "hom_mean_pct_nuclei": 20.18,
+          "wt_mean_pct_nuclei": 15.58,
+          "welch_log2_p": 0.12207,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 2995,
+          "wt_total_umi": 946
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 86.25,
+          "wt_mean_cpm": 64.539,
+          "log2fc_hom_vs_wt": 0.416,
+          "hom_mean_pct_nuclei": 22.71,
+          "wt_mean_pct_nuclei": 19.97,
+          "welch_log2_p": 0.2038,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 2096,
+          "wt_total_umi": 627
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 56.007,
+          "wt_mean_cpm": 43.732,
+          "log2fc_hom_vs_wt": 0.353,
+          "hom_mean_pct_nuclei": 17.08,
+          "wt_mean_pct_nuclei": 14.44,
+          "welch_log2_p": 0.38592,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 922,
+          "wt_total_umi": 246
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 57.626,
+          "wt_mean_cpm": 36.218,
+          "log2fc_hom_vs_wt": 0.663,
+          "hom_mean_pct_nuclei": 16.72,
+          "wt_mean_pct_nuclei": 11.3,
+          "welch_log2_p": 0.78424,
+          "mann_whitney_p": 0.35604,
+          "hom_total_umi": 78,
+          "wt_total_umi": 15
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 69.193,
+          "wt_mean_cpm": 55.93,
+          "log2fc_hom_vs_wt": 0.305,
+          "hom_mean_pct_nuclei": 18.16,
+          "wt_mean_pct_nuclei": 17.29,
+          "welch_log2_p": 0.40001,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 676,
+          "wt_total_umi": 205
+        }
+      }
+    },
+    "TIMP1": {
+      "role": "Tissue inhibitor of metalloproteinases-1",
+      "hom_total_umi_all_lineages": 6349,
+      "wt_total_umi_all_lineages": 2217,
+      "dominant_umi_source_hom": "Endothelial",
+      "dominant_umi_source_wt": "Endothelial",
+      "peak_cpm_lineage_hom": "Fibroblast",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 24.6,
+        "Fibroblast": 24.9,
+        "Endothelial": 25.6,
+        "Pericyte_SMC": 12.5,
+        "Macrophage_Myeloid": 6.6,
+        "Lymphoid": 0.4,
+        "Schwann_Neuronal": 5.3
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 21.1,
+        "Fibroblast": 24.9,
+        "Endothelial": 31.1,
+        "Pericyte_SMC": 13.7,
+        "Macrophage_Myeloid": 5.4,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 3.7
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 10.128,
+          "wt_mean_cpm": 8.717,
+          "log2fc_hom_vs_wt": 0.205,
+          "hom_mean_pct_nuclei": 6.5,
+          "wt_mean_pct_nuclei": 5.32,
+          "welch_log2_p": 0.93115,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 1562,
+          "wt_total_umi": 467
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 48.429,
+          "wt_mean_cpm": 35.663,
+          "log2fc_hom_vs_wt": 0.436,
+          "hom_mean_pct_nuclei": 13.94,
+          "wt_mean_pct_nuclei": 11.18,
+          "welch_log2_p": 0.27092,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 1581,
+          "wt_total_umi": 551
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 36.714,
+          "wt_mean_cpm": 40.114,
+          "log2fc_hom_vs_wt": -0.126,
+          "hom_mean_pct_nuclei": 10.57,
+          "wt_mean_pct_nuclei": 12.23,
+          "welch_log2_p": 0.52669,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 1627,
+          "wt_total_umi": 689
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 27.721,
+          "wt_mean_cpm": 32.268,
+          "log2fc_hom_vs_wt": -0.216,
+          "hom_mean_pct_nuclei": 8.13,
+          "wt_mean_pct_nuclei": 10.71,
+          "welch_log2_p": 0.41697,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 796,
+          "wt_total_umi": 304
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 24.803,
+          "wt_mean_cpm": 24.589,
+          "log2fc_hom_vs_wt": 0.012,
+          "hom_mean_pct_nuclei": 8.59,
+          "wt_mean_pct_nuclei": 9.39,
+          "welch_log2_p": 0.87424,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 421,
+          "wt_total_umi": 120
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 19.545,
+          "wt_mean_cpm": 15.782,
+          "log2fc_hom_vs_wt": 0.3,
+          "hom_mean_pct_nuclei": 6.32,
+          "wt_mean_pct_nuclei": 7.41,
+          "welch_log2_p": 0.31278,
+          "mann_whitney_p": 0.81752,
+          "hom_total_umi": 27,
+          "wt_total_umi": 5
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 25.01,
+          "wt_mean_cpm": 25.16,
+          "log2fc_hom_vs_wt": -0.008,
+          "hom_mean_pct_nuclei": 8.09,
+          "wt_mean_pct_nuclei": 9.05,
+          "welch_log2_p": 0.76041,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 335,
+          "wt_total_umi": 81
+        }
+      }
+    },
+    "SERPINE1": {
+      "role": "PAI-1 / fibrotic & prothrombotic remodeling marker",
+      "hom_total_umi_all_lineages": 8731,
+      "wt_total_umi_all_lineages": 1543,
+      "dominant_umi_source_hom": "Endothelial",
+      "dominant_umi_source_wt": "Endothelial",
+      "peak_cpm_lineage_hom": "Endothelial",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 24.6,
+        "Fibroblast": 24.8,
+        "Endothelial": 28.6,
+        "Pericyte_SMC": 11.9,
+        "Macrophage_Myeloid": 7.0,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 2.9
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 12.8,
+        "Fibroblast": 18.8,
+        "Endothelial": 48.0,
+        "Pericyte_SMC": 13.1,
+        "Macrophage_Myeloid": 2.9,
+        "Lymphoid": 0.3,
+        "Schwann_Neuronal": 4.3
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 9.831,
+          "wt_mean_cpm": 3.511,
+          "log2fc_hom_vs_wt": 1.365,
+          "hom_mean_pct_nuclei": 4.31,
+          "wt_mean_pct_nuclei": 2.01,
+          "welch_log2_p": 0.35258,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 2145,
+          "wt_total_umi": 197
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 62.837,
+          "wt_mean_cpm": 20.593,
+          "log2fc_hom_vs_wt": 1.586,
+          "hom_mean_pct_nuclei": 8.57,
+          "wt_mean_pct_nuclei": 5.25,
+          "welch_log2_p": 0.24242,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 2165,
+          "wt_total_umi": 290
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 70.182,
+          "wt_mean_cpm": 43.72,
+          "log2fc_hom_vs_wt": 0.677,
+          "hom_mean_pct_nuclei": 11.95,
+          "wt_mean_pct_nuclei": 10.63,
+          "welch_log2_p": 0.67908,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 2499,
+          "wt_total_umi": 740
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 48.548,
+          "wt_mean_cpm": 21.128,
+          "log2fc_hom_vs_wt": 1.181,
+          "hom_mean_pct_nuclei": 7.75,
+          "wt_mean_pct_nuclei": 5.85,
+          "welch_log2_p": 0.24084,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 1037,
+          "wt_total_umi": 202
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 26.557,
+          "wt_mean_cpm": 8.824,
+          "log2fc_hom_vs_wt": 1.537,
+          "hom_mean_pct_nuclei": 5.33,
+          "wt_mean_pct_nuclei": 3.3,
+          "welch_log2_p": 0.22028,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 608,
+          "wt_total_umi": 44
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 9.735,
+          "wt_mean_cpm": 17.077,
+          "log2fc_hom_vs_wt": -0.78,
+          "hom_mean_pct_nuclei": 3.24,
+          "wt_mean_pct_nuclei": 3.66,
+          "welch_log2_p": 0.4258,
+          "mann_whitney_p": 0.52091,
+          "hom_total_umi": 20,
+          "wt_total_umi": 4
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 34.439,
+          "wt_mean_cpm": 18.551,
+          "log2fc_hom_vs_wt": 0.875,
+          "hom_mean_pct_nuclei": 6.4,
+          "wt_mean_pct_nuclei": 5.99,
+          "welch_log2_p": 0.96529,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 257,
+          "wt_total_umi": 66
+        }
+      }
+    },
+    "MYH7": {
+      "role": "Beta-myosin heavy chain (mavacamten & aficamten target)",
+      "hom_total_umi_all_lineages": 835530,
+      "wt_total_umi_all_lineages": 447569,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Endothelial",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 41.2,
+        "Fibroblast": 10.1,
+        "Endothelial": 25.0,
+        "Pericyte_SMC": 11.5,
+        "Macrophage_Myeloid": 4.9,
+        "Lymphoid": 0.3,
+        "Schwann_Neuronal": 7.0
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 53.4,
+        "Fibroblast": 9.6,
+        "Endothelial": 18.7,
+        "Pericyte_SMC": 9.5,
+        "Macrophage_Myeloid": 4.6,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 3.9
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 2541.369,
+          "wt_mean_cpm": 4301.326,
+          "log2fc_hom_vs_wt": -0.759,
+          "hom_mean_pct_nuclei": 99.78,
+          "wt_mean_pct_nuclei": 100.0,
+          "welch_log2_p": 0.01225,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 344406,
+          "wt_total_umi": 239101
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 1874.151,
+          "wt_mean_cpm": 2787.397,
+          "log2fc_hom_vs_wt": -0.573,
+          "hom_mean_pct_nuclei": 91.98,
+          "wt_mean_pct_nuclei": 98.79,
+          "welch_log2_p": 0.1056,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 84241,
+          "wt_total_umi": 42983
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 2790.524,
+          "wt_mean_cpm": 4631.732,
+          "log2fc_hom_vs_wt": -0.731,
+          "hom_mean_pct_nuclei": 93.99,
+          "wt_mean_pct_nuclei": 99.57,
+          "welch_log2_p": 0.03746,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 208807,
+          "wt_total_umi": 83773
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 2500.655,
+          "wt_mean_cpm": 4354.098,
+          "log2fc_hom_vs_wt": -0.8,
+          "hom_mean_pct_nuclei": 93.19,
+          "wt_mean_pct_nuclei": 99.34,
+          "welch_log2_p": 0.03034,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 95879,
+          "wt_total_umi": 42698
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 2254.875,
+          "wt_mean_cpm": 3766.851,
+          "log2fc_hom_vs_wt": -0.74,
+          "hom_mean_pct_nuclei": 93.34,
+          "wt_mean_pct_nuclei": 99.23,
+          "welch_log2_p": 0.03282,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 41258,
+          "wt_total_umi": 20382
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 2058.648,
+          "wt_mean_cpm": 3588.969,
+          "log2fc_hom_vs_wt": -0.802,
+          "hom_mean_pct_nuclei": 88.22,
+          "wt_mean_pct_nuclei": 97.62,
+          "welch_log2_p": 0.14755,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 2258,
+          "wt_total_umi": 1013
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 2580.362,
+          "wt_mean_cpm": 4880.36,
+          "log2fc_hom_vs_wt": -0.919,
+          "hom_mean_pct_nuclei": 94.09,
+          "wt_mean_pct_nuclei": 99.77,
+          "welch_log2_p": 0.01713,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 58681,
+          "wt_total_umi": 17619
+        }
+      }
+    },
+    "MYH6": {
+      "role": "Alpha-myosin heavy chain (isoform switch)",
+      "hom_total_umi_all_lineages": 3402,
+      "wt_total_umi_all_lineages": 1566,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Cardiomyocyte",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 64.1,
+        "Fibroblast": 5.8,
+        "Endothelial": 13.1,
+        "Pericyte_SMC": 8.9,
+        "Macrophage_Myeloid": 3.5,
+        "Lymphoid": 0.1,
+        "Schwann_Neuronal": 4.6
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 72.7,
+        "Fibroblast": 5.6,
+        "Endothelial": 11.7,
+        "Pericyte_SMC": 4.1,
+        "Macrophage_Myeloid": 2.7,
+        "Lymphoid": 0.1,
+        "Schwann_Neuronal": 3.1
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 16.924,
+          "wt_mean_cpm": 19.148,
+          "log2fc_hom_vs_wt": -0.173,
+          "hom_mean_pct_nuclei": 7.1,
+          "wt_mean_pct_nuclei": 7.43,
+          "welch_log2_p": 0.64729,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 2179,
+          "wt_total_umi": 1138
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 4.916,
+          "wt_mean_cpm": 5.669,
+          "log2fc_hom_vs_wt": -0.188,
+          "hom_mean_pct_nuclei": 1.45,
+          "wt_mean_pct_nuclei": 1.91,
+          "welch_log2_p": 0.54094,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 198,
+          "wt_total_umi": 88
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 8.472,
+          "wt_mean_cpm": 9.376,
+          "log2fc_hom_vs_wt": -0.139,
+          "hom_mean_pct_nuclei": 1.78,
+          "wt_mean_pct_nuclei": 2.99,
+          "welch_log2_p": 0.40688,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 446,
+          "wt_total_umi": 184
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 11.5,
+          "wt_mean_cpm": 6.092,
+          "log2fc_hom_vs_wt": 0.864,
+          "hom_mean_pct_nuclei": 2.28,
+          "wt_mean_pct_nuclei": 2.28,
+          "welch_log2_p": 0.56363,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 304,
+          "wt_total_umi": 64
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 6.48,
+          "wt_mean_cpm": 6.806,
+          "log2fc_hom_vs_wt": -0.066,
+          "hom_mean_pct_nuclei": 2.27,
+          "wt_mean_pct_nuclei": 2.79,
+          "welch_log2_p": 0.81309,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 118,
+          "wt_total_umi": 42
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 2.074,
+          "wt_mean_cpm": 2.659,
+          "log2fc_hom_vs_wt": -0.295,
+          "hom_mean_pct_nuclei": 0.82,
+          "wt_mean_pct_nuclei": 1.28,
+          "welch_log2_p": 0.70789,
+          "mann_whitney_p": 0.74495,
+          "hom_total_umi": 2,
+          "wt_total_umi": 1
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 9.85,
+          "wt_mean_cpm": 13.462,
+          "log2fc_hom_vs_wt": -0.432,
+          "hom_mean_pct_nuclei": 2.52,
+          "wt_mean_pct_nuclei": 5.14,
+          "welch_log2_p": 0.19182,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 155,
+          "wt_total_umi": 49
+        }
+      }
+    },
+    "MYBPC3": {
+      "role": "Cardiac myosin-binding protein C (causal feline HCM locus)",
+      "hom_total_umi_all_lineages": 189481,
+      "wt_total_umi_all_lineages": 74840,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Cardiomyocyte",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 66.3,
+        "Fibroblast": 5.7,
+        "Endothelial": 13.7,
+        "Pericyte_SMC": 6.5,
+        "Macrophage_Myeloid": 3.4,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 4.1
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 68.5,
+        "Fibroblast": 6.2,
+        "Endothelial": 12.2,
+        "Pericyte_SMC": 6.6,
+        "Macrophage_Myeloid": 3.5,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 2.9
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 925.411,
+          "wt_mean_cpm": 917.36,
+          "log2fc_hom_vs_wt": 0.013,
+          "hom_mean_pct_nuclei": 96.81,
+          "wt_mean_pct_nuclei": 96.05,
+          "welch_log2_p": 0.98861,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 125707,
+          "wt_total_umi": 51254
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 243.691,
+          "wt_mean_cpm": 300.083,
+          "log2fc_hom_vs_wt": -0.3,
+          "hom_mean_pct_nuclei": 44.43,
+          "wt_mean_pct_nuclei": 55.39,
+          "welch_log2_p": 0.22509,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 10893,
+          "wt_total_umi": 4605
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 360.76,
+          "wt_mean_cpm": 497.985,
+          "log2fc_hom_vs_wt": -0.465,
+          "hom_mean_pct_nuclei": 51.66,
+          "wt_mean_pct_nuclei": 68.31,
+          "welch_log2_p": 0.12988,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 25996,
+          "wt_total_umi": 9095
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 345.345,
+          "wt_mean_cpm": 503.608,
+          "log2fc_hom_vs_wt": -0.544,
+          "hom_mean_pct_nuclei": 49.66,
+          "wt_mean_pct_nuclei": 67.66,
+          "welch_log2_p": 0.09002,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 12384,
+          "wt_total_umi": 4974
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 364.209,
+          "wt_mean_cpm": 470.006,
+          "log2fc_hom_vs_wt": -0.367,
+          "hom_mean_pct_nuclei": 51.03,
+          "wt_mean_pct_nuclei": 63.4,
+          "welch_log2_p": 0.22512,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 6458,
+          "wt_total_umi": 2601
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 325.584,
+          "wt_mean_cpm": 502.295,
+          "log2fc_hom_vs_wt": -0.625,
+          "hom_mean_pct_nuclei": 47.62,
+          "wt_mean_pct_nuclei": 64.31,
+          "welch_log2_p": 0.23393,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 357,
+          "wt_total_umi": 164
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 390.994,
+          "wt_mean_cpm": 599.29,
+          "log2fc_hom_vs_wt": -0.615,
+          "hom_mean_pct_nuclei": 52.33,
+          "wt_mean_pct_nuclei": 75.38,
+          "welch_log2_p": 0.05435,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 7686,
+          "wt_total_umi": 2147
+        }
+      }
+    },
+    "NPPA": {
+      "role": "Atrial natriuretic peptide (wall-stress marker)",
+      "hom_total_umi_all_lineages": 981,
+      "wt_total_umi_all_lineages": 69,
+      "dominant_umi_source_hom": "Endothelial",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Macrophage_Myeloid",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 26.3,
+        "Fibroblast": 13.3,
+        "Endothelial": 31.1,
+        "Pericyte_SMC": 13.1,
+        "Macrophage_Myeloid": 5.8,
+        "Lymphoid": 0.1,
+        "Schwann_Neuronal": 10.3
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 59.4,
+        "Fibroblast": 8.7,
+        "Endothelial": 10.1,
+        "Pericyte_SMC": 8.7,
+        "Macrophage_Myeloid": 7.2,
+        "Lymphoid": 0.0,
+        "Schwann_Neuronal": 5.8
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 1.897,
+          "wt_mean_cpm": 0.966,
+          "log2fc_hom_vs_wt": 0.71,
+          "hom_mean_pct_nuclei": 1.02,
+          "wt_mean_pct_nuclei": 0.38,
+          "welch_log2_p": 0.78872,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 258,
+          "wt_total_umi": 41
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 2.245,
+          "wt_mean_cpm": 0.481,
+          "log2fc_hom_vs_wt": 1.484,
+          "hom_mean_pct_nuclei": 0.82,
+          "wt_mean_pct_nuclei": 0.18,
+          "welch_log2_p": 0.61254,
+          "mann_whitney_p": 0.8079,
+          "hom_total_umi": 130,
+          "wt_total_umi": 6
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 2.666,
+          "wt_mean_cpm": 0.508,
+          "log2fc_hom_vs_wt": 1.651,
+          "hom_mean_pct_nuclei": 0.96,
+          "wt_mean_pct_nuclei": 0.16,
+          "welch_log2_p": 0.25882,
+          "mann_whitney_p": 0.42362,
+          "hom_total_umi": 305,
+          "wt_total_umi": 7
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 2.448,
+          "wt_mean_cpm": 0.777,
+          "log2fc_hom_vs_wt": 1.207,
+          "hom_mean_pct_nuclei": 0.92,
+          "wt_mean_pct_nuclei": 0.3,
+          "welch_log2_p": 0.71365,
+          "mann_whitney_p": 0.9064,
+          "hom_total_umi": 129,
+          "wt_total_umi": 6
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 2.67,
+          "wt_mean_cpm": 1.587,
+          "log2fc_hom_vs_wt": 0.603,
+          "hom_mean_pct_nuclei": 1.0,
+          "wt_mean_pct_nuclei": 0.56,
+          "welch_log2_p": 0.98628,
+          "mann_whitney_p": 0.9064,
+          "hom_total_umi": 57,
+          "wt_total_umi": 5
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 1.037,
+          "wt_mean_cpm": 0.0,
+          "log2fc_hom_vs_wt": 1.62,
+          "hom_mean_pct_nuclei": 0.41,
+          "wt_mean_pct_nuclei": 0.0,
+          "welch_log2_p": 0.35592,
+          "mann_whitney_p": 0.66252,
+          "hom_total_umi": 1,
+          "wt_total_umi": 0
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 2.249,
+          "wt_mean_cpm": 1.42,
+          "log2fc_hom_vs_wt": 0.517,
+          "hom_mean_pct_nuclei": 0.8,
+          "wt_mean_pct_nuclei": 0.45,
+          "welch_log2_p": 0.64607,
+          "mann_whitney_p": 0.3688,
+          "hom_total_umi": 101,
+          "wt_total_umi": 4
+        }
+      }
+    },
+    "NPPB": {
+      "role": "B-type natriuretic peptide (NT-proBNP precursor)",
+      "hom_total_umi_all_lineages": 11261,
+      "wt_total_umi_all_lineages": 3486,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Lymphoid",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 33.6,
+        "Fibroblast": 11.3,
+        "Endothelial": 29.6,
+        "Pericyte_SMC": 11.8,
+        "Macrophage_Myeloid": 4.5,
+        "Lymphoid": 0.3,
+        "Schwann_Neuronal": 8.8
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 65.8,
+        "Fibroblast": 7.7,
+        "Endothelial": 12.9,
+        "Pericyte_SMC": 7.4,
+        "Macrophage_Myeloid": 3.1,
+        "Lymphoid": 0.3,
+        "Schwann_Neuronal": 2.6
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 26.096,
+          "wt_mean_cpm": 42.653,
+          "log2fc_hom_vs_wt": -0.698,
+          "hom_mean_pct_nuclei": 9.19,
+          "wt_mean_pct_nuclei": 10.61,
+          "welch_log2_p": 0.43609,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 3789,
+          "wt_total_umi": 2294
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 22.861,
+          "wt_mean_cpm": 16.74,
+          "log2fc_hom_vs_wt": 0.438,
+          "hom_mean_pct_nuclei": 7.07,
+          "wt_mean_pct_nuclei": 5.02,
+          "welch_log2_p": 0.5404,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 1272,
+          "wt_total_umi": 270
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 28.062,
+          "wt_mean_cpm": 27.884,
+          "log2fc_hom_vs_wt": 0.009,
+          "hom_mean_pct_nuclei": 7.94,
+          "wt_mean_pct_nuclei": 7.12,
+          "welch_log2_p": 0.43482,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 3332,
+          "wt_total_umi": 451
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 26.138,
+          "wt_mean_cpm": 28.362,
+          "log2fc_hom_vs_wt": -0.116,
+          "hom_mean_pct_nuclei": 7.43,
+          "wt_mean_pct_nuclei": 7.29,
+          "welch_log2_p": 0.46346,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 1329,
+          "wt_total_umi": 259
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 23.68,
+          "wt_mean_cpm": 23.781,
+          "log2fc_hom_vs_wt": -0.006,
+          "hom_mean_pct_nuclei": 7.45,
+          "wt_mean_pct_nuclei": 6.62,
+          "welch_log2_p": 0.40595,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 511,
+          "wt_total_umi": 109
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 39.762,
+          "wt_mean_cpm": 31.094,
+          "log2fc_hom_vs_wt": 0.35,
+          "hom_mean_pct_nuclei": 11.95,
+          "wt_mean_pct_nuclei": 9.79,
+          "welch_log2_p": 0.91212,
+          "mann_whitney_p": 0.81752,
+          "hom_total_umi": 36,
+          "wt_total_umi": 12
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 27.539,
+          "wt_mean_cpm": 38.763,
+          "log2fc_hom_vs_wt": -0.486,
+          "hom_mean_pct_nuclei": 7.85,
+          "wt_mean_pct_nuclei": 9.47,
+          "welch_log2_p": 0.29904,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 992,
+          "wt_total_umi": 91
+        }
+      }
+    },
+    "ACTA1": {
+      "role": "Skeletal alpha-actin (hypertrophic fetal program)",
+      "hom_total_umi_all_lineages": 395382,
+      "wt_total_umi_all_lineages": 142232,
+      "dominant_umi_source_hom": "Endothelial",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Endothelial",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 29.7,
+        "Fibroblast": 12.2,
+        "Endothelial": 30.1,
+        "Pericyte_SMC": 13.4,
+        "Macrophage_Myeloid": 5.4,
+        "Lymphoid": 0.3,
+        "Schwann_Neuronal": 9.0
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 48.2,
+        "Fibroblast": 10.8,
+        "Endothelial": 20.8,
+        "Pericyte_SMC": 10.7,
+        "Macrophage_Myeloid": 4.8,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 4.4
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 886.407,
+          "wt_mean_cpm": 1292.715,
+          "log2fc_hom_vs_wt": -0.544,
+          "hom_mean_pct_nuclei": 89.59,
+          "wt_mean_pct_nuclei": 98.04,
+          "welch_log2_p": 0.07767,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 117355,
+          "wt_total_umi": 68617
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 994.963,
+          "wt_mean_cpm": 1055.362,
+          "log2fc_hom_vs_wt": -0.085,
+          "hom_mean_pct_nuclei": 75.89,
+          "wt_mean_pct_nuclei": 92.47,
+          "welch_log2_p": 0.17037,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 48197,
+          "wt_total_umi": 15376
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 1336.066,
+          "wt_mean_cpm": 1755.546,
+          "log2fc_hom_vs_wt": -0.394,
+          "hom_mean_pct_nuclei": 82.38,
+          "wt_mean_pct_nuclei": 95.87,
+          "welch_log2_p": 0.11547,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 118870,
+          "wt_total_umi": 29615
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 1228.597,
+          "wt_mean_cpm": 1675.943,
+          "log2fc_hom_vs_wt": -0.448,
+          "hom_mean_pct_nuclei": 80.29,
+          "wt_mean_pct_nuclei": 94.76,
+          "welch_log2_p": 0.075,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 52862,
+          "wt_total_umi": 15282
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 1101.167,
+          "wt_mean_cpm": 1425.308,
+          "log2fc_hom_vs_wt": -0.372,
+          "hom_mean_pct_nuclei": 79.95,
+          "wt_mean_pct_nuclei": 93.02,
+          "welch_log2_p": 0.08559,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 21405,
+          "wt_total_umi": 6799
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 1050.2,
+          "wt_mean_cpm": 1265.099,
+          "log2fc_hom_vs_wt": -0.268,
+          "hom_mean_pct_nuclei": 67.95,
+          "wt_mean_pct_nuclei": 91.3,
+          "welch_log2_p": 0.21549,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 1162,
+          "wt_total_umi": 351
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 1245.078,
+          "wt_mean_cpm": 1850.278,
+          "log2fc_hom_vs_wt": -0.571,
+          "hom_mean_pct_nuclei": 78.88,
+          "wt_mean_pct_nuclei": 97.06,
+          "welch_log2_p": 0.04888,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 35531,
+          "wt_total_umi": 6192
+        }
+      }
+    },
+    "TTN": {
+      "role": "Titin (canonical cardiomyocyte structural marker)",
+      "hom_total_umi_all_lineages": 3176449,
+      "wt_total_umi_all_lineages": 1770640,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Cardiomyocyte",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 74.2,
+        "Fibroblast": 4.1,
+        "Endothelial": 10.4,
+        "Pericyte_SMC": 5.3,
+        "Macrophage_Myeloid": 2.8,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 3.0
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 71.0,
+        "Fibroblast": 5.7,
+        "Endothelial": 11.2,
+        "Pericyte_SMC": 6.1,
+        "Macrophage_Myeloid": 3.4,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 2.6
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 16765.906,
+          "wt_mean_cpm": 22897.853,
+          "log2fc_hom_vs_wt": -0.45,
+          "hom_mean_pct_nuclei": 100.0,
+          "wt_mean_pct_nuclei": 100.0,
+          "welch_log2_p": 0.07491,
+          "mann_whitney_p": 0.01667,
+          "hom_total_umi": 2355349,
+          "wt_total_umi": 1256446
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 3241.92,
+          "wt_mean_cpm": 6349.512,
+          "log2fc_hom_vs_wt": -0.97,
+          "hom_mean_pct_nuclei": 96.91,
+          "wt_mean_pct_nuclei": 99.84,
+          "welch_log2_p": 0.07069,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 130795,
+          "wt_total_umi": 100444
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 5573.705,
+          "wt_mean_cpm": 10690.499,
+          "log2fc_hom_vs_wt": -0.94,
+          "hom_mean_pct_nuclei": 97.71,
+          "wt_mean_pct_nuclei": 99.94,
+          "welch_log2_p": 0.01878,
+          "mann_whitney_p": 0.06667,
+          "hom_total_umi": 331311,
+          "wt_total_umi": 197914
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 5305.027,
+          "wt_mean_cpm": 10739.391,
+          "log2fc_hom_vs_wt": -1.017,
+          "hom_mean_pct_nuclei": 97.66,
+          "wt_mean_pct_nuclei": 99.94,
+          "welch_log2_p": 0.02057,
+          "mann_whitney_p": 0.03333,
+          "hom_total_umi": 168235,
+          "wt_total_umi": 107509
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 5458.914,
+          "wt_mean_cpm": 10919.872,
+          "log2fc_hom_vs_wt": -1.0,
+          "hom_mean_pct_nuclei": 97.78,
+          "wt_mean_pct_nuclei": 100.0,
+          "welch_log2_p": 0.0394,
+          "mann_whitney_p": 0.03333,
+          "hom_total_umi": 88527,
+          "wt_total_umi": 59987
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 5271.062,
+          "wt_mean_cpm": 9664.309,
+          "log2fc_hom_vs_wt": -0.875,
+          "hom_mean_pct_nuclei": 96.27,
+          "wt_mean_pct_nuclei": 100.0,
+          "welch_log2_p": 0.06781,
+          "mann_whitney_p": 0.03333,
+          "hom_total_umi": 5376,
+          "wt_total_umi": 3061
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 6116.663,
+          "wt_mean_cpm": 12760.238,
+          "log2fc_hom_vs_wt": -1.061,
+          "hom_mean_pct_nuclei": 97.05,
+          "wt_mean_pct_nuclei": 99.89,
+          "welch_log2_p": 0.02183,
+          "mann_whitney_p": 0.03333,
+          "hom_total_umi": 96856,
+          "wt_total_umi": 45279
+        }
+      }
+    },
+    "RYR2": {
+      "role": "Cardiac ryanodine receptor 2",
+      "hom_total_umi_all_lineages": 3500645,
+      "wt_total_umi_all_lineages": 1450117,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Cardiomyocyte",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 87.1,
+        "Fibroblast": 1.8,
+        "Endothelial": 4.7,
+        "Pericyte_SMC": 2.8,
+        "Macrophage_Myeloid": 1.9,
+        "Lymphoid": 0.1,
+        "Schwann_Neuronal": 1.7
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 85.0,
+        "Fibroblast": 2.1,
+        "Endothelial": 5.5,
+        "Pericyte_SMC": 3.6,
+        "Macrophage_Myeloid": 2.0,
+        "Lymphoid": 0.1,
+        "Schwann_Neuronal": 1.7
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 21387.113,
+          "wt_mean_cpm": 22872.939,
+          "log2fc_hom_vs_wt": -0.097,
+          "hom_mean_pct_nuclei": 99.97,
+          "wt_mean_pct_nuclei": 99.96,
+          "welch_log2_p": 0.30636,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 3049779,
+          "wt_total_umi": 1232309
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 1358.655,
+          "wt_mean_cpm": 2047.634,
+          "log2fc_hom_vs_wt": -0.592,
+          "hom_mean_pct_nuclei": 77.37,
+          "wt_mean_pct_nuclei": 92.48,
+          "welch_log2_p": 0.09119,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 61568,
+          "wt_total_umi": 30902
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 2446.406,
+          "wt_mean_cpm": 4424.111,
+          "log2fc_hom_vs_wt": -0.855,
+          "hom_mean_pct_nuclei": 81.6,
+          "wt_mean_pct_nuclei": 96.42,
+          "welch_log2_p": 0.03873,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 164641,
+          "wt_total_umi": 80007
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 2957.744,
+          "wt_mean_cpm": 5275.183,
+          "log2fc_hom_vs_wt": -0.835,
+          "hom_mean_pct_nuclei": 79.94,
+          "wt_mean_pct_nuclei": 95.7,
+          "welch_log2_p": 0.04378,
+          "mann_whitney_p": 0.06667,
+          "hom_total_umi": 96685,
+          "wt_total_umi": 51691
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 3834.652,
+          "wt_mean_cpm": 5233.626,
+          "log2fc_hom_vs_wt": -0.449,
+          "hom_mean_pct_nuclei": 80.24,
+          "wt_mean_pct_nuclei": 93.65,
+          "welch_log2_p": 0.21,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 65330,
+          "wt_total_umi": 28938
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 4346.88,
+          "wt_mean_cpm": 5915.884,
+          "log2fc_hom_vs_wt": -0.445,
+          "hom_mean_pct_nuclei": 78.26,
+          "wt_mean_pct_nuclei": 92.72,
+          "welch_log2_p": 0.34823,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 4806,
+          "wt_total_umi": 1911
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 3894.977,
+          "wt_mean_cpm": 6958.779,
+          "log2fc_hom_vs_wt": -0.837,
+          "hom_mean_pct_nuclei": 87.48,
+          "wt_mean_pct_nuclei": 97.16,
+          "welch_log2_p": 0.01821,
+          "mann_whitney_p": 0.03333,
+          "hom_total_umi": 57836,
+          "wt_total_umi": 24359
+        }
+      }
+    },
+    "ATP2A2": {
+      "role": "SERCA2a sarcoplasmic reticulum Ca2+ ATPase",
+      "hom_total_umi_all_lineages": 251788,
+      "wt_total_umi_all_lineages": 111279,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Cardiomyocyte",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 65.5,
+        "Fibroblast": 6.2,
+        "Endothelial": 13.4,
+        "Pericyte_SMC": 7.4,
+        "Macrophage_Myeloid": 3.6,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 3.8
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 68.6,
+        "Fibroblast": 6.5,
+        "Endothelial": 11.4,
+        "Pericyte_SMC": 7.2,
+        "Macrophage_Myeloid": 3.4,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 2.7
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 1140.744,
+          "wt_mean_cpm": 1365.1,
+          "log2fc_hom_vs_wt": -0.259,
+          "hom_mean_pct_nuclei": 96.83,
+          "wt_mean_pct_nuclei": 97.04,
+          "welch_log2_p": 0.25395,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 164851,
+          "wt_total_umi": 76369
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 376.474,
+          "wt_mean_cpm": 466.923,
+          "log2fc_hom_vs_wt": -0.31,
+          "hom_mean_pct_nuclei": 60.71,
+          "wt_mean_pct_nuclei": 71.53,
+          "welch_log2_p": 0.32599,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 15523,
+          "wt_total_umi": 7213
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 482.077,
+          "wt_mean_cpm": 687.39,
+          "log2fc_hom_vs_wt": -0.511,
+          "hom_mean_pct_nuclei": 62.43,
+          "wt_mean_pct_nuclei": 77.72,
+          "welch_log2_p": 0.13505,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 33663,
+          "wt_total_umi": 12732
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 548.783,
+          "wt_mean_cpm": 804.968,
+          "log2fc_hom_vs_wt": -0.552,
+          "hom_mean_pct_nuclei": 67.57,
+          "wt_mean_pct_nuclei": 82.03,
+          "welch_log2_p": 0.09473,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 18518,
+          "wt_total_umi": 7989
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 519.276,
+          "wt_mean_cpm": 671.111,
+          "log2fc_hom_vs_wt": -0.37,
+          "hom_mean_pct_nuclei": 66.07,
+          "wt_mean_pct_nuclei": 77.27,
+          "welch_log2_p": 0.24967,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 9062,
+          "wt_total_umi": 3757
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 541.741,
+          "wt_mean_cpm": 702.399,
+          "log2fc_hom_vs_wt": -0.374,
+          "hom_mean_pct_nuclei": 67.7,
+          "wt_mean_pct_nuclei": 76.89,
+          "welch_log2_p": 0.5118,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 564,
+          "wt_total_umi": 228
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 505.975,
+          "wt_mean_cpm": 818.018,
+          "log2fc_hom_vs_wt": -0.693,
+          "hom_mean_pct_nuclei": 63.52,
+          "wt_mean_pct_nuclei": 82.05,
+          "welch_log2_p": 0.058,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 9607,
+          "wt_total_umi": 2991
+        }
+      }
+    },
+    "PLN": {
+      "role": "Phospholamban",
+      "hom_total_umi_all_lineages": 251407,
+      "wt_total_umi_all_lineages": 108321,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Cardiomyocyte",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 52.4,
+        "Fibroblast": 8.3,
+        "Endothelial": 19.8,
+        "Pericyte_SMC": 9.3,
+        "Macrophage_Myeloid": 4.2,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 5.8
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 59.9,
+        "Fibroblast": 8.7,
+        "Endothelial": 15.6,
+        "Pericyte_SMC": 8.2,
+        "Macrophage_Myeloid": 4.0,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 3.4
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 938.927,
+          "wt_mean_cpm": 1175.971,
+          "log2fc_hom_vs_wt": -0.325,
+          "hom_mean_pct_nuclei": 96.23,
+          "wt_mean_pct_nuclei": 97.53,
+          "welch_log2_p": 0.06683,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 131690,
+          "wt_total_umi": 64882
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 464.949,
+          "wt_mean_cpm": 614.003,
+          "log2fc_hom_vs_wt": -0.401,
+          "hom_mean_pct_nuclei": 61.71,
+          "wt_mean_pct_nuclei": 78.27,
+          "welch_log2_p": 0.18599,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 20812,
+          "wt_total_umi": 9428
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 651.358,
+          "wt_mean_cpm": 923.821,
+          "log2fc_hom_vs_wt": -0.504,
+          "hom_mean_pct_nuclei": 70.55,
+          "wt_mean_pct_nuclei": 86.19,
+          "welch_log2_p": 0.1035,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 49811,
+          "wt_total_umi": 16903
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 608.605,
+          "wt_mean_cpm": 895.002,
+          "log2fc_hom_vs_wt": -0.556,
+          "hom_mean_pct_nuclei": 66.35,
+          "wt_mean_pct_nuclei": 84.51,
+          "welch_log2_p": 0.07952,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 23366,
+          "wt_total_umi": 8831
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 583.227,
+          "wt_mean_cpm": 796.705,
+          "log2fc_hom_vs_wt": -0.45,
+          "hom_mean_pct_nuclei": 67.31,
+          "wt_mean_pct_nuclei": 82.32,
+          "welch_log2_p": 0.12056,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 10648,
+          "wt_total_umi": 4378
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 591.657,
+          "wt_mean_cpm": 745.801,
+          "log2fc_hom_vs_wt": -0.334,
+          "hom_mean_pct_nuclei": 65.18,
+          "wt_mean_pct_nuclei": 81.65,
+          "welch_log2_p": 0.36868,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 616,
+          "wt_total_umi": 222
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 638.794,
+          "wt_mean_cpm": 1002.129,
+          "log2fc_hom_vs_wt": -0.649,
+          "hom_mean_pct_nuclei": 68.06,
+          "wt_mean_pct_nuclei": 89.67,
+          "welch_log2_p": 0.04986,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 14464,
+          "wt_total_umi": 3677
+        }
+      }
+    },
+    "SLC8A1": {
+      "role": "Sodium-calcium exchanger NCX1",
+      "hom_total_umi_all_lineages": 1466860,
+      "wt_total_umi_all_lineages": 620614,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Cardiomyocyte",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 84.0,
+        "Fibroblast": 3.0,
+        "Endothelial": 5.2,
+        "Pericyte_SMC": 3.7,
+        "Macrophage_Myeloid": 2.4,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 1.6
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 78.2,
+        "Fibroblast": 4.4,
+        "Endothelial": 7.4,
+        "Pericyte_SMC": 5.1,
+        "Macrophage_Myeloid": 2.8,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 2.0
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 8527.886,
+          "wt_mean_cpm": 8827.589,
+          "log2fc_hom_vs_wt": -0.05,
+          "hom_mean_pct_nuclei": 98.67,
+          "wt_mean_pct_nuclei": 98.41,
+          "welch_log2_p": 0.55691,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 1232064,
+          "wt_total_umi": 485180
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 1267.719,
+          "wt_mean_cpm": 1817.877,
+          "log2fc_hom_vs_wt": -0.52,
+          "hom_mean_pct_nuclei": 85.44,
+          "wt_mean_pct_nuclei": 93.05,
+          "welch_log2_p": 0.15376,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 44344,
+          "wt_total_umi": 27384
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 1477.178,
+          "wt_mean_cpm": 2477.196,
+          "log2fc_hom_vs_wt": -0.746,
+          "hom_mean_pct_nuclei": 77.89,
+          "wt_mean_pct_nuclei": 91.44,
+          "welch_log2_p": 0.044,
+          "mann_whitney_p": 0.06667,
+          "hom_total_umi": 75981,
+          "wt_total_umi": 45810
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 1897.306,
+          "wt_mean_cpm": 3159.458,
+          "log2fc_hom_vs_wt": -0.736,
+          "hom_mean_pct_nuclei": 81.65,
+          "wt_mean_pct_nuclei": 94.28,
+          "welch_log2_p": 0.03864,
+          "mann_whitney_p": 0.06667,
+          "hom_total_umi": 53920,
+          "wt_total_umi": 31376
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 2175.905,
+          "wt_mean_cpm": 3139.99,
+          "log2fc_hom_vs_wt": -0.529,
+          "hom_mean_pct_nuclei": 84.08,
+          "wt_mean_pct_nuclei": 93.88,
+          "welch_log2_p": 0.1136,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 35524,
+          "wt_total_umi": 17269
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 1954.155,
+          "wt_mean_cpm": 2828.492,
+          "log2fc_hom_vs_wt": -0.533,
+          "hom_mean_pct_nuclei": 69.99,
+          "wt_mean_pct_nuclei": 89.1,
+          "welch_log2_p": 0.44772,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 2202,
+          "wt_total_umi": 980
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 1949.052,
+          "wt_mean_cpm": 3457.534,
+          "log2fc_hom_vs_wt": -0.827,
+          "hom_mean_pct_nuclei": 66.49,
+          "wt_mean_pct_nuclei": 88.53,
+          "welch_log2_p": 0.05527,
+          "mann_whitney_p": 0.06667,
+          "hom_total_umi": 22825,
+          "wt_total_umi": 12615
+        }
+      }
+    },
+    "PPARA": {
+      "role": "Peroxisome proliferator-activated receptor alpha (FC-14 collapse)",
+      "hom_total_umi_all_lineages": 20727,
+      "wt_total_umi_all_lineages": 11144,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Cardiomyocyte",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 75.1,
+        "Fibroblast": 4.2,
+        "Endothelial": 8.5,
+        "Pericyte_SMC": 5.2,
+        "Macrophage_Myeloid": 3.9,
+        "Lymphoid": 0.1,
+        "Schwann_Neuronal": 3.0
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 76.1,
+        "Fibroblast": 3.9,
+        "Endothelial": 7.8,
+        "Pericyte_SMC": 5.7,
+        "Macrophage_Myeloid": 3.7,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 2.6
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 113.127,
+          "wt_mean_cpm": 154.074,
+          "log2fc_hom_vs_wt": -0.444,
+          "hom_mean_pct_nuclei": 45.88,
+          "wt_mean_pct_nuclei": 47.81,
+          "welch_log2_p": 0.2015,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 15568,
+          "wt_total_umi": 8479
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 23.254,
+          "wt_mean_cpm": 29.548,
+          "log2fc_hom_vs_wt": -0.339,
+          "hom_mean_pct_nuclei": 7.36,
+          "wt_mean_pct_nuclei": 8.59,
+          "welch_log2_p": 0.30228,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 865,
+          "wt_total_umi": 438
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 31.045,
+          "wt_mean_cpm": 47.625,
+          "log2fc_hom_vs_wt": -0.609,
+          "hom_mean_pct_nuclei": 8.52,
+          "wt_mean_pct_nuclei": 12.98,
+          "welch_log2_p": 0.26207,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 1761,
+          "wt_total_umi": 873
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 37.272,
+          "wt_mean_cpm": 65.478,
+          "log2fc_hom_vs_wt": -0.805,
+          "hom_mean_pct_nuclei": 9.98,
+          "wt_mean_pct_nuclei": 17.62,
+          "welch_log2_p": 0.04132,
+          "mann_whitney_p": 0.06667,
+          "hom_total_umi": 1080,
+          "wt_total_umi": 637
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 55.922,
+          "wt_mean_cpm": 78.327,
+          "log2fc_hom_vs_wt": -0.482,
+          "hom_mean_pct_nuclei": 15.2,
+          "wt_mean_pct_nuclei": 21.73,
+          "welch_log2_p": 0.07172,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 800,
+          "wt_total_umi": 408
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 35.844,
+          "wt_mean_cpm": 81.307,
+          "log2fc_hom_vs_wt": -1.17,
+          "hom_mean_pct_nuclei": 13.97,
+          "wt_mean_pct_nuclei": 23.43,
+          "welch_log2_p": 0.09038,
+          "mann_whitney_p": 0.10953,
+          "hom_total_umi": 30,
+          "wt_total_umi": 24
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 42.179,
+          "wt_mean_cpm": 77.603,
+          "log2fc_hom_vs_wt": -0.872,
+          "hom_mean_pct_nuclei": 11.49,
+          "wt_mean_pct_nuclei": 20.49,
+          "welch_log2_p": 0.02457,
+          "mann_whitney_p": 0.03333,
+          "hom_total_umi": 623,
+          "wt_total_umi": 285
+        }
+      }
+    },
+    "PPARGC1A": {
+      "role": "PGC-1alpha mitochondrial biogenesis coactivator",
+      "hom_total_umi_all_lineages": 136472,
+      "wt_total_umi_all_lineages": 93226,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Cardiomyocyte",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 78.6,
+        "Fibroblast": 3.0,
+        "Endothelial": 7.8,
+        "Pericyte_SMC": 5.6,
+        "Macrophage_Myeloid": 2.3,
+        "Lymphoid": 0.1,
+        "Schwann_Neuronal": 2.6
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 78.3,
+        "Fibroblast": 3.1,
+        "Endothelial": 7.7,
+        "Pericyte_SMC": 5.9,
+        "Macrophage_Myeloid": 2.6,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 2.2
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 712.186,
+          "wt_mean_cpm": 1153.374,
+          "log2fc_hom_vs_wt": -0.695,
+          "hom_mean_pct_nuclei": 84.21,
+          "wt_mean_pct_nuclei": 78.58,
+          "welch_log2_p": 0.72777,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 107201,
+          "wt_total_umi": 72978
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 85.577,
+          "wt_mean_cpm": 180.053,
+          "log2fc_hom_vs_wt": -1.069,
+          "hom_mean_pct_nuclei": 18.03,
+          "wt_mean_pct_nuclei": 29.14,
+          "welch_log2_p": 0.26112,
+          "mann_whitney_p": 0.06667,
+          "hom_total_umi": 4133,
+          "wt_total_umi": 2931
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 137.508,
+          "wt_mean_cpm": 338.812,
+          "log2fc_hom_vs_wt": -1.298,
+          "hom_mean_pct_nuclei": 21.93,
+          "wt_mean_pct_nuclei": 38.25,
+          "welch_log2_p": 0.33667,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 10670,
+          "wt_total_umi": 7146
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 248.724,
+          "wt_mean_cpm": 511.185,
+          "log2fc_hom_vs_wt": -1.038,
+          "hom_mean_pct_nuclei": 40.02,
+          "wt_mean_pct_nuclei": 55.07,
+          "welch_log2_p": 0.25587,
+          "mann_whitney_p": 0.06667,
+          "hom_total_umi": 7616,
+          "wt_total_umi": 5459
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 174.335,
+          "wt_mean_cpm": 361.351,
+          "log2fc_hom_vs_wt": -1.049,
+          "hom_mean_pct_nuclei": 23.93,
+          "wt_mean_pct_nuclei": 34.85,
+          "welch_log2_p": 0.49735,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 3112,
+          "wt_total_umi": 2458
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 153.22,
+          "wt_mean_cpm": 561.178,
+          "log2fc_hom_vs_wt": -1.869,
+          "hom_mean_pct_nuclei": 23.08,
+          "wt_mean_pct_nuclei": 29.02,
+          "welch_log2_p": 0.62807,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 189,
+          "wt_total_umi": 210
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 178.682,
+          "wt_mean_cpm": 462.865,
+          "log2fc_hom_vs_wt": -1.371,
+          "hom_mean_pct_nuclei": 23.86,
+          "wt_mean_pct_nuclei": 42.96,
+          "welch_log2_p": 0.29598,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 3551,
+          "wt_total_umi": 2044
+        }
+      }
+    },
+    "CPT1B": {
+      "role": "Muscle/cardiac carnitine palmitoyltransferase 1B",
+      "hom_total_umi_all_lineages": 15200,
+      "wt_total_umi_all_lineages": 7574,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Cardiomyocyte",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 57.4,
+        "Fibroblast": 7.2,
+        "Endothelial": 17.7,
+        "Pericyte_SMC": 8.7,
+        "Macrophage_Myeloid": 3.8,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 4.9
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 65.1,
+        "Fibroblast": 7.0,
+        "Endothelial": 13.7,
+        "Pericyte_SMC": 7.6,
+        "Macrophage_Myeloid": 3.5,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 3.0
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 61.853,
+          "wt_mean_cpm": 92.008,
+          "log2fc_hom_vs_wt": -0.569,
+          "hom_mean_pct_nuclei": 33.69,
+          "wt_mean_pct_nuclei": 40.77,
+          "welch_log2_p": 0.0657,
+          "mann_whitney_p": 0.06667,
+          "hom_total_umi": 8731,
+          "wt_total_umi": 4930
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 24.635,
+          "wt_mean_cpm": 34.911,
+          "log2fc_hom_vs_wt": -0.494,
+          "hom_mean_pct_nuclei": 8.5,
+          "wt_mean_pct_nuclei": 11.3,
+          "welch_log2_p": 0.1344,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 1096,
+          "wt_total_umi": 527
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 35.682,
+          "wt_mean_cpm": 57.914,
+          "log2fc_hom_vs_wt": -0.691,
+          "hom_mean_pct_nuclei": 10.87,
+          "wt_mean_pct_nuclei": 17.14,
+          "welch_log2_p": 0.04397,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 2684,
+          "wt_total_umi": 1039
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 34.858,
+          "wt_mean_cpm": 60.106,
+          "log2fc_hom_vs_wt": -0.777,
+          "hom_mean_pct_nuclei": 10.86,
+          "wt_mean_pct_nuclei": 18.72,
+          "welch_log2_p": 0.02628,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 1317,
+          "wt_total_umi": 577
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 32.335,
+          "wt_mean_cpm": 48.273,
+          "log2fc_hom_vs_wt": -0.571,
+          "hom_mean_pct_nuclei": 11.14,
+          "wt_mean_pct_nuclei": 16.65,
+          "welch_log2_p": 0.05749,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 585,
+          "wt_total_umi": 262
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 47.674,
+          "wt_mean_cpm": 49.009,
+          "log2fc_hom_vs_wt": -0.039,
+          "hom_mean_pct_nuclei": 12.74,
+          "wt_mean_pct_nuclei": 19.82,
+          "welch_log2_p": 0.25267,
+          "mann_whitney_p": 0.64751,
+          "hom_total_umi": 37,
+          "wt_total_umi": 14
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 37.995,
+          "wt_mean_cpm": 64.362,
+          "log2fc_hom_vs_wt": -0.753,
+          "hom_mean_pct_nuclei": 11.82,
+          "wt_mean_pct_nuclei": 19.72,
+          "welch_log2_p": 0.02507,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 750,
+          "wt_total_umi": 225
+        }
+      }
+    },
+    "CD36": {
+      "role": "Long-chain fatty acid translocase",
+      "hom_total_umi_all_lineages": 88730,
+      "wt_total_umi_all_lineages": 34202,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Endothelial",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 45.6,
+        "Fibroblast": 5.7,
+        "Endothelial": 26.9,
+        "Pericyte_SMC": 12.8,
+        "Macrophage_Myeloid": 4.8,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 4.0
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 43.0,
+        "Fibroblast": 7.2,
+        "Endothelial": 29.0,
+        "Pericyte_SMC": 13.2,
+        "Macrophage_Myeloid": 4.4,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 3.1
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 293.012,
+          "wt_mean_cpm": 265.772,
+          "log2fc_hom_vs_wt": 0.141,
+          "hom_mean_pct_nuclei": 73.54,
+          "wt_mean_pct_nuclei": 71.9,
+          "welch_log2_p": 0.77176,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 40504,
+          "wt_total_umi": 14697
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 120.586,
+          "wt_mean_cpm": 157.95,
+          "log2fc_hom_vs_wt": -0.388,
+          "hom_mean_pct_nuclei": 29.8,
+          "wt_mean_pct_nuclei": 38.4,
+          "welch_log2_p": 0.21901,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 5068,
+          "wt_total_umi": 2469
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 559.633,
+          "wt_mean_cpm": 565.532,
+          "log2fc_hom_vs_wt": -0.015,
+          "hom_mean_pct_nuclei": 64.41,
+          "wt_mean_pct_nuclei": 68.67,
+          "welch_log2_p": 0.79559,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 23833,
+          "wt_total_umi": 9915
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 415.922,
+          "wt_mean_cpm": 480.566,
+          "log2fc_hom_vs_wt": -0.208,
+          "hom_mean_pct_nuclei": 61.67,
+          "wt_mean_pct_nuclei": 69.74,
+          "welch_log2_p": 0.0803,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 11349,
+          "wt_total_umi": 4516
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 270.601,
+          "wt_mean_cpm": 294.531,
+          "log2fc_hom_vs_wt": -0.122,
+          "hom_mean_pct_nuclei": 50.09,
+          "wt_mean_pct_nuclei": 55.41,
+          "welch_log2_p": 0.30348,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 4276,
+          "wt_total_umi": 1500
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 235.557,
+          "wt_mean_cpm": 175.875,
+          "log2fc_hom_vs_wt": 0.42,
+          "hom_mean_pct_nuclei": 39.63,
+          "wt_mean_pct_nuclei": 44.71,
+          "welch_log2_p": 0.27183,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 194,
+          "wt_total_umi": 58
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 195.334,
+          "wt_mean_cpm": 313.533,
+          "log2fc_hom_vs_wt": -0.681,
+          "hom_mean_pct_nuclei": 37.61,
+          "wt_mean_pct_nuclei": 55.46,
+          "welch_log2_p": 0.0407,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 3506,
+          "wt_total_umi": 1047
+        }
+      }
+    },
+    "PDE3A": {
+      "role": "Phosphodiesterase 3A (pimobendan target; bulk GSE275971 eroded)",
+      "hom_total_umi_all_lineages": 759703,
+      "wt_total_umi_all_lineages": 268452,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Cardiomyocyte",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 81.4,
+        "Fibroblast": 4.4,
+        "Endothelial": 4.7,
+        "Pericyte_SMC": 5.8,
+        "Macrophage_Myeloid": 1.9,
+        "Lymphoid": 0.1,
+        "Schwann_Neuronal": 1.6
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 74.8,
+        "Fibroblast": 6.5,
+        "Endothelial": 7.0,
+        "Pericyte_SMC": 7.1,
+        "Macrophage_Myeloid": 2.3,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 2.1
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 4145.892,
+          "wt_mean_cpm": 3597.17,
+          "log2fc_hom_vs_wt": 0.205,
+          "hom_mean_pct_nuclei": 96.28,
+          "wt_mean_pct_nuclei": 93.92,
+          "welch_log2_p": 0.67602,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 618527,
+          "wt_total_umi": 200806
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 997.932,
+          "wt_mean_cpm": 1195.411,
+          "log2fc_hom_vs_wt": -0.26,
+          "hom_mean_pct_nuclei": 80.79,
+          "wt_mean_pct_nuclei": 84.97,
+          "welch_log2_p": 0.12177,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 33314,
+          "wt_total_umi": 17526
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 622.968,
+          "wt_mean_cpm": 989.403,
+          "log2fc_hom_vs_wt": -0.667,
+          "hom_mean_pct_nuclei": 51.01,
+          "wt_mean_pct_nuclei": 68.97,
+          "welch_log2_p": 0.1224,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 35730,
+          "wt_total_umi": 18677
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 1726.689,
+          "wt_mean_cpm": 1948.244,
+          "log2fc_hom_vs_wt": -0.174,
+          "hom_mean_pct_nuclei": 89.32,
+          "wt_mean_pct_nuclei": 91.01,
+          "welch_log2_p": 0.44084,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 44300,
+          "wt_total_umi": 19177
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 928.612,
+          "wt_mean_cpm": 1062.453,
+          "log2fc_hom_vs_wt": -0.194,
+          "hom_mean_pct_nuclei": 51.15,
+          "wt_mean_pct_nuclei": 62.41,
+          "welch_log2_p": 0.70134,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 14798,
+          "wt_total_umi": 6203
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 950.165,
+          "wt_mean_cpm": 1220.708,
+          "log2fc_hom_vs_wt": -0.361,
+          "hom_mean_pct_nuclei": 58.54,
+          "wt_mean_pct_nuclei": 65.81,
+          "welch_log2_p": 0.8625,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 1012,
+          "wt_total_umi": 461
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 1008.403,
+          "wt_mean_cpm": 1541.56,
+          "log2fc_hom_vs_wt": -0.612,
+          "hom_mean_pct_nuclei": 59.0,
+          "wt_mean_pct_nuclei": 78.95,
+          "welch_log2_p": 0.15593,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 12022,
+          "wt_total_umi": 5602
+        }
+      }
+    },
+    "CACNA1C": {
+      "role": "L-type Ca2+ channel Cav1.2 (diltiazem target; bulk eroded)",
+      "hom_total_umi_all_lineages": 706837,
+      "wt_total_umi_all_lineages": 265021,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Cardiomyocyte",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 82.4,
+        "Fibroblast": 1.9,
+        "Endothelial": 4.8,
+        "Pericyte_SMC": 7.1,
+        "Macrophage_Myeloid": 2.0,
+        "Lymphoid": 0.1,
+        "Schwann_Neuronal": 1.6
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 76.7,
+        "Fibroblast": 3.1,
+        "Endothelial": 7.0,
+        "Pericyte_SMC": 8.3,
+        "Macrophage_Myeloid": 2.5,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 2.3
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 4266.642,
+          "wt_mean_cpm": 3580.671,
+          "log2fc_hom_vs_wt": 0.253,
+          "hom_mean_pct_nuclei": 97.04,
+          "wt_mean_pct_nuclei": 93.64,
+          "welch_log2_p": 0.48737,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 582700,
+          "wt_total_umi": 203188
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 345.056,
+          "wt_mean_cpm": 533.688,
+          "log2fc_hom_vs_wt": -0.628,
+          "hom_mean_pct_nuclei": 50.71,
+          "wt_mean_pct_nuclei": 59.52,
+          "welch_log2_p": 0.34996,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 13360,
+          "wt_total_umi": 8099
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 616.617,
+          "wt_mean_cpm": 968.711,
+          "log2fc_hom_vs_wt": -0.651,
+          "hom_mean_pct_nuclei": 55.98,
+          "wt_mean_pct_nuclei": 68.36,
+          "welch_log2_p": 0.31418,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 33706,
+          "wt_total_umi": 18580
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 2023.586,
+          "wt_mean_cpm": 2293.752,
+          "log2fc_hom_vs_wt": -0.181,
+          "hom_mean_pct_nuclei": 89.33,
+          "wt_mean_pct_nuclei": 93.43,
+          "welch_log2_p": 0.27437,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 50279,
+          "wt_total_umi": 22124
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 893.113,
+          "wt_mean_cpm": 1093.352,
+          "log2fc_hom_vs_wt": -0.292,
+          "hom_mean_pct_nuclei": 54.15,
+          "wt_mean_pct_nuclei": 62.83,
+          "welch_log2_p": 0.78122,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 14284,
+          "wt_total_umi": 6622
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 966.68,
+          "wt_mean_cpm": 1230.716,
+          "log2fc_hom_vs_wt": -0.348,
+          "hom_mean_pct_nuclei": 53.2,
+          "wt_mean_pct_nuclei": 68.07,
+          "welch_log2_p": 0.79303,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 951,
+          "wt_total_umi": 433
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 925.296,
+          "wt_mean_cpm": 1496.666,
+          "log2fc_hom_vs_wt": -0.693,
+          "hom_mean_pct_nuclei": 56.4,
+          "wt_mean_pct_nuclei": 71.85,
+          "welch_log2_p": 0.28379,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 11557,
+          "wt_total_umi": 5975
+        }
+      }
+    },
+    "ADRB1": {
+      "role": "Beta-1 adrenergic receptor (atenolol target)",
+      "hom_total_umi_all_lineages": 182,
+      "wt_total_umi_all_lineages": 92,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Cardiomyocyte",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 74.7,
+        "Fibroblast": 2.2,
+        "Endothelial": 7.1,
+        "Pericyte_SMC": 6.6,
+        "Macrophage_Myeloid": 6.0,
+        "Lymphoid": 0.0,
+        "Schwann_Neuronal": 3.3
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 60.9,
+        "Fibroblast": 3.3,
+        "Endothelial": 15.2,
+        "Pericyte_SMC": 8.7,
+        "Macrophage_Myeloid": 4.3,
+        "Lymphoid": 0.0,
+        "Schwann_Neuronal": 7.6
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 0.977,
+          "wt_mean_cpm": 0.991,
+          "log2fc_hom_vs_wt": -0.013,
+          "hom_mean_pct_nuclei": 0.73,
+          "wt_mean_pct_nuclei": 0.65,
+          "welch_log2_p": 0.90073,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 136,
+          "wt_total_umi": 56
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 0.103,
+          "wt_mean_cpm": 0.173,
+          "log2fc_hom_vs_wt": -0.159,
+          "hom_mean_pct_nuclei": 0.04,
+          "wt_mean_pct_nuclei": 0.06,
+          "welch_log2_p": 0.58123,
+          "mann_whitney_p": 0.62678,
+          "hom_total_umi": 4,
+          "wt_total_umi": 3
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 0.326,
+          "wt_mean_cpm": 0.671,
+          "log2fc_hom_vs_wt": -0.503,
+          "hom_mean_pct_nuclei": 0.11,
+          "wt_mean_pct_nuclei": 0.24,
+          "welch_log2_p": 0.52293,
+          "mann_whitney_p": 0.42362,
+          "hom_total_umi": 13,
+          "wt_total_umi": 14
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 0.424,
+          "wt_mean_cpm": 0.821,
+          "log2fc_hom_vs_wt": -0.515,
+          "hom_mean_pct_nuclei": 0.14,
+          "wt_mean_pct_nuclei": 0.33,
+          "welch_log2_p": 0.18723,
+          "mann_whitney_p": 0.25301,
+          "hom_total_umi": 12,
+          "wt_total_umi": 8
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 0.824,
+          "wt_mean_cpm": 0.597,
+          "log2fc_hom_vs_wt": 0.271,
+          "hom_mean_pct_nuclei": 0.29,
+          "wt_mean_pct_nuclei": 0.25,
+          "welch_log2_p": 0.7249,
+          "mann_whitney_p": 0.81752,
+          "hom_total_umi": 11,
+          "wt_total_umi": 4
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 0.0,
+          "wt_mean_cpm": 0.0,
+          "log2fc_hom_vs_wt": 0.0,
+          "hom_mean_pct_nuclei": 0.0,
+          "wt_mean_pct_nuclei": 0.0,
+          "welch_log2_p": 1.0,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 0,
+          "wt_total_umi": 0
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 0.752,
+          "wt_mean_cpm": 1.477,
+          "log2fc_hom_vs_wt": -0.659,
+          "hom_mean_pct_nuclei": 0.26,
+          "wt_mean_pct_nuclei": 0.63,
+          "welch_log2_p": 0.68141,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 6,
+          "wt_total_umi": 7
+        }
+      }
+    },
+    "NR3C2": {
+      "role": "Mineralocorticoid receptor (spironolactone target; bulk eroded)",
+      "hom_total_umi_all_lineages": 68392,
+      "wt_total_umi_all_lineages": 23348,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Macrophage_Myeloid",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 58.5,
+        "Fibroblast": 8.8,
+        "Endothelial": 13.3,
+        "Pericyte_SMC": 8.7,
+        "Macrophage_Myeloid": 7.8,
+        "Lymphoid": 0.3,
+        "Schwann_Neuronal": 2.6
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 52.5,
+        "Fibroblast": 13.0,
+        "Endothelial": 14.6,
+        "Pericyte_SMC": 9.0,
+        "Macrophage_Myeloid": 8.1,
+        "Lymphoid": 0.3,
+        "Schwann_Neuronal": 2.5
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 300.917,
+          "wt_mean_cpm": 241.146,
+          "log2fc_hom_vs_wt": 0.319,
+          "hom_mean_pct_nuclei": 67.16,
+          "wt_mean_pct_nuclei": 53.47,
+          "welch_log2_p": 0.50218,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 40033,
+          "wt_total_umi": 12253
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 205.781,
+          "wt_mean_cpm": 204.441,
+          "log2fc_hom_vs_wt": 0.009,
+          "hom_mean_pct_nuclei": 39.04,
+          "wt_mean_pct_nuclei": 39.36,
+          "welch_log2_p": 0.83039,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 6002,
+          "wt_total_umi": 3035
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 245.289,
+          "wt_mean_cpm": 199.419,
+          "log2fc_hom_vs_wt": 0.298,
+          "hom_mean_pct_nuclei": 39.68,
+          "wt_mean_pct_nuclei": 36.9,
+          "welch_log2_p": 0.4574,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 9079,
+          "wt_total_umi": 3416
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 244.723,
+          "wt_mean_cpm": 232.213,
+          "log2fc_hom_vs_wt": 0.076,
+          "hom_mean_pct_nuclei": 41.12,
+          "wt_mean_pct_nuclei": 42.55,
+          "welch_log2_p": 0.93565,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 5946,
+          "wt_total_umi": 2108
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 374.855,
+          "wt_mean_cpm": 410.705,
+          "log2fc_hom_vs_wt": -0.132,
+          "hom_mean_pct_nuclei": 57.9,
+          "wt_mean_pct_nuclei": 61.39,
+          "welch_log2_p": 0.56278,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 5337,
+          "wt_total_umi": 1892
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 261.479,
+          "wt_mean_cpm": 190.544,
+          "log2fc_hom_vs_wt": 0.456,
+          "hom_mean_pct_nuclei": 50.15,
+          "wt_mean_pct_nuclei": 43.16,
+          "welch_log2_p": 0.23893,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 223,
+          "wt_total_umi": 66
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 190.816,
+          "wt_mean_cpm": 170.637,
+          "log2fc_hom_vs_wt": 0.161,
+          "hom_mean_pct_nuclei": 33.11,
+          "wt_mean_pct_nuclei": 34.47,
+          "welch_log2_p": 0.78122,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 1772,
+          "wt_total_umi": 578
+        }
+      }
+    },
+    "MTOR": {
+      "role": "mTOR kinase (Felycin-CA1 / delayed-release rapamycin target)",
+      "hom_total_umi_all_lineages": 10024,
+      "wt_total_umi_all_lineages": 4407,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Macrophage_Myeloid",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 47.9,
+        "Fibroblast": 12.0,
+        "Endothelial": 17.4,
+        "Pericyte_SMC": 10.8,
+        "Macrophage_Myeloid": 7.9,
+        "Lymphoid": 0.5,
+        "Schwann_Neuronal": 3.6
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 47.5,
+        "Fibroblast": 13.6,
+        "Endothelial": 18.9,
+        "Pericyte_SMC": 10.2,
+        "Macrophage_Myeloid": 6.3,
+        "Lymphoid": 0.5,
+        "Schwann_Neuronal": 3.0
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 35.395,
+          "wt_mean_cpm": 39.158,
+          "log2fc_hom_vs_wt": -0.144,
+          "hom_mean_pct_nuclei": 21.26,
+          "wt_mean_pct_nuclei": 20.83,
+          "welch_log2_p": 0.45177,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 4798,
+          "wt_total_umi": 2093
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 42.259,
+          "wt_mean_cpm": 38.352,
+          "log2fc_hom_vs_wt": 0.138,
+          "hom_mean_pct_nuclei": 12.82,
+          "wt_mean_pct_nuclei": 12.1,
+          "welch_log2_p": 0.73779,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 1199,
+          "wt_total_umi": 598
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 43.931,
+          "wt_mean_cpm": 47.924,
+          "log2fc_hom_vs_wt": -0.124,
+          "hom_mean_pct_nuclei": 12.57,
+          "wt_mean_pct_nuclei": 15.08,
+          "welch_log2_p": 0.37408,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 1749,
+          "wt_total_umi": 835
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 46.835,
+          "wt_mean_cpm": 48.176,
+          "log2fc_hom_vs_wt": -0.04,
+          "hom_mean_pct_nuclei": 13.45,
+          "wt_mean_pct_nuclei": 15.93,
+          "welch_log2_p": 0.66497,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 1086,
+          "wt_total_umi": 448
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 57.142,
+          "wt_mean_cpm": 59.909,
+          "log2fc_hom_vs_wt": -0.068,
+          "hom_mean_pct_nuclei": 17.79,
+          "wt_mean_pct_nuclei": 20.02,
+          "welch_log2_p": 0.76759,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 789,
+          "wt_total_umi": 278
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 49.507,
+          "wt_mean_cpm": 70.831,
+          "log2fc_hom_vs_wt": -0.512,
+          "hom_mean_pct_nuclei": 16.56,
+          "wt_mean_pct_nuclei": 24.62,
+          "welch_log2_p": 0.42635,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 47,
+          "wt_total_umi": 24
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 38.815,
+          "wt_mean_cpm": 38.527,
+          "log2fc_hom_vs_wt": 0.011,
+          "hom_mean_pct_nuclei": 11.69,
+          "wt_mean_pct_nuclei": 13.51,
+          "welch_log2_p": 0.86464,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 356,
+          "wt_total_umi": 131
+        }
+      }
+    },
+    "FKBP1A": {
+      "role": "FKBP12 rapamycin presenter protein (Felycin-CA1)",
+      "hom_total_umi_all_lineages": 10236,
+      "wt_total_umi_all_lineages": 4604,
+      "dominant_umi_source_hom": "Endothelial",
+      "dominant_umi_source_wt": "Endothelial",
+      "peak_cpm_lineage_hom": "Endothelial",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 24.0,
+        "Fibroblast": 12.1,
+        "Endothelial": 37.6,
+        "Pericyte_SMC": 11.5,
+        "Macrophage_Myeloid": 8.9,
+        "Lymphoid": 0.4,
+        "Schwann_Neuronal": 5.5
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 25.8,
+        "Fibroblast": 12.4,
+        "Endothelial": 41.1,
+        "Pericyte_SMC": 10.6,
+        "Macrophage_Myeloid": 5.9,
+        "Lymphoid": 0.3,
+        "Schwann_Neuronal": 3.8
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 18.495,
+          "wt_mean_cpm": 21.42,
+          "log2fc_hom_vs_wt": -0.207,
+          "hom_mean_pct_nuclei": 11.62,
+          "wt_mean_pct_nuclei": 12.5,
+          "welch_log2_p": 0.36328,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 2453,
+          "wt_total_umi": 1187
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 36.515,
+          "wt_mean_cpm": 37.055,
+          "log2fc_hom_vs_wt": -0.021,
+          "hom_mean_pct_nuclei": 11.75,
+          "wt_mean_pct_nuclei": 11.96,
+          "welch_log2_p": 0.8992,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 1237,
+          "wt_total_umi": 573
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 101.703,
+          "wt_mean_cpm": 109.399,
+          "log2fc_hom_vs_wt": -0.105,
+          "hom_mean_pct_nuclei": 25.95,
+          "wt_mean_pct_nuclei": 28.73,
+          "welch_log2_p": 0.39686,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 3853,
+          "wt_total_umi": 1893
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 42.062,
+          "wt_mean_cpm": 52.468,
+          "log2fc_hom_vs_wt": -0.316,
+          "hom_mean_pct_nuclei": 12.24,
+          "wt_mean_pct_nuclei": 17.2,
+          "welch_log2_p": 0.0625,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 1179,
+          "wt_total_umi": 490
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 61.679,
+          "wt_mean_cpm": 58.387,
+          "log2fc_hom_vs_wt": 0.078,
+          "hom_mean_pct_nuclei": 19.36,
+          "wt_mean_pct_nuclei": 19.66,
+          "welch_log2_p": 0.78362,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 915,
+          "wt_total_umi": 273
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 70.401,
+          "wt_mean_cpm": 38.075,
+          "log2fc_hom_vs_wt": 0.878,
+          "hom_mean_pct_nuclei": 18.9,
+          "wt_mean_pct_nuclei": 14.87,
+          "welch_log2_p": 0.24036,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 39,
+          "wt_total_umi": 13
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 38.93,
+          "wt_mean_cpm": 54.406,
+          "log2fc_hom_vs_wt": -0.478,
+          "hom_mean_pct_nuclei": 11.43,
+          "wt_mean_pct_nuclei": 17.6,
+          "welch_log2_p": 0.08869,
+          "mann_whitney_p": 0.06667,
+          "hom_total_umi": 560,
+          "wt_total_umi": 175
+        }
+      }
+    },
+    "EDNRA": {
+      "role": "Endothelin receptor type A (atrasentan/bosentan target)",
+      "hom_total_umi_all_lineages": 72084,
+      "wt_total_umi_all_lineages": 26871,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Cardiomyocyte",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 79.6,
+        "Fibroblast": 2.9,
+        "Endothelial": 6.7,
+        "Pericyte_SMC": 6.0,
+        "Macrophage_Myeloid": 2.5,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 2.0
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 74.5,
+        "Fibroblast": 3.8,
+        "Endothelial": 8.4,
+        "Pericyte_SMC": 7.8,
+        "Macrophage_Myeloid": 2.9,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 2.4
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 403.478,
+          "wt_mean_cpm": 352.752,
+          "log2fc_hom_vs_wt": 0.194,
+          "hom_mean_pct_nuclei": 74.03,
+          "wt_mean_pct_nuclei": 64.85,
+          "welch_log2_p": 0.57052,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 57379,
+          "wt_total_umi": 20006
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 52.702,
+          "wt_mean_cpm": 66.412,
+          "log2fc_hom_vs_wt": -0.331,
+          "hom_mean_pct_nuclei": 14.45,
+          "wt_mean_pct_nuclei": 17.24,
+          "welch_log2_p": 0.45817,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 2119,
+          "wt_total_umi": 1032
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 81.094,
+          "wt_mean_cpm": 118.901,
+          "log2fc_hom_vs_wt": -0.549,
+          "hom_mean_pct_nuclei": 17.06,
+          "wt_mean_pct_nuclei": 25.48,
+          "welch_log2_p": 0.19418,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 4801,
+          "wt_total_umi": 2255
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 156.202,
+          "wt_mean_cpm": 208.782,
+          "log2fc_hom_vs_wt": -0.417,
+          "hom_mean_pct_nuclei": 31.4,
+          "wt_mean_pct_nuclei": 42.11,
+          "welch_log2_p": 0.3449,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 4355,
+          "wt_total_umi": 2104
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 108.624,
+          "wt_mean_cpm": 130.752,
+          "log2fc_hom_vs_wt": -0.266,
+          "hom_mean_pct_nuclei": 19.57,
+          "wt_mean_pct_nuclei": 26.31,
+          "welch_log2_p": 0.66199,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 1838,
+          "wt_total_umi": 778
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 113.248,
+          "wt_mean_cpm": 135.726,
+          "log2fc_hom_vs_wt": -0.26,
+          "hom_mean_pct_nuclei": 15.3,
+          "wt_mean_pct_nuclei": 23.94,
+          "welch_log2_p": 0.53978,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 125,
+          "wt_total_umi": 50
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 101.26,
+          "wt_mean_cpm": 174.595,
+          "log2fc_hom_vs_wt": -0.783,
+          "hom_mean_pct_nuclei": 19.1,
+          "wt_mean_pct_nuclei": 31.65,
+          "welch_log2_p": 0.1139,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 1467,
+          "wt_total_umi": 646
+        }
+      }
+    },
+    "AGTR1": {
+      "role": "Angiotensin II type 1 receptor (telmisartan target)",
+      "hom_total_umi_all_lineages": 16019,
+      "wt_total_umi_all_lineages": 6443,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Cardiomyocyte",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 81.9,
+        "Fibroblast": 2.3,
+        "Endothelial": 4.7,
+        "Pericyte_SMC": 7.4,
+        "Macrophage_Myeloid": 2.3,
+        "Lymphoid": 0.1,
+        "Schwann_Neuronal": 1.5
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 75.3,
+        "Fibroblast": 3.8,
+        "Endothelial": 7.4,
+        "Pericyte_SMC": 9.0,
+        "Macrophage_Myeloid": 2.5,
+        "Lymphoid": 0.1,
+        "Schwann_Neuronal": 1.8
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 88.242,
+          "wt_mean_cpm": 90.851,
+          "log2fc_hom_vs_wt": -0.042,
+          "hom_mean_pct_nuclei": 33.4,
+          "wt_mean_pct_nuclei": 29.6,
+          "welch_log2_p": 0.66096,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 13112,
+          "wt_total_umi": 4852
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 9.393,
+          "wt_mean_cpm": 16.69,
+          "log2fc_hom_vs_wt": -0.797,
+          "hom_mean_pct_nuclei": 2.97,
+          "wt_mean_pct_nuclei": 4.81,
+          "welch_log2_p": 0.03378,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 365,
+          "wt_total_umi": 247
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 13.364,
+          "wt_mean_cpm": 26.503,
+          "log2fc_hom_vs_wt": -0.962,
+          "hom_mean_pct_nuclei": 3.55,
+          "wt_mean_pct_nuclei": 7.65,
+          "welch_log2_p": 0.00535,
+          "mann_whitney_p": 0.01667,
+          "hom_total_umi": 750,
+          "wt_total_umi": 477
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 54.242,
+          "wt_mean_cpm": 62.159,
+          "log2fc_hom_vs_wt": -0.195,
+          "hom_mean_pct_nuclei": 12.65,
+          "wt_mean_pct_nuclei": 16.84,
+          "welch_log2_p": 0.28095,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 1178,
+          "wt_total_umi": 581
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 21.847,
+          "wt_mean_cpm": 29.333,
+          "log2fc_hom_vs_wt": -0.417,
+          "hom_mean_pct_nuclei": 5.43,
+          "wt_mean_pct_nuclei": 8.74,
+          "welch_log2_p": 0.22327,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 361,
+          "wt_total_umi": 162
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 12.442,
+          "wt_mean_cpm": 33.227,
+          "log2fc_hom_vs_wt": -1.382,
+          "hom_mean_pct_nuclei": 3.08,
+          "wt_mean_pct_nuclei": 8.56,
+          "welch_log2_p": 0.10546,
+          "mann_whitney_p": 0.16623,
+          "hom_total_umi": 13,
+          "wt_total_umi": 9
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 17.888,
+          "wt_mean_cpm": 35.138,
+          "log2fc_hom_vs_wt": -0.955,
+          "hom_mean_pct_nuclei": 4.98,
+          "wt_mean_pct_nuclei": 9.67,
+          "welch_log2_p": 0.12963,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 240,
+          "wt_total_umi": 115
+        }
+      }
+    },
+    "SLC5A2": {
+      "role": "SGLT2 transporter (cardiac off-target expression check)",
+      "hom_total_umi_all_lineages": 260,
+      "wt_total_umi_all_lineages": 86,
+      "dominant_umi_source_hom": "Cardiomyocyte",
+      "dominant_umi_source_wt": "Cardiomyocyte",
+      "peak_cpm_lineage_hom": "Pericyte_SMC",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 43.8,
+        "Fibroblast": 15.0,
+        "Endothelial": 15.4,
+        "Pericyte_SMC": 16.2,
+        "Macrophage_Myeloid": 6.2,
+        "Lymphoid": 0.8,
+        "Schwann_Neuronal": 2.7
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 36.0,
+        "Fibroblast": 29.1,
+        "Endothelial": 11.6,
+        "Pericyte_SMC": 19.8,
+        "Macrophage_Myeloid": 2.3,
+        "Lymphoid": 0.0,
+        "Schwann_Neuronal": 1.2
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 0.914,
+          "wt_mean_cpm": 0.633,
+          "log2fc_hom_vs_wt": 0.319,
+          "hom_mean_pct_nuclei": 0.7,
+          "wt_mean_pct_nuclei": 0.43,
+          "welch_log2_p": 0.32309,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 114,
+          "wt_total_umi": 31
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 1.497,
+          "wt_mean_cpm": 1.627,
+          "log2fc_hom_vs_wt": -0.091,
+          "hom_mean_pct_nuclei": 0.5,
+          "wt_mean_pct_nuclei": 0.59,
+          "welch_log2_p": 0.61826,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 39,
+          "wt_total_umi": 25
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 1.428,
+          "wt_mean_cpm": 0.587,
+          "log2fc_hom_vs_wt": 0.827,
+          "hom_mean_pct_nuclei": 0.46,
+          "wt_mean_pct_nuclei": 0.22,
+          "welch_log2_p": 0.04706,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 40,
+          "wt_total_umi": 10
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 1.99,
+          "wt_mean_cpm": 2.009,
+          "log2fc_hom_vs_wt": -0.011,
+          "hom_mean_pct_nuclei": 0.65,
+          "wt_mean_pct_nuclei": 0.76,
+          "welch_log2_p": 0.86856,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 42,
+          "wt_total_umi": 17
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 1.225,
+          "wt_mean_cpm": 0.254,
+          "log2fc_hom_vs_wt": 1.194,
+          "hom_mean_pct_nuclei": 0.45,
+          "wt_mean_pct_nuclei": 0.11,
+          "welch_log2_p": 0.07226,
+          "mann_whitney_p": 0.10953,
+          "hom_total_umi": 16,
+          "wt_total_umi": 2
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 1.605,
+          "wt_mean_cpm": 0.0,
+          "log2fc_hom_vs_wt": 2.074,
+          "hom_mean_pct_nuclei": 0.62,
+          "wt_mean_pct_nuclei": 0.0,
+          "welch_log2_p": 0.17703,
+          "mann_whitney_p": 0.41607,
+          "hom_total_umi": 2,
+          "wt_total_umi": 0
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 0.671,
+          "wt_mean_cpm": 0.199,
+          "log2fc_hom_vs_wt": 0.743,
+          "hom_mean_pct_nuclei": 0.23,
+          "wt_mean_pct_nuclei": 0.09,
+          "welch_log2_p": 0.28487,
+          "mann_whitney_p": 0.46576,
+          "hom_total_umi": 7,
+          "wt_total_umi": 1
+        }
+      }
+    },
+    "PDGFRA": {
+      "role": "Canonical cardiac fibroblast receptor",
+      "hom_total_umi_all_lineages": 24112,
+      "wt_total_umi_all_lineages": 9145,
+      "dominant_umi_source_hom": "Fibroblast",
+      "dominant_umi_source_wt": "Fibroblast",
+      "peak_cpm_lineage_hom": "Fibroblast",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 13.4,
+        "Fibroblast": 65.3,
+        "Endothelial": 8.7,
+        "Pericyte_SMC": 6.2,
+        "Macrophage_Myeloid": 3.8,
+        "Lymphoid": 0.3,
+        "Schwann_Neuronal": 2.3
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 7.8,
+        "Fibroblast": 79.1,
+        "Endothelial": 6.3,
+        "Pericyte_SMC": 3.2,
+        "Macrophage_Myeloid": 2.3,
+        "Lymphoid": 0.1,
+        "Schwann_Neuronal": 1.1
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 20.583,
+          "wt_mean_cpm": 12.325,
+          "log2fc_hom_vs_wt": 0.717,
+          "hom_mean_pct_nuclei": 11.36,
+          "wt_mean_pct_nuclei": 7.0,
+          "welch_log2_p": 0.15225,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 3229,
+          "wt_total_umi": 716
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 549.917,
+          "wt_mean_cpm": 477.273,
+          "log2fc_hom_vs_wt": 0.204,
+          "hom_mean_pct_nuclei": 74.82,
+          "wt_mean_pct_nuclei": 72.36,
+          "welch_log2_p": 0.73569,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 15746,
+          "wt_total_umi": 7235
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 55.67,
+          "wt_mean_cpm": 31.415,
+          "log2fc_hom_vs_wt": 0.816,
+          "hom_mean_pct_nuclei": 12.98,
+          "wt_mean_pct_nuclei": 8.74,
+          "welch_log2_p": 0.15221,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 2104,
+          "wt_total_umi": 577
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 61.396,
+          "wt_mean_cpm": 30.273,
+          "log2fc_hom_vs_wt": 1.008,
+          "hom_mean_pct_nuclei": 14.13,
+          "wt_mean_pct_nuclei": 9.28,
+          "welch_log2_p": 0.02553,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 1485,
+          "wt_total_umi": 294
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 58.088,
+          "wt_mean_cpm": 41.365,
+          "log2fc_hom_vs_wt": 0.485,
+          "hom_mean_pct_nuclei": 14.3,
+          "wt_mean_pct_nuclei": 10.82,
+          "welch_log2_p": 0.22311,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 927,
+          "wt_total_umi": 211
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 69.463,
+          "wt_mean_cpm": 33.49,
+          "log2fc_hom_vs_wt": 1.041,
+          "hom_mean_pct_nuclei": 16.75,
+          "wt_mean_pct_nuclei": 13.55,
+          "welch_log2_p": 0.81885,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 76,
+          "wt_total_umi": 11
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 65.839,
+          "wt_mean_cpm": 32.475,
+          "log2fc_hom_vs_wt": 1.009,
+          "hom_mean_pct_nuclei": 15.33,
+          "wt_mean_pct_nuclei": 9.11,
+          "welch_log2_p": 0.15402,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 545,
+          "wt_total_umi": 101
+        }
+      }
+    },
+    "DCN": {
+      "role": "Decorin canonical fibroblast ECM marker",
+      "hom_total_umi_all_lineages": 151825,
+      "wt_total_umi_all_lineages": 54493,
+      "dominant_umi_source_hom": "Fibroblast",
+      "dominant_umi_source_wt": "Fibroblast",
+      "peak_cpm_lineage_hom": "Fibroblast",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 22.2,
+        "Fibroblast": 44.6,
+        "Endothelial": 14.0,
+        "Pericyte_SMC": 10.3,
+        "Macrophage_Myeloid": 5.2,
+        "Lymphoid": 0.4,
+        "Schwann_Neuronal": 3.3
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 17.6,
+        "Fibroblast": 57.5,
+        "Endothelial": 12.0,
+        "Pericyte_SMC": 6.9,
+        "Macrophage_Myeloid": 3.5,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 2.3
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 223.424,
+          "wt_mean_cpm": 166.644,
+          "log2fc_hom_vs_wt": 0.422,
+          "hom_mean_pct_nuclei": 68.7,
+          "wt_mean_pct_nuclei": 59.41,
+          "welch_log2_p": 0.47663,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 33753,
+          "wt_total_umi": 9608
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 2304.43,
+          "wt_mean_cpm": 2024.422,
+          "log2fc_hom_vs_wt": 0.187,
+          "hom_mean_pct_nuclei": 96.23,
+          "wt_mean_pct_nuclei": 96.4,
+          "welch_log2_p": 0.82131,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 67733,
+          "wt_total_umi": 31321
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 532.07,
+          "wt_mean_cpm": 363.598,
+          "log2fc_hom_vs_wt": 0.549,
+          "hom_mean_pct_nuclei": 71.44,
+          "wt_mean_pct_nuclei": 63.75,
+          "welch_log2_p": 0.24787,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 21191,
+          "wt_total_umi": 6512
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 607.954,
+          "wt_mean_cpm": 390.793,
+          "log2fc_hom_vs_wt": 0.637,
+          "hom_mean_pct_nuclei": 74.93,
+          "wt_mean_pct_nuclei": 67.5,
+          "welch_log2_p": 0.16944,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 15633,
+          "wt_total_umi": 3769
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 472.855,
+          "wt_mean_cpm": 366.663,
+          "log2fc_hom_vs_wt": 0.367,
+          "hom_mean_pct_nuclei": 69.88,
+          "wt_mean_pct_nuclei": 60.69,
+          "welch_log2_p": 0.46267,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 7902,
+          "wt_total_umi": 1902
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 602.334,
+          "wt_mean_cpm": 376.928,
+          "log2fc_hom_vs_wt": 0.676,
+          "hom_mean_pct_nuclei": 71.27,
+          "wt_mean_pct_nuclei": 68.97,
+          "welch_log2_p": 0.25591,
+          "mann_whitney_p": 0.18333,
+          "hom_total_umi": 658,
+          "wt_total_umi": 136
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 542.52,
+          "wt_mean_cpm": 376.054,
+          "log2fc_hom_vs_wt": 0.528,
+          "hom_mean_pct_nuclei": 69.35,
+          "wt_mean_pct_nuclei": 66.29,
+          "welch_log2_p": 0.21272,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 4955,
+          "wt_total_umi": 1245
+        }
+      }
+    },
+    "PECAM1": {
+      "role": "CD31 canonical endothelial marker",
+      "hom_total_umi_all_lineages": 36544,
+      "wt_total_umi_all_lineages": 18873,
+      "dominant_umi_source_hom": "Endothelial",
+      "dominant_umi_source_wt": "Endothelial",
+      "peak_cpm_lineage_hom": "Endothelial",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 9.5,
+        "Fibroblast": 3.2,
+        "Endothelial": 73.7,
+        "Pericyte_SMC": 5.1,
+        "Macrophage_Myeloid": 5.8,
+        "Lymphoid": 0.3,
+        "Schwann_Neuronal": 2.4
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 10.3,
+        "Fibroblast": 4.2,
+        "Endothelial": 72.3,
+        "Pericyte_SMC": 6.4,
+        "Macrophage_Myeloid": 3.8,
+        "Lymphoid": 0.5,
+        "Schwann_Neuronal": 2.5
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 25.324,
+          "wt_mean_cpm": 34.522,
+          "log2fc_hom_vs_wt": -0.44,
+          "hom_mean_pct_nuclei": 13.76,
+          "wt_mean_pct_nuclei": 18.05,
+          "welch_log2_p": 0.12373,
+          "mann_whitney_p": 0.11667,
+          "hom_total_umi": 3480,
+          "wt_total_umi": 1942
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 31.662,
+          "wt_mean_cpm": 54.972,
+          "log2fc_hom_vs_wt": -0.786,
+          "hom_mean_pct_nuclei": 10.01,
+          "wt_mean_pct_nuclei": 15.98,
+          "welch_log2_p": 0.05143,
+          "mann_whitney_p": 0.06667,
+          "hom_total_umi": 1164,
+          "wt_total_umi": 802
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 788.844,
+          "wt_mean_cpm": 796.734,
+          "log2fc_hom_vs_wt": -0.014,
+          "hom_mean_pct_nuclei": 79.63,
+          "wt_mean_pct_nuclei": 80.69,
+          "welch_log2_p": 0.71314,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 26917,
+          "wt_total_umi": 13642
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 74.293,
+          "wt_mean_cpm": 127.092,
+          "log2fc_hom_vs_wt": -0.771,
+          "hom_mean_pct_nuclei": 16.19,
+          "wt_mean_pct_nuclei": 28.44,
+          "welch_log2_p": 0.00184,
+          "mann_whitney_p": 0.01667,
+          "hom_total_umi": 1862,
+          "wt_total_umi": 1202
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 138.872,
+          "wt_mean_cpm": 142.366,
+          "log2fc_hom_vs_wt": -0.036,
+          "hom_mean_pct_nuclei": 33.28,
+          "wt_mean_pct_nuclei": 35.41,
+          "welch_log2_p": 0.61874,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 2134,
+          "wt_total_umi": 724
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 144.435,
+          "wt_mean_cpm": 232.974,
+          "log2fc_hom_vs_wt": -0.688,
+          "hom_mean_pct_nuclei": 27.07,
+          "wt_mean_pct_nuclei": 36.2,
+          "welch_log2_p": 0.31115,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 108,
+          "wt_total_umi": 87
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 74.86,
+          "wt_mean_cpm": 137.781,
+          "log2fc_hom_vs_wt": -0.876,
+          "hom_mean_pct_nuclei": 16.07,
+          "wt_mean_pct_nuclei": 29.33,
+          "welch_log2_p": 0.00694,
+          "mann_whitney_p": 0.01667,
+          "hom_total_umi": 879,
+          "wt_total_umi": 474
+        }
+      }
+    },
+    "CD163": {
+      "role": "Canonical tissue-resident macrophage marker",
+      "hom_total_umi_all_lineages": 10707,
+      "wt_total_umi_all_lineages": 2758,
+      "dominant_umi_source_hom": "Macrophage_Myeloid",
+      "dominant_umi_source_wt": "Macrophage_Myeloid",
+      "peak_cpm_lineage_hom": "Macrophage_Myeloid",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 4.7,
+        "Fibroblast": 1.6,
+        "Endothelial": 3.5,
+        "Pericyte_SMC": 1.9,
+        "Macrophage_Myeloid": 87.4,
+        "Lymphoid": 0.0,
+        "Schwann_Neuronal": 0.9
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 4.6,
+        "Fibroblast": 2.4,
+        "Endothelial": 4.6,
+        "Pericyte_SMC": 2.1,
+        "Macrophage_Myeloid": 85.2,
+        "Lymphoid": 0.1,
+        "Schwann_Neuronal": 1.0
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 3.436,
+          "wt_mean_cpm": 2.28,
+          "log2fc_hom_vs_wt": 0.501,
+          "hom_mean_pct_nuclei": 2.06,
+          "wt_mean_pct_nuclei": 1.5,
+          "welch_log2_p": 0.29704,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 504,
+          "wt_total_umi": 126
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 5.072,
+          "wt_mean_cpm": 4.284,
+          "log2fc_hom_vs_wt": 0.22,
+          "hom_mean_pct_nuclei": 1.73,
+          "wt_mean_pct_nuclei": 1.47,
+          "welch_log2_p": 0.88164,
+          "mann_whitney_p": 1.0,
+          "hom_total_umi": 168,
+          "wt_total_umi": 66
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 8.684,
+          "wt_mean_cpm": 7.115,
+          "log2fc_hom_vs_wt": 0.27,
+          "hom_mean_pct_nuclei": 2.47,
+          "wt_mean_pct_nuclei": 2.33,
+          "welch_log2_p": 0.71047,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 374,
+          "wt_total_umi": 126
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 7.905,
+          "wt_mean_cpm": 5.894,
+          "log2fc_hom_vs_wt": 0.395,
+          "hom_mean_pct_nuclei": 2.33,
+          "wt_mean_pct_nuclei": 2.24,
+          "welch_log2_p": 0.28774,
+          "mann_whitney_p": 0.38333,
+          "hom_total_umi": 202,
+          "wt_total_umi": 59
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 649.098,
+          "wt_mean_cpm": 502.306,
+          "log2fc_hom_vs_wt": 0.37,
+          "hom_mean_pct_nuclei": 78.29,
+          "wt_mean_pct_nuclei": 73.97,
+          "welch_log2_p": 0.27379,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 9363,
+          "wt_total_umi": 2351
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 7.217,
+          "wt_mean_cpm": 4.951,
+          "log2fc_hom_vs_wt": 0.501,
+          "hom_mean_pct_nuclei": 3.35,
+          "wt_mean_pct_nuclei": 2.52,
+          "welch_log2_p": 0.68397,
+          "mann_whitney_p": 0.46576,
+          "hom_total_umi": 4,
+          "wt_total_umi": 2
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 6.493,
+          "wt_mean_cpm": 7.156,
+          "log2fc_hom_vs_wt": -0.131,
+          "hom_mean_pct_nuclei": 1.89,
+          "wt_mean_pct_nuclei": 2.82,
+          "welch_log2_p": 0.64643,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 92,
+          "wt_total_umi": 28
+        }
+      }
+    },
+    "PDGFRB": {
+      "role": "Canonical pericyte/SMC marker",
+      "hom_total_umi_all_lineages": 10093,
+      "wt_total_umi_all_lineages": 3767,
+      "dominant_umi_source_hom": "Pericyte_SMC",
+      "dominant_umi_source_wt": "Pericyte_SMC",
+      "peak_cpm_lineage_hom": "Pericyte_SMC",
+      "hom_umi_share_pct": {
+        "Cardiomyocyte": 8.9,
+        "Fibroblast": 12.0,
+        "Endothelial": 8.0,
+        "Pericyte_SMC": 65.2,
+        "Macrophage_Myeloid": 3.3,
+        "Lymphoid": 0.2,
+        "Schwann_Neuronal": 2.3
+      },
+      "wt_umi_share_pct": {
+        "Cardiomyocyte": 6.0,
+        "Fibroblast": 16.7,
+        "Endothelial": 7.9,
+        "Pericyte_SMC": 65.3,
+        "Macrophage_Myeloid": 2.6,
+        "Lymphoid": 0.1,
+        "Schwann_Neuronal": 1.4
+      },
+      "by_lineage": {
+        "Cardiomyocyte": {
+          "hom_mean_cpm": 5.897,
+          "wt_mean_cpm": 4.12,
+          "log2fc_hom_vs_wt": 0.469,
+          "hom_mean_pct_nuclei": 3.99,
+          "wt_mean_pct_nuclei": 2.57,
+          "welch_log2_p": 0.03699,
+          "mann_whitney_p": 0.06667,
+          "hom_total_umi": 896,
+          "wt_total_umi": 227
+        },
+        "Fibroblast": {
+          "hom_mean_cpm": 42.636,
+          "wt_mean_cpm": 41.305,
+          "log2fc_hom_vs_wt": 0.045,
+          "hom_mean_pct_nuclei": 12.84,
+          "wt_mean_pct_nuclei": 12.74,
+          "welch_log2_p": 0.97172,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 1215,
+          "wt_total_umi": 628
+        },
+        "Endothelial": {
+          "hom_mean_cpm": 19.96,
+          "wt_mean_cpm": 17.425,
+          "log2fc_hom_vs_wt": 0.191,
+          "hom_mean_pct_nuclei": 5.64,
+          "wt_mean_pct_nuclei": 5.61,
+          "welch_log2_p": 0.59928,
+          "mann_whitney_p": 0.83333,
+          "hom_total_umi": 807,
+          "wt_total_umi": 297
+        },
+        "Pericyte_SMC": {
+          "hom_mean_cpm": 291.968,
+          "wt_mean_cpm": 268.3,
+          "log2fc_hom_vs_wt": 0.122,
+          "hom_mean_pct_nuclei": 56.06,
+          "wt_mean_pct_nuclei": 57.84,
+          "welch_log2_p": 0.82115,
+          "mann_whitney_p": 0.66667,
+          "hom_total_umi": 6582,
+          "wt_total_umi": 2461
+        },
+        "Macrophage_Myeloid": {
+          "hom_mean_cpm": 23.316,
+          "wt_mean_cpm": 19.97,
+          "log2fc_hom_vs_wt": 0.218,
+          "hom_mean_pct_nuclei": 7.16,
+          "wt_mean_pct_nuclei": 6.69,
+          "welch_log2_p": 0.38973,
+          "mann_whitney_p": 0.51667,
+          "hom_total_umi": 337,
+          "wt_total_umi": 99
+        },
+        "Lymphoid": {
+          "hom_mean_cpm": 26.71,
+          "wt_mean_cpm": 10.831,
+          "log2fc_hom_vs_wt": 1.264,
+          "hom_mean_pct_nuclei": 7.34,
+          "wt_mean_pct_nuclei": 4.9,
+          "welch_log2_p": 0.49849,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 21,
+          "wt_total_umi": 3
+        },
+        "Schwann_Neuronal": {
+          "hom_mean_cpm": 25.103,
+          "wt_mean_cpm": 16.138,
+          "log2fc_hom_vs_wt": 0.622,
+          "hom_mean_pct_nuclei": 6.96,
+          "wt_mean_pct_nuclei": 5.38,
+          "welch_log2_p": 0.15017,
+          "mann_whitney_p": 0.26667,
+          "hom_total_umi": 235,
+          "wt_total_umi": 52
+        }
+      }
+    }
+  }
+}

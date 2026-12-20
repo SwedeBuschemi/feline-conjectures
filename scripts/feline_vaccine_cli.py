@@ -138,6 +138,8 @@ class FelineVaccineAuditEngine:
         self.fcov23 = json.loads((data_dir / "fcov23-and-field-epitope-survival.json").read_text(encoding="utf-8"))
         self.atlas = json.loads((data_dir / "feline-multipathogen-epitope-atlas.json").read_text(encoding="utf-8"))
         self.flapop = json.loads((data_dir / "fla-population-frequency-coverage.json").read_text(encoding="utf-8"))
+        fhv_fpv_p = data_dir / "feline-fhv-fpv-epitope-atlas.json"
+        self.fhv_fpv = json.loads(fhv_fpv_p.read_text(encoding="utf-8")) if fhv_fpv_p.exists() else None
 
         # Build fast lookup maps across FCoV-23 spotlight/surviving sets, 367-seq field top lists, and v1 4-pathogen atlas
         self.spotlight = self.fcov23["fcov23_cyprus_outbreak_analysis"]["spotlight_epitope_trajectories"]
@@ -158,6 +160,21 @@ class FelineVaccineAuditEngine:
                     "local_conservation_fraction": cand["local_conservation_fraction"],
                     "mean_shannon_entropy_bits": cand["mean_shannon_entropy_bits"],
                 })
+        if self.fhv_fpv:
+            for target_name, tdata in self.fhv_fpv.get("targets", {}).items():
+                seen_p = set()
+                for cand in tdata.get("top_25_conserved_candidates", []) + tdata.get("recommended_3motif_cassette_6peps", []):
+                    if cand["peptide"] in seen_p:
+                        continue
+                    seen_p.add(cand["peptide"])
+                    self.field_top_index.setdefault(cand["peptide"], []).append({
+                        "target": target_name,
+                        "ref_pos_1based": cand["ref_pos_1based"],
+                        "strains_matching": cand["strains_matching"],
+                        "strains_covering_window": cand["strains_total"],
+                        "local_conservation_fraction": cand["conservation_fraction"],
+                        "mean_shannon_entropy_bits": cand["mean_shannon_entropy_bits"],
+                    })
 
         self.v1_atlas_index: dict[str, list[dict]] = {}
         for target_name, tdata in self.atlas.get("targets", {}).items():
@@ -318,6 +335,10 @@ class FelineVaccineAuditEngine:
                 ],
             },
             "field_atlas_4_pathogens_total_sequences": self.fcov23["metadata"]["total_viral_protein_sequences_analyzed"],
+            "field_atlas_6_pathogens_total_sequences": (
+                self.fcov23["metadata"]["total_viral_protein_sequences_analyzed"]
+                + (self.fhv_fpv["metadata"]["total_field_sequences_analyzed"] if self.fhv_fpv else 0)
+            ),
             "diploid_fla_coverage": {
                 "current_3_crystal_motifs_holmes2013": f"{cov['cats_carrying_exact_34pos_solved_crystal_groove']}/{cov['holmes_2013_typed_cats_n']} ({cov['exact_34pos_diploid_carrier_fraction']*100:.1f}%)",
                 "wilson_95ci": cov["exact_34pos_wilson_95ci"],
@@ -424,10 +445,18 @@ def selftest() -> int:
     check("9. Top-3 wet-lab crystal/elution priority list verified as K*00302, K*00501, H*00601",
           top3 == ["FLAI-K*00302", "FLAI-K*00501", "FLAI-H*00601"], str(top3))
 
+    # 10. Project 2 v3a FHV-1 & FPV integration (6 pathogens, 689 total field sequences)
+    r_fhv = eng.audit_peptide("TVVRLEPPR")
+    r_fpv = eng.audit_peptide("EASTQGPFK")
+    check("10. v3a FHV-1 (TVVRLEPPR) & FPV (EASTQGPFK) conserved candidates resolve in unified 6-pathogen CLI",
+          summ["field_atlas_6_pathogens_total_sequences"] >= 680
+          and any(h["target"] == "FHV1_gB" for h in r_fhv["expanded_367seq_field_top_hits"])
+          and any(h["target"] == "FPV_VP2" for h in r_fpv["expanded_367seq_field_top_hits"]))
+
     if errors:
         print(f"\nSELFTEST FAILED ({len(errors)} errors)")
         return 1
-    print("\nSELFTEST PASSED (9/9)")
+    print("\nSELFTEST PASSED (10/10)")
     return 0
 
 

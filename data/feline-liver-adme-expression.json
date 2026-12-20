@@ -1,13 +1,16 @@
 {
   "metadata": {
-    "description": "Project 1 v3: Primary Feline Liver & Multi-Organ ADME Transcriptomics Audit (GSE162142 Cat vs Dog n=3 each + GSE43013 Cat n=3 replication)",
+    "description": "Project 1 v3/v3c: Primary Feline Liver & Multi-Organ ADME Transcriptomics Audit (GSE162142 + GSE43013 + Bgee Felis_catus_9.0 DPYD & Fca126/cDNA CYP2C21P/CYP2C41 Exon-1 Audit)",
     "created": "2026-12-17",
+    "updated_v3c": "2026-12-19",
     "script": "scripts/feline_liver_adme_audit.py",
     "cohorts": [
       "GSE162142 (Jin et al., Nat Commun 2021): 3 healthy cats x 7 organs + 3 healthy dogs x 7 organs (Felis_catus_6.2/8.0 & CanFam3.1)",
-      "GSE43013 (Fushan et al., Aging Cell 2015): 3 healthy cats x primary Liver & Kidney replication"
+      "GSE43013 (Fushan et al., Aging Cell 2015): 3 healthy cats x primary Liver & Kidney replication",
+      "Bgee (taxon 9685, Felis_catus_9.0 RNA-Seq re-quantification): Resolves DPYD (ENSFCAG00000039421) primary feline liver expression",
+      "Cloned feline liver CYP2C cDNAs (LC184273.1-LC184276.1, Ono et al. Xenobiotica 2019, PMID:29848168) + Fca126 RefSeq XM_019813568.3-XM_045040448.1 & XM_019813570.3"
     ],
-    "caveat": "Both cohorts quantify FPKM/TPM on Felis_catus_6.2/8.0 Ensembl annotations; DPYD (ENSFCAG00000039421) was not annotated in Felis_catus_6.2 and therefore still requires Fca126-aligned primary feline liver RNA-seq to directly exclude hepatic promoter silencing, whereas downstream hepatic DPYS and UPB1 are directly verified."
+    "caveat": "No Fca126-quantified primary feline liver RNA-seq counts matrix is currently deposited in NCBI GEO (15 liver-matching GEO series audited). Bgee Felis_catus_9.0 RNA-Seq re-quantification directly confirms gold-quality DPYD expression in feline liver (score 94.56, p=7.55e-7), closing the Felis_catus_6.2 annotation gap; meanwhile, bulk RNA-seq counts at CYP2C21 and CYP2C41 mask CYP2C21P pseudogenization and non-productive CYP2C41 intron-1 retention (v2/v3)."
   },
   "headline_liver_and_cross_species_discoveries": {
     "glyat_liver_caveat_closed": {
@@ -64,7 +67,197 @@
         568.012,
         840.814
       ],
-      "dpyd_liver_status": "OPEN_UNANNOTATED_IN_FELIS_CATUS_6_2"
+      "dpyd_liver_status": "RESOLVED_EXPRESSED_IN_BGEE_FELIS_CATUS_9_0_NO_FCA126_GEO_MATRIX"
+    }
+  },
+  "v3c_dpyd_and_cyp2c_exon1_audit": {
+    "audit_date": "2026-12-19",
+    "geo_and_bioproject_audit": {
+      "geo_series_screened_count": 15,
+      "geo_fca126_primary_liver_rnaseq_matrix_count": 0,
+      "primary_feline_liver_rnaseq_cohorts_in_geo": [
+        "GSE162142 (Felis_catus_6.2/8.0 Ensembl; 3 cats x 7 organs)",
+        "GSE43013 / PRJNA184055 (Felis_catus_6.2 Ensembl; 3 cats x liver & kidney)",
+        "GSE30040 / PRJNA144085 (Affymetrix microarray; 8 feline liver samples)"
+      ],
+      "modern_assembly_authoritative_source": "Bgee (taxon 9685, Felis_catus_9.0 RNA-Seq re-quantification, which annotates DPYD ENSFCAG00000039421 unlike Felis_catus_6.2)"
+    },
+    "dpyd_hepatic_expression_verdict": {
+      "verdict": "CONFIRMED_EXPRESSED_IN_PRIMARY_FELINE_LIVER_VIA_BGEE_FELIS_CATUS_9_0",
+      "fca126_gene_id": "101084380",
+      "fca126_chr_locus": "NC_058375.1:82574454-83443628 (chr C1, 25 exons)",
+      "fca126_canonical_refseq": "XM_011284844.4 -> XP_011283146.1 (1026 aa)",
+      "bgee_felis_catus_9_0_liver_panel": {
+        "DPYD": {
+          "ensembl_id": "ENSFCAG00000039421",
+          "total_tissues_expressed": 15,
+          "liver_expressed": true,
+          "liver_expression_score": 94.56,
+          "liver_p_value": "7.55e-7",
+          "liver_quality": "gold",
+          "data_types": [
+            "RNA-Seq"
+          ],
+          "top_tissue_is_liver": true
+        },
+        "DPYS": {
+          "ensembl_id": "ENSFCAG00000008985",
+          "total_tissues_expressed": 5,
+          "liver_expressed": true,
+          "liver_expression_score": 98.89,
+          "liver_p_value": "1.43e-10",
+          "liver_quality": "gold",
+          "data_types": [
+            "RNA-Seq"
+          ],
+          "top_tissue_is_liver": false
+        },
+        "UPB1": {
+          "ensembl_id": "ENSFCAG00000001510",
+          "total_tissues_expressed": 2,
+          "liver_expressed": true,
+          "liver_expression_score": 91.58,
+          "liver_p_value": "1.43e-9",
+          "liver_quality": "gold",
+          "data_types": [
+            "RNA-Seq"
+          ],
+          "top_tissue_is_liver": false
+        },
+        "CYP2E1": {
+          "ensembl_id": "ENSFCAG00000013762",
+          "total_tissues_expressed": 4,
+          "liver_expressed": true,
+          "liver_expression_score": 99.83,
+          "liver_p_value": "6.67e-15",
+          "liver_quality": "gold",
+          "data_types": [
+            "RNA-Seq"
+          ],
+          "top_tissue_is_liver": true
+        },
+        "CYP2C41": {
+          "ensembl_id": "ENSFCAG00000028217",
+          "total_tissues_expressed": 5,
+          "liver_expressed": true,
+          "liver_expression_score": 96.96,
+          "liver_p_value": "8.18e-8",
+          "liver_quality": "gold",
+          "data_types": [
+            "RNA-Seq"
+          ],
+          "top_tissue_is_liver": true
+        },
+        "CYP2C21": {
+          "ensembl_id": "ENSFCAG00000031987",
+          "total_tissues_expressed": 6,
+          "liver_expressed": true,
+          "liver_expression_score": 85.57,
+          "liver_p_value": "1.43e-5",
+          "liver_quality": "gold",
+          "data_types": [
+            "RNA-Seq"
+          ],
+          "top_tissue_is_liver": true
+        },
+        "AOX2": {
+          "ensembl_id": "ENSFCAG00000026524",
+          "total_tissues_expressed": 2,
+          "liver_expressed": false,
+          "liver_expression_score": null,
+          "liver_p_value": null,
+          "liver_quality": null,
+          "data_types": [],
+          "top_tissue_is_liver": false,
+          "expressed_tissues_sample": [
+            "uterus",
+            "prefrontal cortex"
+          ]
+        }
+      },
+      "clinical_literature_context": "Saba et al. (Vet Comp Oncol 2013, PMID:24007333) measured plasma uracil:dihydrouracil (U:UH2) in 73 healthy cats (mean 1.66 +/- 0.11, median 1.53): 77% (56/73) showed intact systemic DPD activity (U:UH2 <= 2) consistent with intact hepatic DPYD -> DPYS -> UPB1 catabolism of 5-FU to neurotoxic fluoroacetate (Okeda et al. 1988, PMID:3218507), while 23% (17/73) had U:UH2 > 2 indicating inter-individual DPD variability rather than species-wide promoter silencing."
+    },
+    "cyp2c21p_pseudogenization_and_cyp2c41_exon1_audit": {
+      "verdict": "SELF_CORRECTION_PLUS_DEEPER_COLLAPSE_4_HUMAN_TO_1_FELINE_CYP2C_WITH_NONPRODUCTIVE_SPLICING",
+      "cyp2c21_is_genomic_pseudogene_cyp2c21p": {
+        "fca126_refseq": "XM_019813570.3 -> XP_019669129.3 (LOC101089804)",
+        "refseq_low_quality_protein_flag": true,
+        "refseq_frameshift_indel_corrected": true,
+        "refseq_internal_stop_codon_corrected": true,
+        "refseq_genomic_stop_nt_and_codon": {
+          "mrna_pos": 2119,
+          "cds_codon": 237
+        },
+        "cloned_liver_cdna": "LC184274.1 (CYP2C21P, 1575 bp, Ono et al. 2019, PMID:29848168)",
+        "cloned_liver_premature_stop_nt741_743": "TAG",
+        "functional_feline_cyp2c_gene_count": 1,
+        "functional_human_cyp2c_gene_count": 4
+      },
+      "cyp2c41_exon1_splicing_resolution": {
+        "self_correction_note": "Project 1b (FC-12) fetched Fca126 isoform X11 (XP_044896383.1, 420 aa, initiating at Met71) and flagged a 70-aa N-terminal gap (aa 4-73) to test in liver cDNA. Day-3 audit proves canonical full-length 490-aa CYP2C41 (X1 XP_019669127.3 / cloned liver cDNA LC184273.1 v1) DOES retain an intact 70-aa ER membrane-anchor exon 1, while the 420-aa Met71 truncation is a REAL non-productive feline liver intron-1 retention isoform (LC184275.1 v2; also 10/11 Fca126 RefSeq isoforms X2-X11).",
+        "fca126_gene_id": "101089396",
+        "fca126_isoform_aa_lengths": {
+          "XM_019813568.3": 490,
+          "XM_045040440.1": 420,
+          "XM_045040441.1": 420,
+          "XM_045040442.1": 420,
+          "XM_023240759.2": 420,
+          "XM_045040443.1": 420,
+          "XM_045040444.1": 420,
+          "XM_045040445.1": 420,
+          "XM_045040446.1": 420,
+          "XM_045040447.1": 420,
+          "XM_045040448.1": 420
+        },
+        "fca126_full_length_isoform_count": 1,
+        "fca126_met71_truncated_isoform_count": 10,
+        "cloned_v1_vs_fca126_x1": {
+          "cloned_accession": "LC184273.1 (BBC69681.1, 490 aa, feline liver)",
+          "fca126_accession": "XM_019813568.3 (XP_019669127.3, 490 aa)",
+          "identity_aa": "489/490",
+          "identity_pct": 99.8,
+          "coding_diffs": [
+            "H466D"
+          ],
+          "intact_er_anchor_nterm_aa1_25": "MDPLVILVLCLSCWLLLSLWKQNVG"
+        },
+        "cloned_v2_intron1_retention": {
+          "cloned_accession": "LC184275.1 (CYP2C41v2, 1903 bp, feline liver)",
+          "insertion_at_v1_nt": 183,
+          "retained_intron1_bp": 425,
+          "retained_5prime_donor_prefix": "GTAAGTATGCTTTAT",
+          "longest_downstream_orf_aa": 420,
+          "longest_downstream_orf_prefix": "MKPAVVLHGYKAVKEALIDL",
+          "v2_vs_x11_identity_aa": "419/420",
+          "v2_vs_x11_coding_diffs": [
+            "H161R"
+          ],
+          "matches_fca126_x11_420aa_met71_start_and_length": true
+        },
+        "cloned_v3_aberrant_splice": {
+          "cloned_accession": "LC184276.1 (CYP2C41v3, 1414 bp, feline liver)",
+          "splice_events_vs_v1": [
+            {
+              "op": "insert",
+              "v1_start": 183,
+              "v1_end": 183,
+              "v3_len": 35,
+              "v1_len": 0
+            },
+            {
+              "op": "delete",
+              "v1_start": 655,
+              "v1_end": 749,
+              "v3_len": 0,
+              "v1_len": 94
+            }
+          ]
+        },
+        "literature_validation": [
+          "Ono Y et al. (Xenobiotica 2019;49(6):627-635, PMID:29848168): Confirmed CYP2C21P is a pseudogene, CYP2C41 produces v1-v3 with negligible hepatic v1 mRNA, and anti-human CYP2C immunoblot detected recombinant CYP2C41v1 but NO CYP2C protein in primary feline liver.",
+          "Lee PM, Faus MCL, Court MH (J Vet Pharmacol Ther 2019;42(1):16-25, PMID:30251376): Demonstrated feline CYP2C SNP explains inter-individual variability in clopidogrel active metabolite generation in healthy cats."
+        ]
+      }
     }
   },
   "liver_and_multiorgan_adme_records": [
@@ -455,7 +648,7 @@
     },
     {
       "gene": "DPYD",
-      "role": "Dihydropyrimidine dehydrogenase (unannotated in Felis_catus_6.2; open liver check)",
+      "role": "Dihydropyrimidine dehydrogenase (unannotated in Felis_catus_6.2; resolved in v3c via Bgee Felis_catus_9.0 liver RNA-Seq)",
       "cat_ensembl_id": null,
       "dog_ensembl_id": "ENSCAFG00000020062",
       "dog_gene_label": "DPYD",
@@ -592,7 +785,7 @@
     },
     {
       "gene": "CYP2C21",
-      "role": "Cytochrome P450 2C21 (FC-11 feline CYP2C contraction)",
+      "role": "Cytochrome P450 2C21P (GENOMIC PSEUDOGENE in Fca126 XM_019813570.3 & liver cDNA LC184274.1; functional in dog)",
       "cat_ensembl_id": "ENSFCAG00000031987",
       "dog_ensembl_id": "ENSCAFG00000008099",
       "dog_gene_label": "CYP2C21",
@@ -634,7 +827,7 @@
     },
     {
       "gene": "CYP2C41",
-      "role": "Cytochrome P450 2C41 (RefSeq XP_044896383.1 N-term gap; polymorphic)",
+      "role": "Cytochrome P450 2C41 (sole intact feline CYP2C; full-length 490aa X1/v1 + non-productive 420aa Met71 v2/X2-X11 liver splicing)",
       "cat_ensembl_id": "ENSFCAG00000028217",
       "dog_ensembl_id": null,
       "dog_gene_label": null,

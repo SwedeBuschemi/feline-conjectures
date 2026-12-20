@@ -1,0 +1,2733 @@
+{
+  "metadata": {
+    "description": "Project 2 v3a: FHV-1 (gB, gD, gC) & FPV (VP2, NS1) multi-strain conservation & empirical 3-crystal FLA Class I epitope atlas",
+    "created": "2026-12-17",
+    "script": "scripts/feline_fhv_fpv_atlas.py",
+    "gate_compliance": "STRICTLY_NON_EXTRAPOLATED (0 NetMHCpan / DLA-88 / HLA-DRB1 predictions; 5XMF, 7XQT, 7XQU empirical motifs only)",
+    "total_field_sequences_analyzed": 322,
+    "total_ultra_conserved_ge95pct_candidates": 530,
+    "total_strictly_100pct_conserved_candidates": 451,
+    "diploid_coverage_note": "Cassettes pairing FLAI-E*00301 (7XQU) + FLAI-K*00701 (7XQT) + FLAI-E*01801 (5XMF) motifs match 7/12 (58.3%; Wilson 95% CI 32.0%-80.7%) diploid typed cats in Holmes et al. 2013.",
+    "caveat": "dsDNA FHV-1 field isolates exhibit extreme clonal conservation (4-6 unique variants across 65 GenBank records per glycoprotein), which is biologically genuine due to herpesvirus proofreading but can reflect sampling of closely related vaccine/clinical clades; unique-variant entropy is reported alongside all-isolate entropy. Motif compatibility prioritizes peptides for FLA refolding/ELISPOT and does not prove in vivo protection."
+  },
+  "genome_architecture_escape_hierarchy": {
+    "dsDNA_FHV1_mean_H_bits": 0.00133,
+    "ssDNA_FPV_mean_H_bits": 0.0167,
+    "comparison_vs_v2_rna_retroviruses": "FHV-1 (dsDNA) and FPV (ssDNA) show orders-of-magnitude lower amino-acid escape entropy than v2's RNA/retroviral targets (FCoV Spike 0.7207 bits, FeLV Gag 0.5030 bits, FCV Capsid 0.3908 bits), yielding hundreds of strictly 100%-conserved crystal-motif candidates across global field isolates."
+  },
+  "targets": {
+    "FHV1_gB": {
+      "virus": "FHV-1",
+      "genome_class": "dsDNA_alphaherpesvirus",
+      "protein": "glycoprotein_B_UL27",
+      "reference_accession": "YP_003331552.2",
+      "reference_length_aa": 948,
+      "n_field_sequences": 65,
+      "n_non_homologous_contaminants_filtered": 0,
+      "filtered_contaminants": [],
+      "n_unique_protein_variants": 4,
+      "mean_shannon_entropy_bits_all_isolates": 0.0003,
+      "mean_shannon_entropy_bits_unique_variants": 0.0018,
+      "fraction_strictly_invariant_positions": 0.9979,
+      "n_conserved_ge90pct_fla_motif_9mers": 175,
+      "n_ultra_conserved_ge95pct_fla_motif_9mers": 175,
+      "n_strictly_100pct_conserved_fla_motif_9mers": 161,
+      "recommended_3motif_cassette_6peps": [
+        {
+          "peptide": "TVVRLEPPR",
+          "ref_pos_1based": 135,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "EITDLIDRR",
+          "ref_pos_1based": 208,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "CLSKADYVR",
+          "ref_pos_1based": 219,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "CIVEEVDAR",
+          "ref_pos_1based": 283,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "REALRASQI",
+          "ref_pos_1based": 109,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "IEANGPSTF",
+          "ref_pos_1based": 117,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        }
+      ],
+      "top_25_conserved_candidates": [
+        {
+          "peptide": "TVVRLEPPR",
+          "ref_pos_1based": 135,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "EITDLIDRR",
+          "ref_pos_1based": 208,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "CLSKADYVR",
+          "ref_pos_1based": 219,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "CIVEEVDAR",
+          "ref_pos_1based": 283,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "TVAWNWTPK",
+          "ref_pos_1based": 363,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "RVCTLAKWR",
+          "ref_pos_1based": 374,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "AIDRIYKSK",
+          "ref_pos_1based": 432,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "RIYKSKYSK",
+          "ref_pos_1based": 435,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "KLYINELAR",
+          "ref_pos_1based": 474,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "SVPSNQHHR",
+          "ref_pos_1based": 506,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "TVNNASLLK",
+          "ref_pos_1based": 526,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "TAWCTLQNR",
+          "ref_pos_1based": 564,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "HVLWTETLK",
+          "ref_pos_1based": 574,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "GVVSMALER",
+          "ref_pos_1based": 587,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "VVSMALERR",
+          "ref_pos_1based": 588,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "ALERRVSAR",
+          "ref_pos_1based": 592,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "HVYIQNSMR",
+          "ref_pos_1based": 618,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "TVNNKRYFK",
+          "ref_pos_1based": 672,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "FLPLEVYTR",
+          "ref_pos_1based": 721,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "LLDYSEIQR",
+          "ref_pos_1based": 737,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "IVAAFLAYR",
+          "ref_pos_1based": 826,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "FLAYRYISR",
+          "ref_pos_1based": 830,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "KALYPVTTR",
+          "ref_pos_1based": 845,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "GVDDFDEEK",
+          "ref_pos_1based": 873,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "SAMEQQEHK",
+          "ref_pos_1based": 896,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        }
+      ]
+    },
+    "FHV1_gD": {
+      "virus": "FHV-1",
+      "genome_class": "dsDNA_alphaherpesvirus",
+      "protein": "glycoprotein_D_US6",
+      "reference_accession": "YP_003331589.1",
+      "reference_length_aa": 374,
+      "n_field_sequences": 64,
+      "n_non_homologous_contaminants_filtered": 1,
+      "filtered_contaminants": [
+        {
+          "accession": "XCO51810.1",
+          "identity_to_ref": 0.2246,
+          "header": "XCO51810.1 envelope glycoprotein I [Felid alphaherpesvirus 1]"
+        }
+      ],
+      "n_unique_protein_variants": 3,
+      "mean_shannon_entropy_bits_all_isolates": 0.0016,
+      "mean_shannon_entropy_bits_unique_variants": 0.0049,
+      "fraction_strictly_invariant_positions": 0.9947,
+      "n_conserved_ge90pct_fla_motif_9mers": 75,
+      "n_ultra_conserved_ge95pct_fla_motif_9mers": 75,
+      "n_strictly_100pct_conserved_fla_motif_9mers": 70,
+      "recommended_3motif_cassette_6peps": [
+        {
+          "peptide": "KIPQAMDPK",
+          "ref_pos_1based": 56,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "KAVLLYWYR",
+          "ref_pos_1based": 244,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "PVRFQEAIR",
+          "ref_pos_1based": 259,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "VIYYILRVK",
+          "ref_pos_1based": 347,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "TTTPKTTTV",
+          "ref_pos_1based": 26,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "TTTVYVKGF",
+          "ref_pos_1based": 31,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        }
+      ],
+      "top_25_conserved_candidates": [
+        {
+          "peptide": "KIPQAMDPK",
+          "ref_pos_1based": 56,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "KAVLLYWYR",
+          "ref_pos_1based": 244,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "PVRFQEAIR",
+          "ref_pos_1based": 259,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "VIYYILRVK",
+          "ref_pos_1based": 347,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "YILRVKRSR",
+          "ref_pos_1based": 350,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "RLHFWWCGI",
+          "ref_pos_1based": 4,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "GIFAVLKYL",
+          "ref_pos_1based": 11,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "TSSLTTTPK",
+          "ref_pos_1based": 22,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM"
+          ]
+        },
+        {
+          "peptide": "TTTPKTTTV",
+          "ref_pos_1based": 26,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "TTTVYVKGF",
+          "ref_pos_1based": 31,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "TVYVKGFNI",
+          "ref_pos_1based": 33,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "YNYTQARIV",
+          "ref_pos_1based": 46,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "YTQARIVPK",
+          "ref_pos_1based": 48,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM"
+          ]
+        },
+        {
+          "peptide": "TQARIVPKI",
+          "ref_pos_1based": 49,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "IPQAMDPKI",
+          "ref_pos_1based": 57,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "DPKITAEVR",
+          "ref_pos_1based": 62,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "TSMDSCGMV",
+          "ref_pos_1based": 73,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "DSCGMVALI",
+          "ref_pos_1based": 76,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "VALISEPDI",
+          "ref_pos_1based": 81,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "SEPDIDATI",
+          "ref_pos_1based": 85,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "EPDIDATIR",
+          "ref_pos_1based": 86,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "DIDATIRTI",
+          "ref_pos_1based": 88,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "DATIRTIQL",
+          "ref_pos_1based": 90,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "RTIQLSQKK",
+          "ref_pos_1based": 94,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM"
+          ]
+        },
+        {
+          "peptide": "KTYNATISW",
+          "ref_pos_1based": 102,
+          "strains_matching": 64,
+          "strains_total": 64,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        }
+      ]
+    },
+    "FHV1_gC": {
+      "virus": "FHV-1",
+      "genome_class": "dsDNA_alphaherpesvirus",
+      "protein": "glycoprotein_C_UL44",
+      "reference_accession": "YP_003331535.1",
+      "reference_length_aa": 534,
+      "n_field_sequences": 65,
+      "n_non_homologous_contaminants_filtered": 0,
+      "filtered_contaminants": [],
+      "n_unique_protein_variants": 6,
+      "mean_shannon_entropy_bits_all_isolates": 0.0021,
+      "mean_shannon_entropy_bits_unique_variants": 0.0037,
+      "fraction_strictly_invariant_positions": 0.9944,
+      "n_conserved_ge90pct_fla_motif_9mers": 99,
+      "n_ultra_conserved_ge95pct_fla_motif_9mers": 99,
+      "n_strictly_100pct_conserved_fla_motif_9mers": 97,
+      "recommended_3motif_cassette_6peps": [
+        {
+          "peptide": "LLKTTKKPK",
+          "ref_pos_1based": 122,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "PIDFEIWFK",
+          "ref_pos_1based": 174,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "EIWFKPRTR",
+          "ref_pos_1based": 178,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "AVANYFPPR",
+          "ref_pos_1based": 312,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "TSSTTAVSI",
+          "ref_pos_1based": 26,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "TSMSATTPI",
+          "ref_pos_1based": 48,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        }
+      ],
+      "top_25_conserved_candidates": [
+        {
+          "peptide": "LLKTTKKPK",
+          "ref_pos_1based": 122,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "PIDFEIWFK",
+          "ref_pos_1based": 174,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "EIWFKPRTR",
+          "ref_pos_1based": 178,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "AVANYFPPR",
+          "ref_pos_1based": 312,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "KLTWYLDGK",
+          "ref_pos_1based": 323,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "YLDGKPIER",
+          "ref_pos_1based": 327,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "PVSYKRFTK",
+          "ref_pos_1based": 380,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "KIGNYHLPK",
+          "ref_pos_1based": 426,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "LITGPCIER",
+          "ref_pos_1based": 441,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "CLYYSHPRR",
+          "ref_pos_1based": 525,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "GIYLLYICL",
+          "ref_pos_1based": 9,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "YICLLYTYL",
+          "ref_pos_1based": 14,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "CLLYTYLQF",
+          "ref_pos_1based": 16,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "TSSTTAVSI",
+          "ref_pos_1based": 26,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "TSMSATTPI",
+          "ref_pos_1based": 48,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "PISQPTSPF",
+          "ref_pos_1based": 55,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "TSPFTTPTR",
+          "ref_pos_1based": 60,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM"
+          ]
+        },
+        {
+          "peptide": "SPFTTPTRR",
+          "ref_pos_1based": 61,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "TPTRRSTNI",
+          "ref_pos_1based": 65,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "QASQPTSTL",
+          "ref_pos_1based": 81,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "QPTSTLTTL",
+          "ref_pos_1based": 84,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "TSTLTTLTR",
+          "ref_pos_1based": 86,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM"
+          ]
+        },
+        {
+          "peptide": "TLTRSSTTI",
+          "ref_pos_1based": 91,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "PSTTQAATF",
+          "ref_pos_1based": 103,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "STTQAATFI",
+          "ref_pos_1based": 104,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        }
+      ]
+    },
+    "FPV_VP2": {
+      "virus": "FPV",
+      "genome_class": "ssDNA_protoparvovirus",
+      "protein": "capsid_VP2",
+      "reference_accession": "BHZ29628.1",
+      "reference_length_aa": 584,
+      "n_field_sequences": 65,
+      "n_non_homologous_contaminants_filtered": 0,
+      "filtered_contaminants": [],
+      "n_unique_protein_variants": 28,
+      "mean_shannon_entropy_bits_all_isolates": 0.0148,
+      "mean_shannon_entropy_bits_unique_variants": 0.02,
+      "fraction_strictly_invariant_positions": 0.9435,
+      "n_conserved_ge90pct_fla_motif_9mers": 89,
+      "n_ultra_conserved_ge95pct_fla_motif_9mers": 75,
+      "n_strictly_100pct_conserved_fla_motif_9mers": 59,
+      "recommended_3motif_cassette_6peps": [
+        {
+          "peptide": "EASTQGPFK",
+          "ref_pos_1based": 346,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "YIAHQDTGR",
+          "ref_pos_1based": 400,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "KLVFKAKLR",
+          "ref_pos_1based": 532,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "EITANSSRL",
+          "ref_pos_1based": 60,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "GTFNNQTEF",
+          "ref_pos_1based": 43,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "FNNQTEFKF",
+          "ref_pos_1based": 45,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        }
+      ],
+      "top_25_conserved_candidates": [
+        {
+          "peptide": "EASTQGPFK",
+          "ref_pos_1based": 346,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "YIAHQDTGR",
+          "ref_pos_1based": 400,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "KLVFKAKLR",
+          "ref_pos_1based": 532,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "GTFNNQTEF",
+          "ref_pos_1based": 43,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "FNNQTEFKF",
+          "ref_pos_1based": 45,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "NNQTEFKFL",
+          "ref_pos_1based": 46,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "EITANSSRL",
+          "ref_pos_1based": 60,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "ITANSSRLV",
+          "ref_pos_1based": 61,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "TANSSRLVH",
+          "ref_pos_1based": 62,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "ANSSRLVHL",
+          "ref_pos_1based": 63,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "WSLVDANAW",
+          "ref_pos_1based": 109,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "DANAWGVWF",
+          "ref_pos_1based": 113,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "FNPGDWQLI",
+          "ref_pos_1based": 121,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "LIVNTMSEL",
+          "ref_pos_1based": 128,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "IVNTMSELH",
+          "ref_pos_1based": 129,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "VNTMSELHL",
+          "ref_pos_1based": 130,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "ESATQPPTK",
+          "ref_pos_1based": 155,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM"
+          ]
+        },
+        {
+          "peptide": "PTKVYNNDL",
+          "ref_pos_1based": 161,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "YNNDLTASL",
+          "ref_pos_1based": 165,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "LTASLMVAL",
+          "ref_pos_1based": 169,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "MPFTPAAMR",
+          "ref_pos_1based": 183,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "PAAMRSETL",
+          "ref_pos_1based": 187,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "KPTIPTPWR",
+          "ref_pos_1based": 201,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "IPTPWRYYF",
+          "ref_pos_1based": 204,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "YTIENSVPV",
+          "ref_pos_1based": 244,
+          "strains_matching": 65,
+          "strains_total": 65,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        }
+      ]
+    },
+    "FPV_NS1": {
+      "virus": "FPV",
+      "genome_class": "ssDNA_protoparvovirus",
+      "protein": "nonstructural_NS1",
+      "reference_accession": "BHZ29625.1",
+      "reference_length_aa": 668,
+      "n_field_sequences": 63,
+      "n_non_homologous_contaminants_filtered": 0,
+      "filtered_contaminants": [],
+      "n_unique_protein_variants": 40,
+      "mean_shannon_entropy_bits_all_isolates": 0.0186,
+      "mean_shannon_entropy_bits_unique_variants": 0.0198,
+      "fraction_strictly_invariant_positions": 0.9401,
+      "n_conserved_ge90pct_fla_motif_9mers": 115,
+      "n_ultra_conserved_ge95pct_fla_motif_9mers": 106,
+      "n_strictly_100pct_conserved_fla_motif_9mers": 64,
+      "recommended_3motif_cassette_6peps": [
+        {
+          "peptide": "CLFEVFVSK",
+          "ref_pos_1based": 99,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "QATGKWLRR",
+          "ref_pos_1based": 141,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "MIAYYFLTK",
+          "ref_pos_1based": 208,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "IAYYFLTKK",
+          "ref_pos_1based": 209,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "QTEEEEMDW",
+          "ref_pos_1based": 69,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "FEVFVSKNI",
+          "ref_pos_1based": 101,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        }
+      ],
+      "top_25_conserved_candidates": [
+        {
+          "peptide": "CLFEVFVSK",
+          "ref_pos_1based": 99,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "QATGKWLRR",
+          "ref_pos_1based": 141,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "MIAYYFLTK",
+          "ref_pos_1based": 208,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "IAYYFLTKK",
+          "ref_pos_1based": 209,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "FLSTDSGWK",
+          "ref_pos_1based": 229,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "TVTTAQETK",
+          "ref_pos_1based": 265,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "EVSIKCTLR",
+          "ref_pos_1based": 282,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "TLRDLVSKR",
+          "ref_pos_1based": 288,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "CVLNRQGGK",
+          "ref_pos_1based": 384,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "VLNRQGGKR",
+          "ref_pos_1based": 385,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "AICSGQTIR",
+          "ref_pos_1based": 458,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "TIRIDQKGK",
+          "ref_pos_1based": 464,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "IVRIGCEER",
+          "ref_pos_1based": 492,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "MLNIKLVCK",
+          "ref_pos_1based": 511,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801",
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 2,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM",
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "QTEEEEMDW",
+          "ref_pos_1based": 69,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "FEVFVSKNI",
+          "ref_pos_1based": 101,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "HEWGKDQGW",
+          "ref_pos_1based": 120,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "DQGWHCHVL",
+          "ref_pos_1based": 125,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "HVLLHSKNL",
+          "ref_pos_1based": 131,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "LQQATGKWL",
+          "ref_pos_1based": 139,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "MNMYWSRWL",
+          "ref_pos_1based": 151,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "AEDSEWVTI",
+          "ref_pos_1based": 179,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        },
+        {
+          "peptide": "WVTILTYRH",
+          "ref_pos_1based": 184,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*00301"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQU"
+          ]
+        },
+        {
+          "peptide": "VTILTYRHK",
+          "ref_pos_1based": 185,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-E*01801"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "5XMF",
+            "5XMM"
+          ]
+        },
+        {
+          "peptide": "GNMIAYYFL",
+          "ref_pos_1based": 206,
+          "strains_matching": 63,
+          "strains_total": 63,
+          "conservation_fraction": 1.0,
+          "mean_shannon_entropy_bits": 0.0,
+          "matched_empirical_fla_motifs": [
+            "FLAI-K*00701"
+          ],
+          "n_matched_motifs": 1,
+          "pdb_anchors": [
+            "7XQS",
+            "7XQT"
+          ]
+        }
+      ]
+    }
+  }
+}

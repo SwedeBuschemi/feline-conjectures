@@ -1,8 +1,8 @@
-# Project 1 v3 — Primary Feline Liver & Multi-Organ ADME Transcriptomics Audit (2026-12-17)
+# Project 1 v3 / v3c — Primary Feline Liver & Multi-Organ ADME Transcriptomics Audit (2026-12-17; v3c update 2026-12-19)
 
-**Status: v3 COMPLETE (`scripts/feline_liver_adme_audit.py`, `--selftest` 8/8; `data/feline-liver-adme-expression.json`).** Integrates two independent primary *Felis catus* liver and kidney RNA-seq cohorts — **`GSE162142`** (Jin et al., *Nat Commun* 2021: 3 healthy cats × 7 organs vs. 3 matched healthy dogs × 7 organs) and **`GSE43013`** (Fushan et al., *Aging Cell* 2015: 3 healthy cats × primary liver and kidney replication) — directly closing key hepatic-expression caveats left open in `v2` (`FC-01`, `FC-04`, `FC-06`, `FC-11`) and refining species specificity between cats and dogs (`FC-13`).
+**Status: v3 + v3c COMPLETE (`scripts/feline_liver_adme_audit.py`, `--selftest` 12/12; `data/feline-liver-adme-expression.json`).** Integrates two independent primary *Felis catus* liver and kidney RNA-seq cohorts — **`GSE162142`** (Jin et al., *Nat Commun* 2021: 3 healthy cats × 7 organs vs. 3 matched healthy dogs × 7 organs) and **`GSE43013`** (Fushan et al., *Aging Cell* 2015: 3 healthy cats × primary liver and kidney replication) — plus **`v3c`** modern-assembly verification from **Bgee (`Felis_catus_9.0` RNA-Seq re-quantification)**, **`Fca126` RefSeq isoform auditing**, and **primary cloned feline liver `CYP2C` cDNAs (`LC184273.1`–`LC184276.1`)** to resolve both open `v3`/`FC-12` caveats (`DPYD` hepatic expression and `CYP2C41` exon-1 / `CYP2C21P` status).
 
-> **Honest caveat on `DPYD`:** Both historical cross-species atlases were quantified on *Felis_catus_6.2/8.0* Ensembl annotations where `DPYD` (`ENSFCAG00000039421`) was unannotated; therefore, while downstream hepatic `DPYS` (`3.6×` dog) and `UPB1` (`2.8×` dog) are directly verified in both feline liver cohorts, direct `Fca126`-aligned primary feline liver RNA-seq is still needed to strictly rule out hepatic `DPYD` promoter silencing.
+> **v3c Resolution & Honest GEO Data-Gap Verdict (`2026-12-19`):** Across 15 *Felis catus* liver-matching NCBI GEO Series and NCBI BioProjects (`PRJNA184055`, `PRJNA144085`), **0 public `Fca126`-quantified primary feline liver RNA-seq count matrices** currently exist in GEO. However, **Bgee (`Felis_catus_9.0` RNA-Seq re-quantification, taxon `9685`)** properly annotates `DPYD` (`ENSFCAG00000039421`) and directly proves **gold-quality hepatic expression (`score 94.56 / 100`, `p = 7.55e-7`, liver = #1 tissue)** — closing the *Felis_catus_6.2* annotation gap. Simultaneously, direct nucleotide auditing of `Fca126` RefSeq models and cloned primary feline liver cDNAs (`LC184273.1`–`LC184276.1`) **self-corrects** our earlier `CYP2C41` exon-1 note while revealing that **`CYP2C21` is a genomic pseudogene (`CYP2C21P`)**, reducing functional feline `CYP2C` loci from `2` to **`1` (`CYP2C41`)**.
 
 ---
 
@@ -45,3 +45,36 @@
 | `SLC22A8` (`OAT3`) | 0.01 | 0.01 | — | **0.20** | **22.72** | 0.0 / 16.9 |
 | `SLC47A1` (`MATE1`) | 0.01 | 0.00 | — | **0.01** | **0.03** | 0.0 / 0.12 |
 | `SLC47A2` (`MATE2`) | 0.06 | 0.03 | — | **74.24** | **156.74** | 0.3 / **133.3** |
+
+---
+
+## Project 1 `v3c` Audit (2026-12-19): `DPYD` Hepatic Expression, `CYP2C21P` Pseudogenization & `CYP2C41` Exon-1 Splicing
+
+### 1. Exhaustive GEO / BioProject Search & Bgee `Felis_catus_9.0` Resolution of Hepatic `DPYD`
+- **GEO / BioProject audit (`data-gap` transparency):** Systematic querying of NCBI GEO (`15` *Felis catus* liver-related series: `GSE282965`, `GSE223748`, `GSE195869`, `GSE167581`, `GSE167580`, `GSE167579`, `GSE183300`, `GSE182952`, `GSE162148`, `GSE162142`, `GSE152676`, `GSE109806`, `GSE94773`, `GSE43013`, `GSE30040`) and NCBI BioProject (`PRJNA184055`, `PRJNA144085`) confirms **`0` public `Fca126`-quantified primary feline liver RNA-seq count matrices** currently exist in GEO.
+- **Direct modern-assembly resolution via Bgee (`taxon 9685`, `Felis_catus_9.0` RNA-Seq re-quantification):** Unlike *Felis_catus_6.2*, `Felis_catus_9.0` annotates `DPYD` (`ENSFCAG00000039421`; `Fca126` `GeneID:101084380`, `NC_058375.1:82574454-83443628`, `XM_011284844.4` -> `XP_011283146.1`, `1,026 aa`). In Bgee's re-quantified primary *Felis catus* RNA-Seq atlas:
+
+| Gene | Ensembl ID (`Felis_catus_9.0`) | Bgee Liver (`UBERON:0002107`) | Expression Score (0–100) | $p$-value | Quality | Top Organ = Liver? |
+| :--- | :--- | :--- | ---: | ---: | :--- | :--- |
+| **`DPYD`** | `ENSFCAG00000039421` | **Expressed** | **94.56** | `7.55e-7` | **gold** | **Yes** (`#1` of 15 tissues) |
+| **`DPYS`** | `ENSFCAG00000008985` | **Expressed** | **98.89** | `1.43e-10` | **gold** | **Yes** (`#1` of 5 tissues) |
+| **`UPB1`** | `ENSFCAG00000001510` | **Expressed** | **91.58** | `1.43e-9` | **gold** | **Yes** (`#1` of 2 tissues) |
+| **`CYP2E1`** | `ENSFCAG00000013762` | **Expressed** | **99.83** | `6.67e-15` | **gold** | **Yes** (`#1` of 4 tissues) |
+| **`CYP2C41`** | `ENSFCAG00000028217` | Expressed *(bulk incl. v2/v3)* | 96.96 | `8.18e-8` | gold | Yes |
+| **`CYP2C21P`** | `ENSFCAG00000031987` | Expressed *(pseudogene RNA)* | 85.57 | `1.43e-5` | gold | Yes |
+| **`AOX2`** *(neg. ctrl)* | `ENSFCAG00000026524` | **Absent (`0` liver calls)** | — | — | — | No (uterus / cortex only) |
+
+- **Clinical & biochemical nuance:** All three steps of the hepatic 5-FU catabolic pathway (`DPYD -> DPYS -> UPB1 -> FBAL -> neurotoxic fluoroacetate`, Okeda et al., *Acta Pathol Jpn* 1988, `PMID:3218507`) are confirmed gold-quality expressed in primary feline liver. This aligns with Saba et al. (*Vet Comp Oncol* 2013, `PMID:24007333`), who found intact systemic DPD activity (`plasma U:UH2 <= 2`) in **77% (56/73)** of healthy cats (mean `1.66 ± 0.11`, median `1.53`), while `23%` (`17/73`) showed `U:UH2 > 2` — demonstrating inter-individual DPD variability rather than species-wide feline `DPYD` silencing.
+
+### 2. Major Discovery & Self-Correction: `CYP2C21P` Pseudogenization + `CYP2C41` Exon-1 Splicing
+Direct inspection of `Fca126` RefSeq annotations (`XM_019813570.3`, `XM_019813568.3`–`XM_045040448.1`) and primary cloned feline liver cDNAs (`LC184273.1`–`LC184276.1`; Ono et al., *Xenobiotica* 2019, `PMID:29848168`) resolves two critical questions for `FC-12`:
+
+1. **`Fca126` `CYP2C21` (`LOC101089804`) is a genomic pseudogene (`CYP2C21P`), NOT a second functional feline `CYP2C`:**
+   - RefSeq `XM_019813570.3` (`XP_019669129.3`) carries explicit `/product="LOW QUALITY PROTEIN: cytochrome P450 2C21"` and `##RefSeq-Attributes##`: **`frameshifts :: corrected 1 indel`** and **`internal stop codons :: corrected 1 genomic stop codon`** (`/transl_except=(pos:2119..2121,aa:OTHER)` = **CDS codon 237**).
+   - Cloned primary feline liver cDNA **`LC184274.1`** (`CYP2C21P`, `1,575 bp`) independently confirms transcribed pseudogenization with an in-frame premature **`TAG` stop codon at nt `741..743`**.
+   - **Impact:** Domestic cats possess **`1` intact `CYP2C` gene (`CYP2C41`)** in the entire genome (a **`4 -> 1`** contraction vs. human `CYP2C8/9/18/19`, steeper than our initial `4 -> 2` count in Project 1b).
+2. **Self-correction + splicing discovery on `CYP2C41` exon 1 (`aa 4–73`):**
+   - In Project 1b (`FC-12`), our initial `Fca126` fetch retrieved transcript variant **`X11` (`XP_044896383.1`, `420 aa`, starting at `Met71`)** and flagged a 70-aa N-terminal gap (`aa 4–73`) for liver cDNA verification.
+   - **Self-correction:** Canonical `Fca126` transcript variant **`X1` (`XM_019813568.3` -> `XP_019669127.3`, `490 aa`)** DOES retain a **100% intact N-terminal ER membrane anchor (`MDPLVILVLCLSCWLLLSLWKQNVG...`)** and matches cloned primary feline liver cDNA **`LC184273.1` (`CYP2C41v1`, `BBC69681.1`, `490 aa`)** at **`489/490 aa` (`99.80%`; single coding SNP `H466D`)**.
+   - **Why the 70-aa truncation is still biologically real:** Cloned primary feline liver cDNA **`LC184275.1` (`CYP2C41v2`, `1,903 bp`)** retains an exact **`+425 bp` intron-1 insertion (`GTAAGTATGCTTTAT...`)** at `v1` nt `183`, disrupting exon 1 and forcing downstream re-initiation at **`Met71` (`420 aa`, `MKPAVVLHGYKAVKEALIDL...`, `419/420 aa` match to `Fca126` `X2`–`X11` / `XP_044896383.1`; same `H396D`/`H466D` SNP)** lacking the entire ER transmembrane anchor. A third liver cDNA **`LC184276.1` (`CYP2C41v3`, `1,414 bp`)** inserts `+35 bp` at `v1` nt `183` and deletes `94 bp` (`v1` nt `655..749`).
+   - **Functional consequence (why bulk RNA-seq overestimates feline CYP2C capacity):** Although bulk liver RNA-seq assigns gene-level reads to `CYP2C41` (`83.51` in `GSE162142`; `96.96` in Bgee) and `CYP2C21P` (`21.42`; `85.57`), Ono et al. (`PMID:29848168`) proved `CYP2C21P` is non-coding, hepatic `CYP2C41v1` transcript levels are minimal, and anti-human CYP2C immunoblot detects recombinant `CYP2C41v1` **but no CYP2C protein in feline liver** — while Lee, Faus & Court (*J Vet Pharmacol Ther* 2019, `PMID:30251376`) showed feline `CYP2C` polymorphism drives inter-individual variability in clopidogrel active metabolite generation. This substantially reinforces our `FC-12` metabolic caution against `CYP2C19`/`CYP2C9`-cleared drugs (`mavacamten`, `warfarin`, `celecoxib`) in cats.

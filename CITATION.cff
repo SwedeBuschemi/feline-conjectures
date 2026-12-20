@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software, conjecture catalog, or datasets, please cite it as below."
 title: "Feline Conjectures (NioLiv Project): Open Feline Pharmacology, Cardiology Genomics, and Immunoinformatics Resource"
-version: 1.1.0
+version: 1.2.0
 doi: 10.5281/zenodo.25363276
-date-released: 2026-12-17
+date-released: 2026-12-19
 authors:
   - family-names: Balsvik
     given-names: Jonathan
@@ -27,6 +27,7 @@ keywords:
 abstract: >-
   A creation of the NioLiv project (Swedish for "nine lives"), providing
   reproducible, lab-independent computational synthesis, falsifiable biological
-  conjectures (FC-01 to FC-14), honest negative results, and offline-verified
-  triage tools for domestic cat pharmacology, CKD multi-omics, HCM target
-  genomics, and defensive veterinary vaccine immunoinformatics.
+  conjectures (FC-01 to FC-20), honest negative results, and offline-verified
+  triage tools for domestic cat pharmacology, CKD multi-omics, HCM single-nuclei
+  & cardiorenal PBPK, diabetes comparative genomics, and defensive veterinary
+  vaccine immunoinformatics.

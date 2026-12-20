@@ -474,6 +474,7 @@ class FelinePharmacologyEngine:
         route: str = "PO",
         ckd_stage: str = "healthy_young_cat",
         secretion_regime: str = "v2_omics_cortex_protein_charge_specific",
+        check_metabolites: bool = False,
     ) -> dict:
         mol = parse_smiles(smiles)
         formula = mol.hill_formula()
@@ -616,6 +617,11 @@ class FelinePharmacologyEngine:
                 ionic_class=ionic_class,
                 is_fibrate_acid=is_fibrate,
                 secretion_regime=secretion_regime,
+            )
+        if check_metabolites:
+            from feline_prometabolite_scanner import scan_compound_prometabolites
+            out["phase1_prometabolite_audit"] = scan_compound_prometabolites(
+                smiles=smiles, name=name, engine=self, include_tier2_para_hydroxylation=True
             )
         return out
 
@@ -835,10 +841,22 @@ def selftest() -> int:
           and r_fam_v2["first_pass_pbpk_estimate"]["unbound_auc_ratio_vs_healthy_cat"] < r_fam_v1["first_pass_pbpk_estimate"]["unbound_auc_ratio_vs_healthy_cat"],
           f"v2={r_fam_v2['first_pass_pbpk_estimate']['unbound_auc_ratio_vs_healthy_cat']} vs v1a={r_fam_v1['first_pass_pbpk_estimate']['unbound_auc_ratio_vs_healthy_cat']}")
 
+    # 14. v3b pro-metabolite integration: --check-metabolites catches Fenofibrate ester -> Fenofibric acid UGT2B31 trap
+    r_feno_ester = engine.score_smiles(
+        "CC(C)OC(=O)C(C)(C)Oc1ccc(C(=O)c2ccc(Cl)cc2)cc1",
+        "Fenofibrate",
+        "C20H21ClO4",
+        check_metabolites=True,
+    )
+    pm = r_feno_ester.get("phase1_prometabolite_audit", {})
+    check("14. v3b --check-metabolites flags Fenofibrate ester prodrug -> Fenofibric acid (C17H15ClO4) UGT2B31 trap",
+          pm.get("parent_scored_non_high_risk_but_tier1_metabolite_unmasks_trap") is True
+          and any(m["metabolite_formula"] == "C17H15ClO4" for m in pm.get("tier1_unmasked_metabolites", [])))
+
     if errors:
         print(f"\nSELFTEST FAILED ({len(errors)} errors)")
         return 1
-    print("\nSELFTEST PASSED (13/13)")
+    print("\nSELFTEST PASSED (14/14)")
     return 0
 
 
@@ -858,6 +876,7 @@ def main() -> int:
         choices=list(V2_EMPIRICAL_SECRETION_SCALARS.keys()),
         help="Renal tubular secretion scaling regime in CKD",
     )
+    parser.add_argument("--check-metabolites", action="store_true", help="Run Phase I pro-metabolite unmasking audit (v3b)")
     parser.add_argument("--batch-json", type=str, default=None, help="Run batch screening on JSON panel")
     parser.add_argument("--out", type=str, default=None, help="Output JSON path")
     args = parser.parse_args()
@@ -874,6 +893,7 @@ def main() -> int:
             route=args.route,
             ckd_stage=args.ckd_stage,
             secretion_regime=args.secretion_regime,
+            check_metabolites=args.check_metabolites,
         )
         txt = json.dumps(res, indent=2)
         if args.out:
