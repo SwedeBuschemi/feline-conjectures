@@ -2303,7 +2303,7 @@
       "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.879,
       "secretion_axis": "none_or_minimal_active_secretion",
       "integrated_hcm_cardiorenal_verdict": "FAVORABLE_CONJUGATION_ADJUST_IN_COMORBID_CKD",
-      "clinical_hcm_note": "MYH7 pocket 100% conserved (10/10); 0 phenolic OH / 0 -COOH; engineered for multi-CYP clearance (CYP2C9/CYP3A/CYP2D6/CYP2C8) and shorter human t1/2 (~3.4 d), avoiding mavacamten's CYP2C19 poor-metabolizer bottleneck \u2014 sharpest head-to-head myosin inhibitor candidate for feline hepatocyte CLint testing."
+      "clinical_hcm_note": "MYH7 pocket 100% conserved (10/10); 0 phenolic OH / 0 -COOH / 0 pro-metabolite traps; human clearance combines ~57% CYP2C9/2C19 with ~43% CYP2D6/3A4 escape \u2014 explaining why empirical feline PO t1/2 is ~52 h (Sharpe, Oldach, Kaplan, Stern et al. JVPT 2023, PMC10099566 Table 2; ~5x dog/rat) yet still ~4x shorter than CYP2C19-dominant mavacamten (fm_cyp2c ~0.82)."
     },
     {
       "id": "sirolimus",
@@ -2414,7 +2414,7 @@
       "triggered_flags": [],
       "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.472,
       "secretion_axis": "OCT2_x_MATE2_feline_cation_axis",
-      "integrated_hcm_cardiorenal_verdict": "FAVORABLE_FELINE_HCM_AND_CARDIORENAL_PROFILE",
+      "integrated_hcm_cardiorenal_verdict": "FAVORABLE_CONJUGATION_ADJUST_IN_COMORBID_CKD",
       "clinical_hcm_note": "ADRB1 orthosteric pocket 100% conserved (7/7 sites). Hydrophilic organic cation cleared predominantly unchanged renally: Stage 3 CKD accumulation is partially buffered by feline cortical OCT2 (1.48x) x MATE2 relative to uniform OAT scaling, yet still requires dose reduction/heart-rate titration in azotemic cats."
     },
     {

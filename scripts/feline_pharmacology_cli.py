@@ -86,8 +86,8 @@ V2_EMPIRICAL_SECRETION_SCALARS: dict[str, dict[str, dict[str, float]]] = {
         "cation": {
             "healthy_young_cat": 1.0000,
             "geriatric_control_cat": 0.9000,
-            "iris_stage2_ckd": 0.7140,   # Serial OCT2 protein (1.149x) x MATE2 mRNA (0.518x)
-            "iris_stage3_ckd": 0.8713,   # Serial OCT2 protein (1.476x) x MATE2 mRNA (0.618x)
+            "iris_stage2_ckd": 0.7140,   # Serial harmonic OCT2 protein (1.149x) + MATE2 mRNA (0.518x)
+            "iris_stage3_ckd": 0.8713,   # Serial harmonic OCT2 protein (1.476x) + MATE2 mRNA (0.618x)
             "iris_stage4_ckd": 0.4500,   # Severe nephron-loss extrapolation
         },
     },
@@ -167,6 +167,91 @@ def has_5_fluoropyrimidinedione_motif(mol) -> bool:
             for nb, _ in adj[cur]:
                 if nb not in path:
                     stack.append((nb, path + [nb]))
+    return False
+
+
+def has_5_fluoropyrimidine_carbamate_prodrug_motif(mol) -> bool:
+    """Detect conjugated 5-fluorocytosine N4-carbamate oral 5-FU prodrugs (capecitabine class: CES1 -> CDA -> TYMP -> 5-FU).
+
+    Strictly enforces a conjugated 6-pi aromatic pyrimidine cycle with exact [N1, C2(=O), N3, C4(NH-C(=O)-O-C), C5(F), C6]
+    cyclic ring order — cleanly excluding ribose-fluorinated gemcitabine, saturated dihydropyrimidines, and non-1,2,4,5 regioisomers.
+    """
+    atoms = mol.atoms
+    adj = mol.adj
+
+    def _has_exo_carbonyl(idx: int, ring: set[int]) -> bool:
+        return atoms[idx].elem == "C" and any(
+            nb not in ring and atoms[nb].elem == "O" and bo == 2.0 for nb, bo in adj[idx]
+        )
+
+    def _has_exo_fluorine(idx: int, ring: set[int]) -> bool:
+        return atoms[idx].elem == "C" and any(
+            nb not in ring and atoms[nb].elem == "F" and bo == 1.0 for nb, bo in adj[idx]
+        )
+
+    def _has_exo_carbamate(idx: int, ring: set[int]) -> bool:
+        if atoms[idx].elem != "C":
+            return False
+        for n_nb, bo in adj[idx]:
+            if bo != 1.0 or n_nb in ring or atoms[n_nb].elem != "N":
+                continue
+            for c_carb, _ in adj[n_nb]:
+                if c_carb == idx or atoms[c_carb].elem != "C":
+                    continue
+                has_co = any(atoms[x].elem == "O" and xbo == 2.0 for x, xbo in adj[c_carb])
+                has_oc = any(
+                    atoms[x].elem == "O"
+                    and xbo == 1.0
+                    and any(y != c_carb and atoms[y].elem == "C" for y, _ in adj[x])
+                    for x, xbo in adj[c_carb]
+                )
+                if has_co and has_oc:
+                    return True
+        return False
+
+    for r in mol.rings:
+        if len(r) != 6 or not all(atoms[i].is_aromatic for i in r):
+            continue
+        ring = set(r)
+        if sum(1 for i in ring if atoms[i].elem == "N") != 2 or sum(1 for i in ring if atoms[i].elem == "C") != 4:
+            continue
+        for cyc in (list(r), list(reversed(r))):
+            for shift in range(6):
+                n1, c2, n3, c4, c5, c6 = [cyc[(shift + k) % 6] for k in range(6)]
+                if (
+                    atoms[n1].elem == "N"
+                    and _has_exo_carbonyl(c2, ring)
+                    and atoms[n3].elem == "N"
+                    and len(adj[n3]) == 2
+                    and _has_exo_carbamate(c4, ring)
+                    and _has_exo_fluorine(c5, ring)
+                    and atoms[c6].elem == "C"
+                    and not _has_exo_carbonyl(c6, ring)
+                    and not _has_exo_fluorine(c6, ring)
+                ):
+                    return True
+    return False
+
+
+def has_acyl_sulfonylurea_motif(mol) -> bool:
+    """Detect sulfonylureas (-SO2-NH-C(=O)-NH-, e.g. glipizide), >98% albumin-bound hepatic CYP2C9 substrates."""
+    atoms = mol.atoms
+    adj = mol.adj
+    for s_idx, a in enumerate(atoms):
+        if a.elem != "S":
+            continue
+        if sum(1 for nb, bo in adj[s_idx] if atoms[nb].elem == "O" and bo == 2.0) < 2:
+            continue
+        for n1, bo1 in adj[s_idx]:
+            if bo1 != 1.0 or atoms[n1].elem != "N" or atoms[n1].is_aromatic:
+                continue
+            for c_urea, bo2 in adj[n1]:
+                if c_urea == s_idx or bo2 != 1.0 or atoms[c_urea].elem != "C":
+                    continue
+                has_co = any(atoms[x].elem == "O" and xbo == 2.0 for x, xbo in adj[c_urea])
+                has_n2 = any(x != n1 and atoms[x].elem == "N" and xbo == 1.0 for x, xbo in adj[c_urea])
+                if has_co and has_n2:
+                    return True
     return False
 
 
@@ -506,8 +591,17 @@ class FelinePharmacologyEngine:
             flags.append("DPYD_intact_fluoroacetate_catabolic_hazard_v2")
             h_all = max(h_all, 0.88)
             v2_notes.append(
-                "5-Fluoropyrimidinedione hazard: Fca126 DPYD (93.17% id, 9/9 active sites), DPYS, and UPB1 are intact "
-                "(coding-loss falsified; FC-05) -> lethal feline neurotoxicity points to intact catabolism to FBAL/fluoroacetate."
+                "5-Fluoropyrimidinedione hazard: Fca126 DPYD (93.17% id, 9/9 active sites; Bgee liver 94.56 gold), "
+                "DPYS, and UPB1 are intact (coding-loss falsified; FC-05) -> lethal feline neurotoxicity points to "
+                "intact catabolism to FBAL/fluoroacetate."
+            )
+        if has_5_fluoropyrimidine_carbamate_prodrug_motif(mol):
+            flags.append("CES1_5FU_DPYD_fluoroacetate_prodrug_hazard_v3")
+            h_all = max(h_all, 0.90)
+            v2_notes.append(
+                "Oral 5-fluorocytosine N4-carbamate prodrug (capecitabine class): abundant feline hepatic CES1 "
+                "(568/841 FPKM) -> CDA -> TYMP converts parent directly into 5-FU, entering intact hepatic DPYD "
+                "(Bgee 94.56 gold) -> DPYS -> UPB1 -> lethal neurotoxic fluoroacetate (FC-05/FC-15)."
             )
         if has_dithiolane_carboxylic_acid(mol):
             flags.append("ACSM_UGT2B_exogenous_beta_ox_trap_v2")
@@ -562,10 +656,58 @@ class FelinePharmacologyEngine:
         is_tert_zwit = bool(has_tert_aliph_amine and fd["has_carboxylic_acid"] > 0.5 and fd["zwitterion_or_amino_acid"] < 0.5)
         ionic_class = infer_ionic_class(mol, fd, is_tert_zwit)
 
-        renal_elimination_flag = bool(
-            (fd["zwitterion_or_amino_acid"] > 0.5 or is_tert_zwit or fd["est_tpsa"] >= 100.0 or fd["est_logp"] < 0.0)
-            and h_gluc < 0.50
+        has_primary_aliph_amine = any(
+            a.elem == "N"
+            and not a.is_aromatic
+            and a.charge == 0
+            and a.total_h == 2
+            and len(mol.adj[a.idx]) == 1
+            and all(
+                nb not in carbonyl_cs and mol.atoms[nb].elem == "C" and not mol.atoms[nb].is_aromatic
+                for nb, bo in mol.adj[a.idx]
+                if bo == 1.0
+            )
+            for a in mol.atoms
         )
+        is_sulfonylurea = has_acyl_sulfonylurea_motif(mol)
+        is_fluoropyrimidine_prodrug = has_5_fluoropyrimidine_carbamate_prodrug_motif(mol)
+        is_polyarom_hepatobiliary = bool(
+            fd["mw"] >= 375.0
+            and fd["aromatic_ring_count"] >= 3.0
+            and fd["est_logp"] >= 0.0
+            and ionic_class in ("neutral", "cation")
+        )
+
+        # ECCS-grounded (Varma et al. Pharm Res 2015) feline CKD renal elimination heuristic:
+        # High-MW (>520 Da), lipophilic polar (logP >= 1.8), enzymatic carbamate prodrugs, and MW>=375 polyaromatic
+        # (>=3-ring, logP >= 0) neutral/basic P-gp/CYP substrates (e.g. linagliptin, sildenafil, prazosin) default to
+        # hepatobiliary/CYP/P-gp clearance rather than renal filtration/secretion, while hydrophilic low-MW
+        # zwitterions, compact polar neutrals (e.g. fluconazole), polar anions (e.g. methotrexate), and hydrophilic
+        # organic cations require IRIS Stage 2-4 CKD adjustment.
+        renal_elimination_flag = bool(
+            fd["mw"] <= 520.0
+            and not is_sulfonylurea
+            and not is_fluoropyrimidine_prodrug
+            and h_gluc < 0.50
+            and (
+                fd["zwitterion_or_amino_acid"] > 0.5
+                or is_tert_zwit
+                or fd["est_logp"] < 0.0
+                or (fd["est_tpsa"] >= 100.0 and fd["est_logp"] < 1.8 and not is_polyarom_hepatobiliary)
+                or (fd["mw"] <= 350.0 and fd["est_tpsa"] >= 90.0 and fd["est_logp"] < 0.5)
+                or (
+                    ionic_class == "cation"
+                    and fd["mw"] <= 415.0
+                    and (
+                        (fd["est_tpsa"] >= 75.0 and fd["est_logp"] < 1.5)
+                        or (has_primary_aliph_amine and fd["est_tpsa"] >= 50.0)
+                    )
+                )
+            )
+        )
+
+        parent_only_tier = tier
+        parent_only_flags = list(flags)
 
         out = {
             "name": name,
@@ -586,11 +728,13 @@ class FelinePharmacologyEngine:
             },
             "predictions": {
                 "risk_tier": tier,
+                "parent_only_risk_tier": parent_only_tier,
                 "ml_glucuronidation_prob": round(ml_gluc, 4),
                 "ml_all_pathway_prob": round(ml_all, 4),
                 "heuristic_glucuronidation_score": round(h_gluc, 4),
                 "heuristic_all_pathway_score": round(h_all, 4),
                 "triggered_pathway_flags": flags,
+                "parent_only_triggered_flags": parent_only_flags,
                 "v2_mechanistic_notes": v2_notes,
                 "likely_renal_clearance_ckd_adjust_flag": renal_elimination_flag,
             },
@@ -620,9 +764,30 @@ class FelinePharmacologyEngine:
             )
         if check_metabolites:
             from feline_prometabolite_scanner import scan_compound_prometabolites
-            out["phase1_prometabolite_audit"] = scan_compound_prometabolites(
+            pm_audit = scan_compound_prometabolites(
                 smiles=smiles, name=name, engine=self, include_tier2_para_hydroxylation=True
             )
+            out["phase1_prometabolite_audit"] = pm_audit
+            if pm_audit["parent_scored_non_high_risk_but_tier1_metabolite_unmasks_trap"]:
+                unmasked_flags = sorted({
+                    fl
+                    for m in pm_audit["tier1_unmasked_metabolites"]
+                    for fl in m["newly_unmasked_flags"]
+                })
+                any_met_high = any(
+                    m["metabolite_risk_tier"].startswith("HIGH_RISK")
+                    for m in pm_audit["tier1_unmasked_metabolites"]
+                )
+                escalated_tier = (
+                    "HIGH_RISK_PHASE1_PRODRUG_METABOLIC_TRAP"
+                    if any_met_high
+                    else "MODERATE_PHASE1_PRO_METABOLITE_TRAP_CAUTION"
+                )
+                out["predictions"]["risk_tier"] = escalated_tier
+                out["predictions"]["triggered_pathway_flags"] = list(flags) + [
+                    "PHASE1_PRO_METABOLITE_TIER1_TRAP_UNMASKED",
+                    *[f"phase1_tier1_unmasked:{fl}" for fl in unmasked_flags],
+                ]
         return out
 
 
@@ -849,14 +1014,86 @@ def selftest() -> int:
         check_metabolites=True,
     )
     pm = r_feno_ester.get("phase1_prometabolite_audit", {})
-    check("14. v3b --check-metabolites flags Fenofibrate ester prodrug -> Fenofibric acid (C17H15ClO4) UGT2B31 trap",
+    check("14. v3b --check-metabolites flags Fenofibrate ester prodrug -> Fenofibric acid (C17H15ClO4) UGT2B31 trap & escalates tier",
           pm.get("parent_scored_non_high_risk_but_tier1_metabolite_unmasks_trap") is True
+          and r_feno_ester["predictions"]["risk_tier"] == "HIGH_RISK_PHASE1_PRODRUG_METABOLIC_TRAP"
           and any(m["metabolite_formula"] == "C17H15ClO4" for m in pm.get("tier1_unmasked_metabolites", [])))
+
+    # 15. v3d structural 5-fluorocytosine carbamate prodrug rule: Capecitabine triggers HIGH_RISK while Gemcitabine stays clean
+    r_cape = engine.score_smiles("CCCCCOC(=O)NC1=NC(=O)N(C=C1F)C2C(C(C(O2)C)O)O", "Capecitabine", "C15H22FN3O6")
+    r_gemc = engine.score_smiles("C1=CN(C(=O)N=C1N)C2C(C(C(O2)CO)O)(F)F", "Gemcitabine", "C9H11F2N3O4")
+    check("15. Structural 5-fluorocytosine carbamate rule flags Capecitabine HIGH_RISK while sparing Gemcitabine",
+          "CES1_5FU_DPYD_fluoroacetate_prodrug_hazard_v3" in r_cape["predictions"]["triggered_pathway_flags"]
+          and r_cape["predictions"]["risk_tier"].startswith("HIGH_RISK")
+          and "CES1_5FU_DPYD_fluoroacetate_prodrug_hazard_v3" not in r_gemc["predictions"]["triggered_pathway_flags"]
+          and not r_gemc["predictions"]["risk_tier"].startswith("HIGH_RISK"))
+
+    # 16. Kekule PubChem SMILES metabolite formula integrity & risk-tier escalation (Sildenafil -> C20H26N6O4S, Prazosin -> C18H19N5O4)
+    r_sild = engine.score_smiles(
+        "CCCC1=NN(C2=C1N=C(NC2=O)C3=C(C=CC(=C3)S(=O)(=O)N4CCN(CC4)C)OCC)C",
+        "Sildenafil",
+        "C22H30N6O4S",
+        check_metabolites=True,
+    )
+    r_praz = engine.score_smiles(
+        "COC1=C(C=C2C(=C1)C(=NC(=N2)N3CCN(CC3)C(=O)C4=CC=CO4)N)OC",
+        "Prazosin",
+        "C19H21N5O4",
+        check_metabolites=True,
+    )
+    check("16. Kekule PubChem Sildenafil (-> C20H26N6O4S) & Prazosin (-> C18H19N5O4) preserve exact H counts & escalate CLI risk tier",
+          any(m["metabolite_formula"] == "C20H26N6O4S" for m in r_sild["phase1_prometabolite_audit"]["tier1_unmasked_metabolites"])
+          and any(m["metabolite_formula"] == "C18H19N5O4" for m in r_praz["phase1_prometabolite_audit"]["tier1_unmasked_metabolites"])
+          and r_sild["predictions"]["risk_tier"] != "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK"
+          and r_praz["predictions"]["risk_tier"] != "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK")
+
+    # 17. ECCS renal CKD clearance flag catches hydrophilic renal drugs (sitagliptin, atenolol, fluconazole) while excluding hepatobiliary/CYP drugs (vincristine, glipizide, velagliflozin, linagliptin)
+    r_sita = engine.score_smiles("C1CN2C(=NN=C2C(F)(F)F)CN1C(=O)CC(CC3=CC(=C(C=C3F)F)F)N", "Sitagliptin", "C16H15F6N5O")
+    r_lina = engine.score_smiles("CC#CCN1C2=C(N=C1N3CCCC(C3)N)N(C(=O)N(C2=O)CC4=NC5=CC=CC=C5C(=N4)C)C", "Linagliptin", "C25H28N8O2")
+    r_aten = engine.score_smiles("CC(C)NCC(O)COc1ccc(CC(N)=O)cc1", "Atenolol", "C14H22N2O3")
+    r_fluc = engine.score_smiles("C1=CC(=C(C=C1F)F)C(CN2C=NC=N2)(CN3C=NC=N3)O", "Fluconazole", "C13H12F2N6O")
+    r_vinc = engine.score_smiles("CCC1(CC2CC(C3=C(CCN(C2)C1)C4=CC=CC=C4N3)(C5=C(C=C6C(=C5)C78CCN9C7C(C=CC9)(C(C(C8N6C=O)(C(=O)OC)O)OC(=O)C)CC)OC)C(=O)OC)O", "Vincristine", "C46H56N4O10")
+    r_glip = engine.score_smiles("CC1=CN=C(C=N1)C(=O)NCCC2=CC=C(C=C2)S(=O)(=O)NC(=O)NC3CCCCC3", "Glipizide", "C21H27N5O4S")
+    r_vela2 = engine.score_smiles("C1CC1C2=CC=C(C=C2)CC3=C(C=CC(=C3)C4C(C(C(C(O4)CO)O)O)O)C#N", "Velagliflozin", "C23H25NO5")
+    check("17. ECCS renal CKD clearance flag separates renal (sitagliptin, atenolol, fluconazole) from hepatobiliary/CYP2C (linagliptin, vincristine, glipizide, velagliflozin)",
+          r_sita["predictions"]["likely_renal_clearance_ckd_adjust_flag"] is True
+          and r_aten["predictions"]["likely_renal_clearance_ckd_adjust_flag"] is True
+          and r_fluc["predictions"]["likely_renal_clearance_ckd_adjust_flag"] is True
+          and r_lina["predictions"]["likely_renal_clearance_ckd_adjust_flag"] is False
+          and r_vinc["predictions"]["likely_renal_clearance_ckd_adjust_flag"] is False
+          and r_glip["predictions"]["likely_renal_clearance_ckd_adjust_flag"] is False
+          and r_vela2["predictions"]["likely_renal_clearance_ckd_adjust_flag"] is False)
+
+    # 18. PubChem Kekule vs OpenSMILES parity for 4-quinolones, purines, and ECCS hepatobiliary heterocycles
+    r_enro_kek = engine.score_smiles("CCN1CCN(C2=CC3=C(C=C2F)C(=O)C(=CN3C4CC4)C(=O)O)CC1", name="Enrofloxacin_Kekule", expected_formula="C19H22FN3O3")
+    r_aza_kek = engine.score_smiles("CN1C=NC(=C1SC2=NC=NC3=C2NC=N3)[N+](=O)[O-]", name="Azathioprine_Kekule", expected_formula="C9H7N7O2S")
+    r_fam_kek = engine.score_smiles("CC(=O)OCC(CCN1C=NC2=C1N=C(N=C2)N)COC(=O)C", name="Famciclovir_Kekule", expected_formula="C14H19N5O4")
+    r_mtx_kek = engine.score_smiles("CN(CC1=CN=C2C(=N1)C(=NC(=N2)N)N)C3=CC=C(C=C3)C(=O)N[C@@H](CCC(=O)O)C(=O)O", name="Methotrexate_Kekule", expected_formula="C20H22N8O5")
+    check("18. PubChem Kekule SMILES match OpenSMILES alerts (enrofloxacin, azathioprine, famciclovir) & ECCS non-renal hepatobiliary flags",
+          "ABCG2_fluoroquinolone_retinal" in r_enro_kek["predictions"]["triggered_pathway_flags"]
+          and "TPMT_thiopurine_myelosuppression" in r_aza_kek["predictions"]["triggered_pathway_flags"]
+          and "AOX1P_hepatic_prodrug_bioactivation_defect_v2" in r_fam_kek["predictions"]["triggered_pathway_flags"]
+          and r_mtx_kek["descriptors"]["inferred_ionic_class"] == "anion"
+          and r_mtx_kek["predictions"]["likely_renal_clearance_ckd_adjust_flag"] is True
+          and r_cape["predictions"]["likely_renal_clearance_ckd_adjust_flag"] is False
+          and r_sild["predictions"]["likely_renal_clearance_ckd_adjust_flag"] is False
+          and r_praz["predictions"]["likely_renal_clearance_ckd_adjust_flag"] is False)
+
+    # 19. Omeprazole SMILES atom-order invariance under --check-metabolites + conjugated 1,2,4,5 fluoropyrimidine specificity
+    r_omep1 = engine.score_smiles("COc1ccc2[nH]c(S(=O)Cc3ncc(C)c(OC)c3C)nc2c1", "Omeprazole_OrderA", "C17H19N3O3S", check_metabolites=True)
+    r_omep2 = engine.score_smiles("COc1c(C)cnc(CS(=O)c2nc3cc(OC)ccc3[nH]2)c1C", "Omeprazole_OrderB", "C17H19N3O3S", check_metabolites=True)
+    m_sat_fp = parse_smiles("CCOC(=O)NC1C(F)CNC(=O)N1")
+    m_regio_fp = parse_smiles("CCOC(=O)NC1=CC(F)=NC(=O)N1")
+    check("19. CLI --check-metabolites is invariant to SMILES atom ordering (omeprazole) & rejects saturated/regioisomer fluoropyrimidines",
+          r_omep1["predictions"]["risk_tier"] == r_omep2["predictions"]["risk_tier"] == "HIGH_RISK_PHASE1_PRODRUG_METABOLIC_TRAP"
+          and r_omep1["predictions"]["triggered_pathway_flags"] == r_omep2["predictions"]["triggered_pathway_flags"]
+          and has_5_fluoropyrimidine_carbamate_prodrug_motif(m_sat_fp) is False
+          and has_5_fluoropyrimidine_carbamate_prodrug_motif(m_regio_fp) is False)
 
     if errors:
         print(f"\nSELFTEST FAILED ({len(errors)} errors)")
         return 1
-    print("\nSELFTEST PASSED (14/14)")
+    print("\nSELFTEST PASSED (19/19)")
     return 0
 
 

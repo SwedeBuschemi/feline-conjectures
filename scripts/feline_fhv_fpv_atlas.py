@@ -10,7 +10,7 @@ honoring BOTH pre-registered pan-HLA Transfer Gate FAIL verdicts:
   - Restricted strictly to the 3 experimentally crystal-solved FLA Class I motifs
     (`FLAI-E*01801` [5XMF], `FLAI-E*00301` [7XQU], `FLAI-K*00701` [7XQS/7XQT]).
 
-Analyzes 323 complete public NCBI field protein sequences across 5 vaccine targets:
+Analyzes 322 QC-passed complete public NCBI field protein sequences (323 fetched raw; 1 misannotated gI excluded) across 5 vaccine targets:
   - **FHV-1 (*Felid alphaherpesvirus 1*, dsDNA):** `gB` (UL27), `gD` (US6), `gC` (UL44)
   - **FPV (*Feline panleukopenia virus*, ssDNA):** `VP2` (capsid), `NS1` (non-structural)
 
@@ -24,6 +24,7 @@ import argparse
 import json
 import math
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -93,7 +94,7 @@ def align_to_ref(aligner: Align.PairwiseAligner, ref_seq: str, query_seq: str) -
     return "".join(proj)
 
 
-def build_fhv_fpv_atlas(cache_path: Path, out_path: Path) -> dict:
+def build_fhv_fpv_atlas(cache_path: Path, out_path: Path | None = None) -> dict:
     raw = json.loads(cache_path.read_text(encoding="utf-8"))
 
     aligner = Align.PairwiseAligner()
@@ -115,6 +116,7 @@ def build_fhv_fpv_atlas(cache_path: Path, out_path: Path) -> dict:
         # Deduplicate sequences for unique-variant entropy check while preserving full field cohort.
         # Strict homology QC gate: filter out misannotated GenBank contaminants (<70% global identity to ref).
         projected_all = []
+        raw_qc_seqs = []
         seen_unique = set()
         projected_unique = []
         filtered_contaminants = []
@@ -125,6 +127,7 @@ def build_fhv_fpv_atlas(cache_path: Path, out_path: Path) -> dict:
                 filtered_contaminants.append({"accession": r["accession"], "identity_to_ref": round(ident, 4), "header": r["header"][:100]})
                 continue
             projected_all.append(pseq)
+            raw_qc_seqs.append(r["sequence"])
             if r["sequence"] not in seen_unique:
                 seen_unique.add(r["sequence"])
                 projected_unique.append(pseq)
@@ -146,7 +149,9 @@ def build_fhv_fpv_atlas(cache_path: Path, out_path: Path) -> dict:
             motifs = match_solved_motifs(pep)
             if not motifs:
                 continue
-            matches = sum(1 for s in projected_all if s[pos0:pos0 + 9] == pep)
+            # Require BOTH aligned-column match AND contiguous intact 9-mer presence in raw isolate sequence
+            # (prevents counting isolates carrying an internal amino-acid insertion inside the 9-mer window)
+            matches = sum(1 for s, raw_s in zip(projected_all, raw_qc_seqs) if s[pos0:pos0 + 9] == pep and pep in raw_s)
             cons = matches / n_strains
             if cons >= 0.90:
                 win_h = round(sum(col_ent_all[pos0:pos0 + 9]) / 9.0, 5)
@@ -214,7 +219,7 @@ def build_fhv_fpv_atlas(cache_path: Path, out_path: Path) -> dict:
                 "7/12 (58.3%; Wilson 95% CI 32.0%-80.7%) diploid typed cats in Holmes et al. 2013."
             ),
             "caveat": (
-                "dsDNA FHV-1 field isolates exhibit extreme clonal conservation (4-6 unique variants across 65 GenBank "
+                "dsDNA FHV-1 field isolates exhibit extreme clonal conservation (3-6 unique variants across 64-65 GenBank "
                 "records per glycoprotein), which is biologically genuine due to herpesvirus proofreading but can "
                 "reflect sampling of closely related vaccine/clinical clades; unique-variant entropy is reported alongside "
                 "all-isolate entropy. Motif compatibility prioritizes peptides for FLA refolding/ELISPOT and does not prove in vivo protection."
@@ -235,8 +240,9 @@ def build_fhv_fpv_atlas(cache_path: Path, out_path: Path) -> dict:
         },
         "targets": targets_out,
     }
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
+    if out_path is not None:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
     return doc
 
 
@@ -256,46 +262,73 @@ def selftest() -> int:
           shannon_entropy_bits(["A", "A", "A"]) == 0.0 and shannon_entropy_bits(["A", "V"]) == 1.0)
 
     # 2. Motif matcher recovers canonical crystals and rejects non-9mers
-    check("2. Motif matcher recovers RSAVEDLLF (K*00701), FLEQIDAYK (E*00301/E*01801) and rejects non-9mers",
-          "FLAI-K*00701" in match_solved_motifs("RSAVEDLLF")
+    check("2. Motif matcher recovers RMANVSTGR (E*01801), RSAVEDLLF (K*00701), FLEQIDAYK (E*00301/E*01801) and rejects non-9mers",
+          "FLAI-E*01801" in match_solved_motifs("RMANVSTGR")
+          and "FLAI-K*00701" in match_solved_motifs("RSAVEDLLF")
           and set(match_solved_motifs("FLEQIDAYK")) == {"FLAI-E*01801", "FLAI-E*00301"}
           and match_solved_motifs("SHORT") == [])
 
-    # 3. Saved JSON exists and covers all 5 targets (>=300 total sequences)
-    check("3. Saved data/feline-fhv-fpv-epitope-atlas.json exists", DEFAULT_OUT.exists(), str(DEFAULT_OUT))
+    # 3. Live synthetic builder execution: verifies <70% contaminant rejection & raw-string insertion rejection offline
+    ref_syn = "AAAGGG" + "RMANVSTGR" + "GGG" + "FLEQIDAYK" + "GGG" + "RSAVEDLLF" + "GGGAAA"
+    ins_syn = "AAAGGG" + "RMANVSTGR" + "GGG" + "FLEQIDAYK" + "GGG" + "RSAVGGGEDLLF" + "GGGAAA"  # insertion inside RSAVEDLLF!
+    contam_syn = "M" * len(ref_syn)
+    syn_payload = {
+        k: [
+            {"accession": f"{k}_REF", "header": "ref", "sequence": ref_syn},
+            {"accession": f"{k}_ISO2", "header": "iso2_with_insertion", "sequence": ins_syn},
+            {"accession": f"{k}_CONTAM", "header": "non_homologous", "sequence": contam_syn},
+        ]
+        for k in TARGET_META
+    }
+    with tempfile.TemporaryDirectory() as td:
+        syn_cache = Path(td) / "syn_fhv_fpv.json"
+        syn_cache.write_text(json.dumps(syn_payload), encoding="utf-8")
+        syn_doc = build_fhv_fpv_atlas(syn_cache, out_path=None)
+    syn_gb = syn_doc["targets"]["FHV1_gB"]
+    syn_by_pep = {c["peptide"]: c for c in syn_gb["top_25_conserved_candidates"]}
+    check(
+        "3. Live build_fhv_fpv_atlas filters <70% contaminant and rejects internal insertion inside RSAVEDLLF (50% not 100%)",
+        syn_gb["n_non_homologous_contaminants_filtered"] == 1
+        and syn_gb["n_field_sequences"] == 2
+        and syn_by_pep["RMANVSTGR"]["conservation_fraction"] == 1.0
+        and "RSAVEDLLF" not in syn_by_pep,  # 1/2 = 0.50 < 0.90 cutoff because isolate 2 had internal GGG insertion!
+    )
+
+    # 4. Saved JSON exists and covers all 5 targets (>=300 total sequences)
+    check("4. Saved data/feline-fhv-fpv-epitope-atlas.json exists", DEFAULT_OUT.exists(), str(DEFAULT_OUT))
     if DEFAULT_OUT.exists():
         saved = json.loads(DEFAULT_OUT.read_text(encoding="utf-8"))
         t = saved["targets"]
-        check("4. All 5 FHV-1 & FPV targets present with >=300 total field sequences",
+        check("5. All 5 FHV-1 & FPV targets present with >=300 total field sequences",
               set(t.keys()) == set(TARGET_META.keys())
               and saved["metadata"]["total_field_sequences_analyzed"] >= 300,
               f"n={saved['metadata']['total_field_sequences_analyzed']}")
-        # 5. 100% of reported top candidates strictly satisfy their declared empirical FLA crystal motifs
+        # 6. 100% of reported top candidates strictly satisfy their declared empirical FLA crystal motifs
         bad = []
         for tname, tdata in t.items():
             for cand in tdata["top_25_conserved_candidates"]:
                 actual = set(match_solved_motifs(cand["peptide"]))
                 if set(cand["matched_empirical_fla_motifs"]) != actual or not actual:
                     bad.append(f"{tname}:{cand['peptide']}")
-        check("5. 100% of reported FHV-1 & FPV candidates strictly match empirical 3-crystal FLA motifs",
+        check("6. 100% of reported FHV-1 & FPV candidates strictly match empirical 3-crystal FLA motifs",
               len(bad) == 0, "; ".join(bad[:5]))
-        # 6. Genome-architecture hierarchy: dsDNA FHV-1 mean H < ssDNA FPV mean H < 0.15 bits (far below FCoV Spike 0.72)
+        # 7. Genome-architecture hierarchy: dsDNA FHV-1 mean H < ssDNA FPV mean H < 0.15 bits (far below FCoV Spike 0.72)
         h_ds = saved["genome_architecture_escape_hierarchy"]["dsDNA_FHV1_mean_H_bits"]
         h_ss = saved["genome_architecture_escape_hierarchy"]["ssDNA_FPV_mean_H_bits"]
-        check("6. Escape-entropy hierarchy holds (dsDNA FHV-1 < ssDNA FPV < 0.15 bits)",
+        check("7. Escape-entropy hierarchy holds (dsDNA FHV-1 < ssDNA FPV < 0.15 bits)",
               h_ds < h_ss < 0.15, f"FHV1={h_ds}, FPV={h_ss}")
-        # 7. Every target produces a balanced 3-motif cassette spanning all 3 solved FLA alleles
+        # 8. Every target produces a balanced 3-motif cassette spanning all 3 solved FLA alleles
         all_3_covered = all(
             len({m for c in tdata["recommended_3motif_cassette_6peps"] for m in c["matched_empirical_fla_motifs"]}) == 3
             for tdata in t.values()
         )
-        check("7. Every FHV-1 & FPV target has a conserved cassette spanning all 3 solved crystal motifs (E*01801, E*00301, K*00701)",
+        check("8. Every FHV-1 & FPV target has a conserved cassette spanning all 3 solved crystal motifs (E*01801, E*00301, K*00701)",
               all_3_covered)
 
     if errors:
         print(f"\nSELFTEST FAILED ({len(errors)} errors)")
         return 1
-    n_ok = 7 if DEFAULT_OUT.exists() else 3
+    n_ok = 8 if DEFAULT_OUT.exists() else 4
     print(f"\nSELFTEST PASSED ({n_ok}/{n_ok})")
     return 0
 

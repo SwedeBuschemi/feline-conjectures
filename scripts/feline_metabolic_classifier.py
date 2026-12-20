@@ -120,6 +120,11 @@ class Atom:
     explicit_h: int = 0
     bracketed: bool = False
     implicit_h: int = 0
+    input_aromatic: bool | None = None
+
+    def __post_init__(self) -> None:
+        if self.input_aromatic is None:
+            self.input_aromatic = self.is_aromatic
 
     @property
     def total_h(self) -> int:
@@ -131,6 +136,8 @@ class MolGraph:
 
     def __init__(self, atoms: list[Atom], bonds: list[tuple[int, int, float, bool]]):
         self.atoms = atoms
+        for a in self.atoms:
+            a.is_aromatic = bool(a.input_aromatic)
         self.bonds = bonds  # (u, v, order, is_explicit_multibond)
         self.adj: list[list[tuple[int, float]]] = [[] for _ in atoms]
         for u, v, order, _ in bonds:
@@ -203,17 +210,79 @@ class MolGraph:
         return rings
 
     def _perceive_kekule_aromatic(self) -> None:
-        """Mark 6-membered C/N rings with 3 alternating double bonds as aromatic."""
-        bond_lookup = {}
-        for u, v, bo, _ in self.bonds:
-            bond_lookup[(u, v)] = bo
-            bond_lookup[(v, u)] = bo
-        for r in self.rings:
-            if len(r) == 6 and all(self.atoms[i].elem in ("C", "N") for i in r):
-                ring_bos = [bond_lookup[(r[k], r[(k + 1) % 6])] for k in range(6)]
-                if sum(1 for b in ring_bos if b == 2.0) == 3:
-                    for i in r:
-                        self.atoms[i].is_aromatic = True
+        """Perceive 6-pi Huckel aromaticity across Kekule 5- and 6-membered C/N/O/S rings (including fused bicyclics, 4-pyridones, and heteroaromatics)."""
+        changed = True
+        while changed:
+            changed = False
+            for r in self.rings:
+                if len(r) not in (5, 6) or all(self.atoms[i].is_aromatic for i in r):
+                    continue
+                r_set = set(r)
+                pi_e = 0
+                ok = True
+                for idx in r:
+                    a = self.atoms[idx]
+                    if a.elem not in ("C", "N", "O", "S") or a.charge != 0:
+                        ok = False
+                        break
+                    endo_nbs = [(nb, bo) for nb, bo in self.adj[idx] if nb in r_set]
+                    exo_nbs = [(nb, bo) for nb, bo in self.adj[idx] if nb not in r_set]
+                    endo_dbl = sum(1 for _, bo in endo_nbs if bo == 2.0)
+                    if any(bo > 2.0 for _, bo in self.adj[idx]) or endo_dbl > 1:
+                        ok = False
+                        break
+                    exo_dbl_non_arom = [
+                        (nb, bo)
+                        for nb, bo in exo_nbs
+                        if bo >= 2.0 and not (a.is_aromatic and self.atoms[nb].is_aromatic)
+                    ]
+                    shared_arom_nbs = [
+                        nb for nb, _ in endo_nbs if a.is_aromatic and self.atoms[nb].is_aromatic
+                    ]
+                    if endo_dbl == 1:
+                        if exo_dbl_non_arom or a.elem not in ("C", "N"):
+                            ok = False
+                            break
+                        pi_e += 1
+                    elif shared_arom_nbs:
+                        if exo_dbl_non_arom:
+                            ok = False
+                            break
+                        if a.elem == "C":
+                            pi_e += 1
+                        elif a.elem == "N":
+                            has_any_dbl = any(bo == 2.0 for _, bo in self.adj[idx])
+                            pi_e += 1 if has_any_dbl else 2
+                        else:
+                            ok = False
+                            break
+                    else:
+                        if a.elem == "C":
+                            if (
+                                len(exo_dbl_non_arom) == 1
+                                and a.total_h == 0
+                                and self.atoms[exo_dbl_non_arom[0][0]].elem in ("O", "S")
+                            ):
+                                pi_e += 0
+                            else:
+                                ok = False
+                                break
+                        elif a.elem == "N":
+                            if not exo_dbl_non_arom and (len(self.adj[idx]) + a.total_h == 3):
+                                pi_e += 2
+                            else:
+                                ok = False
+                                break
+                        elif a.elem in ("O", "S"):
+                            if not exo_nbs and a.total_h == 0 and len(endo_nbs) == 2:
+                                pi_e += 2
+                            else:
+                                ok = False
+                                break
+                if ok and pi_e == 6:
+                    for idx in r:
+                        self.atoms[idx].is_aromatic = True
+                    changed = True
 
     def hill_formula(self) -> str:
         counts = Counter()
@@ -1116,10 +1185,42 @@ def selftest() -> int:
     check("5. StratifiedGroupKFold L2-LogReg achieves ROC-AUC >= 0.80 without congener leakage",
           auc_lr >= 0.80, f"ROC-AUC={auc_lr:.4f}")
 
+    # 6. Kekule vs OpenSMILES lowercase aromatic invariance (both resonance forms, 4-quinolone, 5-ring purine, pteridine) & MolGraph round-trip
+    m_open = parse_smiles("Oc1ccc2ccccc2c1")
+    m_kek = parse_smiles("OC1=CC=C2C=CC=CC2=C1")
+    m_kek_alt = parse_smiles("OC1=CC2=CC=CC=C2C=C1")
+    m_kek_rebuilt = MolGraph(
+        [
+            Atom(a.idx, a.elem, bool(a.input_aromatic), a.charge, a.explicit_h, a.bracketed)
+            for a in m_kek.atoms
+        ],
+        list(m_kek.bonds),
+    )
+    m_enro_open = parse_smiles("CCN1CCN(c2cc3c(cc2F)c(=O)c(C(=O)O)cn3C4CC4)CC1")
+    m_enro_kek = parse_smiles("CCN1CCN(C2=CC3=C(C=C2F)C(=O)C(=CN3C4CC4)C(=O)O)CC1")
+    m_aza_open = parse_smiles("Cn1cnc([N+](=O)[O-])c1Sc2ncnc3[nH]cnc23")
+    m_aza_kek = parse_smiles("CN1C=NC(=C1SC2=NC=NC3=C2NC=N3)[N+](=O)[O-]")
+    m_mtx_kek = parse_smiles("CN(CC1=CN=C2C(=N1)C(=NC(=N2)N)N)C3=CC=C(C=C3)C(=O)N[C@@H](CCC(=O)O)C(=O)O")
+    check(
+        "6. Kekule (both 2-naphthol resonance forms, 4-quinolone, purine, pteridine) & OpenSMILES preserve exact Hill formulas & features",
+        m_open.hill_formula() == "C10H8O"
+        and m_kek.hill_formula() == "C10H8O"
+        and m_kek_alt.hill_formula() == "C10H8O"
+        and m_kek_rebuilt.hill_formula() == "C10H8O"
+        and extract_features(m_open) == extract_features(m_kek)
+        and extract_features(m_open) == extract_features(m_kek_alt)
+        and extract_features(m_open) == extract_features(m_kek_rebuilt)
+        and extract_features(m_enro_open) == extract_features(m_enro_kek)
+        and extract_features(m_aza_open) == extract_features(m_aza_kek)
+        and extract_features(m_mtx_kek)["zwitterion_or_amino_acid"] == 0.0
+        and extract_features(m_mtx_kek)["aromatic_ring_count"] == 3.0,
+        f"open={m_open.hill_formula()}, kek_alt_phen={extract_features(m_kek_alt)['n_phenolic_oh']}, mtx_zwit={extract_features(m_mtx_kek)['zwitterion_or_amino_acid']}",
+    )
+
     if errors:
         print(f"\nSELFTEST FAILED ({len(errors)} errors)")
         return 1
-    print("\nSELFTEST PASSED (10/10)")
+    print("\nSELFTEST PASSED (11/11)")
     return 0
 
 

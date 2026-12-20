@@ -63,6 +63,7 @@
       "cat_vs_dog_liver_dpys_ratio": 3.593,
       "cat_vs_dog_liver_upb1_ratio": 2.828,
       "cat_vs_dog_liver_baat_ratio": 1054.188,
+      "baat_canfam31_mapping_caveat": "Feline liver BAAT is robustly expressed (101.20), consistent with obligate feline taurine conjugation; note that dogs also tauro-conjugate bile acids in vivo, so near-zero mapped counts (0.10) at CanFam3.1 ENSCAFG00000023863 partly reflect CanFam3.1 gene-model boundary annotation rather than absent canine bile acid conjugation.",
       "cat_liver_ces1_gse162142_and_gse43013": [
         568.012,
         840.814

@@ -286,7 +286,7 @@ EXPANSION_PANEL: list[dict] = [
 ]
 
 
-def run_expansion_screen(out_path: Path) -> dict:
+def run_expansion_screen(out_path: Path | None = None) -> dict:
     # Verify zero overlap against v0 and v1 datasets
     v0 = json.loads((BASE / "data" / "feline-drug-structures-and-controls.json").read_text(encoding="utf-8"))
     v1 = json.loads((BASE / "data" / "feline-vet-otc-screening-panel.json").read_text(encoding="utf-8"))
@@ -313,13 +313,15 @@ def run_expansion_screen(out_path: Path) -> dict:
         scored = engine.score_smiles(c["smiles"], name=c["name"], check_metabolites=True)
         pm = scored["phase1_prometabolite_audit"]
         pred = scored["predictions"]
+        parent_tier = pred["parent_only_risk_tier"]
+        parent_flags = pred["parent_only_triggered_flags"]
 
-        # Append v3c mechanistic annotations (CYP2C21P/CYP2C41 collapse, capecitabine CES1->5-FU->DPYD, methotrexate OAT1/ABCG2)
+        # Append v3c mechanistic annotations (CYP2C21P/CYP2C41 collapse, structural CES1->5-FU->DPYD, methotrexate OAT1/ABCG2)
         v3c_flags = []
         if c["human_cyp2c_role"] != "none":
             v3c_flags.append(f"v3c_feline_CYP2C_collapse ({c['human_cyp2c_role']})")
             cyp2c_watch.append(c["id"])
-        if c["id"] == "capecitabine":
+        if "CES1_5FU_DPYD_fluoroacetate_prodrug_hazard_v3" in parent_flags:
             v3c_flags.append("v3c_CES1_5FU_DPYD_intact_fluoroacetate_CONTRAINDICATED")
             capecitabine_5fu_flag = True
         if c["id"] == "methotrexate":
@@ -327,7 +329,7 @@ def run_expansion_screen(out_path: Path) -> dict:
         if c["id"] == "itraconazole":
             v3c_flags.append("v3c_strong_CYP3A_Pgp_DDI_inhibitor")
 
-        if pred["risk_tier"].startswith("HIGH_RISK"):
+        if parent_tier.startswith("HIGH_RISK"):
             parent_high_risk.append(c["id"])
         if pm["parent_scored_non_high_risk_but_tier1_metabolite_unmasks_trap"]:
             tier1_hidden.append(c["id"])
@@ -340,8 +342,10 @@ def run_expansion_screen(out_path: Path) -> dict:
             "formula": calc_f,
             "mw": round(mol.molar_mass(), 2),
             "smiles": c["smiles"],
-            "parent_risk_tier": pred["risk_tier"],
-            "parent_triggered_flags": pred["triggered_pathway_flags"],
+            "parent_risk_tier": parent_tier,
+            "parent_triggered_flags": parent_flags,
+            "combined_risk_tier_with_phase1": pred["risk_tier"],
+            "combined_triggered_flags_with_phase1": pred["triggered_pathway_flags"],
             "likely_renal_clearance_ckd_adjust_flag": pred["likely_renal_clearance_ckd_adjust_flag"],
             "n_phenolic_oh": scored["descriptors"]["n_phenolic_oh"],
             "tier1_hidden_prometabolite_blindspot": pm["parent_scored_non_high_risk_but_tier1_metabolite_unmasks_trap"],
@@ -360,8 +364,9 @@ def run_expansion_screen(out_path: Path) -> dict:
 
     doc = {
         "metadata": {
-            "description": "Project 1 v3d: 24-Compound Feline Oncology & High-Frequency Clinical Therapeutics Expansion Panel (PubChem-Verified)",
+            "description": "Project 1 v3d/v1.2.1: 24-Compound Feline Oncology & High-Frequency Clinical Therapeutics Expansion Panel (PubChem-Verified)",
             "created": "2026-12-19",
+            "version": "1.2.1",
             "script": "scripts/feline_oncology_clinical_expansion.py",
             "n_compounds": len(records),
             "n_oncology": sum(1 for r in records if r["category"] == "oncology"),
@@ -381,8 +386,9 @@ def run_expansion_screen(out_path: Path) -> dict:
         },
         "compounds": records,
     }
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
+    if out_path is not None:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
     return doc
 
 
@@ -406,30 +412,61 @@ def selftest() -> int:
     overlap = {c["id"] for c in EXPANSION_PANEL} & existing_ids
     check("2. Zero ID overlap between 24-compound v3d expansion panel and existing 117 v0/v1 compounds", len(overlap) == 0, str(overlap))
 
-    check("3. Saved feline-oncology-clinical-expansion.json exists on disk", DEFAULT_OUT.exists(), str(DEFAULT_OUT))
-    if DEFAULT_OUT.exists():
-        saved = json.loads(DEFAULT_OUT.read_text(encoding="utf-8"))
-        by_id = {r["id"]: r for r in saved["compounds"]}
-        check("4. Panel contains exact 24 compounds (12 oncology + 12 clinical)", saved["metadata"]["n_compounds"] == 24 and saved["metadata"]["n_oncology"] == 12)
-        check(
-            "5. Phenolic oncology & opioid agents (doxorubicin, mitoxantrone, etoposide, buprenorphine, butorphanol) trigger UGT1A6 phenolic alert",
-            all("UGT1A6_planar_or_polyphenol" in by_id[k]["parent_triggered_flags"] for k in ("doxorubicin", "mitoxantrone", "etoposide", "buprenorphine", "butorphanol")),
-        )
-        check(
-            "6. Hidden Tier 1 pro-metabolite blindspots caught on sildenafil (O-deethylation) & prazosin (O-demethylation)",
-            by_id["sildenafil"]["tier1_hidden_prometabolite_blindspot"] is True
-            and by_id["prazosin"]["tier1_hidden_prometabolite_blindspot"] is True,
-            f"hidden={saved['headline_alert_groups']['tier1_hidden_prometabolite_blindspot_ids']}",
-        )
-        check(
-            "7. Capecitabine carries v3c CES1->5-FU->DPYD lethal contraindication & amitriptyline/clomipramine/cyclophosphamide carry v3c CYP2C watch",
-            any("CONTRAINDICATED" in f for f in by_id["capecitabine"]["v3c_mechanistic_flags"])
-            and all(k in saved["headline_alert_groups"]["v3c_cyp2c_collapse_watch_ids"] for k in ("amitriptyline", "clomipramine", "cyclophosphamide")),
-        )
-        check(
-            "8. Clean non-phenolic/non-CYP2C clinical controls (budesonide, capromorelin, fluconazole, gemcitabine) avoid parent HIGH_RISK & Tier 1 blindspots",
-            all((not by_id[k]["parent_risk_tier"].startswith("HIGH_RISK")) and (not by_id[k]["tier1_hidden_prometabolite_blindspot"]) for k in ("budesonide", "capromorelin", "fluconazole", "gemcitabine")),
-        )
+    # Execute live build (ensures --selftest tests live chemistry & CLI code rather than only reading saved JSON)
+    live = run_expansion_screen(out_path=None)
+    by_id = {r["id"]: r for r in live["compounds"]}
+
+    check("3. Live screen produces exact 24 compounds (12 oncology + 12 clinical) & matches saved JSON on disk",
+          live["metadata"]["n_compounds"] == 24
+          and live["metadata"]["n_oncology"] == 12
+          and DEFAULT_OUT.exists()
+          and json.loads(DEFAULT_OUT.read_text(encoding="utf-8"))["compounds"] == live["compounds"])
+
+    check(
+        "4. Phenolic oncology & opioid agents (doxorubicin, mitoxantrone, etoposide, buprenorphine, butorphanol) trigger UGT1A6 phenolic alert",
+        all("UGT1A6_planar_or_polyphenol" in by_id[k]["parent_triggered_flags"] for k in ("doxorubicin", "mitoxantrone", "etoposide", "buprenorphine", "butorphanol")),
+    )
+
+    expected_met_formulas = {
+        "doxorubicin": "C26H27NO11",
+        "vincristine": "C45H54N4O10",
+        "vinblastine": "C45H56N4O9",
+        "etoposide": "C28H30O13",
+        "sildenafil": "C20H26N6O4S",
+        "prazosin": "C18H19N5O4",
+    }
+    met_ok = all(
+        any(m["formula"] == exp_f for m in by_id[cid]["tier1_unmasked_metabolites"])
+        for cid, exp_f in expected_met_formulas.items()
+    )
+    check(
+        "5. All 6 Kekule Phase I metabolites match exact closed-shell stoichiometric formulas (zero H-stripping radicals)",
+        met_ok,
+        str({cid: [m["formula"] for m in by_id[cid]["tier1_unmasked_metabolites"]] for cid in expected_met_formulas}),
+    )
+
+    check(
+        "6. Hidden Tier 1 pro-metabolite blindspots caught & escalated on sildenafil (C20H26N6O4S) & prazosin (C18H19N5O4)",
+        by_id["sildenafil"]["tier1_hidden_prometabolite_blindspot"] is True
+        and by_id["prazosin"]["tier1_hidden_prometabolite_blindspot"] is True
+        and by_id["sildenafil"]["combined_risk_tier_with_phase1"] != "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK"
+        and by_id["prazosin"]["combined_risk_tier_with_phase1"] != "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+    )
+
+    check(
+        "7. Capecitabine triggers structural CES1->5-FU->DPYD HIGH_RISK in parent screener & CYP2C watches resolve",
+        "CES1_5FU_DPYD_fluoroacetate_prodrug_hazard_v3" in by_id["capecitabine"]["parent_triggered_flags"]
+        and by_id["capecitabine"]["parent_risk_tier"].startswith("HIGH_RISK")
+        and all(k in live["headline_alert_groups"]["v3c_cyp2c_collapse_watch_ids"] for k in ("amitriptyline", "clomipramine", "cyclophosphamide", "sildenafil")),
+    )
+
+    check(
+        "8. Clean non-phenolic/non-CYP2C clinical controls (budesonide, capromorelin, fluconazole, gemcitabine) avoid parent HIGH_RISK & Tier 1 blindspots",
+        all((not by_id[k]["parent_risk_tier"].startswith("HIGH_RISK")) and (not by_id[k]["tier1_hidden_prometabolite_blindspot"]) for k in ("budesonide", "capromorelin", "fluconazole", "gemcitabine"))
+        and by_id["vincristine"]["likely_renal_clearance_ckd_adjust_flag"] is False
+        and by_id["fluconazole"]["likely_renal_clearance_ckd_adjust_flag"] is True
+        and by_id["methotrexate"]["likely_renal_clearance_ckd_adjust_flag"] is True,
+    )
 
     if errors:
         print(f"\nSELFTEST FAILED ({len(errors)} errors)")

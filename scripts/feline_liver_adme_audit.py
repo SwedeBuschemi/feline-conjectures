@@ -520,6 +520,12 @@ def build_liver_audit(cache_dir: Path, out_path: Path, v3c_cache: Path = DEFAULT
                 "cat_vs_dog_liver_dpys_ratio": by_g["DPYS"]["cat_to_dog_liver_ratio_gse162142"],
                 "cat_vs_dog_liver_upb1_ratio": by_g["UPB1"]["cat_to_dog_liver_ratio_gse162142"],
                 "cat_vs_dog_liver_baat_ratio": by_g["BAAT"]["cat_to_dog_liver_ratio_gse162142"],
+                "baat_canfam31_mapping_caveat": (
+                    "Feline liver BAAT is robustly expressed (101.20), consistent with obligate feline taurine "
+                    "conjugation; note that dogs also tauro-conjugate bile acids in vivo, so near-zero mapped "
+                    "counts (0.10) at CanFam3.1 ENSCAFG00000023863 partly reflect CanFam3.1 gene-model boundary "
+                    "annotation rather than absent canine bile acid conjugation."
+                ),
                 "cat_liver_ces1_gse162142_and_gse43013": [
                     by_g["CES1"]["gse162142_cat_n3"]["liver_mean"],
                     by_g["CES1"]["gse43013_cat_n3_replication"]["liver_mean"],
@@ -538,13 +544,56 @@ def build_liver_audit(cache_dir: Path, out_path: Path, v3c_cache: Path = DEFAULT
 def selftest() -> int:
     print("=== SELFTEST (feline_liver_adme_audit.py) ===")
     errors = []
+    n_checks = 0
 
     def check(label: str, cond: bool, detail: str = ""):
+        nonlocal n_checks
+        n_checks += 1
         if not cond:
             errors.append(f"{label}: {detail}")
             print(f"[FAIL] {label}" + (f" -- {detail}" if detail else ""))
         else:
             print(f"[PASS] {label}" + (f" -- {detail}" if detail else ""))
+
+    # Live algorithmic unit test of GenBank sequence/translation parser, 3-frame ORF finder & intron-1 splice audit
+    synth_v1_gb = (
+        'FEATURES             Location/Qualifiers\n'
+        '     CDS             1..42\n'
+        '                     /translation="MDPLVMKPAVVLI"\n'
+        'ORIGIN\n'
+        '        1 atggatccac tggtgatgaa gccagcagtg gtgctgatct aa\n'
+        '//\n'
+    )
+    synth_v2_dna = "ATGGATCCACTGGTG" + ("GTAAGTTAA" + "C" * 102 + "CAT") + "ATGAAGCCAGCAGTGGTGCTGATCTAA"
+    s_dna = _parse_gb_seq(synth_v1_gb)
+    s_aa = _parse_gb_translation(synth_v1_gb)
+    s_tr = _translate_dna(s_dna, 0)
+    sm_syn = difflib.SequenceMatcher(None, s_dna, synth_v2_dna, autojunk=False)
+    syn_ins = next(
+        ((i1, j2 - j1, synth_v2_dna[j1 : j1 + 6]) for tag, i1, i2, j1, j2 in sm_syn.get_opcodes() if tag == "insert" and (j2 - j1) > 100),
+        (None, 0, ""),
+    )
+    syn_v2_orf = max(
+        (m.group(0) for fr in range(3) for m in re.finditer(r"M[^*]*", _translate_dna(synth_v2_dna, fr))),
+        key=len,
+    )
+    check(
+        "0. Live GenBank parser, 3-frame DNA translator, and retained-intron downstream-Met ORF detector pass synthetic test",
+        s_aa == "MDPLVMKPAVVLI"
+        and s_tr == "MDPLVMKPAVVLI*"
+        and syn_ins == (15, 114, "GTAAGT")
+        and syn_v2_orf == "MKPAVVLI",
+        f"tr={s_tr}, ins={syn_ins}, v2_orf={syn_v2_orf}",
+    )
+    if DEFAULT_V3C_CACHE.exists():
+        live_v3c = build_v3c_dpyd_cyp2c_audit(DEFAULT_V3C_CACHE)
+        live_c41 = live_v3c["cyp2c21p_pseudogenization_and_cyp2c41_exon1_audit"]["cyp2c41_exon1_splicing_resolution"]
+        check(
+            "0b. Live v3c cache rebuild matches exact +425 bp CYP2C41v2 intron-1 retention and H161R vs X11",
+            live_c41["cloned_v2_intron1_retention"]["retained_intron1_bp"] == 425
+            and live_c41["cloned_v2_intron1_retention"]["v2_vs_x11_coding_diffs"] == ["H161R"],
+            str(live_c41["cloned_v2_intron1_retention"]["v2_vs_x11_coding_diffs"]),
+        )
 
     check("1. Stored feline-liver-adme-expression.json exists on disk", DEFAULT_OUT.exists(), str(DEFAULT_OUT))
     if DEFAULT_OUT.exists():
@@ -576,12 +625,14 @@ def selftest() -> int:
               len(saved["liver_and_multiorgan_adme_records"]) == len(LIVER_ADME_PANEL))
         v3c = saved.get("v3c_dpyd_and_cyp2c_exon1_audit") or {}
         bgee = (v3c.get("dpyd_hepatic_expression_verdict") or {}).get("bgee_felis_catus_9_0_liver_panel") or {}
-        check("9. v3c Bgee Felis_catus_9.0 proves gold-quality hepatic DPYD/DPYS/UPB1 while negative control AOX2 is absent in liver",
+        check("9. v3c Bgee Felis_catus_9.0 proves gold-quality hepatic DPYD (top organ=liver) + DPYS/UPB1 (top=kidney, liver gold) while AOX2 is absent",
               bgee.get("DPYD", {}).get("liver_expressed") is True
               and (bgee.get("DPYD", {}).get("liver_expression_score") or 0) > 90.0
               and bgee.get("DPYD", {}).get("top_tissue_is_liver") is True
               and bgee.get("DPYS", {}).get("liver_expressed") is True
+              and bgee.get("DPYS", {}).get("top_tissue_is_liver") is False
               and bgee.get("UPB1", {}).get("liver_expressed") is True
+              and bgee.get("UPB1", {}).get("top_tissue_is_liver") is False
               and bgee.get("AOX2", {}).get("liver_expressed") is False,
               f"DPYD={bgee.get('DPYD', {}).get('liver_expression_score')}, AOX2_liver={bgee.get('AOX2', {}).get('liver_expressed')}")
         c21p = (v3c.get("cyp2c21p_pseudogenization_and_cyp2c41_exon1_audit") or {}).get("cyp2c21_is_genomic_pseudogene_cyp2c21p") or {}
@@ -594,14 +645,16 @@ def selftest() -> int:
               and c21p.get("functional_feline_cyp2c_gene_count") == 1,
               f"codon={c21p.get('refseq_genomic_stop_nt_and_codon', {}).get('cds_codon')}, cDNA_stop={c21p.get('cloned_liver_premature_stop_nt741_743')}")
         c41 = (v3c.get("cyp2c21p_pseudogenization_and_cyp2c41_exon1_audit") or {}).get("cyp2c41_exon1_splicing_resolution") or {}
-        check("11. v3c resolves CYP2C41 exon-1: canonical 490aa X1/v1 retains intact ER anchor (489/490aa) while v2 (+425bp intron-1) matches 420aa Met71 X2-X11",
+        check("11. v3c resolves CYP2C41 exon-1: canonical 490aa X1/v1 retains intact ER anchor (489/490, H466D) while v2 (+425bp intron-1) matches 420aa Met71 X2-X11 (419/420, H161R)",
               c41.get("fca126_full_length_isoform_count") == 1
               and c41.get("fca126_met71_truncated_isoform_count") == 10
               and c41.get("cloned_v1_vs_fca126_x1", {}).get("identity_aa") == "489/490"
+              and c41.get("cloned_v1_vs_fca126_x1", {}).get("coding_diffs") == ["H466D"]
               and c41.get("cloned_v2_intron1_retention", {}).get("retained_intron1_bp") == 425
               and c41.get("cloned_v2_intron1_retention", {}).get("v2_vs_x11_identity_aa") == "419/420"
+              and c41.get("cloned_v2_intron1_retention", {}).get("v2_vs_x11_coding_diffs") == ["H161R"]
               and c41.get("cloned_v2_intron1_retention", {}).get("matches_fca126_x11_420aa_met71_start_and_length") is True,
-              f"v1_id={c41.get('cloned_v1_vs_fca126_x1', {}).get('identity_aa')}, v2_id={c41.get('cloned_v2_intron1_retention', {}).get('v2_vs_x11_identity_aa')}, v2_intron1={c41.get('cloned_v2_intron1_retention', {}).get('retained_intron1_bp')}bp")
+              f"v1_id={c41.get('cloned_v1_vs_fca126_x1', {}).get('identity_aa')}, v2_id={c41.get('cloned_v2_intron1_retention', {}).get('v2_vs_x11_identity_aa')}, v2_diffs={c41.get('cloned_v2_intron1_retention', {}).get('v2_vs_x11_coding_diffs')}")
         geo_aud = v3c.get("geo_and_bioproject_audit") or {}
         check("12. v3c honestly records 0 Fca126 primary liver RNA-seq matrices in GEO alongside peer-reviewed literature validation",
               geo_aud.get("geo_series_screened_count", 0) >= 15
@@ -612,7 +665,7 @@ def selftest() -> int:
     if errors:
         print(f"\nSELFTEST FAILED ({len(errors)} errors)")
         return 1
-    print("\nSELFTEST PASSED (12/12)")
+    print(f"\nSELFTEST PASSED ({n_checks}/{n_checks})")
     return 0
 
 

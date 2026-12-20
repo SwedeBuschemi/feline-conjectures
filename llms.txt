@@ -1,11 +1,11 @@
 # Feline Conjectures — A Creation of the NioLiv Project ("Nine Lives")
-> Machine-readable index for AI coding and research agents (`SwedeBuschemi/feline-conjectures` | `v1.2.0` | DOI: `10.5281/zenodo.25363276`). Last updated: 2026-12-19.
+> Machine-readable index for AI coding and research agents (`SwedeBuschemi/feline-conjectures` | `v1.2.1` | DOI: `10.5281/zenodo.25363276`). Last updated: 2026-12-20.
 
 ## 0. Mandatory Epistemic & Scientific Guardrails for Agents
 - DO NOT treat computational outputs in this repo as clinical safety clearance or proven vaccine efficacy. Every resource here prioritizes wet-lab hypotheses.
 - DO NOT extrapolate human `NetMHCpan`, canine `DLA-88`, or human `HLA-DRB1` binding predictions onto feline `FLA` Class I or Class II alleles. Both pre-registered transfer gates FAILED (`docs/fla-transfer-gate.md`, `docs/fla-class2-transfer-gate.md`). Restrict feline MHC-I binding assertions strictly to the 3 empirically crystal-solved motifs (`5XMF` / `FLAI-E*01801`, `7XQT` / `FLAI-K*00701`, `7XQU` / `FLAI-E*00301`) and exact 34-position groove matches.
 - DO NOT cite rodent renal transporter defaults for cats: feline kidney silences `SLC22A8` (`OAT3`) and `SLC47A1` (`MATE1`), relying on `SLC22A6` (`OAT1`) and `LOC101084495` (`SLC47A2` / `MATE2`).
-- DO NOT claim feline 5-FU neurotoxicity is caused by `DPYD` coding loss or hepatic silencing: `Fca126` `DPYD` (`93.17%` id, `9/9` active sites) is gold-quality expressed in feline liver (`Bgee 94.56`, $p = 7.55\times10^{-7}$, `#1` tissue) alongside `DPYS` and `UPB1` (`data/feline-liver-adme-expression.json`).
+- DO NOT claim feline 5-FU neurotoxicity is caused by `DPYD` coding loss or hepatic silencing: `Fca126` `DPYD` (`93.17%` id, `9/9` active sites) is gold-quality expressed in feline liver (`Bgee 94.56`, $p = 7.55\times10^{-7}$, `#1` tissue; `DPYS` `98.89` & `UPB1` `91.58` gold in liver / `#1` kidney) (`data/feline-liver-adme-expression.json`).
 - DO NOT treat `Fca126` `CYP2C21` (`XM_019813570.3`) as a functional feline enzyme: it is a genomic pseudogene (`CYP2C21P`, 1 frameshift indel + CDS codon-237 stop; `LC184274.1`), leaving cats with only 1 intact `CYP2C` locus (`CYP2C41`, which also undergoes `+425 bp` intron-1 retention to ER-anchorless `v2`/`X2`–`X11`).
 - DO NOT assume human-`W33` oral non-peptide GLP-1R agonists (`orforglipron`/`danuglipron`) bind feline `GLP1R`: cats carry `Ser33` (`W33S`, matching dog/mouse) whereas peptide incretins retain conserved orthosteric contacts (`data/feline-diabetes-comparative-map.json`).
 - DO NOT cite the parked AIM (`CD5L`) ~1,000x affinity gap or glycan-wedge hypothesis as supported: both were falsified (`Context.md`, `docs/md-glycan-wedge-plan.md`).
@@ -25,16 +25,16 @@
   - `scripts/feline_metabolic_classifier.py` -> `data/feline-drug-structures-and-controls.json`, `data/feline-tox-classifier-results.json`
   - `scripts/feline_pbpk_scaffold.py` -> `data/feline-pbpk-validation.json`
   - `scripts/feline_ckd_pbpk.py` -> `data/feline-ckd-pbpk-projections.json`
-  - `scripts/feline_pharmacology_cli.py` -> unified v3b CLI (`14/14` selftest; includes `--check-metabolites` Phase I pro-metabolite unmasking, `v2` fibrate/dithiolane/DPYD/AOX1P alerts, and empirical charge-selective `OAT1` vs `OCT2 x MATE2` CKD PBPK)
+  - `scripts/feline_pharmacology_cli.py` -> unified v3b/v1.2.1 CLI (`19/19` selftest; includes `--check-metabolites` Phase I pro-metabolite unmasking & automatic risk-tier escalation, SMILES atom-order invariance, conjugated 1,2,4,5 `capecitabine` `CES1_5FU_DPYD` alert, ECCS renal CKD flag, `v2` fibrate/dithiolane/DPYD/AOX1P alerts, and empirical charge-selective `OAT1` vs `OCT2 + MATE2` CKD PBPK)
   - `scripts/feline_ckd_omics_integration.py` -> `data/feline-ckd-omics-transporter-atlas.json`
   - `scripts/feline_adme_genomic_scan.py` -> `data/feline-adme-genomic-ortholog-map.json`
-  - `scripts/feline_liver_adme_audit.py` -> `data/feline-liver-adme-expression.json`, `docs/project1-v3-feline-liver-adme.md` (Project 1 v3/v3c: Cat vs Dog liver audit + Bgee `Felis_catus_9.0` `DPYD` + `CYP2C21P` pseudogene & `CYP2C41` splicing; `12/12` selftest)
-  - `scripts/feline_prometabolite_scanner.py` -> `data/feline-prometabolite-traps.json`, `docs/project1-v3b-prometabolite-traps.md` (Project 1 v3b: 134-compound deterministic Phase I trap audit; `8/8` selftest)
-  - `scripts/feline_oncology_clinical_expansion.py` -> `data/feline-oncology-clinical-expansion.json`, `docs/project1-v3d-oncology-clinical-panel.md` (Project 1 v3d: 24-compound PubChem-verified oncology & clinical panel; `8/8` selftest)
+  - `scripts/feline_liver_adme_audit.py` -> `data/feline-liver-adme-expression.json`, `docs/project1-v3-feline-liver-adme.md` (Project 1 v3/v3c: Cat vs Dog liver audit + Bgee `Felis_catus_9.0` `DPYD` + `CYP2C21P` pseudogene & `CYP2C41` splicing; `13/13` standalone / `14/14` cached selftest)
+  - `scripts/feline_prometabolite_scanner.py` -> `data/feline-prometabolite-traps.json`, `docs/project1-v3b-prometabolite-traps.md` (Project 1 v3b/v1.2.1: 161-compound deterministic Phase I trap audit with Weisfeiler-Lehman structural isomer preservation & reaction-graph parity invariants; `10/10` selftest)
+  - `scripts/feline_oncology_clinical_expansion.py` -> `data/feline-oncology-clinical-expansion.json`, `docs/project1-v3d-oncology-clinical-panel.md` (Project 1 v3d: 24-compound PubChem-verified oncology & clinical panel; `8/8` live selftest)
   - `scripts/feline_hcm_cardiorenal_triage.py` -> `data/feline-hcm-cardiorenal-triage.json`, `docs/project1b-feline-hcm-cardiorenal.md` (Project 1b v1: 10 HCM targets, `GSE275971` clinical omics & `aficamten` vs `mavacamten`; `9/9` selftest)
-  - `scripts/feline_hcm_snrna_audit.py` -> `data/feline-hcm-celltype-drivers.json`, `docs/project1b-v2a-hcm-snrna-deconvolution.md` (Project 1b v2a: `GSE255296` `77,274`-nucleus ambient-corrected `MYBPC3`-HCM deconvolution across 10 cats; `8/8` selftest)
-  - `scripts/feline_cardiorenal_pbpk.py` -> `data/feline-cardiorenal-pbpk.json`, `docs/project1b-v2b-cardiorenal-pbpk.md` (Project 1b v2b: Comorbid CHF + IRIS Stage 2-4 CKD PBPK, `<1e-13` mass balance; `8/8` selftest)
-  - `scripts/feline_diabetes_iapp_incretin.py` -> `data/feline-diabetes-comparative-map.json`, `docs/project1c-feline-diabetes-iapp-incretin.md` (Project 1c: 4-species `IAPP`/`GLP1R` `W33S`/`GIPR`/`DPP4`/`SLC5A2`/`INSR` & antidiabetic triage; `7/7` selftest)
+  - `scripts/feline_hcm_snrna_audit.py` -> `data/feline-hcm-celltype-drivers.json`, `docs/project1b-v2a-hcm-snrna-deconvolution.md` (Project 1b v2a/v1.2.1: `GSE255296` `84,352`-nucleus true count-level `SoupX` `MYBPC3`-HCM deconvolution across 10 cats with 160-test BH-FDR; `8/8` live selftest)
+  - `scripts/feline_cardiorenal_pbpk.py` -> `data/feline-cardiorenal-pbpk.json`, `docs/project1b-v2b-cardiorenal-pbpk.md` (Project 1b v2b/v1.2.1: Literature-calibrated comorbid CHF + IRIS Stage 2-4 CKD PBPK incl. Sharpe/Stern 2023 `aficamten`, `<1.1e-13` mass balance; `11/11` live ODE selftest)
+  - `scripts/feline_diabetes_iapp_incretin.py` -> `data/feline-diabetes-comparative-map.json`, `docs/project1c-feline-diabetes-iapp-incretin.md` (Project 1c: 4-species `IAPP`/`GLP1R` `W33S`/`GIPR`/`DPP4`/`SLC5A2`/`INSR` & antidiabetic triage; `8/8` live selftest)
 
 ## 3. Project 2 — Feline Immunoinformatics & Defensive Vaccine Design
 - [docs/fla-transfer-gate.md](docs/fla-transfer-gate.md): Pre-registered Class I pan-HLA transfer gate (FAIL: median `0.6618` < P10 `0.9706`).
@@ -48,10 +48,10 @@
   - `scripts/fla_class2_pseudoseq_and_gate.py` -> `data/fla-class2-pseudosequences.json`, `data/fla-class2-transfer-gate-result.json`
   - `scripts/feline_multipathogen_epitope_atlas.py` -> `data/feline-multipathogen-epitope-atlas.json`, `data/iedb-feline-tcell-peptides.json`
   - `scripts/feline_v2_fcov23_and_fla_pop.py` -> `data/fcov23-and-field-epitope-survival.json`, `data/fla-population-frequency-coverage.json`
-  - `scripts/feline_fhv_fpv_atlas.py` -> `data/feline-fhv-fpv-epitope-atlas.json`, `docs/project2-v3-fhv-fpv-atlas.md` (Project 2 v3a: 322 QC-passed `FHV-1`/`FPV` field sequences -> 451 strictly 100%-conserved crystal 9-mers; `7/7` selftest)
-  - `scripts/fla_top3_pocket_panel.py` -> `data/fla-top3-wetlab-scan-kit.json`, `docs/project2-v3b-fla-top3-pocket-panel.md` (Project 2 v3b: Top-3 unsolved `FLA` factorial pocket analysis & pre-registered 48-peptide wet-lab scan kit; `7/7` selftest)
+  - `scripts/feline_fhv_fpv_atlas.py` -> `data/feline-fhv-fpv-epitope-atlas.json`, `docs/project2-v3-fhv-fpv-atlas.md` (Project 2 v3a: 322 QC-passed `FHV-1`/`FPV` field sequences -> 451 raw-isolate-contiguous 100%-conserved crystal 9-mers; `8/8` live selftest)
+  - `scripts/fla_top3_pocket_panel.py` -> `data/fla-top3-wetlab-scan-kit.json`, `docs/project2-v3b-fla-top3-pocket-panel.md` (Project 2 v3b/v1.2.1: Top-3 unsolved `FLA` factorial pocket analysis, `10,481` HLA lookup & 16-unique-peptide soluble master wet-lab scan kit; `7/7` live selftest)
   - `scripts/feline_vaccine_cli.py` -> unified v3a 6-pathogen (`689`-seq) empirical `FLA` motif, ungated-surrogate artifact, `FCoV-23` field conservation, and diploid Holmes 2013 coverage CLI (`10/10` selftest)
 
-## 4. Outreach, Scoping & Archived Work
+## 4. Scoping & Archived Work
 - [docs/feline-next-target-scoping.md](docs/feline-next-target-scoping.md): Candidate matrix for a future 3rd feline synthesis track (HCM vs. FIC vs. OSCC).
 - [Context.md](Context.md) and [docs/md-glycan-wedge-plan.md](docs/md-glycan-wedge-plan.md): Parked feline AIM (`CD5L`)–IgM thread and pre-registered MD gate fail record.

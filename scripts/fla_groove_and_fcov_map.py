@@ -592,8 +592,11 @@ def run(groove_out: Path = GROOVE_OUT, fcov_out: Path = FCOV_OUT) -> int:
 def selftest() -> int:
     print("=== SELFTEST (fla_groove_and_fcov_map.py) ===")
     errors = []
+    n_checks = 0
 
     def check(label: str, cond: bool, detail: str = ""):
+        nonlocal n_checks
+        n_checks += 1
         if not cond:
             errors.append(f"{label}: {detail}")
             print(f"[FAIL] {label}" + (f" -- {detail}" if detail else ""))
@@ -669,7 +672,7 @@ def selftest() -> int:
     if errors:
         print(f"\nSELFTEST FAILED ({len(errors)} errors)")
         return 1
-    print("\nSELFTEST PASSED (12/12)")
+    print(f"\nSELFTEST PASSED ({n_checks}/{n_checks})")
     return 0
 
 

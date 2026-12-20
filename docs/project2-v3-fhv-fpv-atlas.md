@@ -1,6 +1,6 @@
 # Project 2 v3a — FHV-1 & FPV Multi-Strain Conservation & Empirical 3-Crystal FLA Class I Epitope Atlas (2026-12-17)
 
-**Status: v3a COMPLETE (`scripts/feline_fhv_fpv_atlas.py`, `--selftest` 7/7; `data/feline-fhv-fpv-epitope-atlas.json`, integrated into `scripts/feline_vaccine_cli.py`).** Expands Project 2 from `4` to **`6` major feline viral pathogens** (`FCoV`, `FeLV`, `FIV`, `FCV` + **`FHV-1`** & **`FPV`**; **`689`** total field sequences across `12` viral proteins) while remaining **100% compliant** with both pre-registered pan-HLA Transfer Gate **FAIL** verdicts (`0` `NetMHCpan`, `DLA-88`, or `HLA-DRB1` predictions).
+**Status: v3a COMPLETE (`scripts/feline_fhv_fpv_atlas.py`, `--selftest` 8/8; `data/feline-fhv-fpv-epitope-atlas.json`, integrated into `scripts/feline_vaccine_cli.py`).** Expands Project 2 from `4` to **`6` major feline viral pathogens** (`FCoV`, `FeLV`, `FIV`, `FCV` + **`FHV-1`** & **`FPV`**; **`689`** total field sequences across `12` viral proteins) while remaining **100% compliant** with both pre-registered pan-HLA Transfer Gate **FAIL** verdicts (`0` `NetMHCpan`, `DLA-88`, or `HLA-DRB1` predictions).
 
 > **Scope & validation caveat:** dsDNA `FHV-1` exhibits extreme clonal conservation (`3–6` unique protein variants across `64–65` GenBank entries per glycoprotein), which reflects both herpesvirus proofreading and sampling of closely related clinical/vaccine clades; unique-variant entropy is reported alongside all-isolate entropy. Crystal-motif compatibility prioritizes peptides for *in vitro* `FLA` refolding and feline PBMC ELISPOT testing and does not prove *in vivo* protection.
 
@@ -12,11 +12,11 @@ A strict `<70%` global sequence-identity QC filter automatically caught and excl
 
 | Target (`Virus_Protein`) | Genome Class | RefSeq / Ref (`Len`) | QC Field Seqs (`Unique`) | Mean $H$ All Isolates (bits) | Mean $H$ Unique (bits) | Ultra-Conserved ($\ge 95\%$) FLA 9-mers | Strictly `100%` Conserved FLA 9-mers | Sample 3-Motif Cassette Picks (`E*01801`, `E*00301`, `K*00701`) |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `FHV1_gB` | dsDNA | `YP_003331552.2` (`948`) | **65** (`4`) | **0.0003** | 0.0018 | **165** | **161** | `TVVRLEPPR`, `EITDLIDRR`, `CLSKADYVR` |
-| `FHV1_gD` | dsDNA | `YP_003331589.1` (`374`) | **64** (`3`) | **0.0016** | 0.0036 | **70** | **70** | `KIPQAMDPK`, `KAVLLYWYR`, `PVRFQEAIR` |
-| `FHV1_gC` | dsDNA | `YP_003331535.1` (`534`) | **65** (`6`) | **0.0021** | 0.0037 | **100** | **97** | `LLKTTKKPK`, `PIDFEIWFK`, `EIWFKPRTR` |
-| `FPV_VP2` | ssDNA | `BHZ29628.1` (`584`) | **65** (`28`) | **0.0148** | 0.0200 | **95** | **59** | `EASTQGPFK`, `YIAHQDTGR`, `KLVFKAKLR` |
-| `FPV_NS1` | ssDNA | `BHZ29625.1` (`668`) | **63** (`40`) | **0.0186** | 0.0198 | **100** | **64** | `CLFEVFVSK`, `QATGKWLRR`, `MIAYYFLTK` |
+| `FHV1_gB` | dsDNA | `YP_003331552.2` (`948`) | **65** (`4`) | **0.0003** | 0.0018 | **175** | **161** | `TVVRLEPPR`, `CLSKADYVR`, `REALRASQI` |
+| `FHV1_gD` | dsDNA | `YP_003331589.1` (`374`) | **64** (`3`) | **0.0016** | 0.0049 | **75** | **70** | `KIPQAMDPK`, `PVRFQEAIR`, `TTTPKTTTV` |
+| `FHV1_gC` | dsDNA | `YP_003331535.1` (`534`) | **65** (`6`) | **0.0021** | 0.0037 | **99** | **97** | `LLKTTKKPK`, `EIWFKPRTR`, `TSSTTAVSI` |
+| `FPV_VP2` | ssDNA | `BHZ29628.1` (`584`) | **65** (`28`) | **0.0148** | 0.0200 | **75** | **59** | `EASTQGPFK`, `KLVFKAKLR`, `GTFNNQTEF` |
+| `FPV_NS1` | ssDNA | `BHZ29625.1` (`668`) | **63** (`40`) | **0.0186** | 0.0198 | **106** | **64** | `CLFEVFVSK`, `MIAYYFLTK`, `QTEEEEMDW` |
 | **Total (5 targets)** | DNA | — | **322** | — | — | **530** | **451** | — |
 
 ### Genome-Architecture Escape Hierarchy Across All 6 Feline Pathogens (`689` Field Sequences)

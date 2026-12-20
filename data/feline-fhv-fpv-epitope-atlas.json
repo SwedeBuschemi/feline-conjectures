@@ -8,7 +8,7 @@
     "total_ultra_conserved_ge95pct_candidates": 530,
     "total_strictly_100pct_conserved_candidates": 451,
     "diploid_coverage_note": "Cassettes pairing FLAI-E*00301 (7XQU) + FLAI-K*00701 (7XQT) + FLAI-E*01801 (5XMF) motifs match 7/12 (58.3%; Wilson 95% CI 32.0%-80.7%) diploid typed cats in Holmes et al. 2013.",
-    "caveat": "dsDNA FHV-1 field isolates exhibit extreme clonal conservation (4-6 unique variants across 65 GenBank records per glycoprotein), which is biologically genuine due to herpesvirus proofreading but can reflect sampling of closely related vaccine/clinical clades; unique-variant entropy is reported alongside all-isolate entropy. Motif compatibility prioritizes peptides for FLA refolding/ELISPOT and does not prove in vivo protection."
+    "caveat": "dsDNA FHV-1 field isolates exhibit extreme clonal conservation (3-6 unique variants across 64-65 GenBank records per glycoprotein), which is biologically genuine due to herpesvirus proofreading but can reflect sampling of closely related vaccine/clinical clades; unique-variant entropy is reported alongside all-isolate entropy. Motif compatibility prioritizes peptides for FLA refolding/ELISPOT and does not prove in vivo protection."
   },
   "genome_architecture_escape_hierarchy": {
     "dsDNA_FHV1_mean_H_bits": 0.00133,

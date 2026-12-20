@@ -33,9 +33,10 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
-from collections import deque
+from collections import Counter, deque
 from pathlib import Path
 
 import numpy as np
@@ -55,6 +56,7 @@ from feline_metabolic_classifier import (
 )
 from feline_pharmacology_cli import (
     FelinePharmacologyEngine,
+    has_5_fluoropyrimidine_carbamate_prodrug_motif,
     has_5_fluoropyrimidinedione_motif,
     has_6_deoxy_2_aminopurine_prodrug_motif,
     has_dithiolane_carboxylic_acid,
@@ -153,9 +155,72 @@ def _rebuild_components(
 
 
 def _clone_graph_spec(mol: MolGraph) -> tuple[list[tuple[str, bool, int, int, bool]], list[tuple[int, int, float, bool]]]:
-    atoms_spec = [(a.elem, a.is_aromatic, a.charge, a.explicit_h, a.bracketed) for a in mol.atoms]
+    atoms_spec = [(a.elem, bool(a.input_aromatic), a.charge, a.explicit_h, a.bracketed) for a in mol.atoms]
     bonds_spec = list(mol.bonds)
     return atoms_spec, bonds_spec
+
+
+def _atom_counts(mol: MolGraph) -> Counter[str]:
+    c: Counter[str] = Counter()
+    total_h = 0
+    for a in mol.atoms:
+        c[a.elem] += 1
+        total_h += a.total_h
+    if total_h > 0:
+        c["H"] = total_h
+    return c
+
+
+def _sum_counts(mols: list[MolGraph]) -> Counter[str]:
+    tot: Counter[str] = Counter()
+    for m in mols:
+        tot.update(_atom_counts(m))
+    return Counter({k: v for k, v in tot.items() if v != 0})
+
+
+def _assert_closed_shell_stoichiometry(
+    mols: list[MolGraph],
+    expected_total: Counter[str],
+    context: str,
+) -> None:
+    """Enforce exact reaction-graph element balance and even-electron nitrogen-rule parity across products."""
+    got = _sum_counts(mols)
+    exp = Counter({k: v for k, v in expected_total.items() if v != 0})
+    if got != exp:
+        raise AssertionError(f"Stoichiometric conservation failure in {context}: got {dict(got)} != expected {dict(exp)}")
+    for m in mols:
+        mc = _atom_counts(m)
+        q_tot = sum(a.charge for a in m.atoms)
+        odd_valence = (
+            mc["H"] + mc["F"] + mc["Cl"] + mc["Br"] + mc["I"]
+            + mc["N"] + mc["P"] + mc["B"] - q_tot
+        )
+        if odd_valence % 2 != 0:
+            raise AssertionError(
+                f"Nitrogen-rule / odd-electron radical violation in {context}: formula={m.hill_formula()}, q={q_tot}"
+            )
+
+
+def _canonical_mol_wl_hash(mol: MolGraph, rounds: int = 6) -> str:
+    """Permutation-invariant 6-round Weisfeiler-Lehman topological graph hash.
+
+    Collapses truly symmetric/equivalent reaction sites while preserving constitutionally
+    distinct regioisomer metabolites that share an identical molecular formula (e.g.,
+    omeprazole 5-O-desmethyl benzimidazole phenol vs. 4'-O-desmethyl pyridine isomer).
+    """
+    labels = [
+        f"{a.elem}|q={a.charge}|h={a.total_h}|ar={int(a.is_aromatic)}|d={len(mol.adj[a.idx])}|rg={int(a.idx in mol.in_ring)}"
+        for a in mol.atoms
+    ]
+    for _ in range(rounds):
+        next_labels = []
+        for idx in range(len(mol.atoms)):
+            nbs = sorted((round(bo, 1), labels[nb]) for nb, bo in mol.adj[idx])
+            raw = f"{labels[idx]}::" + ",".join(f"{bo}:{lb}" for bo, lb in nbs)
+            next_labels.append(hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16])
+        labels = next_labels
+    canon = "|".join(sorted(labels))
+    return hashlib.sha256(canon.encode("utf-8")).hexdigest()[:24]
 
 
 def _bond_in_ring(mol: MolGraph, u: int, v: int) -> bool:
@@ -168,6 +233,7 @@ def generate_aryl_o_dealkylation_metabolites(mol: MolGraph) -> list[dict]:
     seen_formulas = set()
     atoms = mol.atoms
     adj = mol.adj
+    parent_counts = _atom_counts(mol)
     for o_idx, a in enumerate(atoms):
         if a.elem != "O" or a.is_aromatic or len(adj[o_idx]) != 2:
             continue
@@ -206,12 +272,19 @@ def generate_aryl_o_dealkylation_metabolites(mol: MolGraph) -> list[dict]:
         # Ensure phenolic O is unbracketed so MolGraph recomputes implicit_h=1
         atoms_spec[o_idx] = ("O", False, 0, 0, False)
         new_bonds = [b for b in bonds_spec if not ((b[0] == o_idx and b[1] == alk_c) or (b[0] == alk_c and b[1] == o_idx))]
-        comps = _rebuild_components(atoms_spec, new_bonds, min_heavy_atoms=6)
+        all_comps = _rebuild_components(atoms_spec, new_bonds, min_heavy_atoms=1)
+        _assert_closed_shell_stoichiometry(all_comps, parent_counts + Counter({"H": 2}), rxn_name)
+        expected_met = Counter(parent_counts)
+        expected_met.subtract(Counter({"C": 1, "H": 2}) if is_methyl else Counter({"C": 2, "H": 4}))
+        expected_met = Counter({k: v for k, v in expected_met.items() if v != 0})
+        comps = [c for c in all_comps if len(c.atoms) >= 6]
         for cm in comps:
+            _assert_closed_shell_stoichiometry([cm], expected_met, f"{rxn_name}_fragment")
             f = cm.hill_formula()
-            if (rxn_name, f) not in seen_formulas:
-                seen_formulas.add((rxn_name, f))
-                out.append({"reaction": rxn_name, "tier": "TIER1_CANONICAL_UNMASKING", "mol": cm, "formula": f})
+            gh = _canonical_mol_wl_hash(cm)
+            if (rxn_name, gh) not in seen_formulas:
+                seen_formulas.add((rxn_name, gh))
+                out.append({"reaction": rxn_name, "tier": "TIER1_CANONICAL_UNMASKING", "mol": cm, "formula": f, "wl_hash": gh})
     return out
 
 
@@ -221,6 +294,7 @@ def generate_ester_hydrolysis_metabolites(mol: MolGraph) -> list[dict]:
     seen = set()
     atoms = mol.atoms
     adj = mol.adj
+    parent_counts = _atom_counts(mol)
     for c_idx, a in enumerate(atoms):
         if a.elem != "C" or a.is_aromatic:
             continue
@@ -235,8 +309,10 @@ def generate_ester_hydrolysis_metabolites(mol: MolGraph) -> list[dict]:
             other_nb = next(x for x, _ in adj[o_idx] if x != c_idx)
             if atoms[other_nb].elem != "C":
                 continue
-            # Exclude carbonate/carbamate/anhydride if other_nb is carbonyl
+            # Exclude carbonate/carbamate/anhydride if other_nb is carbonyl or if c_idx has N neighbor (carbamate)
             if any(atoms[x].elem == "O" and xbo == 2.0 for x, xbo in adj[other_nb]):
+                continue
+            if any(atoms[x].elem == "N" for x, _ in adj[c_idx]):
                 continue
             atoms_spec, bonds_spec = _clone_graph_spec(mol)
             atoms_spec[o_idx] = ("O", False, 0, 0, False)
@@ -245,12 +321,15 @@ def generate_ester_hydrolysis_metabolites(mol: MolGraph) -> list[dict]:
             oh_idx = len(atoms_spec)
             atoms_spec.append(("O", False, 0, 0, False))
             new_bonds.append((c_idx, oh_idx, 1.0, False))
-            comps = _rebuild_components(atoms_spec, new_bonds, min_heavy_atoms=6)
+            all_comps = _rebuild_components(atoms_spec, new_bonds, min_heavy_atoms=1)
+            _assert_closed_shell_stoichiometry(all_comps, parent_counts + Counter({"H": 2, "O": 1}), "ester_hydrolysis")
+            comps = [c for c in all_comps if len(c.atoms) >= 6]
             for cm in comps:
                 f = cm.hill_formula()
-                if ("ester_hydrolysis", f) not in seen:
-                    seen.add(("ester_hydrolysis", f))
-                    out.append({"reaction": "ester_hydrolysis", "tier": "TIER1_CANONICAL_UNMASKING", "mol": cm, "formula": f})
+                gh = _canonical_mol_wl_hash(cm)
+                if ("ester_hydrolysis", gh) not in seen:
+                    seen.add(("ester_hydrolysis", gh))
+                    out.append({"reaction": "ester_hydrolysis", "tier": "TIER1_CANONICAL_UNMASKING", "mol": cm, "formula": f, "wl_hash": gh})
     return out
 
 
@@ -260,6 +339,7 @@ def generate_benzylic_alcohol_oxidation_metabolites(mol: MolGraph) -> list[dict]
     seen = set()
     atoms = mol.atoms
     adj = mol.adj
+    parent_counts = _atom_counts(mol)
     for c_idx, a in enumerate(atoms):
         if a.elem != "C" or a.is_aromatic or a.total_h != 2 or len(adj[c_idx]) != 2:
             continue
@@ -280,12 +360,18 @@ def generate_benzylic_alcohol_oxidation_metabolites(mol: MolGraph) -> list[dict]
         keto_idx = len(atoms_spec)
         atoms_spec.append(("O", False, 0, 0, False))
         bonds_spec.append((c_idx, keto_idx, 2.0, True))
-        comps = _rebuild_components(atoms_spec, bonds_spec, min_heavy_atoms=6)
+        all_comps = _rebuild_components(atoms_spec, bonds_spec, min_heavy_atoms=1)
+        expected_ox = Counter(parent_counts)
+        expected_ox.subtract(Counter({"H": 2}))
+        expected_ox.update(Counter({"O": 1}))
+        _assert_closed_shell_stoichiometry(all_comps, expected_ox, "benzylic_alcohol_oxidation")
+        comps = [c for c in all_comps if len(c.atoms) >= 6]
         for cm in comps:
             f = cm.hill_formula()
-            if ("benzylic_alcohol_oxidation", f) not in seen:
-                seen.add(("benzylic_alcohol_oxidation", f))
-                out.append({"reaction": "benzylic_alcohol_oxidation", "tier": "TIER1_CANONICAL_UNMASKING", "mol": cm, "formula": f})
+            gh = _canonical_mol_wl_hash(cm)
+            if ("benzylic_alcohol_oxidation", gh) not in seen:
+                seen.add(("benzylic_alcohol_oxidation", gh))
+                out.append({"reaction": "benzylic_alcohol_oxidation", "tier": "TIER1_CANONICAL_UNMASKING", "mol": cm, "formula": f, "wl_hash": gh})
     return out
 
 
@@ -295,6 +381,7 @@ def generate_para_hydroxylation_metabolites(mol: MolGraph) -> list[dict]:
     seen = set()
     atoms = mol.atoms
     adj = mol.adj
+    parent_counts = _atom_counts(mol)
     for ring in mol.rings:
         if len(ring) != 6:
             continue
@@ -323,12 +410,85 @@ def generate_para_hydroxylation_metabolites(mol: MolGraph) -> list[dict]:
         oh_idx = len(atoms_spec)
         atoms_spec.append(("O", False, 0, 0, False))
         bonds_spec.append((p_idx, oh_idx, 1.0, False))
-        comps = _rebuild_components(atoms_spec, bonds_spec, min_heavy_atoms=6)
+        all_comps = _rebuild_components(atoms_spec, bonds_spec, min_heavy_atoms=1)
+        _assert_closed_shell_stoichiometry(all_comps, parent_counts + Counter({"O": 1}), "phenyl_para_hydroxylation")
+        comps = [c for c in all_comps if len(c.atoms) >= 6]
         for cm in comps:
             f = cm.hill_formula()
-            if ("phenyl_para_hydroxylation", f) not in seen:
-                seen.add(("phenyl_para_hydroxylation", f))
-                out.append({"reaction": "phenyl_para_hydroxylation", "tier": "TIER2_SECONDARY_OXIDATIVE_WATCH", "mol": cm, "formula": f})
+            gh = _canonical_mol_wl_hash(cm)
+            if ("phenyl_para_hydroxylation", gh) not in seen:
+                seen.add(("phenyl_para_hydroxylation", gh))
+                out.append({"reaction": "phenyl_para_hydroxylation", "tier": "TIER2_SECONDARY_OXIDATIVE_WATCH", "mol": cm, "formula": f, "wl_hash": gh})
+    return out
+
+
+def generate_aryl_branched_or_cyclic_ether_watch_metabolites(mol: MolGraph) -> list[dict]:
+    """Tier 2 watch: oxidative O-dealkylation of non-Me/Et exocyclic aryl sp3-alkyl/THF ethers (e.g. empagliflozin Ar-O-THF -> Ar-OH)."""
+    out = []
+    seen = set()
+    atoms = mol.atoms
+    adj = mol.adj
+    parent_counts = _atom_counts(mol)
+    for o_idx, a in enumerate(atoms):
+        if a.elem != "O" or a.is_aromatic or len(adj[o_idx]) != 2:
+            continue
+        nbs = adj[o_idx]
+        if any(bo != 1.0 for _, bo in nbs):
+            continue
+        nb_a, nb_b = nbs[0][0], nbs[1][0]
+        ar_c, alk_c = None, None
+        if atoms[nb_a].elem == "C" and atoms[nb_a].is_aromatic and atoms[nb_b].elem == "C" and not atoms[nb_b].is_aromatic:
+            ar_c, alk_c = nb_a, nb_b
+        elif atoms[nb_b].elem == "C" and atoms[nb_b].is_aromatic and atoms[nb_a].elem == "C" and not atoms[nb_a].is_aromatic:
+            ar_c, alk_c = nb_b, nb_a
+        else:
+            continue
+        if _bond_in_ring(mol, o_idx, alk_c):
+            continue
+        # Exclude esters/carbonates and diaryl ethers
+        if any(bo >= 2.0 for _, bo in adj[alk_c]):
+            continue
+        # Exclude canonical methyl & ethyl (handled in Tier 1)
+        alk_nbs = [x for x, _ in adj[alk_c] if x != o_idx]
+        is_methyl = len(alk_nbs) == 0 and atoms[alk_c].total_h == 3
+        is_ethyl = (
+            len(alk_nbs) == 1
+            and atoms[alk_c].total_h == 2
+            and atoms[alk_nbs[0]].elem == "C"
+            and not atoms[alk_nbs[0]].is_aromatic
+            and len(adj[alk_nbs[0]]) == 1
+            and atoms[alk_nbs[0]].total_h == 3
+        )
+        if is_methyl or is_ethyl:
+            continue
+        # Require alpha carbon to carry >= 1 H (required for CYP alpha-CH hydroxylation -> hemiacetal cleavage)
+        if atoms[alk_c].total_h < 1:
+            continue
+        atoms_spec, bonds_spec = _clone_graph_spec(mol)
+        atoms_spec[o_idx] = ("O", False, 0, 0, False)
+        new_bonds = [b for b in bonds_spec if not ((b[0] == o_idx and b[1] == alk_c) or (b[0] == alk_c and b[1] == o_idx))]
+        all_comps = _rebuild_components(atoms_spec, new_bonds, min_heavy_atoms=1)
+        # Only retain if cleavage cleanly disconnects the alkyl/THF substituent into 2 components
+        if len(all_comps) != 2:
+            continue
+        _assert_closed_shell_stoichiometry(all_comps, parent_counts + Counter({"H": 2}), "aryl_O_cyclic_or_branched_ether_dealkylation")
+        # Identify which component kept the phenolic o_idx (find component with >=6 heavy atoms and increased phenolic OH)
+        parent_phen = int(extract_features(mol)["n_phenolic_oh"])
+        for cm in all_comps:
+            if len(cm.atoms) < 6:
+                continue
+            if int(extract_features(cm)["n_phenolic_oh"]) > parent_phen:
+                f = cm.hill_formula()
+                gh = _canonical_mol_wl_hash(cm)
+                if ("aryl_O_cyclic_or_branched_ether_dealkylation", gh) not in seen:
+                    seen.add(("aryl_O_cyclic_or_branched_ether_dealkylation", gh))
+                    out.append({
+                        "reaction": "aryl_O_cyclic_or_branched_ether_dealkylation",
+                        "tier": "TIER2_SECONDARY_OXIDATIVE_WATCH",
+                        "mol": cm,
+                        "formula": f,
+                        "wl_hash": gh,
+                    })
     return out
 
 
@@ -348,6 +508,9 @@ def score_molgraph_mechanistic(mol: MolGraph, engine: FelinePharmacologyEngine) 
     if has_5_fluoropyrimidinedione_motif(mol):
         flags.append("DPYD_intact_fluoroacetate_catabolic_hazard_v2")
         h_all = max(h_all, 0.88)
+    if has_5_fluoropyrimidine_carbamate_prodrug_motif(mol):
+        flags.append("CES1_5FU_DPYD_fluoroacetate_prodrug_hazard_v3")
+        h_all = max(h_all, 0.90)
     if has_dithiolane_carboxylic_acid(mol):
         flags.append("ACSM_UGT2B_exogenous_beta_ox_trap_v2")
         h_all = max(h_all, 0.85)
@@ -407,10 +570,12 @@ def scan_compound_prometabolites(
                     "tier": "TIER1_CANONICAL_UNMASKING",
                     "mol": ox["mol"],
                     "formula": ox["formula"],
+                    "wl_hash": ox.get("wl_hash") or _canonical_mol_wl_hash(ox["mol"]),
                 })
     raw_mets.extend(two_step)
     if include_tier2_para_hydroxylation:
         raw_mets.extend(generate_para_hydroxylation_metabolites(parent_mol))
+        raw_mets.extend(generate_aryl_branched_or_cyclic_ether_watch_metabolites(parent_mol))
 
     metabolite_reports = []
     tier1_newly_unmasked = []
@@ -418,7 +583,8 @@ def scan_compound_prometabolites(
     seen_key = set()
 
     for m in raw_mets:
-        key = (m["reaction"], m["formula"])
+        gh = m.get("wl_hash") or _canonical_mol_wl_hash(m["mol"])
+        key = (m["reaction"], gh)
         if key in seen_key:
             continue
         seen_key.add(key)
@@ -433,6 +599,7 @@ def scan_compound_prometabolites(
             "reaction": m["reaction"],
             "tier": m["tier"],
             "metabolite_formula": ms["formula"],
+            "metabolite_graph_wl_hash": gh,
             "metabolite_mw": ms["mw"],
             "metabolite_n_phenolic_oh": ms["n_phenolic_oh"],
             "metabolite_risk_tier": ms["risk_tier"],
@@ -442,8 +609,20 @@ def scan_compound_prometabolites(
             "unmasks_hidden_feline_trap": unmasks_trap,
         }
         metabolite_reports.append(rec)
-        if unmasks_trap:
-            if m["tier"] == "TIER1_CANONICAL_UNMASKING":
+
+    # Sort deterministically by structural hash & score so output is 100% invariant to input SMILES atom order
+    sort_key = lambda r: (
+        r["tier"],
+        r["reaction"],
+        r["metabolite_formula"],
+        -r["metabolite_n_phenolic_oh"],
+        -r["metabolite_heuristic_gluc_score"],
+        r["metabolite_graph_wl_hash"],
+    )
+    metabolite_reports.sort(key=sort_key)
+    for rec in metabolite_reports:
+        if rec["unmasks_hidden_feline_trap"]:
+            if rec["tier"] == "TIER1_CANONICAL_UNMASKING":
                 tier1_newly_unmasked.append(rec)
             else:
                 tier2_newly_unmasked.append(rec)
@@ -470,7 +649,7 @@ def scan_compound_prometabolites(
 
 
 def load_all_repo_compounds() -> list[dict]:
-    """Load deduplicated library across v0 (75), v1 (42), v2 CKD (16), Project 1b HCM (16), + 4 benchmarks."""
+    """Load deduplicated library across v0 (75), v1 (42), v2 CKD (16), Project 1b HCM (16), v3d oncology/clinical (24), Project 1c diabetes (6), + 4 benchmarks."""
     items = []
     seen_smiles = set()
     seen_ids = set()
@@ -493,7 +672,7 @@ def load_all_repo_compounds() -> list[dict]:
     for r in v1["screening_compounds"]:
         add_item(r["id"], r["name"], r["smiles"], r["formula"], "v1_vet_otc")
 
-    # Import v2 CKD 16-compound & Project 1b 16-compound panels directly so SMILES stay canonical
+    # Import v2 CKD 16-compound, Project 1b 16-compound, v3d 24-compound, and Project 1c 6-compound panels directly
     from feline_ckd_omics_integration import COTRIAGE_COMPOUNDS
     for r in COTRIAGE_COMPOUNDS:
         add_item(r["id"], r["name"], r["smiles"], r["formula"], "v2_ckd_cotriage")
@@ -502,22 +681,34 @@ def load_all_repo_compounds() -> list[dict]:
     for r in HCM_CARDIORENAL_PANEL:
         add_item(r["id"], r["name"], r["smiles"], r["formula"], "p1b_hcm_cardiorenal")
 
+    from feline_oncology_clinical_expansion import EXPANSION_PANEL
+    for r in EXPANSION_PANEL:
+        add_item(r["id"], r["name"], r["smiles"], r["formula"], "v3d_oncology_clinical")
+
+    from feline_diabetes_iapp_incretin import ANTIDIABETIC_DRUGS
+    for r in ANTIDIABETIC_DRUGS:
+        add_item(r["id"], r["name"], r["smiles"], r["formula"], "p1c_diabetes")
+
     for r in BENCHMARK_PRODRUGS:
         add_item(r["id"], r["name"], r["smiles"], r["formula"], "v3b_prometabolite_benchmark")
 
     return items
 
 
-def build_prometabolite_catalog(out_path: Path) -> dict:
+def build_prometabolite_catalog(out_path: Path | None = None) -> dict:
     engine = FelinePharmacologyEngine()
     compounds = load_all_repo_compounds()
 
     tier1_hidden_blindspots = []
     tier1_amplified_known = []
     tier2_only_watches = []
-    clean_no_trap = []
+    no_phase1_trap_parent_already_flagged = []
+    truly_clean_parent_and_phase1 = []
 
     for c in compounds:
+        mol_chk = parse_smiles(c["smiles"])
+        if mol_chk.hill_formula() != c["formula"]:
+            raise ValueError(f"Parent formula mismatch on {c['id']}: {mol_chk.hill_formula()} != {c['formula']}")
         rep = scan_compound_prometabolites(c["smiles"], c["name"], engine, include_tier2_para_hydroxylation=True)
         summary_entry = {
             "id": c["id"],
@@ -537,37 +728,51 @@ def build_prometabolite_catalog(out_path: Path) -> dict:
             tier1_amplified_known.append(summary_entry)
         elif rep["n_tier2_para_hydroxylation_watches"] > 0:
             tier2_only_watches.append(summary_entry)
+        elif rep["parent_risk_tier"] != "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK" or len(rep["parent_triggered_flags"]) > 0:
+            no_phase1_trap_parent_already_flagged.append(c["id"])
         else:
-            clean_no_trap.append(c["id"])
+            truly_clean_parent_and_phase1.append(c["id"])
 
     doc = {
         "metadata": {
-            "description": "Project 1 v3b: Systematic Phase I Pro-Metabolite Feline UGT1A6/UGT2B31/ACSM Trap Audit across all deduplicated NioLiv compounds",
-            "created": "2026-12-18",
+            "description": "Project 1 v3b/v1.2.1: Systematic Phase I Pro-Metabolite Feline UGT1A6/UGT2B31/ACSM Trap Audit across all deduplicated NioLiv compounds (v0+v1+v2+p1b+v3d+p1c+benchmarks)",
+            "created": "2026-12-19",
+            "version": "1.2.1",
             "script": "scripts/feline_prometabolite_scanner.py",
             "n_unique_compounds_scanned": len(compounds),
             "n_tier1_hidden_blindspots_parent_non_high_risk": len(tier1_hidden_blindspots),
             "n_tier1_amplified_on_already_high_risk_parent": len(tier1_amplified_known),
-            "n_tier2_para_hydroxylation_watch_only": len(tier2_only_watches),
-            "n_clean_parent_and_metabolites": len(clean_no_trap),
+            "n_tier2_oxidative_watch_only": len(tier2_only_watches),
+            "n_no_additional_phase1_trap_parent_already_flagged": len(no_phase1_trap_parent_already_flagged),
+            "n_truly_clean_low_risk_parent_and_metabolites": len(truly_clean_parent_and_phase1),
+            "stoichiometry_and_nitrogen_rule_verified": True,
             "caveat": (
                 "Graph-based Phase I rules identify structural metabolic *competence* (whether a canonical O-demethylation, "
                 "ester hydrolysis, or benzylic oxidation unmasks a feline UGT1A6/UGT2B31/ACSM liability), NOT quantitative "
                 "in vivo fraction metabolized (fm). A compound with an aryl-OMe group that is cleared mainly unchanged "
-                "or via an orthogonal CYP3A/biliary route (e.g., apixaban, diltiazem, sildenafil) requires feline microsome "
-                "metabolite-ID to quantify whether the phenolic metabolite accumulates at clinical doses."
+                "or via an orthogonal CYP3A/biliary route (e.g., apixaban, diltiazem, sildenafil, vincristine) requires feline "
+                "microsome metabolite-ID to quantify whether the phenolic metabolite accumulates at clinical doses."
             ),
         },
         "tier1_hidden_blindspots_missed_by_parent_only_screener": tier1_hidden_blindspots,
         "tier1_metabolite_amplifiers_on_already_flagged_parents": tier1_amplified_known,
-        "tier2_secondary_para_hydroxylation_watches_summary": [
-            {"id": x["id"], "name": x["name"], "source": x["source"], "parent_risk_tier": x["parent_risk_tier"], "n_tier2": x["n_tier2_para_hydroxylation_watches"]}
+        "tier2_secondary_oxidative_watches_summary": [
+            {
+                "id": x["id"],
+                "name": x["name"],
+                "source": x["source"],
+                "parent_risk_tier": x["parent_risk_tier"],
+                "n_tier2": x["n_tier2_para_hydroxylation_watches"],
+                "tier2_reactions": sorted({m["reaction"] for m in x["tier2_oxidative_watch_metabolites"]}),
+            }
             for x in tier2_only_watches
         ],
-        "clean_no_pro_metabolite_trap_ids": clean_no_trap,
+        "no_additional_phase1_trap_but_parent_already_flagged_ids": no_phase1_trap_parent_already_flagged,
+        "truly_clean_low_risk_parent_and_no_phase1_trap_ids": truly_clean_parent_and_phase1,
     }
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
+    if out_path is not None:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
     return doc
 
 
@@ -635,25 +840,51 @@ def selftest() -> int:
     check("7. Clean negative controls (gabapentin, ruxolitinib, aficamten, levetiracetam) produce 0 Tier 1 traps",
           len(bad_neg) == 0, str(bad_neg))
 
-    # 8. If catalog JSON exists on disk, verify >=130 unique compounds scanned with zero duplicate IDs
-    if DEFAULT_OUT.exists():
-        saved = json.loads(DEFAULT_OUT.read_text(encoding="utf-8"))
-        hidden_ids = [x["id"] for x in saved["tier1_hidden_blindspots_missed_by_parent_only_screener"]]
-        check("8. Saved feline-prometabolite-traps.json covers >=130 deduplicated compounds with unique IDs",
-              saved["metadata"]["n_unique_compounds_scanned"] >= 130
-              and len(hidden_ids) == len(set(hidden_ids)),
-              f"n={saved['metadata']['n_unique_compounds_scanned']}, tier1_hidden={len(hidden_ids)}")
+    # 8. Kekule vs OpenSMILES metabolite formula equivalence + Empagliflozin Tier 2 Ar-O-THF watch (C19H21ClO6)
+    r_anis_open = scan_compound_prometabolites("COc1ccccc1", "Anisole-OpenSMILES", engine)
+    r_anis_kek = scan_compound_prometabolites("COC1=CC=CC=C1", "Anisole-Kekule", engine)
+    empa_sm = next(r["smiles"] for r in v0["repurposing_candidates"] if r["id"] == "empagliflozin")
+    r_empa = scan_compound_prometabolites(empa_sm, "Empagliflozin", engine)
+    check(
+        "8. Kekule & OpenSMILES produce identical metabolite formulas (C6H6O/C7H8O2) & Empagliflozin triggers Tier 2 Ar-O-THF watch (C19H21ClO6)",
+        [m["metabolite_formula"] for m in r_anis_open["all_metabolites"]] == ["C6H6O", "C7H8O2"]
+        and [m["metabolite_formula"] for m in r_anis_kek["all_metabolites"]] == ["C6H6O", "C7H8O2"]
+        and any(m["metabolite_formula"] == "C19H21ClO6" and m["reaction"] == "aryl_O_cyclic_or_branched_ether_dealkylation"
+                for m in r_empa["tier2_oxidative_watch_metabolites"]),
+    )
+
+    # 9. Constitutional regioisomer preservation & SMILES atom-order invariance (Omeprazole 5-OH vs 4'-OH C16H17N3O3S)
+    omep_a = scan_compound_prometabolites("COc1ccc2[nH]c(S(=O)Cc3ncc(C)c(OC)c3C)nc2c1", "Omeprazole-A", engine)
+    omep_b = scan_compound_prometabolites("COc1c(C)cnc(CS(=O)c2nc3cc(OC)ccc3[nH]2)c1C", "Omeprazole-B", engine)
+    check(
+        "9. Weisfeiler-Lehman graph deduplication preserves constitutional regioisomers & guarantees SMILES atom-order invariance (omeprazole)",
+        omep_a["all_metabolites"] == omep_b["all_metabolites"]
+        and omep_a["n_tier1_hidden_traps"] == 1
+        and omep_b["n_tier1_hidden_traps"] == 1
+        and len([m for m in omep_a["all_metabolites"] if m["metabolite_formula"] == "C16H17N3O3S"]) == 2,
+        f"a_traps={omep_a['n_tier1_hidden_traps']}, b_traps={omep_b['n_tier1_hidden_traps']}",
+    )
+
+    # 10. Live full-corpus build check (>=160 deduplicated compounds, 100% stoichiometry verified, zero high-risk parents in clean bucket)
+    live_doc = build_prometabolite_catalog(out_path=None)
+    clean_ids = set(live_doc["truly_clean_low_risk_parent_and_no_phase1_trap_ids"])
+    check(
+        "10. Live 161-compound full-corpus scan passes reaction-graph atom balance & excludes all toxic parents from clean bucket",
+        live_doc["metadata"]["n_unique_compounds_scanned"] == 161
+        and all(bad_tox not in clean_ids for bad_tox in ("acetaminophen", "salicylic_acid", "ibuprofen", "fluorouracil", "capecitabine"))
+        and (not DEFAULT_OUT.exists() or json.loads(DEFAULT_OUT.read_text(encoding="utf-8"))["metadata"] == live_doc["metadata"]),
+        f"n={live_doc['metadata']['n_unique_compounds_scanned']}, clean={len(clean_ids)}",
+    )
 
     if errors:
         print(f"\nSELFTEST FAILED ({len(errors)} errors)")
         return 1
-    n_ok = 8 if DEFAULT_OUT.exists() else 7
-    print(f"\nSELFTEST PASSED ({n_ok}/{n_ok})")
+    print("\nSELFTEST PASSED (10/10)")
     return 0
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Systematic Feline Phase I Pro-Metabolite Trap Scanner (Project 1 v3b)")
+    ap = argparse.ArgumentParser(description="Systematic Feline Phase I Pro-Metabolite Trap Scanner (Project 1 v3b/v1.2.1)")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = ap.parse_args()
@@ -667,7 +898,9 @@ def main() -> int:
         f"[OK] Wrote {args.out} | scanned={m['n_unique_compounds_scanned']}, "
         f"tier1_hidden_blindspots={m['n_tier1_hidden_blindspots_parent_non_high_risk']}, "
         f"tier1_amplified={m['n_tier1_amplified_on_already_high_risk_parent']}, "
-        f"tier2_watch_only={m['n_tier2_para_hydroxylation_watch_only']}"
+        f"tier2_watch_only={m['n_tier2_oxidative_watch_only']}, "
+        f"parent_already_flagged={m['n_no_additional_phase1_trap_parent_already_flagged']}, "
+        f"truly_clean={m['n_truly_clean_low_risk_parent_and_metabolites']}"
     )
     return 0
 

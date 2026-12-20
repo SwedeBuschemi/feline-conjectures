@@ -2,17 +2,17 @@
 
 **Date:** 2026-12-19  
 **Project:** Feline Conjectures (a creation of the NioLiv project)  
-**Reproducible Script:** [`scripts/feline_diabetes_iapp_incretin.py`](../scripts/feline_diabetes_iapp_incretin.py) (`--selftest` `7/7` passing)  
+**Reproducible Script:** [`scripts/feline_diabetes_iapp_incretin.py`](../scripts/feline_diabetes_iapp_incretin.py) (`--selftest` `8/8` passing)  
 **Machine-Readable Output:** [`data/feline-diabetes-comparative-map.json`](../data/feline-diabetes-comparative-map.json)
 
 ---
 
 ## 1. Headline Translational Discoveries (`Fca126` vs. Human, Dog & Mouse RefSeq)
 
-### 1. Oral Small-Molecule GLP-1R Agonist Gate (`GLP1R` `W33S`) — Actionable Feline Warning
-- Human `GLP1R` (`NP_002053.3`) carries primate-specific **`Trp33` (`W33`)**, which forms the essential aromatic latch required by oral non-peptide small-molecule GLP-1R agonists (**orforglipron**, **danuglipron**, `PF-06882961`). Rodents carry `Ser33` (`S33`) and are completely insensitive to this drug class without humanized `W33` knock-in.
-- Direct alignment of `Fca126` *Felis catus* `GLP1R` (`XP_023109706.1`, `92.22%` identity to human) proves **cats carry `Ser33` (`W33S`, matching dog and mouse)** alongside a conservative TM2 substitution (`K197R`), while conserving **`7/8`** other canonical peptide-agonist contacts (`Y69`, `R121`, `E128`, `Y152`, `R299`, `E364`, `R380`).
-- **Falsifiable prediction:** Oral non-peptide GLP-1R agonists dependent on human `W33` (orforglipron/danuglipron class) are predicted to **fail or suffer orders-of-magnitude potency loss at feline `GLP1R`**, whereas **peptide incretin agonists** (`exenatide`, `semaglutide`, dual-agonist `tirzepatide` — with `GIPR` `8/8` conserved!) retain intact orthosteric peptide engagement.
+### 1. Oral Small-Molecule GLP-1R Agonist Gate (`GLP1R` `W33S`) — Verified in `Fca126` for Feline Translational Triage
+- Human `GLP1R` (`NP_002053.3`) carries primate-specific **`Trp33` (`W33`)**, which forms the essential ECD aromatic latch required by `W33`-dependent oral non-peptide small-molecule GLP-1R agonists (**orforglipron**, **danuglipron** / `PF-06882961`), whereas non-primates carrying `Ser33` (`S33`) are insensitive without humanized `W33` knock-in (Kawai et al., *PNAS* 2020, `PMID:33177239`; Griffith et al., *J Med Chem* 2022, `PMID:35647711`).
+- Direct alignment of `Fca126` *Felis catus* `GLP1R` (`XP_023109706.1`, `92.22%` identity to human) verifies **cats carry `Ser33` (`W33S`, matching dog and mouse)** alongside a conservative TM2 substitution (`K197R`), while conserving **`7/8`** canonical peptide-agonist contacts (`Y69`, `R121`, `E128`, `Y152`, `R299`, `E364`, `R380`; `7/9` overall across the 9 audited residues).
+- **Falsifiable translational prediction:** Human-`W33`-dependent oral non-peptide GLP-1R agonists (orforglipron/danuglipron class) are predicted to **fail or suffer orders-of-magnitude potency loss at feline `GLP1R`**, whereas **peptide incretin agonists** (`exenatide`, `semaglutide`, dual-agonist `tirzepatide` — with `GIPR` `8/8` conserved!) retain orthosteric peptide engagement.
 
 ### 2. Mature 37-aa `IAPP` (Amylin) Core Across 4 Species — Precision Refutation of Shorthand Myths
 | Species | RefSeq Accession | Mature 37-aa `IAPP` (`aa 1–37`) | Core `aa 20–29` | Prolines in `aa 20–29` |
@@ -40,9 +40,9 @@
 
 | Drug | CID | Formula | Parent / Pro-Metabolite Status | Feline ADME & Comorbid CKD Verdict |
 | :--- | ---: | :--- | :--- | :--- |
-| **Velagliflozin** (*Senvelgo*) | 24862817 | `C23H25NO5` | Clean (`0` phenolic OH, `0` Tier-1 traps) | Cleanest feline SGLT2i scaffold (avoids dapagliflozin `Ar-O-Et` phenol); monitor euglycemic DKA & Stage 3–4 CKD `SLC5A2` loss (`FC-02`). |
-| **Bexagliflozin** (*Bexacat*) | 25195624 | `C24H29ClO7` | Clean (`0` phenolic OH, `0` linear Tier-1 traps) | FDA-approved feline SGLT2i; carries cycloalkyl-ether side chain (empirical feline metabolite-ID still prudent). |
-| **Linagliptin** | 10096344 | `C25H28N8O2` | Clean (`0` phenolic OH, `0` Tier-1 traps) | **`>80%` hepatobiliary/fecal (`<5%` renal)** -> cleanest oral DPP-4i candidate for comorbid feline diabetes + IRIS Stage 2–4 CKD. |
-| **Sitagliptin** | 4369359 | `C16H15F6N5O` | Clean conjugation (renal CKD flag) | ~79% unchanged renal clearance (human `OAT3` + P-gp + GFR) -> silent feline `OAT3` (`FC-01`) + CKD retention hazard vs. linagliptin. |
-| **Metformin** | 4091 | `C4H11N5` | Clean conjugation (renal `OCT2×MATE2` flag) | 100% renal organic cation (`OCT2 × MATE2`); Stage 3–4 CKD accumulation / lactic-acidosis hazard & poor feline clinical utility. |
-| **Glipizide** | 3478 | `C21H27N5O4S` | Clean conjugation (**`v3c CYP2C` flag!**) | **Human `>85%` `CYP2C9` clearance** directly hits feline `CYP2C21P` pseudogenization + `CYP2C41` splicing collapse (`v3c`), compounding poor remission (`<15%`) and hypoglycemia/hepatotoxicity risks. |
+| **Velagliflozin** (*Senvelgo*) | 24862817 | `C23H25NO5` | Clean (`0` phenolic OH, `0` Tier-1 traps) | Cleanest feline SGLT2i scaffold (avoids dapagliflozin `Ar-O-Et` phenol); monitor euglycemic DKA & Stage 3–4 CKD `SLC5A2` loss (`FC-03`). |
+| **Bexagliflozin** (*Bexacat*) | 25195624 | `C24H29ClO7` | Clean parent (`0` Tier-1 traps; `1` Tier-2 ether watch) | FDA-approved feline SGLT2i; carries 2-cyclopropyloxyethoxy aryl-ether side chain (`v1.2.1` Tier 2 `O`-dealkylation watch; empirical feline metabolite-ID prudent). |
+| **Linagliptin** | 10096344 | `C25H28N8O2` | Clean (`0` phenolic OH, `0` Tier-1 traps; `CKD_adj=False`) | **`>80%` hepatobiliary/fecal (`<5%` renal)** -> highest-priority predicted oral DPP-4i candidate for comorbid feline diabetes + IRIS Stage 2–4 CKD (pending feline PK/PD validation). |
+| **Sitagliptin** | 4369359 | `C16H15F6N5O` | Clean conjugation (**renal `CKD_adj=True`**) | ~79% unchanged renal clearance (human `OAT3` + P-gp + GFR) -> silent feline `OAT3` (`FC-01`) + CKD retention hazard vs. linagliptin. |
+| **Metformin** | 4091 | `C4H11N5` | Clean conjugation (**renal `OCT2+MATE2` `CKD_adj=True`**) | 100% renal organic cation (`GSE303653` cortical `OCT2` `1.48×`, `MATE2` `0.62×`, PTEC ratio `2.39×`); Stage 3–4 CKD lactic-acidosis hazard & poor feline clinical utility. |
+| **Glipizide** | 3478 | `C21H27N5O4S` | Clean conjugation (`CKD_adj=False`; **`v3c CYP2C` flag!**) | **Human `>85%` `CYP2C9` clearance** directly hits feline `CYP2C21P` pseudogenization + `CYP2C41` splicing collapse (`v3c`), compounding poor remission (`<15%`) and hypoglycemia/hepatotoxicity risks. |

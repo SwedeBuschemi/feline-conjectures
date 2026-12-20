@@ -1,7 +1,8 @@
 {
   "metadata": {
-    "description": "Project 2 v3b: Pocket Physicochemistry & Pre-Registered 16-Peptide Wet-Lab Thermal-Shift/Refolding Scan Kit for Top-3 Unsolved FLA Class I Alleles",
+    "description": "Project 2 v3b/v1.2.1: Unified Pocket Physicochemistry & Pre-Registered 16-Unique-Peptide Factorial Wet-Lab Thermal-Shift/Refolding Master Scan Kit for Top-3 Unsolved FLA Class I Alleles",
     "created": "2026-12-19",
+    "version": "1.2.1",
     "script": "scripts/fla_top3_pocket_panel.py",
     "guardrail": "Honors FLA Class I and Class II transfer gate FAIL verdicts: strictly ZERO NetMHCpan, DLA-88, or HLA-DRB1 proteome-wide epitope predictions are made for unsolved alleles. All sequences are experimental wet-lab DSF/refolding probes designed to measure empirical motifs.",
     "target_alleles": [
@@ -9,7 +10,10 @@
       "FLAI-K*00501",
       "FLAI-H*00601"
     ],
-    "total_kit_peptides_3_alleles": 48
+    "n_hla_comparators_searched": 10481,
+    "unique_peptides_to_synthesize_master_kit": 16,
+    "total_allele_by_peptide_measurements": 48,
+    "catalog_canonical_BF_pocket_reach_added": 31
   },
   "holmes_2013_diploid_coverage_impact": {
     "n_cats": 12,
@@ -104,9 +108,10 @@
         "E62R",
         "Q63N"
       ],
-      "shared_f_pocket_sequence": "DTMYITSDYTW",
+      "shared_f_pocket_sequence": "DTMYIDYTW",
       "f_pocket_100pct_identical": true,
-      "prediction": "FLAI-K*00302 and FLAI-K*00501 are 32/34 identical across the entire peptide-binding groove (100% identical C/D/E/F pockets, including acidic F-pocket D77/D116), differing ONLY at A/B-pocket rim pos62 (E62R charge reversal -1 -> +1) and pos63 (Q63N). Pre-registered test: both alleles should share an identical P9 anchor preference (Slots 7-12) while diverging in P1/P2 electrostatic tolerance (Slots 4, 5, 13)."
+      "f_pocket_identical_to_solved_7xqu_flai_e00301": true,
+      "prediction": "FLAI-K*00302 and FLAI-K*00501 are 32/34 identical across the entire peptide-binding groove (100% identical C/D/E/F pockets, sharing exact 9/9 canonical F-pocket DTMYIDYTW with solved 7XQU FLAI-E*00301), differing ONLY at A/B-pocket rim pos62 (E62R charge reversal -1 -> +1) and pos63 (Q63N). Pre-registered test: assayed against the identical 16-peptide master kit, both alleles should share an identical P9 delta-Tm rank order (Slots 1, 7-10) while diverging selectively in P1/P2 electrostatic tolerance (Slots 5, 6, 11)."
     },
     "hypothesis_2_h00601_first_fla_h_structure_and_w167s_a_pocket": {
       "identity_to_k00501": "28/34",
@@ -119,42 +124,52 @@
         "W167S"
       ],
       "pos167_a_pocket_wall": "S",
-      "f_pocket_net_charge": 0.0,
-      "prediction": "FLAI-H*00601 is the highest-leverage entry point into the completely unsolved FLAI-H locus (0 crystals). Relative to FLAI-K*00501, it keeps an exact 9/9 identical B-pocket (YYAMNNENY) while flipping F-pocket net charge from -2.0 to 0.0 via D77N + T97R (plus M81A steric expansion) and carrying W167S in the A-pocket wall -> natural 3-allele factorial contrast predicting shared P2 anchor with K*00501 but divergent P9 specificity (Slots 7-12) and broadened P1 tolerance (Slot 13)."
+      "canonical_9pos_f_pocket_net_charge": -1.0,
+      "adjacent_pos97_c_e_floor": "R",
+      "prediction": "FLAI-H*00601 is the highest-leverage entry point into the completely unsolved FLAI-H locus (0 crystals). Relative to FLAI-K*00501, it keeps an exact 9/9 identical B-pocket (YYAMNNENY) while shifting canonical 9-pos F-pocket charge from -2.0 to -1.0 via D77N (+ M81A steric expansion) plus adjacent C/E-floor T97R (+1.0, combined C-terminal pocket charge 0.0) and W167S in the A-pocket wall. Assayed on the identical A-[P2]-AAKIA-[P9] master kit, H*00601 should match K*00501's P2 profile (Slots 1-6) while diverging in basic P9=K/R vs hydrophobic P9=F/L preference (Slots 1, 7-10) and selectively stabilizing bulky P1=Trp (Slot 12: WLAAKIAAF vs Slot 1: ALAAKIAAF) via W167S steric opening."
     }
   },
   "solved_feline_crystal_reference_profiles": {
     "FLAI-E*01801": {
       "pdb": "5XMF",
+      "additional_pdbs": [
+        "5XMM"
+      ],
+      "crystal_peptide": "RMANVSTGR",
+      "crystal_peptide_origin": "FIV Gag 40-48 (PDB 5XMF)",
       "pseudosequence_34": "YYAMYREKVNTIFVDTLYIRYNDYTWAEWNYTWY",
-      "known_motif": "P2=R/K/H (acidic B-pocket E63/D?), P9=Y/F/W/L (aromatic/hydrophobic F-pocket)",
+      "known_motif": "P1!=D; P2 in {M,T,A,V,I,L,S} (E63 B-pocket); P9 in {R,K} (acidic D77/D116 F-pocket; Liang et al. 2018 PMID:29263258)",
       "pockets": {
         "A_pocket": {
           "positions": [
+            7,
             59,
             62,
             63,
+            66,
             159,
             163,
             167,
             171
           ],
-          "sequence": "YREYTWY",
+          "sequence": "YYREKYTWY",
           "by_position": {
+            "7": "Y",
             "59": "Y",
             "62": "R",
             "63": "E",
+            "66": "K",
             "159": "Y",
             "163": "T",
             "167": "W",
             "171": "Y"
           },
-          "net_charge_pH74": 0.0,
+          "net_charge_pH74": 1.0,
           "n_acidic_DE": 1,
-          "n_basic_KR": 1,
-          "n_aromatic_FYW": 4,
-          "mean_kd_hydropathy": -1.929,
-          "total_sidechain_volume_A3": 1236.5
+          "n_basic_KR": 2,
+          "n_aromatic_FYW": 5,
+          "mean_kd_hydropathy": -2.078,
+          "total_sidechain_volume_A3": 1598.7
         },
         "B_pocket": {
           "positions": [
@@ -187,6 +202,73 @@
           "mean_kd_hydropathy": -0.456,
           "total_sidechain_volume_A3": 1395.4
         },
+        "C_pocket": {
+          "positions": [
+            9,
+            70,
+            73,
+            74,
+            97
+          ],
+          "sequence": "YTIFR",
+          "by_position": {
+            "9": "Y",
+            "70": "T",
+            "73": "I",
+            "74": "F",
+            "97": "R"
+          },
+          "net_charge_pH74": 1.0,
+          "n_acidic_DE": 0,
+          "n_basic_KR": 1,
+          "n_aromatic_FYW": 2,
+          "mean_kd_hydropathy": 0.16,
+          "total_sidechain_volume_A3": 839.7
+        },
+        "D_pocket": {
+          "positions": [
+            99,
+            114,
+            156,
+            159
+          ],
+          "sequence": "YNWY",
+          "by_position": {
+            "99": "Y",
+            "114": "N",
+            "156": "W",
+            "159": "Y"
+          },
+          "net_charge_pH74": 0.0,
+          "n_acidic_DE": 0,
+          "n_basic_KR": 0,
+          "n_aromatic_FYW": 3,
+          "mean_kd_hydropathy": -1.75,
+          "total_sidechain_volume_A3": 729.1
+        },
+        "E_pocket": {
+          "positions": [
+            97,
+            114,
+            147,
+            152,
+            156
+          ],
+          "sequence": "RNWEW",
+          "by_position": {
+            "97": "R",
+            "114": "N",
+            "147": "W",
+            "152": "E",
+            "156": "W"
+          },
+          "net_charge_pH74": 0.0,
+          "n_acidic_DE": 1,
+          "n_basic_KR": 1,
+          "n_aromatic_FYW": 2,
+          "mean_kd_hydropathy": -2.66,
+          "total_sidechain_volume_A3": 881.5
+        },
         "F_pocket": {
           "positions": [
             77,
@@ -194,56 +276,59 @@
             81,
             84,
             95,
-            97,
-            114,
             116,
             118,
             143,
             147
           ],
-          "sequence": "DTLYIRNDYTW",
+          "sequence": "DTLYIDYTW",
           "by_position": {
             "77": "D",
             "80": "T",
             "81": "L",
             "84": "Y",
             "95": "I",
-            "97": "R",
-            "114": "N",
             "116": "D",
             "118": "Y",
             "143": "T",
             "147": "W"
           },
-          "net_charge_pH74": -1.0,
+          "net_charge_pH74": -2.0,
           "n_acidic_DE": 2,
-          "n_basic_KR": 1,
+          "n_basic_KR": 0,
           "n_aromatic_FYW": 3,
-          "mean_kd_hydropathy": -1.055,
-          "total_sidechain_volume_A3": 1690.3
+          "mean_kd_hydropathy": -0.4,
+          "total_sidechain_volume_A3": 1402.8
         }
       }
     },
     "FLAI-E*00301": {
       "pdb": "7XQU",
+      "additional_pdbs": [],
+      "crystal_peptide": "FLEQIDAYK",
+      "crystal_peptide_origin": "FCoV Nucleocapsid 317-325 (PDB 7XQU)",
       "pseudosequence_34": "YYSEYRNIYDTIFVDTMYIRYSDYTWAVWNYLSY",
-      "known_motif": "P2=L/I/V/M, P9=K/R/Y/F (acidic F-pocket D116)",
+      "known_motif": "P2 in {P,L,V,I,A}; P9 in {K,R,H,I,F,L} (acidic D77/D116 + R97 F/C-pocket; Qiao et al. 2025 PMID:40073263)",
       "pockets": {
         "A_pocket": {
           "positions": [
+            7,
             59,
             62,
             63,
+            66,
             159,
             163,
             167,
             171
           ],
-          "sequence": "YRNYLSY",
+          "sequence": "YYRNIYLSY",
           "by_position": {
+            "7": "Y",
             "59": "Y",
             "62": "R",
             "63": "N",
+            "66": "I",
             "159": "Y",
             "163": "L",
             "167": "S",
@@ -252,9 +337,9 @@
           "net_charge_pH74": 1.0,
           "n_acidic_DE": 0,
           "n_basic_KR": 1,
-          "n_aromatic_FYW": 3,
-          "mean_kd_hydropathy": -1.271,
-          "total_sidechain_volume_A3": 1124.0
+          "n_aromatic_FYW": 4,
+          "mean_kd_hydropathy": -0.633,
+          "total_sidechain_volume_A3": 1484.3
         },
         "B_pocket": {
           "positions": [
@@ -287,6 +372,73 @@
           "mean_kd_hydropathy": -1.022,
           "total_sidechain_volume_A3": 1398.7
         },
+        "C_pocket": {
+          "positions": [
+            9,
+            70,
+            73,
+            74,
+            97
+          ],
+          "sequence": "YTIFR",
+          "by_position": {
+            "9": "Y",
+            "70": "T",
+            "73": "I",
+            "74": "F",
+            "97": "R"
+          },
+          "net_charge_pH74": 1.0,
+          "n_acidic_DE": 0,
+          "n_basic_KR": 1,
+          "n_aromatic_FYW": 2,
+          "mean_kd_hydropathy": 0.16,
+          "total_sidechain_volume_A3": 839.7
+        },
+        "D_pocket": {
+          "positions": [
+            99,
+            114,
+            156,
+            159
+          ],
+          "sequence": "YSWY",
+          "by_position": {
+            "99": "Y",
+            "114": "S",
+            "156": "W",
+            "159": "Y"
+          },
+          "net_charge_pH74": 0.0,
+          "n_acidic_DE": 0,
+          "n_basic_KR": 0,
+          "n_aromatic_FYW": 3,
+          "mean_kd_hydropathy": -1.075,
+          "total_sidechain_volume_A3": 704.0
+        },
+        "E_pocket": {
+          "positions": [
+            97,
+            114,
+            147,
+            152,
+            156
+          ],
+          "sequence": "RSWVW",
+          "by_position": {
+            "97": "R",
+            "114": "S",
+            "147": "W",
+            "152": "V",
+            "156": "W"
+          },
+          "net_charge_pH74": 1.0,
+          "n_acidic_DE": 0,
+          "n_basic_KR": 1,
+          "n_aromatic_FYW": 2,
+          "mean_kd_hydropathy": -0.58,
+          "total_sidechain_volume_A3": 858.0
+        },
         "F_pocket": {
           "positions": [
             77,
@@ -294,56 +446,61 @@
             81,
             84,
             95,
-            97,
-            114,
             116,
             118,
             143,
             147
           ],
-          "sequence": "DTMYIRSDYTW",
+          "sequence": "DTMYIDYTW",
           "by_position": {
             "77": "D",
             "80": "T",
             "81": "M",
             "84": "Y",
             "95": "I",
-            "97": "R",
-            "114": "S",
             "116": "D",
             "118": "Y",
             "143": "T",
             "147": "W"
           },
-          "net_charge_pH74": -1.0,
+          "net_charge_pH74": -2.0,
           "n_acidic_DE": 2,
-          "n_basic_KR": 1,
+          "n_basic_KR": 0,
           "n_aromatic_FYW": 3,
-          "mean_kd_hydropathy": -0.982,
-          "total_sidechain_volume_A3": 1661.4
+          "mean_kd_hydropathy": -0.611,
+          "total_sidechain_volume_A3": 1399.0
         }
       }
     },
     "FLAI-K*00701": {
       "pdb": "7XQT",
+      "additional_pdbs": [
+        "7XQS"
+      ],
+      "crystal_peptide": "RSAVEDLLF",
+      "crystal_peptide_origin": "Type I FCoV Spike S2 fusion peptide (PDB 7XQT; PDB 7XQS=RSFIEDLLF; FCoV-23 P4 variant=RSAIEDLLF)",
       "pseudosequence_34": "YHSMYEENADNNFVNTVYLRYSVYTWAVENYTWY",
-      "known_motif": "P2=S/T/A/V (small/polar B-pocket), P9=F/Y/L/M (hydrophobic F-pocket V116)",
+      "known_motif": "P2 in {S,N,E,T,Q} (polar B-pocket); P9 in {L,I,V,F,W} (neutral N77/V116 F-pocket; Qiao et al. 2025 PMID:40073263)",
       "pockets": {
         "A_pocket": {
           "positions": [
+            7,
             59,
             62,
             63,
+            66,
             159,
             163,
             167,
             171
           ],
-          "sequence": "YEEYTWY",
+          "sequence": "YYEENYTWY",
           "by_position": {
+            "7": "Y",
             "59": "Y",
             "62": "E",
             "63": "E",
+            "66": "N",
             "159": "Y",
             "163": "T",
             "167": "W",
@@ -352,9 +509,9 @@
           "net_charge_pH74": -2.0,
           "n_acidic_DE": 2,
           "n_basic_KR": 0,
-          "n_aromatic_FYW": 4,
-          "mean_kd_hydropathy": -1.786,
-          "total_sidechain_volume_A3": 1201.5
+          "n_aromatic_FYW": 5,
+          "mean_kd_hydropathy": -1.922,
+          "total_sidechain_volume_A3": 1509.2
         },
         "B_pocket": {
           "positions": [
@@ -387,6 +544,73 @@
           "mean_kd_hydropathy": -1.489,
           "total_sidechain_volume_A3": 1247.5
         },
+        "C_pocket": {
+          "positions": [
+            9,
+            70,
+            73,
+            74,
+            97
+          ],
+          "sequence": "HNNFR",
+          "by_position": {
+            "9": "H",
+            "70": "N",
+            "73": "N",
+            "74": "F",
+            "97": "R"
+          },
+          "net_charge_pH74": 1.1,
+          "n_acidic_DE": 0,
+          "n_basic_KR": 1,
+          "n_aromatic_FYW": 1,
+          "mean_kd_hydropathy": -2.38,
+          "total_sidechain_volume_A3": 744.7
+        },
+        "D_pocket": {
+          "positions": [
+            99,
+            114,
+            156,
+            159
+          ],
+          "sequence": "YSEY",
+          "by_position": {
+            "99": "Y",
+            "114": "S",
+            "156": "E",
+            "159": "Y"
+          },
+          "net_charge_pH74": -1.0,
+          "n_acidic_DE": 1,
+          "n_basic_KR": 0,
+          "n_aromatic_FYW": 2,
+          "mean_kd_hydropathy": -1.725,
+          "total_sidechain_volume_A3": 614.6
+        },
+        "E_pocket": {
+          "positions": [
+            97,
+            114,
+            147,
+            152,
+            156
+          ],
+          "sequence": "RSWVE",
+          "by_position": {
+            "97": "R",
+            "114": "S",
+            "147": "W",
+            "152": "V",
+            "156": "E"
+          },
+          "net_charge_pH74": 0.0,
+          "n_acidic_DE": 1,
+          "n_basic_KR": 1,
+          "n_aromatic_FYW": 1,
+          "mean_kd_hydropathy": -1.1,
+          "total_sidechain_volume_A3": 768.6
+        },
         "F_pocket": {
           "positions": [
             77,
@@ -394,33 +618,29 @@
             81,
             84,
             95,
-            97,
-            114,
             116,
             118,
             143,
             147
           ],
-          "sequence": "NTVYLRSVYTW",
+          "sequence": "NTVYLVYTW",
           "by_position": {
             "77": "N",
             "80": "T",
             "81": "V",
             "84": "Y",
             "95": "L",
-            "97": "R",
-            "114": "S",
             "116": "V",
             "118": "Y",
             "143": "T",
             "147": "W"
           },
-          "net_charge_pH74": 1.0,
+          "net_charge_pH74": 0.0,
           "n_acidic_DE": 0,
-          "n_basic_KR": 1,
+          "n_basic_KR": 0,
           "n_aromatic_FYW": 3,
-          "mean_kd_hydropathy": -0.136,
-          "total_sidechain_volume_A3": 1670.4
+          "mean_kd_hydropathy": 0.422,
+          "total_sidechain_volume_A3": 1408.0
         }
       }
     }
@@ -451,25 +671,34 @@
         "FLA-K*003:03:01:01",
         "FLA-K*003:04:01:01",
         "FLA-K*003:05:01:01",
+        "FLA-K*004:01",
+        "FLA-K*004:01:01:01",
+        "FLA-K*004:01:01:02",
+        "FLA-K*023:01:01:01",
         "FLAI-K*00302",
-        "FLAI-K*00303"
+        "FLAI-K*00303",
+        "FLAI-K*00401"
       ],
       "pockets": {
         "A_pocket": {
           "positions": [
+            7,
             59,
             62,
             63,
+            66,
             159,
             163,
             167,
             171
           ],
-          "sequence": "YEQYTWY",
+          "sequence": "YYEQNYTWY",
           "by_position": {
+            "7": "Y",
             "59": "Y",
             "62": "E",
             "63": "Q",
+            "66": "N",
             "159": "Y",
             "163": "T",
             "167": "W",
@@ -478,9 +707,9 @@
           "net_charge_pH74": -1.0,
           "n_acidic_DE": 1,
           "n_basic_KR": 0,
-          "n_aromatic_FYW": 4,
-          "mean_kd_hydropathy": -1.786,
-          "total_sidechain_volume_A3": 1206.9
+          "n_aromatic_FYW": 5,
+          "mean_kd_hydropathy": -1.922,
+          "total_sidechain_volume_A3": 1514.6
         },
         "B_pocket": {
           "positions": [
@@ -513,6 +742,73 @@
           "mean_kd_hydropathy": -1.578,
           "total_sidechain_volume_A3": 1342.7
         },
+        "C_pocket": {
+          "positions": [
+            9,
+            70,
+            73,
+            74,
+            97
+          ],
+          "sequence": "YNIFT",
+          "by_position": {
+            "9": "Y",
+            "70": "N",
+            "73": "I",
+            "74": "F",
+            "97": "T"
+          },
+          "net_charge_pH74": 0.0,
+          "n_acidic_DE": 0,
+          "n_basic_KR": 0,
+          "n_aromatic_FYW": 2,
+          "mean_kd_hydropathy": 0.36,
+          "total_sidechain_volume_A3": 780.4
+        },
+        "D_pocket": {
+          "positions": [
+            99,
+            114,
+            156,
+            159
+          ],
+          "sequence": "YSEY",
+          "by_position": {
+            "99": "Y",
+            "114": "S",
+            "156": "E",
+            "159": "Y"
+          },
+          "net_charge_pH74": -1.0,
+          "n_acidic_DE": 1,
+          "n_basic_KR": 0,
+          "n_aromatic_FYW": 2,
+          "mean_kd_hydropathy": -1.725,
+          "total_sidechain_volume_A3": 614.6
+        },
+        "E_pocket": {
+          "positions": [
+            97,
+            114,
+            147,
+            152,
+            156
+          ],
+          "sequence": "TSWVE",
+          "by_position": {
+            "97": "T",
+            "114": "S",
+            "147": "W",
+            "152": "V",
+            "156": "E"
+          },
+          "net_charge_pH74": -1.0,
+          "n_acidic_DE": 1,
+          "n_basic_KR": 0,
+          "n_aromatic_FYW": 1,
+          "mean_kd_hydropathy": -0.34,
+          "total_sidechain_volume_A3": 711.3
+        },
         "F_pocket": {
           "positions": [
             77,
@@ -520,22 +816,18 @@
             81,
             84,
             95,
-            97,
-            114,
             116,
             118,
             143,
             147
           ],
-          "sequence": "DTMYITSDYTW",
+          "sequence": "DTMYIDYTW",
           "by_position": {
             "77": "D",
             "80": "T",
             "81": "M",
             "84": "Y",
             "95": "I",
-            "97": "T",
-            "114": "S",
             "116": "D",
             "118": "Y",
             "143": "T",
@@ -545,17 +837,18 @@
           "n_acidic_DE": 2,
           "n_basic_KR": 0,
           "n_aromatic_FYW": 3,
-          "mean_kd_hydropathy": -0.636,
-          "total_sidechain_volume_A3": 1604.1
+          "mean_kd_hydropathy": -0.611,
+          "total_sidechain_volume_A3": 1399.0
         }
       },
       "comparison_to_3_solved_feline_crystals": {
         "FLAI-E*01801": {
           "pdb": "5XMF",
+          "crystal_peptide": "RMANVSTGR",
           "identity_34pos": "24/34",
           "identity_34pos_pct": 70.59,
           "b_pocket_identity": "5/9",
-          "f_pocket_identity": "8/11",
+          "f_pocket_identity": "8/9",
           "b_pocket_diffs_solved_to_target": [
             "E63Q",
             "K66N",
@@ -563,9 +856,7 @@
             "T70N"
           ],
           "f_pocket_diffs_solved_to_target": [
-            "L81M",
-            "R97T",
-            "N114S"
+            "L81M"
           ],
           "all_34_diffs_solved_to_target": [
             "R62E",
@@ -582,10 +873,11 @@
         },
         "FLAI-E*00301": {
           "pdb": "7XQU",
+          "crystal_peptide": "FLEQIDAYK",
           "identity_34pos": "22/34",
           "identity_34pos_pct": 64.71,
           "b_pocket_identity": "3/9",
-          "f_pocket_identity": "10/11",
+          "f_pocket_identity": "9/9",
           "b_pocket_diffs_solved_to_target": [
             "S24A",
             "E45M",
@@ -594,9 +886,7 @@
             "Y67E",
             "T70N"
           ],
-          "f_pocket_diffs_solved_to_target": [
-            "R97T"
-          ],
+          "f_pocket_diffs_solved_to_target": [],
           "all_34_diffs_solved_to_target": [
             "S24A",
             "E45M",
@@ -614,10 +904,11 @@
         },
         "FLAI-K*00701": {
           "pdb": "7XQT",
+          "crystal_peptide": "RSAVEDLLF",
           "identity_34pos": "23/34",
           "identity_34pos_pct": 67.65,
           "b_pocket_identity": "5/9",
-          "f_pocket_identity": "6/11",
+          "f_pocket_identity": "5/9",
           "b_pocket_diffs_solved_to_target": [
             "H9Y",
             "S24A",
@@ -628,7 +919,6 @@
             "N77D",
             "V81M",
             "L95I",
-            "R97T",
             "V116D"
           ],
           "all_34_diffs_solved_to_target": [
@@ -647,137 +937,164 @@
         }
       },
       "nearest_hla_comparator_info_only": {
-        "allele": "HLA-A*02:01",
-        "identity_34pos": "18/34",
-        "identity_pct": 52.94,
-        "extrapolation_policy": "FORBIDDEN (FLA Class I transfer gate FAILED; experimental refolding required)"
+        "n_hla_alleles_searched": 10481,
+        "allele": "HLA-A*29:39",
+        "n_tied_at_max_identity": 8,
+        "sample_tied_alleles": [
+          "HLA-A*29:39",
+          "HLA-A*33:21",
+          "HLA-A*33:51",
+          "HLA-A*68:04",
+          "HLA-A*68:10"
+        ],
+        "identity_34pos": "23/34",
+        "identity_pct": 67.65,
+        "hla_a0201_reference_identity_34pos": "18/34 (52.94%)",
+        "hla_p10_interpolation_gate_threshold_pct": 97.06,
+        "extrapolation_policy": "FORBIDDEN (FLA Class I transfer gate FAILED: 67.65%-73.53% << 97.06% HLA P10 gate; experimental refolding required)"
       },
       "wetlab_16_peptide_anchor_scan_kit": [
         {
           "slot": 1,
-          "group": "P2_B_pocket_scan",
-          "peptide": "ALAAAIAAK",
-          "probe_axis": "P2=Leu (aliphatic hydrophobic)",
+          "group": "P2_B_pocket_scan_and_master_reference",
+          "peptide": "ALAAKIAAF",
+          "probe_axis": "Master reference cell: P1=Ala, P2=Leu (aliphatic), P5=Lys (solvent solubility tag), P9=Phe",
+          "p1": "A",
           "p2": "L",
-          "p9": "K"
+          "p9": "F"
         },
         {
           "slot": 2,
           "group": "P2_B_pocket_scan",
-          "peptide": "AYAAAIAAK",
-          "probe_axis": "P2=Tyr (bulky aromatic/polar)",
-          "p2": "Y",
-          "p9": "K"
+          "peptide": "ASAAKIAAF",
+          "probe_axis": "P2=Ser (small polar, 7XQT FLAI-K*00701-like; vs Slot 1)",
+          "p1": "A",
+          "p2": "S",
+          "p9": "F"
         },
         {
           "slot": 3,
           "group": "P2_B_pocket_scan",
-          "peptide": "ASAAAIAAK",
-          "probe_axis": "P2=Ser (small polar, 7XQT-like)",
-          "p2": "S",
-          "p9": "K"
+          "peptide": "APAAKIAAF",
+          "probe_axis": "P2=Pro (rigid imino kink, 7XQU FLAI-E*00301 P2-Pro test; vs Slot 1)",
+          "p1": "A",
+          "p2": "P",
+          "p9": "F"
         },
         {
           "slot": 4,
           "group": "P2_B_pocket_scan",
-          "peptide": "ARAAAIAAK",
-          "probe_axis": "P2=Arg (cationic; tests acidic B-pocket / E62-E67)",
-          "p2": "R",
-          "p9": "K"
+          "peptide": "AYAAKIAAF",
+          "probe_axis": "P2=Tyr (bulky aromatic/polar B-pocket depth test; vs Slot 1)",
+          "p1": "A",
+          "p2": "Y",
+          "p9": "F"
         },
         {
           "slot": 5,
           "group": "P2_B_pocket_scan",
-          "peptide": "AEAAAIAAK",
-          "probe_axis": "P2=Glu (anionic; tests cationic R62 electrostatic switch)",
-          "p2": "E",
-          "p9": "K"
+          "peptide": "ARAAKIAAF",
+          "probe_axis": "P2=Arg (cationic; tests E67 floor vs pos62=E rim repulsion; vs Slot 1)",
+          "p1": "A",
+          "p2": "R",
+          "p9": "F"
         },
         {
           "slot": 6,
           "group": "P2_B_pocket_scan",
-          "peptide": "APAAAIAAK",
-          "probe_axis": "P2=Pro (rigid imino kink, HLA-B7-like test)",
-          "p2": "P",
-          "p9": "K"
+          "peptide": "AEAAKIAAF",
+          "probe_axis": "P2=Glu (anionic; tests pos62=E electrostatic rescue vs E67 floor; vs Slot 1)",
+          "p1": "A",
+          "p2": "E",
+          "p9": "F"
         },
         {
           "slot": 7,
           "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAF",
-          "probe_axis": "P9=Phe (bulky aromatic)",
-          "p2": "R",
-          "p9": "F"
+          "peptide": "ALAAKIAAL",
+          "probe_axis": "P9=Leu (aliphatic hydrophobic; vs Slot 1 P9=Phe)",
+          "p1": "A",
+          "p2": "L",
+          "p9": "L"
         },
         {
           "slot": 8,
           "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAL",
-          "probe_axis": "P9=Leu (aliphatic hydrophobic)",
-          "p2": "R",
-          "p9": "L"
+          "peptide": "ALAAKIAAY",
+          "probe_axis": "P9=Tyr (polar para-OH aromatic; vs Slot 1 P9=Phe)",
+          "p1": "A",
+          "p2": "L",
+          "p9": "Y"
         },
         {
           "slot": 9,
           "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAY",
-          "probe_axis": "P9=Tyr (polar aromatic)",
-          "p2": "R",
-          "p9": "Y"
+          "peptide": "ALAAKIAAK",
+          "probe_axis": "P9=Lys (cationic amine; tests pos77=D/D116/pos97=T F-pocket charge; vs Slot 1)",
+          "p1": "A",
+          "p2": "L",
+          "p9": "K"
         },
         {
           "slot": 10,
           "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAK",
-          "probe_axis": "P9=Lys (cationic; tests acidic D77/D116 F-pocket floor)",
-          "p2": "R",
-          "p9": "K"
-        },
-        {
-          "slot": 11,
-          "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAR",
-          "probe_axis": "P9=Arg (guanidinium; tests deep acidic F-pocket)",
-          "p2": "R",
+          "peptide": "ALAAKIAAR",
+          "probe_axis": "P9=Arg (guanidinium, 5XMF-like; tests pos77=D/D116 vs pos97=T; vs Slot 1)",
+          "p1": "A",
+          "p2": "L",
           "p9": "R"
         },
         {
+          "slot": 11,
+          "group": "P1_A_pocket_electrostatic_probe",
+          "peptide": "DLAAKIAAF",
+          "probe_axis": "P1=Asp (anionic P1, excluded in 5XMF; tests pos62=E E62 repulsion vs R62 salt bridge; vs Slot 1)",
+          "p1": "D",
+          "p2": "L",
+          "p9": "F"
+        },
+        {
           "slot": 12,
-          "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAV",
-          "probe_axis": "P9=Val (compact beta-branched hydrophobic)",
-          "p2": "R",
-          "p9": "V"
+          "group": "P1_A_pocket_steric_wall_probe",
+          "peptide": "WLAAKIAAF",
+          "probe_axis": "P1=Trp (bulky 227.8 A^3 indole; directly tests A-pocket steric wall opening W167S at pos167=W; vs Slot 1)",
+          "p1": "W",
+          "p2": "L",
+          "p9": "F"
         },
         {
           "slot": 13,
-          "group": "P1_A_pocket_wall_probe",
-          "peptide": "KRAAAIAAK",
-          "probe_axis": "P1 charge-complement probe for pos62=E & pos167=W (tests A-pocket wall steric/electrostatic tolerance)",
-          "p2": "R",
-          "p9": "K"
+          "group": "feline_crystal_cross_control",
+          "peptide": "RMANVSTGR",
+          "probe_axis": "Empirical solved PDB 5XMF (FLAI-E*01801) FIV Gag 40-48 crystal peptide (P2=M, P9=R)",
+          "p1": "R",
+          "p2": "M",
+          "p9": "R"
         },
         {
           "slot": 14,
           "group": "feline_crystal_cross_control",
-          "peptide": "RSAIEDLLF",
-          "probe_axis": "Empirical FCoV-23 S2 fusion-peptide anchor (solved 7XQT FLAI-K*00701)",
-          "p2": "S",
-          "p9": "F"
+          "peptide": "FLEQIDAYK",
+          "probe_axis": "Empirical solved PDB 7XQU (FLAI-E*00301) FCoV Nucleocapsid crystal peptide (P2=L, P9=K)",
+          "p1": "F",
+          "p2": "L",
+          "p9": "K"
         },
         {
           "slot": 15,
           "group": "feline_crystal_cross_control",
-          "peptide": "RLQSLQTYV",
-          "probe_axis": "Empirical solved 7XQU (FLAI-E*00301) reference peptide",
-          "p2": "L",
-          "p9": "V"
+          "peptide": "RSAVEDLLF",
+          "probe_axis": "Empirical solved PDB 7XQT (FLAI-K*00701) Type I FCoV S2 fusion crystal peptide (P2=S, P9=F)",
+          "p1": "R",
+          "p2": "S",
+          "p9": "F"
         },
         {
           "slot": 16,
           "group": "negative_anchor_control",
-          "peptide": "ADGGGGGGD",
-          "probe_axis": "Disrupted B/F-pocket negative control (anionic P2=D + anionic P9=D + flexible Gly core; expected delta-Tm ~0 C)",
+          "peptide": "ADGGKGGGD",
+          "probe_axis": "Disrupted B/F-pocket negative control (anionic P2=D + anionic P9=D + flexible Gly core + P5=K; expected delta-Tm ~0 C)",
+          "p1": "A",
           "p2": "D",
           "p9": "D"
         }
@@ -795,6 +1112,7 @@
         "FLAI-K*00501"
       ],
       "catalog_exact_BF_pocket_reach": [
+        "FLA-H*022:01:01:01",
         "FLA-K*005:01",
         "FLA-K*005:01:01:01",
         "FLA-K*005:01:01:02",
@@ -804,19 +1122,23 @@
       "pockets": {
         "A_pocket": {
           "positions": [
+            7,
             59,
             62,
             63,
+            66,
             159,
             163,
             167,
             171
           ],
-          "sequence": "YRNYTWY",
+          "sequence": "YYRNNYTWY",
           "by_position": {
+            "7": "Y",
             "59": "Y",
             "62": "R",
             "63": "N",
+            "66": "N",
             "159": "Y",
             "163": "T",
             "167": "W",
@@ -825,9 +1147,9 @@
           "net_charge_pH74": 1.0,
           "n_acidic_DE": 0,
           "n_basic_KR": 1,
-          "n_aromatic_FYW": 4,
-          "mean_kd_hydropathy": -1.929,
-          "total_sidechain_volume_A3": 1212.2
+          "n_aromatic_FYW": 5,
+          "mean_kd_hydropathy": -2.033,
+          "total_sidechain_volume_A3": 1519.9
         },
         "B_pocket": {
           "positions": [
@@ -860,6 +1182,73 @@
           "mean_kd_hydropathy": -1.578,
           "total_sidechain_volume_A3": 1313.0
         },
+        "C_pocket": {
+          "positions": [
+            9,
+            70,
+            73,
+            74,
+            97
+          ],
+          "sequence": "YNIFT",
+          "by_position": {
+            "9": "Y",
+            "70": "N",
+            "73": "I",
+            "74": "F",
+            "97": "T"
+          },
+          "net_charge_pH74": 0.0,
+          "n_acidic_DE": 0,
+          "n_basic_KR": 0,
+          "n_aromatic_FYW": 2,
+          "mean_kd_hydropathy": 0.36,
+          "total_sidechain_volume_A3": 780.4
+        },
+        "D_pocket": {
+          "positions": [
+            99,
+            114,
+            156,
+            159
+          ],
+          "sequence": "YSEY",
+          "by_position": {
+            "99": "Y",
+            "114": "S",
+            "156": "E",
+            "159": "Y"
+          },
+          "net_charge_pH74": -1.0,
+          "n_acidic_DE": 1,
+          "n_basic_KR": 0,
+          "n_aromatic_FYW": 2,
+          "mean_kd_hydropathy": -1.725,
+          "total_sidechain_volume_A3": 614.6
+        },
+        "E_pocket": {
+          "positions": [
+            97,
+            114,
+            147,
+            152,
+            156
+          ],
+          "sequence": "TSWVE",
+          "by_position": {
+            "97": "T",
+            "114": "S",
+            "147": "W",
+            "152": "V",
+            "156": "E"
+          },
+          "net_charge_pH74": -1.0,
+          "n_acidic_DE": 1,
+          "n_basic_KR": 0,
+          "n_aromatic_FYW": 1,
+          "mean_kd_hydropathy": -0.34,
+          "total_sidechain_volume_A3": 711.3
+        },
         "F_pocket": {
           "positions": [
             77,
@@ -867,22 +1256,18 @@
             81,
             84,
             95,
-            97,
-            114,
             116,
             118,
             143,
             147
           ],
-          "sequence": "DTMYITSDYTW",
+          "sequence": "DTMYIDYTW",
           "by_position": {
             "77": "D",
             "80": "T",
             "81": "M",
             "84": "Y",
             "95": "I",
-            "97": "T",
-            "114": "S",
             "116": "D",
             "118": "Y",
             "143": "T",
@@ -892,17 +1277,18 @@
           "n_acidic_DE": 2,
           "n_basic_KR": 0,
           "n_aromatic_FYW": 3,
-          "mean_kd_hydropathy": -0.636,
-          "total_sidechain_volume_A3": 1604.1
+          "mean_kd_hydropathy": -0.611,
+          "total_sidechain_volume_A3": 1399.0
         }
       },
       "comparison_to_3_solved_feline_crystals": {
         "FLAI-E*01801": {
           "pdb": "5XMF",
+          "crystal_peptide": "RMANVSTGR",
           "identity_34pos": "25/34",
           "identity_34pos_pct": 73.53,
           "b_pocket_identity": "5/9",
-          "f_pocket_identity": "8/11",
+          "f_pocket_identity": "8/9",
           "b_pocket_diffs_solved_to_target": [
             "E63N",
             "K66N",
@@ -910,9 +1296,7 @@
             "T70N"
           ],
           "f_pocket_diffs_solved_to_target": [
-            "L81M",
-            "R97T",
-            "N114S"
+            "L81M"
           ],
           "all_34_diffs_solved_to_target": [
             "E63N",
@@ -928,10 +1312,11 @@
         },
         "FLAI-E*00301": {
           "pdb": "7XQU",
+          "crystal_peptide": "FLEQIDAYK",
           "identity_34pos": "24/34",
           "identity_34pos_pct": 70.59,
           "b_pocket_identity": "4/9",
-          "f_pocket_identity": "10/11",
+          "f_pocket_identity": "9/9",
           "b_pocket_diffs_solved_to_target": [
             "S24A",
             "E45M",
@@ -939,9 +1324,7 @@
             "Y67E",
             "T70N"
           ],
-          "f_pocket_diffs_solved_to_target": [
-            "R97T"
-          ],
+          "f_pocket_diffs_solved_to_target": [],
           "all_34_diffs_solved_to_target": [
             "S24A",
             "E45M",
@@ -957,10 +1340,11 @@
         },
         "FLAI-K*00701": {
           "pdb": "7XQT",
+          "crystal_peptide": "RSAVEDLLF",
           "identity_34pos": "22/34",
           "identity_34pos_pct": 64.71,
           "b_pocket_identity": "5/9",
-          "f_pocket_identity": "6/11",
+          "f_pocket_identity": "5/9",
           "b_pocket_diffs_solved_to_target": [
             "H9Y",
             "S24A",
@@ -971,7 +1355,6 @@
             "N77D",
             "V81M",
             "L95I",
-            "R97T",
             "V116D"
           ],
           "all_34_diffs_solved_to_target": [
@@ -991,137 +1374,162 @@
         }
       },
       "nearest_hla_comparator_info_only": {
-        "allele": "HLA-A*02:01",
-        "identity_34pos": "18/34",
-        "identity_pct": 52.94,
-        "extrapolation_policy": "FORBIDDEN (FLA Class I transfer gate FAILED; experimental refolding required)"
+        "n_hla_alleles_searched": 10481,
+        "allele": "HLA-A*33:51",
+        "n_tied_at_max_identity": 3,
+        "sample_tied_alleles": [
+          "HLA-A*33:51",
+          "HLA-A*68:04",
+          "HLA-A*68:151"
+        ],
+        "identity_34pos": "25/34",
+        "identity_pct": 73.53,
+        "hla_a0201_reference_identity_34pos": "18/34 (52.94%)",
+        "hla_p10_interpolation_gate_threshold_pct": 97.06,
+        "extrapolation_policy": "FORBIDDEN (FLA Class I transfer gate FAILED: 67.65%-73.53% << 97.06% HLA P10 gate; experimental refolding required)"
       },
       "wetlab_16_peptide_anchor_scan_kit": [
         {
           "slot": 1,
-          "group": "P2_B_pocket_scan",
-          "peptide": "ALAAAIAAK",
-          "probe_axis": "P2=Leu (aliphatic hydrophobic)",
+          "group": "P2_B_pocket_scan_and_master_reference",
+          "peptide": "ALAAKIAAF",
+          "probe_axis": "Master reference cell: P1=Ala, P2=Leu (aliphatic), P5=Lys (solvent solubility tag), P9=Phe",
+          "p1": "A",
           "p2": "L",
-          "p9": "K"
+          "p9": "F"
         },
         {
           "slot": 2,
           "group": "P2_B_pocket_scan",
-          "peptide": "AYAAAIAAK",
-          "probe_axis": "P2=Tyr (bulky aromatic/polar)",
-          "p2": "Y",
-          "p9": "K"
+          "peptide": "ASAAKIAAF",
+          "probe_axis": "P2=Ser (small polar, 7XQT FLAI-K*00701-like; vs Slot 1)",
+          "p1": "A",
+          "p2": "S",
+          "p9": "F"
         },
         {
           "slot": 3,
           "group": "P2_B_pocket_scan",
-          "peptide": "ASAAAIAAK",
-          "probe_axis": "P2=Ser (small polar, 7XQT-like)",
-          "p2": "S",
-          "p9": "K"
+          "peptide": "APAAKIAAF",
+          "probe_axis": "P2=Pro (rigid imino kink, 7XQU FLAI-E*00301 P2-Pro test; vs Slot 1)",
+          "p1": "A",
+          "p2": "P",
+          "p9": "F"
         },
         {
           "slot": 4,
           "group": "P2_B_pocket_scan",
-          "peptide": "ARAAAIAAK",
-          "probe_axis": "P2=Arg (cationic; tests acidic B-pocket / E62-E67)",
-          "p2": "R",
-          "p9": "K"
+          "peptide": "AYAAKIAAF",
+          "probe_axis": "P2=Tyr (bulky aromatic/polar B-pocket depth test; vs Slot 1)",
+          "p1": "A",
+          "p2": "Y",
+          "p9": "F"
         },
         {
           "slot": 5,
           "group": "P2_B_pocket_scan",
-          "peptide": "AEAAAIAAK",
-          "probe_axis": "P2=Glu (anionic; tests cationic R62 electrostatic switch)",
-          "p2": "E",
-          "p9": "K"
+          "peptide": "ARAAKIAAF",
+          "probe_axis": "P2=Arg (cationic; tests E67 floor vs pos62=R rim repulsion; vs Slot 1)",
+          "p1": "A",
+          "p2": "R",
+          "p9": "F"
         },
         {
           "slot": 6,
           "group": "P2_B_pocket_scan",
-          "peptide": "APAAAIAAK",
-          "probe_axis": "P2=Pro (rigid imino kink, HLA-B7-like test)",
-          "p2": "P",
-          "p9": "K"
+          "peptide": "AEAAKIAAF",
+          "probe_axis": "P2=Glu (anionic; tests pos62=R electrostatic rescue vs E67 floor; vs Slot 1)",
+          "p1": "A",
+          "p2": "E",
+          "p9": "F"
         },
         {
           "slot": 7,
           "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAF",
-          "probe_axis": "P9=Phe (bulky aromatic)",
-          "p2": "R",
-          "p9": "F"
+          "peptide": "ALAAKIAAL",
+          "probe_axis": "P9=Leu (aliphatic hydrophobic; vs Slot 1 P9=Phe)",
+          "p1": "A",
+          "p2": "L",
+          "p9": "L"
         },
         {
           "slot": 8,
           "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAL",
-          "probe_axis": "P9=Leu (aliphatic hydrophobic)",
-          "p2": "R",
-          "p9": "L"
+          "peptide": "ALAAKIAAY",
+          "probe_axis": "P9=Tyr (polar para-OH aromatic; vs Slot 1 P9=Phe)",
+          "p1": "A",
+          "p2": "L",
+          "p9": "Y"
         },
         {
           "slot": 9,
           "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAY",
-          "probe_axis": "P9=Tyr (polar aromatic)",
-          "p2": "R",
-          "p9": "Y"
+          "peptide": "ALAAKIAAK",
+          "probe_axis": "P9=Lys (cationic amine; tests pos77=D/D116/pos97=T F-pocket charge; vs Slot 1)",
+          "p1": "A",
+          "p2": "L",
+          "p9": "K"
         },
         {
           "slot": 10,
           "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAK",
-          "probe_axis": "P9=Lys (cationic; tests acidic D77/D116 F-pocket floor)",
-          "p2": "R",
-          "p9": "K"
-        },
-        {
-          "slot": 11,
-          "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAR",
-          "probe_axis": "P9=Arg (guanidinium; tests deep acidic F-pocket)",
-          "p2": "R",
+          "peptide": "ALAAKIAAR",
+          "probe_axis": "P9=Arg (guanidinium, 5XMF-like; tests pos77=D/D116 vs pos97=T; vs Slot 1)",
+          "p1": "A",
+          "p2": "L",
           "p9": "R"
         },
         {
+          "slot": 11,
+          "group": "P1_A_pocket_electrostatic_probe",
+          "peptide": "DLAAKIAAF",
+          "probe_axis": "P1=Asp (anionic P1, excluded in 5XMF; tests pos62=R E62 repulsion vs R62 salt bridge; vs Slot 1)",
+          "p1": "D",
+          "p2": "L",
+          "p9": "F"
+        },
+        {
           "slot": 12,
-          "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAV",
-          "probe_axis": "P9=Val (compact beta-branched hydrophobic)",
-          "p2": "R",
-          "p9": "V"
+          "group": "P1_A_pocket_steric_wall_probe",
+          "peptide": "WLAAKIAAF",
+          "probe_axis": "P1=Trp (bulky 227.8 A^3 indole; directly tests A-pocket steric wall opening W167S at pos167=W; vs Slot 1)",
+          "p1": "W",
+          "p2": "L",
+          "p9": "F"
         },
         {
           "slot": 13,
-          "group": "P1_A_pocket_wall_probe",
-          "peptide": "DRAAAIAAK",
-          "probe_axis": "P1 charge-complement probe for pos62=R & pos167=W (tests A-pocket wall steric/electrostatic tolerance)",
-          "p2": "R",
-          "p9": "K"
+          "group": "feline_crystal_cross_control",
+          "peptide": "RMANVSTGR",
+          "probe_axis": "Empirical solved PDB 5XMF (FLAI-E*01801) FIV Gag 40-48 crystal peptide (P2=M, P9=R)",
+          "p1": "R",
+          "p2": "M",
+          "p9": "R"
         },
         {
           "slot": 14,
           "group": "feline_crystal_cross_control",
-          "peptide": "RSAIEDLLF",
-          "probe_axis": "Empirical FCoV-23 S2 fusion-peptide anchor (solved 7XQT FLAI-K*00701)",
-          "p2": "S",
-          "p9": "F"
+          "peptide": "FLEQIDAYK",
+          "probe_axis": "Empirical solved PDB 7XQU (FLAI-E*00301) FCoV Nucleocapsid crystal peptide (P2=L, P9=K)",
+          "p1": "F",
+          "p2": "L",
+          "p9": "K"
         },
         {
           "slot": 15,
           "group": "feline_crystal_cross_control",
-          "peptide": "RLQSLQTYV",
-          "probe_axis": "Empirical solved 7XQU (FLAI-E*00301) reference peptide",
-          "p2": "L",
-          "p9": "V"
+          "peptide": "RSAVEDLLF",
+          "probe_axis": "Empirical solved PDB 7XQT (FLAI-K*00701) Type I FCoV S2 fusion crystal peptide (P2=S, P9=F)",
+          "p1": "R",
+          "p2": "S",
+          "p9": "F"
         },
         {
           "slot": 16,
           "group": "negative_anchor_control",
-          "peptide": "ADGGGGGGD",
-          "probe_axis": "Disrupted B/F-pocket negative control (anionic P2=D + anionic P9=D + flexible Gly core; expected delta-Tm ~0 C)",
+          "peptide": "ADGGKGGGD",
+          "probe_axis": "Disrupted B/F-pocket negative control (anionic P2=D + anionic P9=D + flexible Gly core + P5=K; expected delta-Tm ~0 C)",
+          "p1": "A",
           "p2": "D",
           "p9": "D"
         }
@@ -1150,19 +1558,23 @@
       "pockets": {
         "A_pocket": {
           "positions": [
+            7,
             59,
             62,
             63,
+            66,
             159,
             163,
             167,
             171
           ],
-          "sequence": "YRNYTSY",
+          "sequence": "YYRNNYTSY",
           "by_position": {
+            "7": "Y",
             "59": "Y",
             "62": "R",
             "63": "N",
+            "66": "N",
             "159": "Y",
             "163": "T",
             "167": "S",
@@ -1171,9 +1583,9 @@
           "net_charge_pH74": 1.0,
           "n_acidic_DE": 0,
           "n_basic_KR": 1,
-          "n_aromatic_FYW": 3,
-          "mean_kd_hydropathy": -1.914,
-          "total_sidechain_volume_A3": 1073.4
+          "n_aromatic_FYW": 4,
+          "mean_kd_hydropathy": -2.022,
+          "total_sidechain_volume_A3": 1381.1
         },
         "B_pocket": {
           "positions": [
@@ -1206,6 +1618,73 @@
           "mean_kd_hydropathy": -1.578,
           "total_sidechain_volume_A3": 1313.0
         },
+        "C_pocket": {
+          "positions": [
+            9,
+            70,
+            73,
+            74,
+            97
+          ],
+          "sequence": "YNIFR",
+          "by_position": {
+            "9": "Y",
+            "70": "N",
+            "73": "I",
+            "74": "F",
+            "97": "R"
+          },
+          "net_charge_pH74": 1.0,
+          "n_acidic_DE": 0,
+          "n_basic_KR": 1,
+          "n_aromatic_FYW": 2,
+          "mean_kd_hydropathy": -0.4,
+          "total_sidechain_volume_A3": 837.7
+        },
+        "D_pocket": {
+          "positions": [
+            99,
+            114,
+            156,
+            159
+          ],
+          "sequence": "YSIY",
+          "by_position": {
+            "99": "Y",
+            "114": "S",
+            "156": "I",
+            "159": "Y"
+          },
+          "net_charge_pH74": 0.0,
+          "n_acidic_DE": 0,
+          "n_basic_KR": 0,
+          "n_aromatic_FYW": 2,
+          "mean_kd_hydropathy": 0.275,
+          "total_sidechain_volume_A3": 642.9
+        },
+        "E_pocket": {
+          "positions": [
+            97,
+            114,
+            147,
+            152,
+            156
+          ],
+          "sequence": "RSWVI",
+          "by_position": {
+            "97": "R",
+            "114": "S",
+            "147": "W",
+            "152": "V",
+            "156": "I"
+          },
+          "net_charge_pH74": 1.0,
+          "n_acidic_DE": 0,
+          "n_basic_KR": 1,
+          "n_aromatic_FYW": 1,
+          "mean_kd_hydropathy": 0.5,
+          "total_sidechain_volume_A3": 796.9
+        },
         "F_pocket": {
           "positions": [
             77,
@@ -1213,42 +1692,39 @@
             81,
             84,
             95,
-            97,
-            114,
             116,
             118,
             143,
             147
           ],
-          "sequence": "NTAYIRSDYTW",
+          "sequence": "NTAYIDYTW",
           "by_position": {
             "77": "N",
             "80": "T",
             "81": "A",
             "84": "Y",
             "95": "I",
-            "97": "R",
-            "114": "S",
             "116": "D",
             "118": "Y",
             "143": "T",
             "147": "W"
           },
-          "net_charge_pH74": 0.0,
+          "net_charge_pH74": -1.0,
           "n_acidic_DE": 1,
-          "n_basic_KR": 1,
+          "n_basic_KR": 0,
           "n_aromatic_FYW": 3,
-          "mean_kd_hydropathy": -0.991,
-          "total_sidechain_volume_A3": 1590.1
+          "mean_kd_hydropathy": -0.622,
+          "total_sidechain_volume_A3": 1327.7
         }
       },
       "comparison_to_3_solved_feline_crystals": {
         "FLAI-E*01801": {
           "pdb": "5XMF",
+          "crystal_peptide": "RMANVSTGR",
           "identity_34pos": "23/34",
           "identity_34pos_pct": 67.65,
           "b_pocket_identity": "5/9",
-          "f_pocket_identity": "8/11",
+          "f_pocket_identity": "7/9",
           "b_pocket_diffs_solved_to_target": [
             "E63N",
             "K66N",
@@ -1257,8 +1733,7 @@
           ],
           "f_pocket_diffs_solved_to_target": [
             "D77N",
-            "L81A",
-            "N114S"
+            "L81A"
           ],
           "all_34_diffs_solved_to_target": [
             "E63N",
@@ -1276,10 +1751,11 @@
         },
         "FLAI-E*00301": {
           "pdb": "7XQU",
+          "crystal_peptide": "FLEQIDAYK",
           "identity_34pos": "23/34",
           "identity_34pos_pct": 67.65,
           "b_pocket_identity": "4/9",
-          "f_pocket_identity": "9/11",
+          "f_pocket_identity": "7/9",
           "b_pocket_diffs_solved_to_target": [
             "S24A",
             "E45M",
@@ -1307,10 +1783,11 @@
         },
         "FLAI-K*00701": {
           "pdb": "7XQT",
+          "crystal_peptide": "RSAVEDLLF",
           "identity_34pos": "21/34",
           "identity_34pos_pct": 61.76,
           "b_pocket_identity": "5/9",
-          "f_pocket_identity": "8/11",
+          "f_pocket_identity": "6/9",
           "b_pocket_diffs_solved_to_target": [
             "H9Y",
             "S24A",
@@ -1340,137 +1817,160 @@
         }
       },
       "nearest_hla_comparator_info_only": {
-        "allele": "HLA-A*02:01",
-        "identity_34pos": "16/34",
-        "identity_pct": 47.06,
-        "extrapolation_policy": "FORBIDDEN (FLA Class I transfer gate FAILED; experimental refolding required)"
+        "n_hla_alleles_searched": 10481,
+        "allele": "HLA-A*26:91",
+        "n_tied_at_max_identity": 1,
+        "sample_tied_alleles": [
+          "HLA-A*26:91"
+        ],
+        "identity_34pos": "23/34",
+        "identity_pct": 67.65,
+        "hla_a0201_reference_identity_34pos": "16/34 (47.06%)",
+        "hla_p10_interpolation_gate_threshold_pct": 97.06,
+        "extrapolation_policy": "FORBIDDEN (FLA Class I transfer gate FAILED: 67.65%-73.53% << 97.06% HLA P10 gate; experimental refolding required)"
       },
       "wetlab_16_peptide_anchor_scan_kit": [
         {
           "slot": 1,
-          "group": "P2_B_pocket_scan",
-          "peptide": "ALAAAIAAF",
-          "probe_axis": "P2=Leu (aliphatic hydrophobic)",
+          "group": "P2_B_pocket_scan_and_master_reference",
+          "peptide": "ALAAKIAAF",
+          "probe_axis": "Master reference cell: P1=Ala, P2=Leu (aliphatic), P5=Lys (solvent solubility tag), P9=Phe",
+          "p1": "A",
           "p2": "L",
           "p9": "F"
         },
         {
           "slot": 2,
           "group": "P2_B_pocket_scan",
-          "peptide": "AYAAAIAAF",
-          "probe_axis": "P2=Tyr (bulky aromatic/polar)",
-          "p2": "Y",
+          "peptide": "ASAAKIAAF",
+          "probe_axis": "P2=Ser (small polar, 7XQT FLAI-K*00701-like; vs Slot 1)",
+          "p1": "A",
+          "p2": "S",
           "p9": "F"
         },
         {
           "slot": 3,
           "group": "P2_B_pocket_scan",
-          "peptide": "ASAAAIAAF",
-          "probe_axis": "P2=Ser (small polar, 7XQT-like)",
-          "p2": "S",
+          "peptide": "APAAKIAAF",
+          "probe_axis": "P2=Pro (rigid imino kink, 7XQU FLAI-E*00301 P2-Pro test; vs Slot 1)",
+          "p1": "A",
+          "p2": "P",
           "p9": "F"
         },
         {
           "slot": 4,
           "group": "P2_B_pocket_scan",
-          "peptide": "ARAAAIAAF",
-          "probe_axis": "P2=Arg (cationic; tests acidic B-pocket / E62-E67)",
-          "p2": "R",
+          "peptide": "AYAAKIAAF",
+          "probe_axis": "P2=Tyr (bulky aromatic/polar B-pocket depth test; vs Slot 1)",
+          "p1": "A",
+          "p2": "Y",
           "p9": "F"
         },
         {
           "slot": 5,
           "group": "P2_B_pocket_scan",
-          "peptide": "AEAAAIAAF",
-          "probe_axis": "P2=Glu (anionic; tests cationic R62 electrostatic switch)",
-          "p2": "E",
+          "peptide": "ARAAKIAAF",
+          "probe_axis": "P2=Arg (cationic; tests E67 floor vs pos62=R rim repulsion; vs Slot 1)",
+          "p1": "A",
+          "p2": "R",
           "p9": "F"
         },
         {
           "slot": 6,
           "group": "P2_B_pocket_scan",
-          "peptide": "APAAAIAAF",
-          "probe_axis": "P2=Pro (rigid imino kink, HLA-B7-like test)",
-          "p2": "P",
+          "peptide": "AEAAKIAAF",
+          "probe_axis": "P2=Glu (anionic; tests pos62=R electrostatic rescue vs E67 floor; vs Slot 1)",
+          "p1": "A",
+          "p2": "E",
           "p9": "F"
         },
         {
           "slot": 7,
           "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAF",
-          "probe_axis": "P9=Phe (bulky aromatic)",
-          "p2": "R",
-          "p9": "F"
+          "peptide": "ALAAKIAAL",
+          "probe_axis": "P9=Leu (aliphatic hydrophobic; vs Slot 1 P9=Phe)",
+          "p1": "A",
+          "p2": "L",
+          "p9": "L"
         },
         {
           "slot": 8,
           "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAL",
-          "probe_axis": "P9=Leu (aliphatic hydrophobic)",
-          "p2": "R",
-          "p9": "L"
+          "peptide": "ALAAKIAAY",
+          "probe_axis": "P9=Tyr (polar para-OH aromatic; vs Slot 1 P9=Phe)",
+          "p1": "A",
+          "p2": "L",
+          "p9": "Y"
         },
         {
           "slot": 9,
           "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAY",
-          "probe_axis": "P9=Tyr (polar aromatic)",
-          "p2": "R",
-          "p9": "Y"
+          "peptide": "ALAAKIAAK",
+          "probe_axis": "P9=Lys (cationic amine; tests pos77=N/D116/pos97=R F-pocket charge; vs Slot 1)",
+          "p1": "A",
+          "p2": "L",
+          "p9": "K"
         },
         {
           "slot": 10,
           "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAK",
-          "probe_axis": "P9=Lys (cationic; tests acidic D77/D116 F-pocket floor)",
-          "p2": "R",
-          "p9": "K"
-        },
-        {
-          "slot": 11,
-          "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAR",
-          "probe_axis": "P9=Arg (guanidinium; tests deep acidic F-pocket)",
-          "p2": "R",
+          "peptide": "ALAAKIAAR",
+          "probe_axis": "P9=Arg (guanidinium, 5XMF-like; tests pos77=N/D116 vs pos97=R; vs Slot 1)",
+          "p1": "A",
+          "p2": "L",
           "p9": "R"
         },
         {
+          "slot": 11,
+          "group": "P1_A_pocket_electrostatic_probe",
+          "peptide": "DLAAKIAAF",
+          "probe_axis": "P1=Asp (anionic P1, excluded in 5XMF; tests pos62=R E62 repulsion vs R62 salt bridge; vs Slot 1)",
+          "p1": "D",
+          "p2": "L",
+          "p9": "F"
+        },
+        {
           "slot": 12,
-          "group": "P9_F_pocket_scan",
-          "peptide": "ARAAAIAAV",
-          "probe_axis": "P9=Val (compact beta-branched hydrophobic)",
-          "p2": "R",
-          "p9": "V"
+          "group": "P1_A_pocket_steric_wall_probe",
+          "peptide": "WLAAKIAAF",
+          "probe_axis": "P1=Trp (bulky 227.8 A^3 indole; directly tests A-pocket steric wall opening W167S at pos167=S; vs Slot 1)",
+          "p1": "W",
+          "p2": "L",
+          "p9": "F"
         },
         {
           "slot": 13,
-          "group": "P1_A_pocket_wall_probe",
-          "peptide": "DRAAAIAAF",
-          "probe_axis": "P1 charge-complement probe for pos62=R & pos167=S (tests A-pocket wall steric/electrostatic tolerance)",
-          "p2": "R",
-          "p9": "F"
+          "group": "feline_crystal_cross_control",
+          "peptide": "RMANVSTGR",
+          "probe_axis": "Empirical solved PDB 5XMF (FLAI-E*01801) FIV Gag 40-48 crystal peptide (P2=M, P9=R)",
+          "p1": "R",
+          "p2": "M",
+          "p9": "R"
         },
         {
           "slot": 14,
           "group": "feline_crystal_cross_control",
-          "peptide": "RSAIEDLLF",
-          "probe_axis": "Empirical FCoV-23 S2 fusion-peptide anchor (solved 7XQT FLAI-K*00701)",
-          "p2": "S",
-          "p9": "F"
+          "peptide": "FLEQIDAYK",
+          "probe_axis": "Empirical solved PDB 7XQU (FLAI-E*00301) FCoV Nucleocapsid crystal peptide (P2=L, P9=K)",
+          "p1": "F",
+          "p2": "L",
+          "p9": "K"
         },
         {
           "slot": 15,
           "group": "feline_crystal_cross_control",
-          "peptide": "RLQSLQTYV",
-          "probe_axis": "Empirical solved 7XQU (FLAI-E*00301) reference peptide",
-          "p2": "L",
-          "p9": "V"
+          "peptide": "RSAVEDLLF",
+          "probe_axis": "Empirical solved PDB 7XQT (FLAI-K*00701) Type I FCoV S2 fusion crystal peptide (P2=S, P9=F)",
+          "p1": "R",
+          "p2": "S",
+          "p9": "F"
         },
         {
           "slot": 16,
           "group": "negative_anchor_control",
-          "peptide": "ADGGGGGGD",
-          "probe_axis": "Disrupted B/F-pocket negative control (anionic P2=D + anionic P9=D + flexible Gly core; expected delta-Tm ~0 C)",
+          "peptide": "ADGGKGGGD",
+          "probe_axis": "Disrupted B/F-pocket negative control (anionic P2=D + anionic P9=D + flexible Gly core + P5=K; expected delta-Tm ~0 C)",
+          "p1": "A",
           "p2": "D",
           "p9": "D"
         }

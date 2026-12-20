@@ -21,7 +21,7 @@
       "dog_aa33": "S",
       "mouse_aa33": "S",
       "oral_nonpeptide_glp1r_compatible_in_cat": false,
-      "takeaway": "CRITICAL TRANSLATIONAL GATE: Human GLP1R Trp33 (W33), required for binding of oral non-peptide small-molecule GLP-1R agonists (orforglipron, danuglipron), is 'S33' in Felis catus (vs 'S' in dog and 'S' in mouse). Because cats lack Trp33, oral small-molecule GLP-1R agonists designed for human W33 are predicted to FAIL or lose potency at feline GLP1R, whereas peptide incretins (exenatide, semaglutide, tirzepatide) contact the 100%-conserved orthosteric pocket (Y69/R121/E128/Y152/K197/R299/E364/R380)."
+      "takeaway": "TRANSLATIONAL GATE VERIFIED IN FCA126 (XP_023109706.1): Grounded in the primate Trp33 (W33) vs. non-primate Ser33 (S33) small-molecule sensitivity mechanism established by Kawai et al. (PNAS 2020, PMID:33177239) and Griffith et al. (J Med Chem 2022, PMID:35647711), Felis catus GLP1R carries 'S33' (vs 'S33' in dog and 'S33' in mouse). Because cats lack Trp33, human-W33-dependent oral non-peptide GLP-1R agonists (orforglipron, danuglipron) are predicted to lose potency at feline GLP1R, whereas peptide incretins (exenatide, semaglutide, tirzepatide) engage 7/8 conserved GLP1R peptide-contact residues (Y69/R121/E128/Y152/R299/E364/R380, with conservative K197R in TM2) and 8/8 conserved GIPR contacts."
     },
     "sglt2_and_dpp4_pocket_conservation": {
       "SLC5A2_conserved_sites": "8/8",
@@ -661,9 +661,10 @@
       "smiles": "C1CC1C2=CC=C(C=C2)CC3=C(C=CC(=C3)C4C(C(C(C(O4)CO)O)O)O)C#N",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
-      "likely_renal_clearance_ckd_adjust_flag": true,
+      "likely_renal_clearance_ckd_adjust_flag": false,
       "tier1_hidden_prometabolite_blindspot": false,
-      "n_tier2_para_hydroxylation_watches": 0,
+      "n_tier2_secondary_watches_total": 0,
+      "n_tier2_aryl_ether_watches": 0,
       "human_cyp2c_liability": false,
       "feline_ckd_and_adme_note": "Positive feline benchmark: 0 phenolic OH, 0 Tier-1 pro-metabolite traps, cyclopropyl-aryl nitrile scaffold avoids dapagliflozin's aryl-ethoxy O-deethylation; cleared predominantly unchanged in feces/urine. Monitor euglycemic DKA and note GSE303653 renal SLC5A2 loss in advanced IRIS Stage 3-4 CKD (FC-02)."
     },
@@ -677,11 +678,12 @@
       "smiles": "C1CC1OCCOC2=CC=C(C=C2)CC3=C(C=CC(=C3)C4C(C(C(C(O4)CO)O)O)O)Cl",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
-      "likely_renal_clearance_ckd_adjust_flag": true,
+      "likely_renal_clearance_ckd_adjust_flag": false,
       "tier1_hidden_prometabolite_blindspot": false,
-      "n_tier2_para_hydroxylation_watches": 0,
+      "n_tier2_secondary_watches_total": 1,
+      "n_tier2_aryl_ether_watches": 1,
       "human_cyp2c_liability": false,
-      "feline_ckd_and_adme_note": "Positive feline benchmark: 0 phenolic OH, 0 linear Ar-OMe/Ar-OEt Tier-1 traps (carries a 2-cyclopropyloxyethoxy side chain cleared mainly via UGT1A9/CYP3A in humans -> warrants empirical feline metabolite check for O-dealkylation; same euglycemic DKA & Stage 3-4 CKD SLC5A2 erosion caveats)."
+      "feline_ckd_and_adme_note": "Positive feline benchmark: 0 phenolic OH, 0 Tier-1 pro-metabolite blindspots; carries a 2-cyclopropyloxyethoxy aryl-ether side chain flagged as a Tier 2 branched/cycloalkyl ether O-dealkylation watch (cleared mainly via UGT1A9/CYP3A in humans -> warrants empirical feline metabolite check; same euglycemic DKA & Stage 3-4 CKD SLC5A2 erosion caveats)."
     },
     {
       "id": "sitagliptin",
@@ -693,9 +695,10 @@
       "smiles": "C1CN2C(=NN=C2C(F)(F)F)CN1C(=O)CC(CC3=CC(=C(C=C3F)F)F)N",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
-      "likely_renal_clearance_ckd_adjust_flag": false,
+      "likely_renal_clearance_ckd_adjust_flag": true,
       "tier1_hidden_prometabolite_blindspot": false,
-      "n_tier2_para_hydroxylation_watches": 0,
+      "n_tier2_secondary_watches_total": 0,
+      "n_tier2_aryl_ether_watches": 0,
       "human_cyp2c_liability": false,
       "feline_ckd_and_adme_note": "DPP4 active site 100% conserved in Fca126; 0 phenolic OH / 0 Tier-1 pro-metabolite traps; HOWEVER ~79% excreted unchanged renally (OAT3 + P-gp + GFR in humans) -> cats silence OAT3 (FC-01) and accumulate sitagliptin in comorbid IRIS Stage 2-4 CKD."
     },
@@ -711,7 +714,8 @@
       "parent_triggered_flags": [],
       "likely_renal_clearance_ckd_adjust_flag": false,
       "tier1_hidden_prometabolite_blindspot": false,
-      "n_tier2_para_hydroxylation_watches": 0,
+      "n_tier2_secondary_watches_total": 0,
+      "n_tier2_aryl_ether_watches": 0,
       "human_cyp2c_liability": false,
       "feline_ckd_and_adme_note": "DPP4 active site 100% conserved; 0 phenolic OH / 0 Tier-1 pro-metabolite traps; >80% eliminated unchanged via biliary/fecal route (<5% renal) -> cleanest oral DPP-4 inhibitor candidate for comorbid feline diabetes + IRIS Stage 2-4 CKD."
     },
@@ -727,9 +731,10 @@
       "parent_triggered_flags": [],
       "likely_renal_clearance_ckd_adjust_flag": true,
       "tier1_hidden_prometabolite_blindspot": false,
-      "n_tier2_para_hydroxylation_watches": 0,
+      "n_tier2_secondary_watches_total": 0,
+      "n_tier2_aryl_ether_watches": 0,
       "human_cyp2c_liability": false,
-      "feline_ckd_and_adme_note": "Zero hepatic metabolism (100% renal active cation secretion via OCT2 x MATE2); GSE303653 shows cortical OCT2 rises 1.48x while MATE2 drops 0.48x in Stage 3 CKD, yet Stage 3-4 GFR/MATE2 collapse creates lactic-acidosis accumulation risk (plus poor clinical efficacy/GI intolerance in cats)."
+      "feline_ckd_and_adme_note": "Zero hepatic metabolism (100% renal active cation secretion via serial OCT2 + MATE2); GSE303653 shows cortical OCT2 rises 1.48x while MATE2 drops to 0.62x in Stage 3/4 CKD (serial harmonic conductance 0.871 per surviving nephron; intracellular PTEC cation ratio 2.39x), creating Stage 3-4 renal retention and lactic-acidosis risk alongside poor feline clinical efficacy/GI intolerance."
     },
     {
       "id": "glipizide",
@@ -741,9 +746,10 @@
       "smiles": "CC1=CN=C(C=N1)C(=O)NCCC2=CC=C(C=C2)S(=O)(=O)NC(=O)NC3CCCCC3",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
-      "likely_renal_clearance_ckd_adjust_flag": true,
+      "likely_renal_clearance_ckd_adjust_flag": false,
       "tier1_hidden_prometabolite_blindspot": false,
-      "n_tier2_para_hydroxylation_watches": 0,
+      "n_tier2_secondary_watches_total": 0,
+      "n_tier2_aryl_ether_watches": 0,
       "human_cyp2c_liability": true,
       "feline_ckd_and_adme_note": "Legacy oral feline hypoglycemic with poor clinical remission (<15%) and islet-amyloid acceleration concern: human clearance is >85% CYP2C9 -> directly hits feline CYP2C21P pseudogenization + CYP2C41 non-productive splicing (v3c), predicting prolonged/variable feline clearance & hypoglycemia/hepatotoxicity risk."
     }

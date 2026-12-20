@@ -1,14 +1,15 @@
 {
   "metadata": {
-    "description": "Project 1 v3d: 24-Compound Feline Oncology & High-Frequency Clinical Therapeutics Expansion Panel (PubChem-Verified)",
+    "description": "Project 1 v3d/v1.2.1: 24-Compound Feline Oncology & High-Frequency Clinical Therapeutics Expansion Panel (PubChem-Verified)",
     "created": "2026-12-19",
+    "version": "1.2.1",
     "script": "scripts/feline_oncology_clinical_expansion.py",
     "n_compounds": 24,
     "n_oncology": 12,
     "n_clinical": 12,
     "zero_overlap_with_v0_v1": true,
     "summary_counts": {
-      "parent_high_risk_alerts": 3,
+      "parent_high_risk_alerts": 4,
       "tier1_hidden_prometabolite_blindspots": 4,
       "v3c_cyp2c_collapse_watches": 4,
       "capecitabine_5fu_prodrug_flag": true
@@ -17,6 +18,7 @@
   "headline_alert_groups": {
     "parent_high_risk_ids": [
       "etoposide",
+      "capecitabine",
       "buprenorphine",
       "butorphanol"
     ],
@@ -44,6 +46,8 @@
       "smiles": "C1CNP(=O)(OC1)N(CCCl)CCCl",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
+      "combined_risk_tier_with_phase1": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "combined_triggered_flags_with_phase1": [],
       "likely_renal_clearance_ckd_adjust_flag": false,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": false,
@@ -66,13 +70,17 @@
       "parent_triggered_flags": [
         "UGT1A6_planar_or_polyphenol"
       ],
+      "combined_risk_tier_with_phase1": "MODERATE_METABOLIC_CAUTION",
+      "combined_triggered_flags_with_phase1": [
+        "UGT1A6_planar_or_polyphenol"
+      ],
       "likely_renal_clearance_ckd_adjust_flag": false,
       "n_phenolic_oh": 2,
       "tier1_hidden_prometabolite_blindspot": false,
       "tier1_unmasked_metabolites": [
         {
           "reaction": "aryl_O_demethylation",
-          "formula": "C26H24NO11",
+          "formula": "C26H27NO11",
           "newly_unmasked_flags": []
         }
       ],
@@ -90,13 +98,18 @@
       "smiles": "CCC1(CC2CC(C3=C(CCN(C2)C1)C4=CC=CC=C4N3)(C5=C(C=C6C(=C5)C78CCN9C7C(C=CC9)(C(C(C8N6C=O)(C(=O)OC)O)OC(=O)C)CC)OC)C(=O)OC)O",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
-      "likely_renal_clearance_ckd_adjust_flag": true,
+      "combined_risk_tier_with_phase1": "HIGH_RISK_PHASE1_PRODRUG_METABOLIC_TRAP",
+      "combined_triggered_flags_with_phase1": [
+        "PHASE1_PRO_METABOLITE_TIER1_TRAP_UNMASKED",
+        "phase1_tier1_unmasked:UGT1A6_planar_or_polyphenol"
+      ],
+      "likely_renal_clearance_ckd_adjust_flag": false,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": true,
       "tier1_unmasked_metabolites": [
         {
           "reaction": "aryl_O_demethylation",
-          "formula": "C45H48N4O10",
+          "formula": "C45H54N4O10",
           "newly_unmasked_flags": [
             "UGT1A6_planar_or_polyphenol"
           ]
@@ -116,13 +129,18 @@
       "smiles": "CCC1(CC2CC(C3=C(CCN(C2)C1)C4=CC=CC=C4N3)(C5=C(C=C6C(=C5)C78CCN9C7C(C=CC9)(C(C(C8N6C)(C(=O)OC)O)OC(=O)C)CC)OC)C(=O)OC)O",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
-      "likely_renal_clearance_ckd_adjust_flag": true,
+      "combined_risk_tier_with_phase1": "HIGH_RISK_PHASE1_PRODRUG_METABOLIC_TRAP",
+      "combined_triggered_flags_with_phase1": [
+        "PHASE1_PRO_METABOLITE_TIER1_TRAP_UNMASKED",
+        "phase1_tier1_unmasked:UGT1A6_planar_or_polyphenol"
+      ],
+      "likely_renal_clearance_ckd_adjust_flag": false,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": true,
       "tier1_unmasked_metabolites": [
         {
           "reaction": "aryl_O_demethylation",
-          "formula": "C45H50N4O9",
+          "formula": "C45H56N4O9",
           "newly_unmasked_flags": [
             "UGT1A6_planar_or_polyphenol"
           ]
@@ -142,6 +160,10 @@
       "smiles": "C1=CC(=C2C(=C1NCCNCCO)C(=O)C3=C(C=CC(=C3C2=O)O)O)NCCNCCO",
       "parent_risk_tier": "MODERATE_METABOLIC_CAUTION",
       "parent_triggered_flags": [
+        "UGT1A6_planar_or_polyphenol"
+      ],
+      "combined_risk_tier_with_phase1": "MODERATE_METABOLIC_CAUTION",
+      "combined_triggered_flags_with_phase1": [
         "UGT1A6_planar_or_polyphenol"
       ],
       "likely_renal_clearance_ckd_adjust_flag": false,
@@ -164,13 +186,22 @@
       "parent_triggered_flags": [
         "UGT1A6_planar_or_polyphenol"
       ],
+      "combined_risk_tier_with_phase1": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
+      "combined_triggered_flags_with_phase1": [
+        "UGT1A6_planar_or_polyphenol"
+      ],
       "likely_renal_clearance_ckd_adjust_flag": false,
       "n_phenolic_oh": 1,
       "tier1_hidden_prometabolite_blindspot": false,
       "tier1_unmasked_metabolites": [
         {
           "reaction": "aryl_O_demethylation",
-          "formula": "C28H26O13",
+          "formula": "C28H30O13",
+          "newly_unmasked_flags": []
+        },
+        {
+          "reaction": "aryl_O_demethylation",
+          "formula": "C28H30O13",
           "newly_unmasked_flags": []
         }
       ],
@@ -186,9 +217,15 @@
       "formula": "C15H22FN3O6",
       "mw": 359.35,
       "smiles": "CCCCCOC(=O)NC1=NC(=O)N(C=C1F)C2C(C(C(O2)C)O)O",
-      "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
-      "parent_triggered_flags": [],
-      "likely_renal_clearance_ckd_adjust_flag": true,
+      "parent_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
+      "parent_triggered_flags": [
+        "CES1_5FU_DPYD_fluoroacetate_prodrug_hazard_v3"
+      ],
+      "combined_risk_tier_with_phase1": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
+      "combined_triggered_flags_with_phase1": [
+        "CES1_5FU_DPYD_fluoroacetate_prodrug_hazard_v3"
+      ],
+      "likely_renal_clearance_ckd_adjust_flag": false,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": false,
       "tier1_unmasked_metabolites": [],
@@ -208,6 +245,8 @@
       "smiles": "CC1=C(C=C(C=C1)NC(=O)C2=CC=C(C=C2)CN3CCN(CC3)C)NC4=NC=CC(=N4)C5=CN=CC=C5",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
+      "combined_risk_tier_with_phase1": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "combined_triggered_flags_with_phase1": [],
       "likely_renal_clearance_ckd_adjust_flag": false,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": false,
@@ -226,6 +265,8 @@
       "smiles": "CC1=C(C=C(C=C1)NC(=O)C2=CC=C(C=C2)CN3CCN(CC3)C)NC4=NC(=CS4)C5=CN=CC=C5",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
+      "combined_risk_tier_with_phase1": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "combined_triggered_flags_with_phase1": [],
       "likely_renal_clearance_ckd_adjust_flag": false,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": false,
@@ -244,6 +285,8 @@
       "smiles": "CN(CC1=CN=C2C(=N1)C(=NC(=N2)N)N)C3=CC=C(C=C3)C(=O)NC(CCC(=O)O)C(=O)O",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
+      "combined_risk_tier_with_phase1": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "combined_triggered_flags_with_phase1": [],
       "likely_renal_clearance_ckd_adjust_flag": true,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": false,
@@ -264,6 +307,8 @@
       "smiles": "C1=CC(=CC=C1CC(C(=O)O)N)N(CCCl)CCCl",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
+      "combined_risk_tier_with_phase1": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "combined_triggered_flags_with_phase1": [],
       "likely_renal_clearance_ckd_adjust_flag": true,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": false,
@@ -282,6 +327,8 @@
       "smiles": "C1=CN(C(=O)N=C1N)C2C(C(C(O2)CO)O)(F)F",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
+      "combined_risk_tier_with_phase1": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "combined_triggered_flags_with_phase1": [],
       "likely_renal_clearance_ckd_adjust_flag": true,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": false,
@@ -300,6 +347,8 @@
       "smiles": "CCCC1OC2CC3C4CCC5=CC(=O)C=CC5(C4C(CC3(C2(O1)C(=O)CO)C)O)C",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
+      "combined_risk_tier_with_phase1": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "combined_triggered_flags_with_phase1": [],
       "likely_renal_clearance_ckd_adjust_flag": false,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": false,
@@ -318,11 +367,13 @@
       "smiles": "CC(C)(C(=O)NC(COCC1=CC=CC=C1)C(=O)N2CCC3=NN(C(=O)C3(C2)CC4=CC=CC=C4)C)N",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
-      "likely_renal_clearance_ckd_adjust_flag": true,
+      "combined_risk_tier_with_phase1": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "combined_triggered_flags_with_phase1": [],
+      "likely_renal_clearance_ckd_adjust_flag": false,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": false,
       "tier1_unmasked_metabolites": [],
-      "n_tier2_para_hydroxylation_watches": 1,
+      "n_tier2_para_hydroxylation_watches": 2,
       "v3c_mechanistic_flags": [],
       "feline_v3c_clinical_note": "FDA-approved ghrelin-receptor agonist for feline CKD weight loss (Elura); 0 phenolic OH / 0 Tier-1 pro-metabolite traps (Tier 2 phenyl watch only); CYP3A4/5 hepatic clearance avoids CKD GFR/OAT1 trapping (note transient glycemic elevation in diabetic cats)."
     },
@@ -336,6 +387,10 @@
       "smiles": "CC1C2C(C3C(C(=O)C(=C(C3(C(=O)C2=C(C4=C1C=CC=C4O)O)O)O)C(=O)N)N(C)C)O",
       "parent_risk_tier": "MODERATE_METABOLIC_CAUTION",
       "parent_triggered_flags": [
+        "UGT1A6_planar_or_polyphenol"
+      ],
+      "combined_risk_tier_with_phase1": "MODERATE_METABOLIC_CAUTION",
+      "combined_triggered_flags_with_phase1": [
         "UGT1A6_planar_or_polyphenol"
       ],
       "likely_renal_clearance_ckd_adjust_flag": false,
@@ -356,6 +411,8 @@
       "smiles": "C1C2N(C1=O)C(C(=CCO)O2)C(=O)O",
       "parent_risk_tier": "MODERATE_METABOLIC_CAUTION",
       "parent_triggered_flags": [],
+      "combined_risk_tier_with_phase1": "MODERATE_METABOLIC_CAUTION",
+      "combined_triggered_flags_with_phase1": [],
       "likely_renal_clearance_ckd_adjust_flag": true,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": false,
@@ -374,6 +431,10 @@
       "smiles": "CC(C)(C)C(C)(C1CC23CCC1(C4C25CCN(C3CC6=C5C(=C(C=C6)O)O4)CC7CC7)OC)O",
       "parent_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
       "parent_triggered_flags": [
+        "UGT1A6_planar_or_polyphenol"
+      ],
+      "combined_risk_tier_with_phase1": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
+      "combined_triggered_flags_with_phase1": [
         "UGT1A6_planar_or_polyphenol"
       ],
       "likely_renal_clearance_ckd_adjust_flag": false,
@@ -396,6 +457,10 @@
       "parent_triggered_flags": [
         "UGT1A6_planar_or_polyphenol"
       ],
+      "combined_risk_tier_with_phase1": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
+      "combined_triggered_flags_with_phase1": [
+        "UGT1A6_planar_or_polyphenol"
+      ],
       "likely_renal_clearance_ckd_adjust_flag": false,
       "n_phenolic_oh": 1,
       "tier1_hidden_prometabolite_blindspot": false,
@@ -414,6 +479,8 @@
       "smiles": "C1=CC(=C(C=C1F)F)C(CN2C=NC=N2)(CN3C=NC=N3)O",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
+      "combined_risk_tier_with_phase1": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "combined_triggered_flags_with_phase1": [],
       "likely_renal_clearance_ckd_adjust_flag": true,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": false,
@@ -432,11 +499,13 @@
       "smiles": "CCC(C)N1C(=O)N(C=N1)C2=CC=C(C=C2)N3CCN(CC3)C4=CC=C(C=C4)OCC5COC(O5)(CN6C=NC=N6)C7=C(C=C(C=C7)Cl)Cl",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
+      "combined_risk_tier_with_phase1": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "combined_triggered_flags_with_phase1": [],
       "likely_renal_clearance_ckd_adjust_flag": false,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": false,
       "tier1_unmasked_metabolites": [],
-      "n_tier2_para_hydroxylation_watches": 0,
+      "n_tier2_para_hydroxylation_watches": 1,
       "v3c_mechanistic_flags": [
         "v3c_strong_CYP3A_Pgp_DDI_inhibitor"
       ],
@@ -452,13 +521,18 @@
       "smiles": "CCCC1=NN(C2=C1N=C(NC2=O)C3=C(C=CC(=C3)S(=O)(=O)N4CCN(CC4)C)OCC)C",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
-      "likely_renal_clearance_ckd_adjust_flag": true,
+      "combined_risk_tier_with_phase1": "HIGH_RISK_PHASE1_PRODRUG_METABOLIC_TRAP",
+      "combined_triggered_flags_with_phase1": [
+        "PHASE1_PRO_METABOLITE_TIER1_TRAP_UNMASKED",
+        "phase1_tier1_unmasked:UGT1A6_planar_or_polyphenol"
+      ],
+      "likely_renal_clearance_ckd_adjust_flag": false,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": true,
       "tier1_unmasked_metabolites": [
         {
           "reaction": "aryl_O_deethylation",
-          "formula": "C20H23N6O4S",
+          "formula": "C20H26N6O4S",
           "newly_unmasked_flags": [
             "UGT1A6_planar_or_polyphenol"
           ]
@@ -480,13 +554,25 @@
       "smiles": "COC1=C(C=C2C(=C1)C(=NC(=N2)N3CCN(CC3)C(=O)C4=CC=CO4)N)OC",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
-      "likely_renal_clearance_ckd_adjust_flag": true,
+      "combined_risk_tier_with_phase1": "MODERATE_PHASE1_PRO_METABOLITE_TRAP_CAUTION",
+      "combined_triggered_flags_with_phase1": [
+        "PHASE1_PRO_METABOLITE_TIER1_TRAP_UNMASKED",
+        "phase1_tier1_unmasked:UGT1A6_planar_or_polyphenol"
+      ],
+      "likely_renal_clearance_ckd_adjust_flag": false,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": true,
       "tier1_unmasked_metabolites": [
         {
           "reaction": "aryl_O_demethylation",
-          "formula": "C18H17N5O4",
+          "formula": "C18H19N5O4",
+          "newly_unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ]
+        },
+        {
+          "reaction": "aryl_O_demethylation",
+          "formula": "C18H19N5O4",
           "newly_unmasked_flags": [
             "UGT1A6_planar_or_polyphenol"
           ]
@@ -506,6 +592,8 @@
       "smiles": "CN(C)CCC=C1C2=CC=CC=C2CCC3=CC=CC=C31",
       "parent_risk_tier": "MODERATE_METABOLIC_CAUTION",
       "parent_triggered_flags": [],
+      "combined_risk_tier_with_phase1": "MODERATE_METABOLIC_CAUTION",
+      "combined_triggered_flags_with_phase1": [],
       "likely_renal_clearance_ckd_adjust_flag": false,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": false,
@@ -526,6 +614,8 @@
       "smiles": "CN(C)CCCN1C2=CC=CC=C2CCC3=C1C=C(C=C3)Cl",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
+      "combined_risk_tier_with_phase1": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "combined_triggered_flags_with_phase1": [],
       "likely_renal_clearance_ckd_adjust_flag": false,
       "n_phenolic_oh": 0,
       "tier1_hidden_prometabolite_blindspot": false,

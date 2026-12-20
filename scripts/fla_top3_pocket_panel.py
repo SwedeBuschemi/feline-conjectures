@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Project 2 v3b — Pocket Physicochemistry & Pre-Registered Wet-Lab Anchor-Scan Kit
+Project 2 v3b (v1.2.1) — Pocket Physicochemistry & Pre-Registered Wet-Lab Anchor-Scan Kit
 for the Top-3 High-Impact Unsolved Feline MHC Class I (FLA) Alleles.
 
 Strictly honors BOTH pre-registered FLA Class I & Class II transfer gate FAIL verdicts
@@ -19,20 +19,21 @@ Solving these 3 alleles lifts diploid carrier coverage in Holmes et al. (2013) f
 For each target allele, this script:
   1. Reads the exact 34-position mature heavy-chain map from `data/fla-pseudosequences.json`
      (never hand-counted).
-  2. Computes exact B-pocket (P2 anchor: pos 7, 9, 24, 45, 63, 66, 67, 70, 99),
-     F-pocket (P9 anchor: pos 77, 80, 81, 84, 95, 97, 114, 116, 118, 143, 147),
-     and A-pocket (P1 rim: pos 59, 62, 63, 159, 163, 167, 171) physicochemical profiles
-     (formal charge at pH 7.4, Kyte-Doolittle hydropathy, side-chain volume A^3)
-     against all 3 crystal-solved feline MHC-I alleles:
-       - FLAI-E*01801 (PDB 5XMF)
-       - FLAI-E*00301 (PDB 7XQU)
-       - FLAI-K*00701 (PDB 7XQT)
-     plus nearest HLA comparators in `data/hla-pseudosequence-reference.json`.
-  3. Designs a pre-registered 16-peptide synthetic thermal-shift (DSF/nanoDSF) and
-     refolding anchor-scan kit per allele (12 single-axis P2 & P9 physicochemical probes
-     on a neutral poly-alanine scaffold + 2 solved-template cross-controls + 1 positive
-     empirical feline reference + 1 disrupted-anchor negative control), with explicit
-     pre-registered falsification predictions for each pocket difference.
+  2. Computes exact canonical Saper/Chelvanayagam/Sidney pocket profiles unified with
+     `scripts/fla_groove_and_fcov_map.py`:
+       - A-pocket (P1 rim: 9 pos — 7, 59, 62, 63, 66, 159, 163, 167, 171),
+       - B-pocket (P2 anchor: 9 pos — 7, 9, 24, 45, 63, 66, 67, 70, 99),
+       - C/D/E central groove pockets (including pos 97 & 114),
+       - F-pocket (P9 anchor: 9 pos — 77, 80, 81, 84, 95, 116, 118, 143, 147),
+     against all 3 crystal-solved feline MHC-I alleles (verified directly against RCSB PDB):
+       - FLAI-E*01801 (PDB 5XMF/5XMM, FIV Gag 40-48 `RMANVSTGR`, basic P9=R/K)
+       - FLAI-E*00301 (PDB 7XQU, FCoV N `FLEQIDAYK`, P2=L/P/V/I/A, P9=K/R/H/I/F/L)
+       - FLAI-K*00701 (PDB 7XQT `RSAVEDLLF` Type I FCoV S2; PDB 7XQS `RSFIEDLLF`)
+     plus all 10,481 HLA comparators in `data/hla-pseudosequence-reference.json`.
+  3. Designs a unified, unconfounded, 100%-soluble 16-unique-peptide factorial thermal-shift
+     (DSF/nanoDSF) and MHC-I refolding master scan kit (`A-[P2]-AAKIA-[P9]` with solvent-exposed
+     TCR-facing P5=Lys ensuring >=1 ionized residue per peptide; 16 synthesis tubes -> 48
+     allele x peptide measurements across the 3 alleles with zero duplicate sequences).
 
 Usage:
     python scripts/fla_top3_pocket_panel.py --selftest
@@ -45,7 +46,13 @@ import json
 import sys
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from fla_groove_and_fcov_map import POCKET_POSITIONS as CANONICAL_POCKETS
+
+BASE = SCRIPT_DIR.parent
 FLA_PSEUDO_PATH = BASE / "data" / "fla-pseudosequences.json"
 HLA_REF_PATH = BASE / "data" / "hla-pseudosequence-reference.json"
 FLA_POP_PATH = BASE / "data" / "fla-population-frequency-coverage.json"
@@ -53,16 +60,38 @@ DEFAULT_OUT = BASE / "data" / "fla-top3-wetlab-scan-kit.json"
 
 TARGET_UNSOLVED_ALLELES = ["FLAI-K*00302", "FLAI-K*00501", "FLAI-H*00601"]
 SOLVED_CRYSTAL_ALLELES = {
-    "FLAI-E*01801": {"pdb": "5XMF", "known_motif": "P2=R/K/H (acidic B-pocket E63/D?), P9=Y/F/W/L (aromatic/hydrophobic F-pocket)", "crystal_peptide": "RRIYDLIEL (FIV/viral)"},
-    "FLAI-E*00301": {"pdb": "7XQU", "known_motif": "P2=L/I/V/M, P9=K/R/Y/F (acidic F-pocket D116)", "crystal_peptide": "RLQSLQTYV"},
-    "FLAI-K*00701": {"pdb": "7XQT", "known_motif": "P2=S/T/A/V (small/polar B-pocket), P9=F/Y/L/M (hydrophobic F-pocket V116)", "crystal_peptide": "RSAIEDLLF (FCoV S2)"},
+    "FLAI-E*01801": {
+        "pdb": "5XMF",
+        "additional_pdbs": ["5XMM"],
+        "known_motif": "P1!=D; P2 in {M,T,A,V,I,L,S} (E63 B-pocket); P9 in {R,K} (acidic D77/D116 F-pocket; Liang et al. 2018 PMID:29263258)",
+        "crystal_peptide": "RMANVSTGR",
+        "crystal_peptide_origin": "FIV Gag 40-48 (PDB 5XMF)",
+    },
+    "FLAI-E*00301": {
+        "pdb": "7XQU",
+        "additional_pdbs": [],
+        "known_motif": "P2 in {P,L,V,I,A}; P9 in {K,R,H,I,F,L} (acidic D77/D116 + R97 F/C-pocket; Qiao et al. 2025 PMID:40073263)",
+        "crystal_peptide": "FLEQIDAYK",
+        "crystal_peptide_origin": "FCoV Nucleocapsid 317-325 (PDB 7XQU)",
+    },
+    "FLAI-K*00701": {
+        "pdb": "7XQT",
+        "additional_pdbs": ["7XQS"],
+        "known_motif": "P2 in {S,N,E,T,Q} (polar B-pocket); P9 in {L,I,V,F,W} (neutral N77/V116 F-pocket; Qiao et al. 2025 PMID:40073263)",
+        "crystal_peptide": "RSAVEDLLF",
+        "crystal_peptide_origin": "Type I FCoV Spike S2 fusion peptide (PDB 7XQT; PDB 7XQS=RSFIEDLLF; FCoV-23 P4 variant=RSAIEDLLF)",
+    },
 }
 
-# Standard mature MHC class I pocket definitions (subset of NetMHCpan 34 contact positions)
+# Unified canonical structural MHC class I pocket definitions from scripts/fla_groove_and_fcov_map.py
+# (Saper 1991; Chelvanayagam 1996; Sidney 2008; mature heavy-chain 1-based numbering)
 POCKET_POSITIONS: dict[str, list[int]] = {
-    "A_pocket": [59, 62, 63, 159, 163, 167, 171],
-    "B_pocket": [7, 9, 24, 45, 63, 66, 67, 70, 99],
-    "F_pocket": [77, 80, 81, 84, 95, 97, 114, 116, 118, 143, 147],
+    "A_pocket": list(CANONICAL_POCKETS["A"]),  # [7, 59, 62, 63, 66, 159, 163, 167, 171]
+    "B_pocket": list(CANONICAL_POCKETS["B"]),  # [7, 9, 24, 45, 63, 66, 67, 70, 99]
+    "C_pocket": list(CANONICAL_POCKETS["C"]),  # [9, 70, 73, 74, 97]
+    "D_pocket": list(CANONICAL_POCKETS["D"]),  # [99, 114, 156, 159]
+    "E_pocket": list(CANONICAL_POCKETS["E"]),  # [97, 114, 147, 152, 156]
+    "F_pocket": list(CANONICAL_POCKETS["F"]),  # [77, 80, 81, 84, 95, 116, 118, 143, 147]
 }
 
 # Physicochemical tables: formal charge at pH 7.4, Kyte-Doolittle hydropathy, Zamyatnin residue volume (A^3)
@@ -113,57 +142,53 @@ def diff_positions(pseq_a: str, pseq_b: str, pos_list: list[int]) -> list[str]:
 
 def build_16_peptide_kit(allele: str, pockets: dict) -> list[dict]:
     """
-    Pre-registered 16-peptide synthetic thermal-shift (DSF/nanoDSF) & MHC-I refolding
-    anchor-scan kit per allele (all exact 9-mers).
-    Scaffold: A-[P2]-AAAIA-[P9] (neutral alanine backbone with P6=I secondary stabilizer
-    and minimal self-aggregation; isolates P2 B-pocket & P9 F-pocket binding energy cleanly).
+    Pre-registered 16-unique-peptide synthetic thermal-shift (DSF/nanoDSF) & MHC-I refolding
+    factorial master kit (identical 16-peptide synthesis panel assayed across all 3 alleles
+    for unconfounded cross-allele delta-Tm comparisons; 0 duplicate sequences).
+
+    Backbone: A-[P2]-AAKIA-[P9]
+      - P1=Ala & P2=Leu & P9=Phe form the neutral, non-clashing reference cell (Slot 1: ALAAKIAAF),
+        avoiding electrostatic confounders at pos62 (E62 vs R62) while matching the empirical
+        hydrophobic/aromatic intersection of solved feline MHC-I grooves.
+      - Central TCR-facing solvent-exposed P5=Lys guarantees >=1 ionized side chain at pH 7.4-8.0
+        on every synthetic peptide, preventing poly-alanine precipitation in aqueous refolding buffer.
     """
-    # Select default P9 anchor for P2 scan & default P2 anchor for P9 scan from pocket chemistry
-    f_charge = pockets["F_pocket"]["net_charge_pH74"]
-    b_charge = pockets["B_pocket"]["net_charge_pH74"]
     a_62 = pockets["A_pocket"]["by_position"]["62"]
     a_167 = pockets["A_pocket"]["by_position"]["167"]
-
-    # Default P9 probe: F (hydrophobic/aromatic universal) + explicit K/R basic probes for acidic F-pockets (D116!)
-    p9_ref = "F" if f_charge >= -1.5 else "K"
-    p2_ref = "L" if b_charge >= 0 else "R"
+    f_77 = pockets["F_pocket"]["by_position"]["77"]
+    c_97 = pockets["C_pocket"]["by_position"]["97"]
 
     kit: list[dict] = [
-        # Block 1: 6 P2 (B-pocket) orthogonal physicochemical anchor probes (fixing P9=p9_ref)
-        {"slot": 1, "group": "P2_B_pocket_scan", "peptide": f"ALAAAIAA{p9_ref}", "probe_axis": "P2=Leu (aliphatic hydrophobic)", "p2": "L", "p9": p9_ref},
-        {"slot": 2, "group": "P2_B_pocket_scan", "peptide": f"AYAAAIAA{p9_ref}", "probe_axis": "P2=Tyr (bulky aromatic/polar)", "p2": "Y", "p9": p9_ref},
-        {"slot": 3, "group": "P2_B_pocket_scan", "peptide": f"ASAAAIAA{p9_ref}", "probe_axis": "P2=Ser (small polar, 7XQT-like)", "p2": "S", "p9": p9_ref},
-        {"slot": 4, "group": "P2_B_pocket_scan", "peptide": f"ARAAAIAA{p9_ref}", "probe_axis": "P2=Arg (cationic; tests acidic B-pocket / E62-E67)", "p2": "R", "p9": p9_ref},
-        {"slot": 5, "group": "P2_B_pocket_scan", "peptide": f"AEAAAIAA{p9_ref}", "probe_axis": "P2=Glu (anionic; tests cationic R62 electrostatic switch)", "p2": "E", "p9": p9_ref},
-        {"slot": 6, "group": "P2_B_pocket_scan", "peptide": f"APAAAIAA{p9_ref}", "probe_axis": "P2=Pro (rigid imino kink, HLA-B7-like test)", "p2": "P", "p9": p9_ref},
-        # Block 2: 6 P9 (F-pocket) orthogonal physicochemical anchor probes (fixing P2=p2_ref)
-        {"slot": 7, "group": "P9_F_pocket_scan", "peptide": f"A{p2_ref}AAAIAAF", "probe_axis": "P9=Phe (bulky aromatic)", "p2": p2_ref, "p9": "F"},
-        {"slot": 8, "group": "P9_F_pocket_scan", "peptide": f"A{p2_ref}AAAIAAL", "probe_axis": "P9=Leu (aliphatic hydrophobic)", "p2": p2_ref, "p9": "L"},
-        {"slot": 9, "group": "P9_F_pocket_scan", "peptide": f"A{p2_ref}AAAIAAY", "probe_axis": "P9=Tyr (polar aromatic)", "p2": p2_ref, "p9": "Y"},
-        {"slot": 10, "group": "P9_F_pocket_scan", "peptide": f"A{p2_ref}AAAIAAK", "probe_axis": "P9=Lys (cationic; tests acidic D77/D116 F-pocket floor)", "p2": p2_ref, "p9": "K"},
-        {"slot": 11, "group": "P9_F_pocket_scan", "peptide": f"A{p2_ref}AAAIAAR", "probe_axis": "P9=Arg (guanidinium; tests deep acidic F-pocket)", "p2": p2_ref, "p9": "R"},
-        {"slot": 12, "group": "P9_F_pocket_scan", "peptide": f"A{p2_ref}AAAIAAV", "probe_axis": "P9=Val (compact beta-branched hydrophobic)", "p2": p2_ref, "p9": "V"},
-        # Block 3: 1 A-pocket (P1) wall probe specifically testing E62/R62 & W167S polymorphism
-        {
-            "slot": 13,
-            "group": "P1_A_pocket_wall_probe",
-            "peptide": f"D{p2_ref}AAAIAA{p9_ref}" if a_62 == "R" else f"K{p2_ref}AAAIAA{p9_ref}",
-            "probe_axis": f"P1 charge-complement probe for pos62={a_62} & pos167={a_167} (tests A-pocket wall steric/electrostatic tolerance)",
-            "p2": p2_ref,
-            "p9": p9_ref,
-        },
-        # Block 4: 2 crystal-solved feline cross-binding controls (tests motif sharing with 7XQT & 7XQU)
-        {"slot": 14, "group": "feline_crystal_cross_control", "peptide": "RSAIEDLLF", "probe_axis": "Empirical FCoV-23 S2 fusion-peptide anchor (solved 7XQT FLAI-K*00701)", "p2": "S", "p9": "F"},
-        {"slot": 15, "group": "feline_crystal_cross_control", "peptide": "RLQSLQTYV", "probe_axis": "Empirical solved 7XQU (FLAI-E*00301) reference peptide", "p2": "L", "p9": "V"},
-        # Block 5: 1 disrupted-anchor negative control (poly-Gly/Asp incompatible at both P2 and P9)
-        {"slot": 16, "group": "negative_anchor_control", "peptide": "ADGGGGGGD", "probe_axis": "Disrupted B/F-pocket negative control (anionic P2=D + anionic P9=D + flexible Gly core; expected delta-Tm ~0 C)", "p2": "D", "p9": "D"},
+        # Block 1: 6 P2 (B-pocket) orthogonal probes at fixed P1=A, P9=F (Slot 1 serves as common reference cell)
+        {"slot": 1, "group": "P2_B_pocket_scan_and_master_reference", "peptide": "ALAAKIAAF", "probe_axis": "Master reference cell: P1=Ala, P2=Leu (aliphatic), P5=Lys (solvent solubility tag), P9=Phe", "p1": "A", "p2": "L", "p9": "F"},
+        {"slot": 2, "group": "P2_B_pocket_scan", "peptide": "ASAAKIAAF", "probe_axis": "P2=Ser (small polar, 7XQT FLAI-K*00701-like; vs Slot 1)", "p1": "A", "p2": "S", "p9": "F"},
+        {"slot": 3, "group": "P2_B_pocket_scan", "peptide": "APAAKIAAF", "probe_axis": "P2=Pro (rigid imino kink, 7XQU FLAI-E*00301 P2-Pro test; vs Slot 1)", "p1": "A", "p2": "P", "p9": "F"},
+        {"slot": 4, "group": "P2_B_pocket_scan", "peptide": "AYAAKIAAF", "probe_axis": "P2=Tyr (bulky aromatic/polar B-pocket depth test; vs Slot 1)", "p1": "A", "p2": "Y", "p9": "F"},
+        {"slot": 5, "group": "P2_B_pocket_scan", "peptide": "ARAAKIAAF", "probe_axis": f"P2=Arg (cationic; tests E67 floor vs pos62={a_62} rim repulsion; vs Slot 1)", "p1": "A", "p2": "R", "p9": "F"},
+        {"slot": 6, "group": "P2_B_pocket_scan", "peptide": "AEAAKIAAF", "probe_axis": f"P2=Glu (anionic; tests pos62={a_62} electrostatic rescue vs E67 floor; vs Slot 1)", "p1": "A", "p2": "E", "p9": "F"},
+        # Block 2: 4 additional P9 (F-pocket) orthogonal probes at fixed P1=A, P2=L (paired with Slot 1 P9=F -> 5 P9 states)
+        {"slot": 7, "group": "P9_F_pocket_scan", "peptide": "ALAAKIAAL", "probe_axis": "P9=Leu (aliphatic hydrophobic; vs Slot 1 P9=Phe)", "p1": "A", "p2": "L", "p9": "L"},
+        {"slot": 8, "group": "P9_F_pocket_scan", "peptide": "ALAAKIAAY", "probe_axis": "P9=Tyr (polar para-OH aromatic; vs Slot 1 P9=Phe)", "p1": "A", "p2": "L", "p9": "Y"},
+        {"slot": 9, "group": "P9_F_pocket_scan", "peptide": "ALAAKIAAK", "probe_axis": f"P9=Lys (cationic amine; tests pos77={f_77}/D116/pos97={c_97} F-pocket charge; vs Slot 1)", "p1": "A", "p2": "L", "p9": "K"},
+        {"slot": 10, "group": "P9_F_pocket_scan", "peptide": "ALAAKIAAR", "probe_axis": f"P9=Arg (guanidinium, 5XMF-like; tests pos77={f_77}/D116 vs pos97={c_97}; vs Slot 1)", "p1": "A", "p2": "L", "p9": "R"},
+        # Block 3: 2 P1 (A-pocket) probes separately isolating E62R electrostatics (Slot 11) and W167S steric volume (Slot 12)
+        {"slot": 11, "group": "P1_A_pocket_electrostatic_probe", "peptide": "DLAAKIAAF", "probe_axis": f"P1=Asp (anionic P1, excluded in 5XMF; tests pos62={a_62} E62 repulsion vs R62 salt bridge; vs Slot 1)", "p1": "D", "p2": "L", "p9": "F"},
+        {"slot": 12, "group": "P1_A_pocket_steric_wall_probe", "peptide": "WLAAKIAAF", "probe_axis": f"P1=Trp (bulky 227.8 A^3 indole; directly tests A-pocket steric wall opening W167S at pos167={a_167}; vs Slot 1)", "p1": "W", "p2": "L", "p9": "F"},
+        # Block 4: All 3 RCSB-verified empirical feline MHC-I crystal peptides (5XMF, 7XQU, 7XQT)
+        {"slot": 13, "group": "feline_crystal_cross_control", "peptide": "RMANVSTGR", "probe_axis": "Empirical solved PDB 5XMF (FLAI-E*01801) FIV Gag 40-48 crystal peptide (P2=M, P9=R)", "p1": "R", "p2": "M", "p9": "R"},
+        {"slot": 14, "group": "feline_crystal_cross_control", "peptide": "FLEQIDAYK", "probe_axis": "Empirical solved PDB 7XQU (FLAI-E*00301) FCoV Nucleocapsid crystal peptide (P2=L, P9=K)", "p1": "F", "p2": "L", "p9": "K"},
+        {"slot": 15, "group": "feline_crystal_cross_control", "peptide": "RSAVEDLLF", "probe_axis": "Empirical solved PDB 7XQT (FLAI-K*00701) Type I FCoV S2 fusion crystal peptide (P2=S, P9=F)", "p1": "R", "p2": "S", "p9": "F"},
+        # Block 5: 1 disrupted-anchor negative control (soluble zwitterionic Gly core with anionic P2=D and P9=D)
+        {"slot": 16, "group": "negative_anchor_control", "peptide": "ADGGKGGGD", "probe_axis": "Disrupted B/F-pocket negative control (anionic P2=D + anionic P9=D + flexible Gly core + P5=K; expected delta-Tm ~0 C)", "p1": "A", "p2": "D", "p9": "D"},
     ]
-    assert len(kit) == 16
-    assert all(len(p["peptide"]) == 9 for p in kit)
+    peps = [p["peptide"] for p in kit]
+    assert len(kit) == 16 and len(set(peps)) == 16, f"Duplicate peptide in kit for {allele}: {peps}"
+    assert all(len(p) == 9 for p in peps)
+    assert all(any(ch in ("K", "R", "D", "E") for ch in p) for p in peps), "Every kit peptide must carry >=1 ionized residue for aqueous solubility"
     return kit
 
 
-def build_top3_panel(out_path: Path) -> dict:
+def build_top3_panel(out_path: Path | None = None) -> dict:
     fla_data = json.loads(FLA_PSEUDO_PATH.read_text(encoding="utf-8"))
     pos_list: list[int] = fla_data["metadata"]["position_list"]["positions"]
     pos_to_idx = {p: i for i, p in enumerate(pos_list)}
@@ -175,14 +200,16 @@ def build_top3_panel(out_path: Path) -> dict:
         if a not in by_allele:
             raise KeyError(f"Missing 34-pos pseudosequence for {a} in {FLA_PSEUDO_PATH}")
 
-    # Load HLA reference comparators
+    # Load all 10,481 HLA reference comparators from data/hla-pseudosequence-reference.json
     hla_data = json.loads(HLA_REF_PATH.read_text(encoding="utf-8"))
-    hla_comps = {}
-    for entry in hla_data.get("comparator_alleles", []):
-        if entry.get("pseudosequence") and len(entry["pseudosequence"]) == 34:
-            hla_comps[entry["allele"]] = entry["pseudosequence"]
+    hla_comps: dict[str, str] = {}
+    for ha, hps in hla_data.get("pseudosequences", {}).items():
+        if hps and len(hps) == 34:
+            hla_comps[ha] = hps
     if "hla_a0201_anchor" in hla_data:
         hla_comps["HLA-A*02:01"] = hla_data["hla_a0201_anchor"]["pseudosequence"]
+    if len(hla_comps) < 10000:
+        raise RuntimeError(f"Expected >=10,000 HLA pseudosequences in {HLA_REF_PATH}, loaded only {len(hla_comps)}")
 
     # Verify exact Holmes 2013 diploid cat coverage lift from data/fla-population-frequency-coverage.json
     pop_data = json.loads(FLA_POP_PATH.read_text(encoding="utf-8"))
@@ -205,6 +232,9 @@ def build_top3_panel(out_path: Path) -> dict:
         ps = by_allele[sa]
         solved_profiles[sa] = {
             "pdb": meta["pdb"],
+            "additional_pdbs": meta["additional_pdbs"],
+            "crystal_peptide": meta["crystal_peptide"],
+            "crystal_peptide_origin": meta["crystal_peptide_origin"],
             "pseudosequence_34": ps,
             "known_motif": meta["known_motif"],
             "pockets": {pk: extract_pocket(ps, pos_to_idx, pos) for pk, pos in POCKET_POSITIONS.items()},
@@ -224,6 +254,7 @@ def build_top3_panel(out_path: Path) -> dict:
             f_diffs = diff_positions(solved_profiles[sa]["pockets"]["F_pocket"]["sequence"], pockets["F_pocket"]["sequence"], POCKET_POSITIONS["F_pocket"])
             vs_solved[sa] = {
                 "pdb": smeta["pdb"],
+                "crystal_peptide": smeta["crystal_peptide"],
                 "identity_34pos": f"{34 - len(diffs_34)}/34",
                 "identity_34pos_pct": round(100.0 * (34 - len(diffs_34)) / 34.0, 2),
                 "b_pocket_identity": f"{len(POCKET_POSITIONS['B_pocket']) - len(b_diffs)}/{len(POCKET_POSITIONS['B_pocket'])}",
@@ -233,16 +264,16 @@ def build_top3_panel(out_path: Path) -> dict:
                 "all_34_diffs_solved_to_target": diffs_34,
             }
 
-        # Closest HLA comparator (for documenting sequence divergence / gate-FAIL transparency ONLY)
-        best_hla = None
-        best_hla_id = -1
-        for ha, hps in hla_comps.items():
-            nid = sum(1 for x, y in zip(ps, hps) if x == y)
-            if nid > best_hla_id:
-                best_hla_id = nid
-                best_hla = ha
+        # Closest HLA comparator across all 10,481 IMGT/HLA alleles (deterministic tie-break by shorter/canonical allele name)
+        hla_ranked = sorted(
+            ((sum(1 for x, y in zip(ps, hps) if x == y), ha) for ha, hps in hla_comps.items()),
+            key=lambda kv: (-kv[0], len(kv[1]), kv[1]),
+        )
+        best_hla_id, best_hla = hla_ranked[0]
+        tied_best_hla = [ha for nid, ha in hla_ranked if nid == best_hla_id]
+        a0201_id = sum(1 for x, y in zip(ps, hla_comps["HLA-A*02:01"]) if x == y)
 
-        # Count how many catalog alleles share exact 34-pos or exact B+F pocket with this target allele
+        # Count how many catalog alleles share exact 34-pos or exact canonical B+F pocket with this target allele
         exact_34_reach = sorted(a for a, p in by_allele.items() if p == ps)
         bf_sig = pockets["B_pocket"]["sequence"] + "|" + pockets["F_pocket"]["sequence"]
         exact_bf_reach = sorted(
@@ -259,10 +290,15 @@ def build_top3_panel(out_path: Path) -> dict:
             "pockets": pockets,
             "comparison_to_3_solved_feline_crystals": vs_solved,
             "nearest_hla_comparator_info_only": {
+                "n_hla_alleles_searched": len(hla_comps),
                 "allele": best_hla,
-                "identity_34pos": f"{best_hla_id}/34" if best_hla else None,
-                "identity_pct": round(100.0 * best_hla_id / 34.0, 2) if best_hla else None,
-                "extrapolation_policy": "FORBIDDEN (FLA Class I transfer gate FAILED; experimental refolding required)",
+                "n_tied_at_max_identity": len(tied_best_hla),
+                "sample_tied_alleles": tied_best_hla[:5],
+                "identity_34pos": f"{best_hla_id}/34",
+                "identity_pct": round(100.0 * best_hla_id / 34.0, 2),
+                "hla_a0201_reference_identity_34pos": f"{a0201_id}/34 ({round(100.0 * a0201_id / 34.0, 2)}%)",
+                "hla_p10_interpolation_gate_threshold_pct": 97.06,
+                "extrapolation_policy": "FORBIDDEN (FLA Class I transfer gate FAILED: 67.65%-73.53% << 97.06% HLA P10 gate; experimental refolding required)",
             },
             "wetlab_16_peptide_anchor_scan_kit": build_16_peptide_kit(ta, pockets),
         }
@@ -275,10 +311,13 @@ def build_top3_panel(out_path: Path) -> dict:
     h6_ps = by_allele["FLAI-H*00601"]
     h6_vs_k5_diffs = diff_positions(k5_ps, h6_ps, pos_list)
 
+    net_new_bf_union = sorted({a for ta in TARGET_UNSOLVED_ALLELES for a in unsolved_profiles[ta]["catalog_exact_BF_pocket_reach"]})
+
     doc = {
         "metadata": {
-            "description": "Project 2 v3b: Pocket Physicochemistry & Pre-Registered 16-Peptide Wet-Lab Thermal-Shift/Refolding Scan Kit for Top-3 Unsolved FLA Class I Alleles",
+            "description": "Project 2 v3b/v1.2.1: Unified Pocket Physicochemistry & Pre-Registered 16-Unique-Peptide Factorial Wet-Lab Thermal-Shift/Refolding Master Scan Kit for Top-3 Unsolved FLA Class I Alleles",
             "created": "2026-12-19",
+            "version": "1.2.1",
             "script": "scripts/fla_top3_pocket_panel.py",
             "guardrail": (
                 "Honors FLA Class I and Class II transfer gate FAIL verdicts: strictly ZERO NetMHCpan, "
@@ -286,7 +325,10 @@ def build_top3_panel(out_path: Path) -> dict:
                 "All sequences are experimental wet-lab DSF/refolding probes designed to measure empirical motifs."
             ),
             "target_alleles": TARGET_UNSOLVED_ALLELES,
-            "total_kit_peptides_3_alleles": 48,
+            "n_hla_comparators_searched": len(hla_comps),
+            "unique_peptides_to_synthesize_master_kit": 16,
+            "total_allele_by_peptide_measurements": 48,
+            "catalog_canonical_BF_pocket_reach_added": len(net_new_bf_union),
         },
         "holmes_2013_diploid_coverage_impact": {
             "n_cats": len(per_cat),
@@ -306,33 +348,41 @@ def build_top3_panel(out_path: Path) -> dict:
                     unsolved_profiles["FLAI-K*00302"]["pockets"]["F_pocket"]["sequence"]
                     == unsolved_profiles["FLAI-K*00501"]["pockets"]["F_pocket"]["sequence"]
                 ),
+                "f_pocket_identical_to_solved_7xqu_flai_e00301": (
+                    unsolved_profiles["FLAI-K*00302"]["pockets"]["F_pocket"]["sequence"]
+                    == solved_profiles["FLAI-E*00301"]["pockets"]["F_pocket"]["sequence"]
+                ),
                 "prediction": (
                     "FLAI-K*00302 and FLAI-K*00501 are 32/34 identical across the entire peptide-binding groove "
-                    "(100% identical C/D/E/F pockets, including acidic F-pocket D77/D116), differing ONLY at "
-                    "A/B-pocket rim pos62 (E62R charge reversal -1 -> +1) and pos63 (Q63N). Pre-registered test: "
-                    "both alleles should share an identical P9 anchor preference (Slots 7-12) while diverging in "
-                    "P1/P2 electrostatic tolerance (Slots 4, 5, 13)."
+                    "(100% identical C/D/E/F pockets, sharing exact 9/9 canonical F-pocket DTMYIDYTW with solved 7XQU FLAI-E*00301), "
+                    "differing ONLY at A/B-pocket rim pos62 (E62R charge reversal -1 -> +1) and pos63 (Q63N). Pre-registered test: "
+                    "assayed against the identical 16-peptide master kit, both alleles should share an identical P9 delta-Tm rank order "
+                    "(Slots 1, 7-10) while diverging selectively in P1/P2 electrostatic tolerance (Slots 5, 6, 11)."
                 ),
             },
             "hypothesis_2_h00601_first_fla_h_structure_and_w167s_a_pocket": {
                 "identity_to_k00501": f"{34 - len(h6_vs_k5_diffs)}/34",
                 "diffs_k00501_to_h00601": h6_vs_k5_diffs,
                 "pos167_a_pocket_wall": unsolved_profiles["FLAI-H*00601"]["pockets"]["A_pocket"]["by_position"]["167"],
-                "f_pocket_net_charge": unsolved_profiles["FLAI-H*00601"]["pockets"]["F_pocket"]["net_charge_pH74"],
+                "canonical_9pos_f_pocket_net_charge": unsolved_profiles["FLAI-H*00601"]["pockets"]["F_pocket"]["net_charge_pH74"],
+                "adjacent_pos97_c_e_floor": unsolved_profiles["FLAI-H*00601"]["pockets"]["C_pocket"]["by_position"]["97"],
                 "prediction": (
                     "FLAI-H*00601 is the highest-leverage entry point into the completely unsolved FLAI-H locus "
                     "(0 crystals). Relative to FLAI-K*00501, it keeps an exact 9/9 identical B-pocket (YYAMNNENY) "
-                    "while flipping F-pocket net charge from -2.0 to 0.0 via D77N + T97R (plus M81A steric expansion) "
-                    "and carrying W167S in the A-pocket wall -> natural 3-allele factorial contrast predicting shared P2 "
-                    "anchor with K*00501 but divergent P9 specificity (Slots 7-12) and broadened P1 tolerance (Slot 13)."
+                    "while shifting canonical 9-pos F-pocket charge from -2.0 to -1.0 via D77N (+ M81A steric expansion) "
+                    "plus adjacent C/E-floor T97R (+1.0, combined C-terminal pocket charge 0.0) and W167S in the A-pocket wall. "
+                    "Assayed on the identical A-[P2]-AAKIA-[P9] master kit, H*00601 should match K*00501's P2 profile (Slots 1-6) "
+                    "while diverging in basic P9=K/R vs hydrophobic P9=F/L preference (Slots 1, 7-10) and selectively stabilizing "
+                    "bulky P1=Trp (Slot 12: WLAAKIAAF vs Slot 1: ALAAKIAAF) via W167S steric opening."
                 ),
             },
         },
         "solved_feline_crystal_reference_profiles": solved_profiles,
         "top3_unsolved_allele_profiles_and_kits": unsolved_profiles,
     }
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
+    if out_path is not None:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
     return doc
 
 
@@ -347,50 +397,78 @@ def selftest() -> int:
         else:
             print(f"[PASS] {label}" + (f" -- {detail}" if detail else ""))
 
-    check("1. Stored fla-top3-wetlab-scan-kit.json exists on disk", DEFAULT_OUT.exists(), str(DEFAULT_OUT))
-    if DEFAULT_OUT.exists():
-        saved = json.loads(DEFAULT_OUT.read_text(encoding="utf-8"))
-        cov = saved["holmes_2013_diploid_coverage_impact"]
-        check(
-            "2. Holmes 2013 diploid coverage lifts from 7/12 (58.33%) to 11/12 (91.67%)",
-            cov["baseline_3_solved_crystals_covered_cats"] == 7
-            and cov["post_top3_solved_covered_cats"] == 11
-            and cov["post_top3_diploid_coverage_pct"] == 91.67,
-            f"{cov['baseline_3_solved_crystals_covered_cats']}/12 -> {cov['post_top3_solved_covered_cats']}/12 ({cov['post_top3_diploid_coverage_pct']}%)",
-        )
-        h1 = saved["pre_registered_experimental_hypotheses"]["hypothesis_1_k00302_vs_k00501_twin_groove_switch"]
-        check(
-            "3. K*00302 vs K*00501 verified as exact 32/34 twin-groove switch (E62R, Q63N) with 100% identical F-pocket",
-            h1["identity_34pos"] == "32/34"
-            and h1["exact_diffs_k00302_to_k00501"] == ["E62R", "Q63N"]
-            and h1["f_pocket_100pct_identical"] is True,
-            str(h1["exact_diffs_k00302_to_k00501"]),
-        )
-        h2 = saved["pre_registered_experimental_hypotheses"]["hypothesis_2_h00601_first_fla_h_structure_and_w167s_a_pocket"]
-        check(
-            "4. FLAI-H*00601 verified as carrying A-pocket W167S (pos167 == S)",
-            h2["pos167_a_pocket_wall"] == "S",
-            f"pos167={h2['pos167_a_pocket_wall']}",
-        )
-        kits = saved["top3_unsolved_allele_profiles_and_kits"]
-        all_16 = all(len(kits[a]["wetlab_16_peptide_anchor_scan_kit"]) == 16 for a in TARGET_UNSOLVED_ALLELES)
-        all_9mer = all(
-            len(p["peptide"]) == 9 and p["peptide"].isalpha() and p["peptide"].isupper()
-            for a in TARGET_UNSOLVED_ALLELES
-            for p in kits[a]["wetlab_16_peptide_anchor_scan_kit"]
-        )
-        check("5. All 3 alleles carry exact 16-peptide (48 total) valid 9-mer wet-lab scan kits", all_16 and all_9mer)
-        check(
-            "6. Every kit includes empirical feline positive controls (RSAIEDLLF, RLQSLQTYV) and negative control (ADGGGGGGD)",
-            all(
-                {"RSAIEDLLF", "RLQSLQTYV", "ADGGGGGGD"}.issubset({p["peptide"] for p in kits[a]["wetlab_16_peptide_anchor_scan_kit"]})
-                for a in TARGET_UNSOLVED_ALLELES
-            ),
-        )
-        check(
-            "7. Transfer-gate guardrail enforced on all 3 alleles (zero NetMHCpan/HLA extrapolation)",
-            all("FORBIDDEN" in kits[a]["nearest_hla_comparator_info_only"]["extrapolation_policy"] for a in TARGET_UNSOLVED_ALLELES),
-        )
+    # Execute live build (ensures --selftest tests live pocket/HLA/kit logic, not just saved JSON)
+    live = build_top3_panel(out_path=None)
+    check(
+        "1. Live build matches saved data/fla-top3-wetlab-scan-kit.json on disk & unifies canonical 9-pos B/F pockets",
+        DEFAULT_OUT.exists()
+        and json.loads(DEFAULT_OUT.read_text(encoding="utf-8")) == live
+        and POCKET_POSITIONS["B_pocket"] == list(CANONICAL_POCKETS["B"])
+        and POCKET_POSITIONS["F_pocket"] == list(CANONICAL_POCKETS["F"]),
+    )
+
+    cov = live["holmes_2013_diploid_coverage_impact"]
+    check(
+        "2. Holmes 2013 diploid coverage lifts from 7/12 (58.33%) to 11/12 (91.67%)",
+        cov["baseline_3_solved_crystals_covered_cats"] == 7
+        and cov["post_top3_solved_covered_cats"] == 11
+        and cov["post_top3_diploid_coverage_pct"] == 91.67,
+        f"{cov['baseline_3_solved_crystals_covered_cats']}/12 -> {cov['post_top3_solved_covered_cats']}/12 ({cov['post_top3_diploid_coverage_pct']}%)",
+    )
+
+    h1 = live["pre_registered_experimental_hypotheses"]["hypothesis_1_k00302_vs_k00501_twin_groove_switch"]
+    check(
+        "3. K*00302 vs K*00501 verified as exact 32/34 twin-groove switch (E62R, Q63N) with 9/9 F-pocket identical to 7XQU",
+        h1["identity_34pos"] == "32/34"
+        and h1["exact_diffs_k00302_to_k00501"] == ["E62R", "Q63N"]
+        and h1["f_pocket_100pct_identical"] is True
+        and h1["f_pocket_identical_to_solved_7xqu_flai_e00301"] is True,
+        str(h1["exact_diffs_k00302_to_k00501"]),
+    )
+
+    h2 = live["pre_registered_experimental_hypotheses"]["hypothesis_2_h00601_first_fla_h_structure_and_w167s_a_pocket"]
+    check(
+        "4. FLAI-H*00601 verified as carrying A-pocket W167S (pos167 == S) & C/E-floor R97",
+        h2["pos167_a_pocket_wall"] == "S" and h2["adjacent_pos97_c_e_floor"] == "R",
+        f"pos167={h2['pos167_a_pocket_wall']}, pos97={h2['adjacent_pos97_c_e_floor']}",
+    )
+
+    kits = live["top3_unsolved_allele_profiles_and_kits"]
+    peps_by_allele = {a: [p["peptide"] for p in kits[a]["wetlab_16_peptide_anchor_scan_kit"]] for a in TARGET_UNSOLVED_ALLELES}
+    all_16_unique = all(len(peps) == 16 and len(set(peps)) == 16 for peps in peps_by_allele.values())
+    unconfounded_master = (peps_by_allele["FLAI-K*00302"] == peps_by_allele["FLAI-K*00501"] == peps_by_allele["FLAI-H*00601"])
+    all_soluble = all(
+        len(p) == 9 and p.isalpha() and p.isupper() and any(ch in ("K", "R", "D", "E") for ch in p)
+        for peps in peps_by_allele.values()
+        for p in peps
+    )
+    check(
+        "5. All 3 alleles share an unconfounded 16-unique-peptide (0 duplicates), 100%-charged/soluble 9-mer master kit",
+        all_16_unique and unconfounded_master and all_soluble,
+    )
+
+    solved_ref = live["solved_feline_crystal_reference_profiles"]
+    master_set = set(peps_by_allele["FLAI-K*00302"])
+    check(
+        "6. RCSB-verified feline crystal peptides (5XMF RMANVSTGR, 7XQU FLEQIDAYK, 7XQT RSAVEDLLF) & negative ADGGKGGGD present (zero human artifacts)",
+        solved_ref["FLAI-E*01801"]["crystal_peptide"] == "RMANVSTGR"
+        and solved_ref["FLAI-E*00301"]["crystal_peptide"] == "FLEQIDAYK"
+        and solved_ref["FLAI-K*00701"]["crystal_peptide"] == "RSAVEDLLF"
+        and {"RMANVSTGR", "FLEQIDAYK", "RSAVEDLLF", "ADGGKGGGD", "WLAAKIAAF", "DLAAKIAAF"}.issubset(master_set)
+        and master_set.isdisjoint({"RLQSLQTYV", "RRIYDLIEL"}),
+    )
+
+    hla_ok = (
+        live["metadata"]["n_hla_comparators_searched"] >= 10481
+        and kits["FLAI-K*00302"]["nearest_hla_comparator_info_only"]["identity_34pos"] == "23/34"
+        and kits["FLAI-K*00501"]["nearest_hla_comparator_info_only"]["identity_34pos"] == "25/34"
+        and kits["FLAI-H*00601"]["nearest_hla_comparator_info_only"]["identity_34pos"] == "23/34"
+        and all("FORBIDDEN" in kits[a]["nearest_hla_comparator_info_only"]["extrapolation_policy"] for a in TARGET_UNSOLVED_ALLELES)
+    )
+    check(
+        "7. Full 10,481-allele HLA search resolves exact nearest identities (23/34, 25/34, 23/34 << 97.1% gate) with extrapolation FORBIDDEN",
+        hla_ok,
+    )
 
     if errors:
         print(f"\nSELFTEST FAILED ({len(errors)} errors)")
@@ -400,7 +478,7 @@ def selftest() -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Project 2 v3b: Top-3 Unsolved FLA Pocket Physicochemistry & Wet-Lab Scan Kit")
+    ap = argparse.ArgumentParser(description="Project 2 v3b (v1.2.1): Top-3 Unsolved FLA Pocket Physicochemistry & Wet-Lab Master Scan Kit")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = ap.parse_args()

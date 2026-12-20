@@ -12,8 +12,8 @@ bulky engineered sugar at the CD5L-IgM interface sterically pushes the two apart
 and frees CD5L. AF3 Phases 1-4 could only ever test the amino-acid substitution
 that creates the glycosylation sequon, not the sugar itself. That was always a
 weak proxy, and it is now moot: the Phase 1 validation gate was a STOP (best
-formulation reached ipTM ~0.5 against a >0.7 bar; see
-`docs/alphafold3-phase1-results.md`). AF3 cannot confidently place this interface
+formulation reached ipTM ~0.5 against a >0.7 bar in the archived Phase 1 AF3
+benchmark). AF3 cannot confidently place this interface
 even for the human complex it was validated on, so the amino-acid-only proxy is
 dead. MD with explicit glycans is the only computational route left that tests
 the actual mechanism.
@@ -71,8 +71,7 @@ where AF3's failure actually matters, and where the alternatives to AF3 come in.
 2. **The disulfide.** Keep the CD5L C191 - IgM C291 disulfide bonded explicitly
    (patch DISU / bonded in the topology). This is the covalent link the wedge is
    hypothesized to strain. NOTE the correct numbering: the partner is IgM P01871
-   **C291**, not C413/C414 -- see `docs/alphafold3-setup.md` and memory
-   `cd5l-igm-numbering-frames`. 8WYR chain L numbering is +123 off from P01871.
+   **C291**, not C413/C414 (8WYR chain L numbering is +123 off from UniProt P01871 due to the IL-2 leader fusion).
 3. **Ligands/ions.** Retain the structural Ca2+ ions resolved in 8WYR; the
    interface is calcium-sensitive. Add bulk 150 mM NaCl.
 4. **Protonation.** Standard states at pH 7.4 for the baseline. (Constant-pH MD
@@ -109,8 +108,8 @@ assertions:
 ## The glycan modifications
 
 > **Correction, 10 October 2026 (frame error, caught in verification).** This
-> section first listed the mutations as **T186N, S329N/G331S, R184A** "from
-> `docs/alphafold3-analysis-plan.md`." That is wrong for THIS document: those are
+> section first listed the mutations as **T186N, S329N/G331S, R184A** from the
+> initial feline-frame AF3 analysis notes. That is wrong for THIS document: those are
 > the **feline**-frame equivalents, and this is a **human** 8WYR run. Checked
 > against human CD5L (UniProt O43866): residue 186 is Leu not Thr (and N186 gives
 > N186-T187-Q188, not a valid sequon), residue 329 is Phe not Ser, and residue
@@ -341,8 +340,8 @@ metrics are **never pooled or averaged**.
 
 - **Glycan localization is itself a pre-registered discriminator.** Occupancy is
   scored PER SITE, never pooled (the two sites sit at different places on CD5L and
-  need not engage the same partner). The outcome reading (from
-  `docs/igm-jchain-species-comparison.md` section 2): glycan in the CD5L-J gap ->
+  need not engage the same partner). The outcome reading (from cross-species
+  IgM/J-chain sequence comparison): glycan in the CD5L-J gap ->
   the cross-species conservation argument holds and feline translation is
   plausible; glycan in the CD5L-mu gap -> it fails, since mu is the ~37%-divergent
   surface; glycan in solvent -> mechanism unsupported and translation moot.
@@ -863,15 +862,12 @@ fuller system ~180-220k atoms.
 
 So: roughly **$100-150 on spot** for a two-system, three-replica exploratory run;
 less if trimmed to a single mutant and shorter trajectories, more if the fuller
-system or extra glycan sizes are included. This matches the "$50-250 for a short
-exploratory trajectory, several hundred for anything statistically convincing"
-framing in `docs/queue.md`. Local GPU is not an option: the workstation's AMD RX
-6750 XT has no CUDA, and OpenMM-HIP on a consumer AMD card is not worth the setup
-risk for a one-off.
+system or extra glycan sizes are included. Cloud CUDA spot instances are assumed
+here rather than consumer non-CUDA GPUs.
 
 ## What this still cannot tell us
 
-Carried over from `docs/alphafold3-analysis-plan.md`, still true:
+Carried over from the Phase 1 structural analysis scope, still true:
 
 1. It is a classical force-field prediction over a finite trajectory, not proof.
    It shows the wedge is plausible or implausible, nothing stronger.
@@ -885,14 +881,13 @@ Carried over from `docs/alphafold3-analysis-plan.md`, still true:
 
 ## Guardrails
 
-- The standing project rule (`docs/queue.md`): the expensive tier --
+- The standing project rule: the expensive tier --
   **constant-pH MD and alchemical free energy** -- must not be funded before a
   bench result says pH or calcium does anything. This plan is deliberately the
   cheaper tier: plain equilibrium MD of the glycan wedge, a different question
   from pH/calcium. It is not barred by that rule, but it is still real money spent
-  on a mechanism no bench result has yet shown is real. That tension is Jonathan's
-  call, not mine to resolve by spending.
-- Nothing in this plan runs until Jonathan says go and sets a budget.
+  on a mechanism no bench result has yet shown is real.
+- Nothing in this plan runs without explicit go-ahead and budget approval.
   **[Updated 2026-10-10]** Jonathan gave the go and authorized the spend: full
   both-arms (bonded + reduced) x all 5 systems, ~$585 all-in at the measured
   spot price (~$0.52/hr, ~30% over the $0.40 assumption; see md/pipeline/launch_aws.md).

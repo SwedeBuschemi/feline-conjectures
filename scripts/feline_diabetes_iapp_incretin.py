@@ -149,7 +149,7 @@ ANTIDIABETIC_DRUGS: list[dict] = [
         "formula": "C24H29ClO7",
         "smiles": "C1CC1OCCOC2=CC=C(C=C2)CC3=C(C=CC(=C3)C4C(C(C(C(O4)CO)O)O)O)Cl",
         "human_cyp2c_liability": False,
-        "feline_ckd_and_adme_note": "Positive feline benchmark: 0 phenolic OH, 0 linear Ar-OMe/Ar-OEt Tier-1 traps (carries a 2-cyclopropyloxyethoxy side chain cleared mainly via UGT1A9/CYP3A in humans -> warrants empirical feline metabolite check for O-dealkylation; same euglycemic DKA & Stage 3-4 CKD SLC5A2 erosion caveats).",
+        "feline_ckd_and_adme_note": "Positive feline benchmark: 0 phenolic OH, 0 Tier-1 pro-metabolite blindspots; carries a 2-cyclopropyloxyethoxy aryl-ether side chain flagged as a Tier 2 branched/cycloalkyl ether O-dealkylation watch (cleared mainly via UGT1A9/CYP3A in humans -> warrants empirical feline metabolite check; same euglycemic DKA & Stage 3-4 CKD SLC5A2 erosion caveats).",
     },
     {
         "id": "sitagliptin",
@@ -179,7 +179,7 @@ ANTIDIABETIC_DRUGS: list[dict] = [
         "formula": "C4H11N5",
         "smiles": "CN(C)C(=N)N=C(N)N",
         "human_cyp2c_liability": False,
-        "feline_ckd_and_adme_note": "Zero hepatic metabolism (100% renal active cation secretion via OCT2 x MATE2); GSE303653 shows cortical OCT2 rises 1.48x while MATE2 drops 0.48x in Stage 3 CKD, yet Stage 3-4 GFR/MATE2 collapse creates lactic-acidosis accumulation risk (plus poor clinical efficacy/GI intolerance in cats).",
+        "feline_ckd_and_adme_note": "Zero hepatic metabolism (100% renal active cation secretion via serial OCT2 + MATE2); GSE303653 shows cortical OCT2 rises 1.48x while MATE2 drops to 0.62x in Stage 3/4 CKD (serial harmonic conductance 0.871 per surviving nephron; intracellular PTEC cation ratio 2.39x), creating Stage 3-4 renal retention and lactic-acidosis risk alongside poor feline clinical efficacy/GI intolerance.",
     },
     {
         "id": "glipizide",
@@ -347,7 +347,11 @@ def build_diabetes_map(cache_path: Path, out_path: Path) -> dict:
             "parent_triggered_flags": sc["predictions"]["triggered_pathway_flags"],
             "likely_renal_clearance_ckd_adjust_flag": sc["predictions"]["likely_renal_clearance_ckd_adjust_flag"],
             "tier1_hidden_prometabolite_blindspot": pm["parent_scored_non_high_risk_but_tier1_metabolite_unmasks_trap"],
-            "n_tier2_para_hydroxylation_watches": pm["n_tier2_para_hydroxylation_watches"],
+            "n_tier2_secondary_watches_total": pm["n_tier2_para_hydroxylation_watches"],
+            "n_tier2_aryl_ether_watches": sum(
+                1 for w in pm.get("tier2_oxidative_watch_metabolites", [])
+                if w.get("reaction") == "aryl_O_cyclic_or_branched_ether_dealkylation"
+            ),
             "human_cyp2c_liability": d["human_cyp2c_liability"],
             "feline_ckd_and_adme_note": d["feline_ckd_and_adme_note"],
         })
@@ -389,14 +393,16 @@ def build_diabetes_map(cache_path: Path, out_path: Path) -> dict:
                 "mouse_aa33": glp1r_w33["mouse_aa"],
                 "oral_nonpeptide_glp1r_compatible_in_cat": (glp1r_w33["cat_aa"] == "W"),
                 "takeaway": (
-                    f"CRITICAL TRANSLATIONAL GATE: Human GLP1R Trp33 (W33), required for binding of oral "
-                    f"non-peptide small-molecule GLP-1R agonists (orforglipron, danuglipron), is "
-                    f"'{glp1r_w33['cat_aa']}33' in Felis catus (vs '{glp1r_w33['dog_aa']}' in dog and "
-                    f"'{glp1r_w33['mouse_aa']}' in mouse). "
+                    f"TRANSLATIONAL GATE VERIFIED IN FCA126 (XP_023109706.1): Grounded in the primate Trp33 (W33) "
+                    f"vs. non-primate Ser33 (S33) small-molecule sensitivity mechanism established by Kawai et al. "
+                    f"(PNAS 2020, PMID:33177239) and Griffith et al. (J Med Chem 2022, PMID:35647711), Felis catus "
+                    f"GLP1R carries '{glp1r_w33['cat_aa']}33' (vs '{glp1r_w33['dog_aa']}33' in dog and "
+                    f"'{glp1r_w33['mouse_aa']}33' in mouse). "
                     + (
-                        "Because cats lack Trp33, oral small-molecule GLP-1R agonists designed for human W33 are "
-                        "predicted to FAIL or lose potency at feline GLP1R, whereas peptide incretins (exenatide, "
-                        "semaglutide, tirzepatide) contact the 100%-conserved orthosteric pocket (Y69/R121/E128/Y152/K197/R299/E364/R380)."
+                        "Because cats lack Trp33, human-W33-dependent oral non-peptide GLP-1R agonists (orforglipron, "
+                        "danuglipron) are predicted to lose potency at feline GLP1R, whereas peptide incretins "
+                        "(exenatide, semaglutide, tirzepatide) engage 7/8 conserved GLP1R peptide-contact residues "
+                        "(Y69/R121/E128/Y152/R299/E364/R380, with conservative K197R in TM2) and 8/8 conserved GIPR contacts."
                         if glp1r_w33["cat_aa"] != "W"
                         else "Cats uniquely retain Trp33 alongside primates!"
                     )
@@ -431,6 +437,30 @@ def selftest() -> int:
 
     bad_f = [(d["id"], parse_smiles(d["smiles"]).hill_formula(), d["formula"]) for d in ANTIDIABETIC_DRUGS if parse_smiles(d["smiles"]).hill_formula() != d["formula"]]
     check("1. All 6 PubChem antidiabetic drug SMILES match exact IUPAC Hill formulas", len(bad_f) == 0, str(bad_f))
+
+    # Live alignment, site-mapping & pharmacology engine verification (executes real builder logic offline!)
+    ga, gb, ident_syn = _align_global("MAGWKYRE", "MAGSKYRR")
+    mapped_syn = _map_human_sites("MAGWKYRE", "MAGSKYRR", [4, 5, 8])
+    eng = FelinePharmacologyEngine()
+    live_drug_scores = {
+        d["id"]: eng.score_smiles(d["smiles"], name=d["name"], check_metabolites=True)
+        for d in ANTIDIABETIC_DRUGS
+    }
+    check(
+        "1b. Live BLOSUM62 site mapper & ECCS renal CKD pharmacology rules classify sitagliptin/metformin (True) vs linagliptin/glipizide/velagliflozin (False)",
+        mapped_syn == {4: (4, "S"), 5: (5, "K"), 8: (8, "R")}
+        and ident_syn == 75.0
+        and live_drug_scores["sitagliptin"]["predictions"]["likely_renal_clearance_ckd_adjust_flag"] is True
+        and live_drug_scores["metformin"]["predictions"]["likely_renal_clearance_ckd_adjust_flag"] is True
+        and live_drug_scores["linagliptin"]["predictions"]["likely_renal_clearance_ckd_adjust_flag"] is False
+        and live_drug_scores["glipizide"]["predictions"]["likely_renal_clearance_ckd_adjust_flag"] is False
+        and live_drug_scores["velagliflozin"]["predictions"]["likely_renal_clearance_ckd_adjust_flag"] is False
+        and any(
+            w.get("reaction") == "aryl_O_cyclic_or_branched_ether_dealkylation"
+            for w in live_drug_scores["bexagliflozin"]["phase1_prometabolite_audit"]["tier2_oxidative_watch_metabolites"]
+        ),
+        str({k: v["predictions"]["likely_renal_clearance_ckd_adjust_flag"] for k, v in live_drug_scores.items()}),
+    )
 
     check("2. Saved feline-diabetes-comparative-map.json exists on disk", DEFAULT_OUT.exists(), str(DEFAULT_OUT))
     if DEFAULT_OUT.exists():
@@ -471,7 +501,7 @@ def selftest() -> int:
     if errors:
         print(f"\nSELFTEST FAILED ({len(errors)} errors)")
         return 1
-    print("\nSELFTEST PASSED (7/7)")
+    print("\nSELFTEST PASSED (8/8)")
     return 0
 
 

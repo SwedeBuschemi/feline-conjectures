@@ -15,7 +15,7 @@
 >    came from Kd fits Reviewer #1 of Wang 2024 called "really weird" and said
 >    "cannot be used to make quantitative statements," at ~4× physiological
 >    calcium. The defensible claim is qualitative: the large gap does not
->    replicate.) See `NOTES.md`.
+>    replicate.)
 > 2. **There is no positively-charged cluster unique to the feline sequence.**
 >    Across fifteen CD5L sequences from thirteen species, **zero positions are
 >    specific to the domestic cat**. The SRCR3 window is byte-identical across
@@ -45,8 +45,7 @@ mice — the only controlled in vivo model — express feline AIM at ~2 µg/mL
 under a murine promoter produces mouse-level protein. Whether the fibrosis and
 AKI phenotypes in this model reflect sequestration, sub-physiological
 expression, or both is an open question that no published experiment separates.
-See `Beyond Stage 0.md` §"The expression mismatch" and Experiment 4 in
-`docs/experiments.md`.
+See Experiment 4 in `docs/experiments.md`.
 
 ## Prior art
 
@@ -63,7 +62,7 @@ Two things to carry forward from it. First, mouse AIM worked in cats — relevan
 ## The engineering thesis
 
 > **REVISED 7 October 2026.** The thesis has been narrowed by the C191
-> collision. See `NOTES.md` §"Kudo 2026: the C191 collision."
+> collision."
 
 FeliAIM works around the sequestration problem by brute force: inject enough recombinant AIM that some fraction stays free. The alternative is to fix the protein so it resists sequestration in the first place.
 

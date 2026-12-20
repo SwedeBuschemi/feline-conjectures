@@ -6,10 +6,10 @@
     "n_compounds_screened": 42,
     "zero_overlap_with_v0_75_compounds_verified": true,
     "risk_tier_counts": {
-      "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK": 22,
+      "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK": 21,
       "HIGH_RISK_CONCORDANT_METABOLIC_TRAP": 5,
       "MODERATE_HIGH_ML_STRUCTURAL_CAUTION": 2,
-      "MODERATE_METABOLIC_CAUTION": 8,
+      "MODERATE_METABOLIC_CAUTION": 9,
       "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT": 5
     },
     "honest_applicability_domain_findings": [
@@ -251,7 +251,7 @@
         "UGT1A6_planar_or_polyphenol"
       ],
       "likely_renal_clearance_ckd_adjust_flag": false,
-      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.226,
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.188,
       "applicability_domain_status": "IN_DOMAIN_MODERATE",
       "top_ground_truth_neighbor": {
         "id": "amoxicillin",
@@ -549,7 +549,7 @@
       "heuristic_all_pathway_score": 0.05,
       "triggered_pathway_flags": [],
       "likely_renal_clearance_ckd_adjust_flag": true,
-      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 2.401,
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.935,
       "applicability_domain_status": "IN_DOMAIN_MODERATE",
       "top_ground_truth_neighbor": {
         "id": "pregabalin",
@@ -809,8 +809,8 @@
       "ml_all_pathway_prob": 0.2432,
       "heuristic_all_pathway_score": 0.05,
       "triggered_pathway_flags": [],
-      "likely_renal_clearance_ckd_adjust_flag": false,
-      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.945,
+      "likely_renal_clearance_ckd_adjust_flag": true,
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.517,
       "applicability_domain_status": "IN_DOMAIN_STRONG",
       "top_ground_truth_neighbor": {
         "id": "levetiracetam",
@@ -926,7 +926,7 @@
       "heuristic_all_pathway_score": 0.05,
       "triggered_pathway_flags": [],
       "likely_renal_clearance_ckd_adjust_flag": true,
-      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.965,
+      "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.609,
       "applicability_domain_status": "IN_DOMAIN_STRONG",
       "top_ground_truth_neighbor": {
         "id": "atenolol",
@@ -1041,7 +1041,7 @@
       "ml_all_pathway_prob": 0.1275,
       "heuristic_all_pathway_score": 0.05,
       "triggered_pathway_flags": [],
-      "likely_renal_clearance_ckd_adjust_flag": true,
+      "likely_renal_clearance_ckd_adjust_flag": false,
       "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 2.742,
       "applicability_domain_status": "IN_DOMAIN_STRONG",
       "top_ground_truth_neighbor": {
@@ -1123,11 +1123,13 @@
       "est_logp": -0.734,
       "est_tpsa": 130.18,
       "n_phenolic_oh": 0,
-      "risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "risk_tier": "MODERATE_METABOLIC_CAUTION",
       "ml_glucuronidation_prob": 0.0483,
       "ml_all_pathway_prob": 0.1179,
       "heuristic_all_pathway_score": 0.05,
-      "triggered_pathway_flags": [],
+      "triggered_pathway_flags": [
+        "AOX1P_hepatic_prodrug_bioactivation_defect_v2"
+      ],
       "likely_renal_clearance_ckd_adjust_flag": true,
       "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 2.722,
       "applicability_domain_status": "IN_DOMAIN_STRONG",
@@ -1186,7 +1188,7 @@
       "ml_all_pathway_prob": 0.0889,
       "heuristic_all_pathway_score": 0.05,
       "triggered_pathway_flags": [],
-      "likely_renal_clearance_ckd_adjust_flag": true,
+      "likely_renal_clearance_ckd_adjust_flag": false,
       "est_stage3_ckd_vs_healthy_unbound_auc_ratio": 1.598,
       "applicability_domain_status": "IN_DOMAIN_STRONG",
       "top_ground_truth_neighbor": {

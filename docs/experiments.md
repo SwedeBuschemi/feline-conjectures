@@ -62,7 +62,7 @@ binding itself. Two consequences, pulling in opposite directions:
   does lose DAMP binding and renal protection. It is a pure loss, not a trade-off.
   Any remaining temptation to treat the cysteine as the affinity lever is gone.
 
-This conflict should be carried into `docs/prior-art.md`: if US11866471B2 rests on
+This conflict is worth tracking against the prior-art patent record: if US11866471B2 rests on
 C191S reducing IgM binding, a peer-reviewed SPR measurement says it does not. The
 patent claim text has **not** been read independently here (Google Patents returns
 503 to this session), so this is flagged as a conflict, not as a finding about the
@@ -478,21 +478,15 @@ free, and still ineffective.
 
 ### Design
 
-**Step 0 — DONE.** (**8 October 2026:** Both letters sent 7 October 2026 — to
-Iwai at Kitasato and to Miyazaki at IAM (cc Arai). Both ask whether a
-*quantitative* version of Supp Fig 2c exists, and whether banked serum/plasma
-aliquots survive. The question is sharper than the original framing here: it is
-no longer "does any measurement exist" but "is there a version with n and error
-bars." Waiting for responses. See `docs/letter-iwai-draft.md`.)
-
 **Step 1 — total serum AIM.** Felinized versus wild-type versus knockout, n ≥ 6,
 ELISA or quantitative immunoblot against a recombinant feline AIM standard curve,
-with knockout serum as the zero.
+with knockout serum as the zero (establishing a quantitative measurement with n and
+error bars beyond Sugisawa 2016 Supp Fig 2c).
 
 This needs a reagent that can see feline AIM, and the authors state their own
 limitation that theirs cannot be relied on to — the antibody used is not
 validated for feline AIM and its cross-reactivity is unconfirmed. **Cat 72–90,
-`KTMSGTVYGPVTPKDQKVF`** from `docs/epitope.md` is the right immunogen, and here
+`KTMSGTVYGPVTPKDQKVF`** (SRCR1 surface peptide) is the right immunogen, and here
 its 27–33 % identity to mouse is a **feature** rather than the trade-off it is in
 Experiment 2: an antibody that cannot see mouse AIM measures the transgene product
 cleanly against a wild-type background containing only mouse AIM. The same reagent
@@ -503,8 +497,7 @@ exclusion resolves the IgM pentamer complex (~900 kDa) from free AIM (~40 kDa), 
 use a native gel. The detection epitope **must lie outside the CD5L–IgM
 interface**, or the bound pool is undercounted and the apparent free fraction is
 inflated — in precisely the direction that would look like this project's
-hypothesis confirmed. That is the trap `docs/epitope.md` was written to avoid, and
-the SRCR1 epitope satisfies it, since SRCR1 buries zero area against both J chain
+hypothesis confirmed. The SRCR1 epitope (`Cat 72–90`) avoids that trap, since SRCR1 buries zero area against both J chain
 and μ in all four depositions.
 
 **Step 3 — mRNA and copy number.** Transgene qPCR and copy number separate
@@ -593,7 +586,7 @@ will not produce a candidate, and the feline co-fold will not either: a rigid
 model of a disorder-to-order interface is what produced the clashes this project
 has just spent a day retracting.
 
-> **Update 7 October 2026.** The human benchmark was run and failed its pre-registered threshold, minimum DockQ 0.444 against 0.49. The feline co-fold is withdrawn, as is any further co-folding, by `docs/gate-ruling.md` section 8 and the filled report in section 10. Experiments 1 to 3 never depended on co-folding and stand.
+> **Update 7 October 2026.** The human benchmark was run and failed its pre-registered threshold, minimum DockQ 0.444 against 0.49. The feline co-fold is withdrawn, as is any further co-folding under the pre-registered Phase 1 gate criteria. Experiments 1 to 3 never depended on co-folding and stand.
 
 **Any sequence design campaign.** Premature until separation of function is
 established.

@@ -1,14 +1,17 @@
 {
   "metadata": {
-    "description": "Project 1 v3b: Systematic Phase I Pro-Metabolite Feline UGT1A6/UGT2B31/ACSM Trap Audit across all deduplicated NioLiv compounds",
-    "created": "2026-12-18",
+    "description": "Project 1 v3b/v1.2.1: Systematic Phase I Pro-Metabolite Feline UGT1A6/UGT2B31/ACSM Trap Audit across all deduplicated NioLiv compounds (v0+v1+v2+p1b+v3d+p1c+benchmarks)",
+    "created": "2026-12-19",
+    "version": "1.2.1",
     "script": "scripts/feline_prometabolite_scanner.py",
-    "n_unique_compounds_scanned": 134,
-    "n_tier1_hidden_blindspots_parent_non_high_risk": 13,
-    "n_tier1_amplified_on_already_high_risk_parent": 11,
-    "n_tier2_para_hydroxylation_watch_only": 16,
-    "n_clean_parent_and_metabolites": 94,
-    "caveat": "Graph-based Phase I rules identify structural metabolic *competence* (whether a canonical O-demethylation, ester hydrolysis, or benzylic oxidation unmasks a feline UGT1A6/UGT2B31/ACSM liability), NOT quantitative in vivo fraction metabolized (fm). A compound with an aryl-OMe group that is cleared mainly unchanged or via an orthogonal CYP3A/biliary route (e.g., apixaban, diltiazem, sildenafil) requires feline microsome metabolite-ID to quantify whether the phenolic metabolite accumulates at clinical doses."
+    "n_unique_compounds_scanned": 161,
+    "n_tier1_hidden_blindspots_parent_non_high_risk": 17,
+    "n_tier1_amplified_on_already_high_risk_parent": 13,
+    "n_tier2_oxidative_watch_only": 22,
+    "n_no_additional_phase1_trap_parent_already_flagged": 50,
+    "n_truly_clean_low_risk_parent_and_metabolites": 59,
+    "stoichiometry_and_nitrogen_rule_verified": true,
+    "caveat": "Graph-based Phase I rules identify structural metabolic *competence* (whether a canonical O-demethylation, ester hydrolysis, or benzylic oxidation unmasks a feline UGT1A6/UGT2B31/ACSM liability), NOT quantitative in vivo fraction metabolized (fm). A compound with an aryl-OMe group that is cleared mainly unchanged or via an orthogonal CYP3A/biliary route (e.g., apixaban, diltiazem, sildenafil, vincristine) requires feline microsome metabolite-ID to quantify whether the phenolic metabolite accumulates at clinical doses."
   },
   "tier1_hidden_blindspots_missed_by_parent_only_screener": [
     {
@@ -25,6 +28,7 @@
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C16H17N3O3S",
+          "metabolite_graph_wl_hash": "b28e1210e8929c748d3b665f",
           "metabolite_mw": 331.389,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
@@ -54,6 +58,7 @@
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C18H16N4O2",
+          "metabolite_graph_wl_hash": "fa9fe2334411cb9e3b9139a3",
           "metabolite_mw": 320.345,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
@@ -83,6 +88,7 @@
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C15H23NO2",
+          "metabolite_graph_wl_hash": "aa3ab98168b8f49aac4dddcb",
           "metabolite_mw": 249.349,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
@@ -112,6 +118,7 @@
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C21H24N2O4S",
+          "metabolite_graph_wl_hash": "e5cb87764f5e053f1ea4059e",
           "metabolite_mw": 400.491,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
@@ -141,6 +148,7 @@
           "reaction": "aryl_O_deethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C19H21ClO6",
+          "metabolite_graph_wl_hash": "0ff242897515d9988d91f7cc",
           "metabolite_mw": 380.819,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
@@ -164,12 +172,13 @@
       "parent_risk_tier": "MODERATE_METABOLIC_CAUTION",
       "parent_triggered_flags": [],
       "n_tier1_hidden_traps": 1,
-      "n_tier2_para_hydroxylation_watches": 0,
+      "n_tier2_para_hydroxylation_watches": 1,
       "tier1_unmasked_metabolites": [
         {
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C9H12O4",
+          "metabolite_graph_wl_hash": "f4647b369ce051fdba9fc01d",
           "metabolite_mw": 184.189,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "MODERATE_METABOLIC_CAUTION",
@@ -183,7 +192,25 @@
           "unmasks_hidden_feline_trap": true
         }
       ],
-      "tier2_oxidative_watch_metabolites": []
+      "tier2_oxidative_watch_metabolites": [
+        {
+          "reaction": "aryl_O_cyclic_or_branched_ether_dealkylation",
+          "tier": "TIER2_SECONDARY_OXIDATIVE_WATCH",
+          "metabolite_formula": "C7H8O2",
+          "metabolite_graph_wl_hash": "c1b1eedb07c7c8b0a02e4311",
+          "metabolite_mw": 124.137,
+          "metabolite_n_phenolic_oh": 1,
+          "metabolite_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
+          "metabolite_heuristic_gluc_score": 0.85,
+          "metabolite_triggered_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "newly_unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "unmasks_hidden_feline_trap": true
+        }
+      ]
     },
     {
       "id": "maropitant",
@@ -199,6 +226,7 @@
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C31H38N2O",
+          "metabolite_graph_wl_hash": "0e9df2823bb712528e49636c",
           "metabolite_mw": 454.646,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
@@ -217,6 +245,7 @@
           "reaction": "phenyl_para_hydroxylation",
           "tier": "TIER2_SECONDARY_OXIDATIVE_WATCH",
           "metabolite_formula": "C32H40N2O2",
+          "metabolite_graph_wl_hash": "a3c965d78d8650ffa41da48f",
           "metabolite_mw": 484.672,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
@@ -238,13 +267,31 @@
       "parent_formula": "C14H18N4O3",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
       "parent_triggered_flags": [],
-      "n_tier1_hidden_traps": 1,
+      "n_tier1_hidden_traps": 2,
       "n_tier2_para_hydroxylation_watches": 0,
       "tier1_unmasked_metabolites": [
         {
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C13H16N4O3",
+          "metabolite_graph_wl_hash": "0568dd19b46b49f2a02d8d6f",
+          "metabolite_mw": 276.291,
+          "metabolite_n_phenolic_oh": 1,
+          "metabolite_risk_tier": "MODERATE_METABOLIC_CAUTION",
+          "metabolite_heuristic_gluc_score": 0.55,
+          "metabolite_triggered_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "newly_unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "unmasks_hidden_feline_trap": true
+        },
+        {
+          "reaction": "aryl_O_demethylation",
+          "tier": "TIER1_CANONICAL_UNMASKING",
+          "metabolite_formula": "C13H16N4O3",
+          "metabolite_graph_wl_hash": "1af2cf1fd3c196fffeb7b1f3",
           "metabolite_mw": 276.291,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "MODERATE_METABOLIC_CAUTION",
@@ -274,6 +321,7 @@
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C28H36N2O6",
+          "metabolite_graph_wl_hash": "2f1454b542f71357126b19ce",
           "metabolite_mw": 496.595,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
@@ -303,6 +351,7 @@
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C26H27N5O6S",
+          "metabolite_graph_wl_hash": "87e616bd3da6887bc8627e50",
           "metabolite_mw": 537.587,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
@@ -332,10 +381,148 @@
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C24H23N5O4",
+          "metabolite_graph_wl_hash": "bff7a5cb005f7d28b94ac0cb",
           "metabolite_mw": 445.471,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
           "metabolite_heuristic_gluc_score": 0.85,
+          "metabolite_triggered_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "newly_unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "unmasks_hidden_feline_trap": true
+        }
+      ],
+      "tier2_oxidative_watch_metabolites": []
+    },
+    {
+      "id": "vincristine",
+      "name": "Vincristine",
+      "source": "v3d_oncology_clinical",
+      "parent_formula": "C46H56N4O10",
+      "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "parent_triggered_flags": [],
+      "n_tier1_hidden_traps": 1,
+      "n_tier2_para_hydroxylation_watches": 0,
+      "tier1_unmasked_metabolites": [
+        {
+          "reaction": "aryl_O_demethylation",
+          "tier": "TIER1_CANONICAL_UNMASKING",
+          "metabolite_formula": "C45H54N4O10",
+          "metabolite_graph_wl_hash": "07bd07540f9d9449217cbb41",
+          "metabolite_mw": 810.931,
+          "metabolite_n_phenolic_oh": 1,
+          "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
+          "metabolite_heuristic_gluc_score": 0.85,
+          "metabolite_triggered_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "newly_unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "unmasks_hidden_feline_trap": true
+        }
+      ],
+      "tier2_oxidative_watch_metabolites": []
+    },
+    {
+      "id": "vinblastine",
+      "name": "Vinblastine",
+      "source": "v3d_oncology_clinical",
+      "parent_formula": "C46H58N4O9",
+      "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "parent_triggered_flags": [],
+      "n_tier1_hidden_traps": 1,
+      "n_tier2_para_hydroxylation_watches": 0,
+      "tier1_unmasked_metabolites": [
+        {
+          "reaction": "aryl_O_demethylation",
+          "tier": "TIER1_CANONICAL_UNMASKING",
+          "metabolite_formula": "C45H56N4O9",
+          "metabolite_graph_wl_hash": "4bcbbfebd0dd303d6ef5d4c1",
+          "metabolite_mw": 796.948,
+          "metabolite_n_phenolic_oh": 1,
+          "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
+          "metabolite_heuristic_gluc_score": 0.85,
+          "metabolite_triggered_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "newly_unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "unmasks_hidden_feline_trap": true
+        }
+      ],
+      "tier2_oxidative_watch_metabolites": []
+    },
+    {
+      "id": "sildenafil",
+      "name": "Sildenafil",
+      "source": "v3d_oncology_clinical",
+      "parent_formula": "C22H30N6O4S",
+      "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "parent_triggered_flags": [],
+      "n_tier1_hidden_traps": 1,
+      "n_tier2_para_hydroxylation_watches": 0,
+      "tier1_unmasked_metabolites": [
+        {
+          "reaction": "aryl_O_deethylation",
+          "tier": "TIER1_CANONICAL_UNMASKING",
+          "metabolite_formula": "C20H26N6O4S",
+          "metabolite_graph_wl_hash": "d5ef252cb23f59902b510a24",
+          "metabolite_mw": 446.523,
+          "metabolite_n_phenolic_oh": 1,
+          "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
+          "metabolite_heuristic_gluc_score": 0.85,
+          "metabolite_triggered_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "newly_unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "unmasks_hidden_feline_trap": true
+        }
+      ],
+      "tier2_oxidative_watch_metabolites": []
+    },
+    {
+      "id": "prazosin",
+      "name": "Prazosin",
+      "source": "v3d_oncology_clinical",
+      "parent_formula": "C19H21N5O4",
+      "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "parent_triggered_flags": [],
+      "n_tier1_hidden_traps": 2,
+      "n_tier2_para_hydroxylation_watches": 0,
+      "tier1_unmasked_metabolites": [
+        {
+          "reaction": "aryl_O_demethylation",
+          "tier": "TIER1_CANONICAL_UNMASKING",
+          "metabolite_formula": "C18H19N5O4",
+          "metabolite_graph_wl_hash": "1762d1a264ea3e679cd9181d",
+          "metabolite_mw": 369.375,
+          "metabolite_n_phenolic_oh": 1,
+          "metabolite_risk_tier": "MODERATE_METABOLIC_CAUTION",
+          "metabolite_heuristic_gluc_score": 0.55,
+          "metabolite_triggered_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "newly_unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "unmasks_hidden_feline_trap": true
+        },
+        {
+          "reaction": "aryl_O_demethylation",
+          "tier": "TIER1_CANONICAL_UNMASKING",
+          "metabolite_formula": "C18H19N5O4",
+          "metabolite_graph_wl_hash": "4f34a115a7153800eeddd874",
+          "metabolite_mw": 369.375,
+          "metabolite_n_phenolic_oh": 1,
+          "metabolite_risk_tier": "MODERATE_METABOLIC_CAUTION",
+          "metabolite_heuristic_gluc_score": 0.55,
           "metabolite_triggered_flags": [
             "UGT1A6_planar_or_polyphenol"
           ],
@@ -361,6 +548,7 @@
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C17H19NO3",
+          "metabolite_graph_wl_hash": "68f152f0f3c00cfb07f50f8f",
           "metabolite_mw": 285.338,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
@@ -390,6 +578,7 @@
           "reaction": "ester_hydrolysis",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C17H15ClO4",
+          "metabolite_graph_wl_hash": "7136bc0bfe24b1b62801c9ee",
           "metabolite_mw": 318.752,
           "metabolite_n_phenolic_oh": 0,
           "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
@@ -423,6 +612,7 @@
           "reaction": "ester_hydrolysis",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C7H6O3",
+          "metabolite_graph_wl_hash": "2c2aa61206c14dd6b54e58f1",
           "metabolite_mw": 138.121,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
@@ -455,6 +645,7 @@
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C13H12O3",
+          "metabolite_graph_wl_hash": "4e88ac0a55e9bb4ee921ccb4",
           "metabolite_mw": 216.233,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
@@ -487,6 +678,7 @@
           "reaction": "benzylic_alcohol_oxidation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C7H6O2",
+          "metabolite_graph_wl_hash": "23557271154fa349c38c657a",
           "metabolite_mw": 122.121,
           "metabolite_n_phenolic_oh": 0,
           "metabolite_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
@@ -505,6 +697,7 @@
           "reaction": "phenyl_para_hydroxylation",
           "tier": "TIER2_SECONDARY_OXIDATIVE_WATCH",
           "metabolite_formula": "C7H8O2",
+          "metabolite_graph_wl_hash": "382a9d960a40edde9b504bb8",
           "metabolite_mw": 124.137,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
@@ -536,6 +729,7 @@
           "reaction": "ester_hydrolysis_then_benzylic_oxidation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C13H10O3",
+          "metabolite_graph_wl_hash": "4dfc978518cdef0366e7d94f",
           "metabolite_mw": 214.217,
           "metabolite_n_phenolic_oh": 0,
           "metabolite_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
@@ -554,6 +748,7 @@
           "reaction": "phenyl_para_hydroxylation",
           "tier": "TIER2_SECONDARY_OXIDATIVE_WATCH",
           "metabolite_formula": "C21H20Cl2O4",
+          "metabolite_graph_wl_hash": "cb012674083a4294d7169e5b",
           "metabolite_mw": 407.287,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
@@ -585,6 +780,7 @@
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C9H10O2",
+          "metabolite_graph_wl_hash": "91160e5929827fb377aba34e",
           "metabolite_mw": 150.175,
           "metabolite_n_phenolic_oh": 2,
           "metabolite_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
@@ -614,6 +810,7 @@
           "reaction": "ester_hydrolysis",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C7H7NO2",
+          "metabolite_graph_wl_hash": "7eb5c6beb2f9f10cea5271e3",
           "metabolite_mw": 137.136,
           "metabolite_n_phenolic_oh": 0,
           "metabolite_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
@@ -646,6 +843,7 @@
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C20H18O6",
+          "metabolite_graph_wl_hash": "e43ee41bc50d5a3b7f456c88",
           "metabolite_mw": 354.353,
           "metabolite_n_phenolic_oh": 3,
           "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
@@ -675,6 +873,7 @@
           "reaction": "ester_hydrolysis",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C7H6O3",
+          "metabolite_graph_wl_hash": "2c2aa61206c14dd6b54e58f1",
           "metabolite_mw": 138.121,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
@@ -701,12 +900,13 @@
         "NAT2_arylamine_RBC_oxidant"
       ],
       "n_tier1_hidden_traps": 1,
-      "n_tier2_para_hydroxylation_watches": 0,
+      "n_tier2_para_hydroxylation_watches": 1,
       "tier1_unmasked_metabolites": [
         {
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C22H27ClFN3O4",
+          "metabolite_graph_wl_hash": "f4906fff5ac8b8a04d1c2d1b",
           "metabolite_mw": 451.919,
           "metabolite_n_phenolic_oh": 1,
           "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
@@ -721,7 +921,25 @@
           "unmasks_hidden_feline_trap": true
         }
       ],
-      "tier2_oxidative_watch_metabolites": []
+      "tier2_oxidative_watch_metabolites": [
+        {
+          "reaction": "aryl_O_cyclic_or_branched_ether_dealkylation",
+          "tier": "TIER2_SECONDARY_OXIDATIVE_WATCH",
+          "metabolite_formula": "C6H5FO",
+          "metabolite_graph_wl_hash": "cee4e0638e8f5720ec705855",
+          "metabolite_mw": 112.102,
+          "metabolite_n_phenolic_oh": 1,
+          "metabolite_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
+          "metabolite_heuristic_gluc_score": 0.85,
+          "metabolite_triggered_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "newly_unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "unmasks_hidden_feline_trap": true
+        }
+      ]
     },
     {
       "id": "mycophenolic_acid",
@@ -739,6 +957,7 @@
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C16H18O6",
+          "metabolite_graph_wl_hash": "bb19634138720eddca0b07b8",
           "metabolite_mw": 306.311,
           "metabolite_n_phenolic_oh": 2,
           "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
@@ -768,6 +987,7 @@
           "reaction": "aryl_O_demethylation",
           "tier": "TIER1_CANONICAL_UNMASKING",
           "metabolite_formula": "C24H20O10",
+          "metabolite_graph_wl_hash": "6067720d0b7e7e0974083b72",
           "metabolite_mw": 468.41,
           "metabolite_n_phenolic_oh": 4,
           "metabolite_risk_tier": "MODERATE_METABOLIC_CAUTION",
@@ -780,123 +1000,307 @@
         }
       ],
       "tier2_oxidative_watch_metabolites": []
+    },
+    {
+      "id": "doxorubicin",
+      "name": "Doxorubicin",
+      "source": "v3d_oncology_clinical",
+      "parent_formula": "C27H29NO11",
+      "parent_risk_tier": "MODERATE_METABOLIC_CAUTION",
+      "parent_triggered_flags": [
+        "UGT1A6_planar_or_polyphenol"
+      ],
+      "n_tier1_hidden_traps": 1,
+      "n_tier2_para_hydroxylation_watches": 0,
+      "tier1_unmasked_metabolites": [
+        {
+          "reaction": "aryl_O_demethylation",
+          "tier": "TIER1_CANONICAL_UNMASKING",
+          "metabolite_formula": "C26H27NO11",
+          "metabolite_graph_wl_hash": "40580c6f07a2dbbba0399a9e",
+          "metabolite_mw": 529.493,
+          "metabolite_n_phenolic_oh": 3,
+          "metabolite_risk_tier": "MODERATE_METABOLIC_CAUTION",
+          "metabolite_heuristic_gluc_score": 0.55,
+          "metabolite_triggered_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "newly_unmasked_flags": [],
+          "unmasks_hidden_feline_trap": true
+        }
+      ],
+      "tier2_oxidative_watch_metabolites": []
+    },
+    {
+      "id": "etoposide",
+      "name": "Etoposide",
+      "source": "v3d_oncology_clinical",
+      "parent_formula": "C29H32O13",
+      "parent_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
+      "parent_triggered_flags": [
+        "UGT1A6_planar_or_polyphenol"
+      ],
+      "n_tier1_hidden_traps": 2,
+      "n_tier2_para_hydroxylation_watches": 0,
+      "tier1_unmasked_metabolites": [
+        {
+          "reaction": "aryl_O_demethylation",
+          "tier": "TIER1_CANONICAL_UNMASKING",
+          "metabolite_formula": "C28H30O13",
+          "metabolite_graph_wl_hash": "4b4bce95621cccf794d5e499",
+          "metabolite_mw": 574.53,
+          "metabolite_n_phenolic_oh": 2,
+          "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
+          "metabolite_heuristic_gluc_score": 0.85,
+          "metabolite_triggered_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "newly_unmasked_flags": [],
+          "unmasks_hidden_feline_trap": true
+        },
+        {
+          "reaction": "aryl_O_demethylation",
+          "tier": "TIER1_CANONICAL_UNMASKING",
+          "metabolite_formula": "C28H30O13",
+          "metabolite_graph_wl_hash": "5e95f8a397c5b6d525868f12",
+          "metabolite_mw": 574.53,
+          "metabolite_n_phenolic_oh": 2,
+          "metabolite_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
+          "metabolite_heuristic_gluc_score": 0.85,
+          "metabolite_triggered_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "newly_unmasked_flags": [],
+          "unmasks_hidden_feline_trap": true
+        }
+      ],
+      "tier2_oxidative_watch_metabolites": []
     }
   ],
-  "tier2_secondary_para_hydroxylation_watches_summary": [
+  "tier2_secondary_oxidative_watches_summary": [
     {
       "id": "ketoprofen",
       "name": "Ketoprofen",
       "source": "v0_ground_truth",
       "parent_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
-      "n_tier2": 1
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "phenyl_para_hydroxylation"
+      ]
     },
     {
       "id": "phenol",
       "name": "Phenol",
       "source": "v0_ground_truth",
       "parent_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
-      "n_tier2": 1
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "phenyl_para_hydroxylation"
+      ]
     },
     {
       "id": "benzoic_acid",
       "name": "Benzoic acid",
       "source": "v0_ground_truth",
       "parent_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
-      "n_tier2": 1
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "phenyl_para_hydroxylation"
+      ]
     },
     {
       "id": "phenazopyridine",
       "name": "Phenazopyridine",
       "source": "v0_ground_truth",
       "parent_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
-      "n_tier2": 1
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "phenyl_para_hydroxylation"
+      ]
     },
     {
       "id": "diazepam",
       "name": "Diazepam (oral repeated)",
       "source": "v0_ground_truth",
       "parent_risk_tier": "MODERATE_HIGH_ML_STRUCTURAL_CAUTION",
-      "n_tier2": 1
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "phenyl_para_hydroxylation"
+      ]
+    },
+    {
+      "id": "atenolol",
+      "name": "Atenolol",
+      "source": "v0_ground_truth",
+      "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "aryl_O_cyclic_or_branched_ether_dealkylation"
+      ]
     },
     {
       "id": "fluoxetine",
       "name": "Fluoxetine",
       "source": "v0_ground_truth",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
-      "n_tier2": 1
+      "n_tier2": 2,
+      "tier2_reactions": [
+        "aryl_O_cyclic_or_branched_ether_dealkylation",
+        "phenyl_para_hydroxylation"
+      ]
     },
     {
       "id": "phenobarbital",
       "name": "Phenobarbital",
       "source": "v0_ground_truth",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
-      "n_tier2": 1
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "phenyl_para_hydroxylation"
+      ]
+    },
+    {
+      "id": "bexagliflozin",
+      "name": "Bexagliflozin (Bexacat)",
+      "source": "v0_repurposing",
+      "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "aryl_O_cyclic_or_branched_ether_dealkylation"
+      ]
+    },
+    {
+      "id": "empagliflozin",
+      "name": "Empagliflozin",
+      "source": "v0_repurposing",
+      "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "aryl_O_cyclic_or_branched_ether_dealkylation"
+      ]
     },
     {
       "id": "pirfenidone",
       "name": "Pirfenidone",
       "source": "v0_repurposing",
       "parent_risk_tier": "MODERATE_HIGH_ML_STRUCTURAL_CAUTION",
-      "n_tier2": 1
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "phenyl_para_hydroxylation"
+      ]
     },
     {
       "id": "flurbiprofen",
       "name": "Flurbiprofen (topical ophthalmic / oral NSAID)",
       "source": "v1_vet_otc",
       "parent_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
-      "n_tier2": 1
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "phenyl_para_hydroxylation"
+      ]
     },
     {
       "id": "cetirizine",
       "name": "Cetirizine",
       "source": "v1_vet_otc",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
-      "n_tier2": 1
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "phenyl_para_hydroxylation"
+      ]
     },
     {
       "id": "diphenhydramine",
       "name": "Diphenhydramine",
       "source": "v1_vet_otc",
       "parent_risk_tier": "MODERATE_METABOLIC_CAUTION",
-      "n_tier2": 1
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "phenyl_para_hydroxylation"
+      ]
     },
     {
       "id": "fentanyl",
       "name": "Fentanyl",
       "source": "v1_vet_otc",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
-      "n_tier2": 1
+      "n_tier2": 2,
+      "tier2_reactions": [
+        "phenyl_para_hydroxylation"
+      ]
     },
     {
       "id": "fenbendazole",
       "name": "Fenbendazole",
       "source": "v1_vet_otc",
       "parent_risk_tier": "MODERATE_METABOLIC_CAUTION",
-      "n_tier2": 1
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "phenyl_para_hydroxylation"
+      ]
     },
     {
       "id": "roxadustat",
       "name": "Roxadustat (HIF-PHD / EGLN1 inhibitor for CKD anemia)",
       "source": "v2_ckd_cotriage",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
-      "n_tier2": 1
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "phenyl_para_hydroxylation"
+      ]
+    },
+    {
+      "id": "gemfibrozil",
+      "name": "Gemfibrozil (PPARA agonist)",
+      "source": "v2_ckd_cotriage",
+      "parent_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "aryl_O_cyclic_or_branched_ether_dealkylation"
+      ]
     },
     {
       "id": "mavacamten",
       "name": "Mavacamten (Camzyos)",
       "source": "p1b_hcm_cardiorenal",
       "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
-      "n_tier2": 1
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "phenyl_para_hydroxylation"
+      ]
+    },
+    {
+      "id": "capromorelin",
+      "name": "Capromorelin (Elura)",
+      "source": "v3d_oncology_clinical",
+      "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "n_tier2": 2,
+      "tier2_reactions": [
+        "phenyl_para_hydroxylation"
+      ]
+    },
+    {
+      "id": "itraconazole",
+      "name": "Itraconazole (Itrafungol)",
+      "source": "v3d_oncology_clinical",
+      "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "aryl_O_cyclic_or_branched_ether_dealkylation"
+      ]
     },
     {
       "id": "phenytoin_benchmark",
       "name": "Phenytoin (Tier 2 benchmark -> p-HPPH)",
       "source": "v3b_prometabolite_benchmark",
       "parent_risk_tier": "MODERATE_HIGH_ML_STRUCTURAL_CAUTION",
-      "n_tier2": 1
+      "n_tier2": 1,
+      "tier2_reactions": [
+        "phenyl_para_hydroxylation"
+      ]
     }
   ],
-  "clean_no_pro_metabolite_trap_ids": [
+  "no_additional_phase1_trap_but_parent_already_flagged_ids": [
     "acetaminophen",
     "salicylic_acid",
     "ibuprofen",
@@ -917,10 +1321,41 @@
     "fluorouracil",
     "alpha_lipoic_acid",
     "propylene_glycol",
+    "methimazole",
+    "furosemide",
+    "mirtazapine",
+    "terbutaline",
+    "resveratrol",
+    "quercetin",
+    "fisetin",
+    "diclofenac",
+    "piroxicam",
+    "phenylephrine",
+    "cannabidiol",
+    "famciclovir",
+    "hydromorphone",
+    "marbofloxacin",
+    "orbifloxacin",
+    "terbinafine",
+    "leflunomide",
+    "acetylcysteine",
+    "urolithin_a",
+    "nicotinamide",
+    "levocarnitine",
+    "fenofibric_acid",
+    "o_desmethylpimobendan_udcg212",
+    "mitoxantrone",
+    "capecitabine",
+    "doxycycline",
+    "clavulanic_acid",
+    "buprenorphine",
+    "butorphanol",
+    "amitriptyline"
+  ],
+  "truly_clean_low_risk_parent_and_no_phase1_trap_ids": [
     "gabapentin",
     "pregabalin",
     "levetiracetam",
-    "atenolol",
     "amlodipine",
     "benazepril",
     "enalapril",
@@ -931,41 +1366,23 @@
     "cephalexin",
     "metronidazole",
     "pradofloxacin",
-    "methimazole",
     "clopidogrel",
-    "furosemide",
     "spironolactone",
     "prednisolone",
     "trazodone",
     "robenacoxib",
-    "mirtazapine",
     "theophylline",
-    "terbutaline",
     "velagliflozin",
-    "bexagliflozin",
-    "empagliflozin",
-    "resveratrol",
-    "quercetin",
-    "fisetin",
     "dasatinib",
     "metformin",
     "pentoxifylline",
     "gs_441524",
     "molnupiravir",
     "minoxidil",
-    "diclofenac",
-    "piroxicam",
-    "phenylephrine",
     "baclofen",
-    "cannabidiol",
     "loratadine",
-    "famciclovir",
     "penciclovir",
-    "hydromorphone",
-    "marbofloxacin",
-    "orbifloxacin",
     "clindamycin",
-    "terbinafine",
     "praziquantel",
     "sotalol",
     "torasemide",
@@ -974,22 +1391,26 @@
     "lomustine",
     "toceranib",
     "oclacitinib",
-    "leflunomide",
-    "acetylcysteine",
-    "urolithin_a",
     "spermidine",
-    "nicotinamide",
     "canagliflozin",
     "irbesartan",
     "propentofylline",
     "ruxolitinib",
     "molidustat",
-    "levocarnitine",
-    "fenofibric_acid",
-    "gemfibrozil",
     "aficamten",
     "sirolimus",
     "rivaroxaban",
-    "o_desmethylpimobendan_udcg212"
+    "cyclophosphamide",
+    "imatinib",
+    "masitinib",
+    "methotrexate",
+    "melphalan",
+    "gemcitabine",
+    "budesonide",
+    "fluconazole",
+    "clomipramine",
+    "sitagliptin",
+    "linagliptin",
+    "glipizide"
   ]
 }

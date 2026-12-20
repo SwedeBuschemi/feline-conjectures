@@ -17,9 +17,9 @@
 
 ---
 
-## Recommended Scoping Rule (Do Not Slip Back Into Private Compute Too Early)
+## Recommended Scoping Rule
 
-1. **Wait until Front 1 (public GitHub + Zenodo DOI) and Front 2 (first outreach wave to Summers, Court, Tait-Burkard) are actually out the door.** If a partner replies with clinical data or a concrete benchmark question, prioritize that live collaboration (Project 3) over starting an unprompted new disease track.
+1. **Prioritize active wet-lab partner feedback whenever available.** If an external veterinary pharmacology, nephrology, cardiology, or immunology collaborator shares clinical benchmark data or a concrete experimental question, prioritize that validation collaboration over starting an unprompted new disease track.
 2. **If starting Front 3 independently, pick Feline HCM (`Project 1b / HCM–CKD Comorbidity & Cardiac Drug Repurposing`):**
    - **Pre-registered first deliverable:** Re-analyze public feline vs. human/mouse HCM transcriptomics & plasma proteomics alongside `Fca126` ortholog alignments of key cardiac drug targets (`MYH7`, `MYBPC3`, `MTOR`, `P2RY12`, `F10`, `ADRB1`) and run a formula-verified feline HCM + comorbid-CKD pharmacology/PBPK triage across standard and emerging HCM agents (`mavacamten`, `aficamten`, `sirolimus`, `clopidogrel`, `rivaroxaban`, `apixaban`, `atenolol`, `diltiazem`, `pimobendan`, `furosemide`, `torsemide`, `spironolactone`).
    - **Built-in falsification check:** Explicitly test whether human-to-cat target binding-site identity or feline ADME defects (e.g., `CYP2C`/`CES1` clopidogrel activation, `UGT` liabilities, `OAT1` furosemide vs. torsemide in cardiorenal syndrome) separate safe vs. hazardous human HCM drugs in cats.

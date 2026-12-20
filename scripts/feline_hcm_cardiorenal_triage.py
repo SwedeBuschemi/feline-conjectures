@@ -242,9 +242,10 @@ HCM_CARDIORENAL_PANEL: list[dict] = [
         "dose_mg_kg": 0.3,
         "human_cyp2c_liability": False,
         "clinical_hcm_note": (
-            "MYH7 pocket 100% conserved (10/10); 0 phenolic OH / 0 -COOH; engineered for multi-CYP clearance "
-            "(CYP2C9/CYP3A/CYP2D6/CYP2C8) and shorter human t1/2 (~3.4 d), avoiding mavacamten's CYP2C19 "
-            "poor-metabolizer bottleneck — sharpest head-to-head myosin inhibitor candidate for feline hepatocyte CLint testing."
+            "MYH7 pocket 100% conserved (10/10); 0 phenolic OH / 0 -COOH / 0 pro-metabolite traps; human clearance "
+            "combines ~57% CYP2C9/2C19 with ~43% CYP2D6/3A4 escape — explaining why empirical feline PO t1/2 is ~52 h "
+            "(Sharpe, Oldach, Kaplan, Stern et al. JVPT 2023, PMC10099566 Table 2; ~5x dog/rat) yet still ~4x shorter "
+            "than CYP2C19-dominant mavacamten (fm_cyp2c ~0.82)."
         ),
     },
     {
