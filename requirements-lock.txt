@@ -1,0 +1,6 @@
+# Pinned release verification environment for Feline Conjectures v1.3.0 (Python >=3.11;
+# Python 3.10 users should install requirements.txt with scikit-learn 1.7.2, verified byte-identical)
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
+biopython==1.88

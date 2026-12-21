@@ -1,0 +1,4479 @@
+{
+  "schema_version": "1.3.0-p1g.4",
+  "project": "Project 1g \u2014 Feline Chronic Enteropathy (IBD) vs. Low-Grade Alimentary T-Cell Lymphoma (LGITL / SCL) Target Genomics, Hepatic HSD11B1/TPMT Transcriptomics & Enteric Pharmacology Triage",
+  "purpose_context": "Open, non-commercial veterinary comparative gastroenterology, oncology, and species-aware feline clinical pharmacology synthesis created under the NioLiv / Feline Conjectures initiative for domestic cat health and welfare.",
+  "reproducibility_environment": {
+    "requirements_file": "requirements.txt",
+    "lockfile": "requirements-lock.txt",
+    "tested_byte_exact_scikit_learn_range": ">=1.7.2,<1.9",
+    "reference_build_versions": {
+      "python": "3.13.4",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0",
+      "biopython": "1.88"
+    }
+  },
+  "alignment_methodology": {
+    "algorithm": "Biopython PairwiseAligner global alignment",
+    "substitution_matrix": "BLOSUM62",
+    "open_gap_score": -10.0,
+    "extend_gap_score": -0.5,
+    "feline_reference_assembly_proteins": "F.catus_Fca126_mat1.0 NCBI RefSeq",
+    "total_ortholog_records_verified": 32,
+    "total_human_positions_audited": 87
+  },
+  "headline_findings": {
+    "human_to_cat_conservation_by_domain_category": {
+      "zn_finger_structural_core": {
+        "conserved": 4,
+        "total": 4,
+        "ratio_str": "4/4"
+      },
+      "nuclear_receptor_lbd_pocket": {
+        "conserved": 5,
+        "total": 5,
+        "ratio_str": "5/5"
+      },
+      "sdr_cofactor_and_catalytic_triad": {
+        "conserved": 5,
+        "total": 5,
+        "ratio_str": "5/5"
+      },
+      "hsd11b1_steroid_substrate_pocket_1XU7": {
+        "conserved": 1,
+        "total": 3,
+        "ratio_str": "1/3"
+      },
+      "immunophilin_cyclosporine_pocket_1CWA": {
+        "conserved": 10,
+        "total": 10,
+        "ratio_str": "10/10"
+      },
+      "calcineurin_fe_zn_catalytic_core_1MF8": {
+        "conserved": 7,
+        "total": 7,
+        "ratio_str": "7/7"
+      },
+      "calcineurin_cyclosporine_direct_pocket_1MF8": {
+        "conserved": 7,
+        "total": 7,
+        "ratio_str": "7/7"
+      },
+      "cubn_3KQ4_conserved_ca2_and_if_contacts": {
+        "conserved": 14,
+        "total": 14,
+        "ratio_str": "14/14"
+      },
+      "cubn_3KQ4_cub6_variable_if_and_backbone_ca2_loop": {
+        "conserved": 0,
+        "total": 6,
+        "ratio_str": "0/6"
+      },
+      "cubn_igs1_hereditary_disease_turn": {
+        "conserved": 1,
+        "total": 1,
+        "ratio_str": "1/1"
+      },
+      "amn_fxnpxf_clathrin_endocytic_motifs": {
+        "conserved": 8,
+        "total": 8,
+        "ratio_str": "8/8"
+      },
+      "abcb1_substrate_cavity_aromatics": {
+        "conserved": 3,
+        "total": 3,
+        "ratio_str": "3/3"
+      },
+      "abcb1_nbd_walker_atpase_core": {
+        "conserved": 8,
+        "total": 8,
+        "ratio_str": "8/8"
+      },
+      "stat5b_sh2_and_tyr_activation_core": {
+        "conserved": 5,
+        "total": 5,
+        "ratio_str": "5/5"
+      },
+      "stat5b_somatic_lymphoma_hotspot_codon": {
+        "conserved": 1,
+        "total": 1,
+        "ratio_str": "1/1"
+      }
+    },
+    "hsd11b1_hepatic_bioactivation_bottleneck": {
+      "cat_vs_dog_1XU7_active_site_identity": "8/8 (100.0%; shared M126 and S177)",
+      "gse162142_liver_cat_all_pcTPM_mean": 7.0821,
+      "gse162142_liver_dog_all_pcTPM_mean": 583.4686,
+      "dog_over_cat_liver_all_pcTPM_fold": 82.39,
+      "gse162142_liver_cat_o_pcTPM_mean": 10.12,
+      "gse162142_liver_dog_o_pcTPM_mean": 927.62,
+      "dog_over_cat_liver_o_pcTPM_fold": 91.63,
+      "within_cat_kidney_over_liver_o_pcTPM_ratio": 49.07,
+      "smyth_q_global_13751": 2.651648833887266e-08
+    },
+    "tpmt_two_cohort_lower_feline_expression": {
+      "gse162142_liver_dog_over_cat_o_pcTPM_fold": 1.82,
+      "gse43013_liver_dog_over_cat_o_pcTPM_fold": 3.62,
+      "gse162142_kidney_dog_over_cat_o_pcTPM_fold": 7.54,
+      "gse43013_kidney_dog_over_cat_o_pcTPM_fold": 26.39
+    },
+    "cubn_3KQ4_structural_divergence_in_cat": [
+      "CUB6 N1101E (cat E1098: direct IF contact, 2.90 A)",
+      "CUB6 Y1102C (cat C1099: direct side-chain IF H-bond contact, 3.04 A)",
+      "CUB6 T1104A (cat A1101: direct side-chain IF contact, 3.32 A)",
+      "CUB6 Q1147F (cat F1144: direct side-chain IF contact, 3.02 A)",
+      "CUB6 I1148F (cat F1145: backbone-carbonyl Ca2+ [2.30 A] & direct side-chain IF contact [3.27 A])",
+      "CUB6 D1149G (cat G1146: backbone-carbonyl Ca2+ ligand [2.28 A])"
+    ],
+    "eligible_primary_feline_ibd_or_lgitl_geo_rnaseq_series": 0,
+    "new_non_overlapping_compounds_added": 6,
+    "prior_corpus_compounds": 181,
+    "expanded_total_unique_corpus_compounds": 187,
+    "existing_corpus_ibd_cross_references_n": 15,
+    "new_direct_triple_pathway_salicylate_alerts": [
+      "mesalamine",
+      "sulfasalazine"
+    ]
+  },
+  "verified_literature_manifest": {
+    "11012112": {
+      "pmid": "11012112",
+      "first_author": "White SD",
+      "authors_count": 7,
+      "pubdate": "2000 Sep-Oct",
+      "source": "J Vet Intern Med",
+      "title": "Thiopurine methyltransferase in red blood cells of dogs, cats, and horses."
+    },
+    "11012121": {
+      "pmid": "11012121",
+      "first_author": "Foster AP",
+      "authors_count": 5,
+      "pubdate": "2000 Sep-Oct",
+      "source": "J Vet Intern Med",
+      "title": "Demonstration of thiopurine methyltransferase activity in the erythrocytes of cats."
+    },
+    "14610243": {
+      "pmid": "14610243",
+      "first_author": "Salavaggione OE",
+      "authors_count": 7,
+      "pubdate": "2004 Feb",
+      "source": "J Pharmacol Exp Ther",
+      "title": "Cat red blood cell thiopurine S-methyltransferase: companion animal pharmacogenetics.",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    "15280030": {
+      "pmid": "15280030",
+      "first_author": "Atanasov AG",
+      "authors_count": 5,
+      "pubdate": "2004 Jul 30",
+      "source": "FEBS Lett",
+      "title": "Hexose-6-phosphate dehydrogenase determines the reaction direction of 11beta-hydroxysteroid dehydrogenase type 1 as an oxoreductase.",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "18241108": {
+      "pmid": "18241108",
+      "first_author": "Kiselow MA",
+      "authors_count": 7,
+      "pubdate": "2008 Feb 1",
+      "source": "J Am Vet Med Assoc",
+      "title": "Outcome of cats with low-grade lymphocytic lymphoma: 41 cases (1995-2005)."
+    },
+    "19222830": {
+      "pmid": "19222830",
+      "first_author": "Schmiedt CW",
+      "authors_count": 4,
+      "pubdate": "2009 Mar",
+      "source": "Vet Comp Oncol",
+      "title": "Incidence and risk factors for development of malignant neoplasia after feline renal transplantation and cyclosporine-based immunosuppression."
+    },
+    "20237569": {
+      "pmid": "20237569",
+      "first_author": "Andersen CB",
+      "authors_count": 5,
+      "pubdate": "2010 Mar 18",
+      "source": "Nature",
+      "title": "Structural basis for receptor recognition of vitamin-B(12)-intrinsic factor complexes.",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "21041334": {
+      "pmid": "21041334",
+      "first_author": "Stein TJ",
+      "authors_count": 4,
+      "pubdate": "2010 Nov-Dec",
+      "source": "J Am Anim Hosp Assoc",
+      "title": "Treatment of feline gastrointestinal small-cell lymphoma with chlorambucil and glucocorticoids."
+    },
+    "23473553": {
+      "pmid": "23473553",
+      "first_author": "Center SA",
+      "authors_count": 5,
+      "pubdate": "2013 Aug",
+      "source": "Res Vet Sci",
+      "title": "Influence of body condition on plasma prednisolone and prednisone concentrations in clinically healthy cats after single oral dose administration."
+    },
+    "24134659": {
+      "pmid": "24134659",
+      "first_author": "Roberts ES",
+      "authors_count": 6,
+      "pubdate": "2014 Apr",
+      "source": "J Vet Pharmacol Ther",
+      "title": "Safety, tolerability, and pharmacokinetics of 6-month daily dosing of an oral formulation of cyclosporine (ATOPICA for cats\u00ae) in cats."
+    },
+    "25303015": {
+      "pmid": "25303015",
+      "first_author": "Wormser C",
+      "authors_count": 5,
+      "pubdate": "2016 Dec",
+      "source": "Vet Comp Oncol",
+      "title": "Post-transplant malignant neoplasia associated with cyclosporine-based immunotherapy: prevalence, risk factors and survival in feline renal transplant recipients."
+    },
+    "25660379": {
+      "pmid": "25660379",
+      "first_author": "Mealey KL",
+      "authors_count": 2,
+      "pubdate": "2015 Oct",
+      "source": "J Vet Pharmacol Ther",
+      "title": "Identification of a nonsense mutation in feline ABCB1.",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "28128683": {
+      "pmid": "28128683",
+      "first_author": "Toresson L",
+      "authors_count": 6,
+      "pubdate": "2017 Dec",
+      "source": "J Feline Med Surg",
+      "title": "Oral cobalamin supplementation in cats with hypocobalaminaemia: a retrospective study."
+    },
+    "29727898": {
+      "pmid": "29727898",
+      "first_author": "Rieder J",
+      "authors_count": 2,
+      "pubdate": "2018 Apr",
+      "source": "Tierarztl Prax Ausg K Kleintiere Heimtiere",
+      "title": "[Immunosuppressive therapy in dogs and cats. Properties of drugs and their use in various immune-mediated diseases]."
+    },
+    "30305106": {
+      "pmid": "30305106",
+      "first_author": "Paulin MV",
+      "authors_count": 15,
+      "pubdate": "2018 Oct 11",
+      "source": "BMC Vet Res",
+      "title": "Feline low-grade alimentary lymphoma: an emerging entity and a potential animal model for human disease."
+    },
+    "30541171": {
+      "pmid": "30541171",
+      "first_author": "Hanisch F",
+      "authors_count": 3,
+      "pubdate": "2018 Oct",
+      "source": "Tierarztl Prax Ausg K Kleintiere Heimtiere",
+      "title": "[Cobalamin deficiency in dogs and cats]."
+    },
+    "31480322": {
+      "pmid": "31480322",
+      "first_author": "Miller C",
+      "authors_count": 6,
+      "pubdate": "2019 Aug 30",
+      "source": "Viruses",
+      "title": "Immunopathologic Effects of Prednisolone and Cyclosporine A on Feline Immunodeficiency Virus Replication and Persistence."
+    },
+    "32100916": {
+      "pmid": "32100916",
+      "first_author": "Marsilio S",
+      "authors_count": 13,
+      "pubdate": "2020 Mar",
+      "source": "J Vet Intern Med",
+      "title": "Differentiation of lymphocytic-plasmacytic enteropathy and small cell lymphoma in cats using histology-guided mass spectrometry."
+    },
+    "33226151": {
+      "pmid": "33226151",
+      "first_author": "Hunt A",
+      "authors_count": 2,
+      "pubdate": "2021 Jan",
+      "source": "J Vet Intern Med",
+      "title": "Anemia, iron deficiency, and cobalamin deficiency in cats with chronic gastrointestinal disease."
+    },
+    "33692440": {
+      "pmid": "33692440",
+      "first_author": "Freiche V",
+      "authors_count": 12,
+      "pubdate": "2021 Jun",
+      "source": "Lab Invest",
+      "title": "Feline low-grade intestinal T cell lymphoma: a unique natural model of human indolent T cell lymphoproliferative disorder of the gastrointestinal tract."
+    },
+    "34680385": {
+      "pmid": "34680385",
+      "first_author": "Kieslinger M",
+      "authors_count": 11,
+      "pubdate": "2021 Oct 19",
+      "source": "Cancers (Basel)",
+      "title": "A Recurrent STAT5B(N642H) Driver Mutation in Feline Alimentary T Cell Lymphoma."
+    },
+    "35379498": {
+      "pmid": "35379498",
+      "first_author": "Viviano KR",
+      "authors_count": 1,
+      "pubdate": "2022 May",
+      "source": "Vet Clin North Am Small Anim Pract",
+      "title": "Glucocorticoids, Cyclosporine, Azathioprine, Chlorambucil, and Mycophenolate in Dogs and Cats: Clinical Uses, Pharmacology, and Side Effects."
+    },
+    "36136684": {
+      "pmid": "36136684",
+      "first_author": "Stavroulaki EM",
+      "authors_count": 6,
+      "pubdate": "2022 Aug 31",
+      "source": "Vet Sci",
+      "title": "Serial Measurement of Serum Pancreatic Lipase Immunoreactivity, Feline Trypsin-like Immunoreactivity, and Cobalamin Concentrations in Kittens."
+    },
+    "37130034": {
+      "pmid": "37130034",
+      "first_author": "Marsilio S",
+      "authors_count": 7,
+      "pubdate": "2023 May-Jun",
+      "source": "J Vet Intern Med",
+      "title": "ACVIM consensus statement guidelines on diagnosing and distinguishing low-grade neoplastic from inflammatory lymphocytic chronic enteropathies in cats."
+    },
+    "37401847": {
+      "pmid": "37401847",
+      "first_author": "Karra DA",
+      "authors_count": 9,
+      "pubdate": "2023 Sep-Oct",
+      "source": "J Vet Intern Med",
+      "title": "Fecal acute phase proteins in cats with chronic enteropathies."
+    },
+    "38662994": {
+      "pmid": "38662994",
+      "first_author": "Klar L",
+      "authors_count": 1,
+      "pubdate": "2024 May 1",
+      "source": "J Am Anim Hosp Assoc",
+      "title": "Filgrastim Use in the Treatment of Azathioprine-Induced Myelosuppression Toxicity After Prescription Error in the Feline."
+    },
+    "38708551": {
+      "pmid": "38708551",
+      "first_author": "Tham HL",
+      "authors_count": 2,
+      "pubdate": "2024 Aug",
+      "source": "Vet Dermatol",
+      "title": "Pharmacology of drugs used in autoimmune dermatopathies in cats and dogs: A narrative review."
+    },
+    "38779941": {
+      "pmid": "38779941",
+      "first_author": "LeVine DN",
+      "authors_count": 25,
+      "pubdate": "2024 Jul-Aug",
+      "source": "J Vet Intern Med",
+      "title": "ACVIM consensus statement on the treatment of immune thrombocytopenia in dogs and cats."
+    },
+    "39268979": {
+      "pmid": "39268979",
+      "first_author": "Chang CH",
+      "authors_count": 4,
+      "pubdate": "2024 Sep-Oct",
+      "source": "J Vet Intern Med",
+      "title": "Effect of oral or subcutaneous administration of cyanocobalamin in hypocobalaminemic cats with chronic gastrointestinal disease or exocrine pancreatic insufficiency.",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    "42132356": {
+      "pmid": "42132356",
+      "first_author": "Park M",
+      "authors_count": 11,
+      "pubdate": "2026 May 4",
+      "source": "J Vet Intern Med",
+      "title": "Correlation between serum cobalamin concentration, histopathologic changes, and outcome in cats with chronic enteropathy."
+    },
+    "42422439": {
+      "pmid": "42422439",
+      "first_author": "Nogueira MM",
+      "authors_count": 5,
+      "pubdate": "2026",
+      "source": "Braz J Vet Med",
+      "title": "Feline paraneoplastic hypereosinophilic syndrome associated with lymphocytic intestinal lymphoma."
+    },
+    "42514691": {
+      "pmid": "42514691",
+      "first_author": "Han J",
+      "authors_count": 4,
+      "pubdate": "2026 Jul 13",
+      "source": "Vet Sci",
+      "title": "Synchronous Low-Grade Alimentary Lymphoma and Gastrointestinal Mast Cell Tumor with a Collision Pattern in a Cat."
+    },
+    "43210927": {
+      "pmid": "43210927",
+      "first_author": "Burnett R",
+      "authors_count": 8,
+      "pubdate": "2026 Nov 2",
+      "source": "J Vet Intern Med",
+      "title": "Frequency of the STAT5BN642H mutation in feline indolent T cell neoplasms."
+    }
+  },
+  "comparative_target_genomics": [
+    {
+      "gene": "NR3C1",
+      "protein_name": "Glucocorticoid receptor",
+      "functional_axis": "glucocorticoid_receptor_and_bioactivation",
+      "therapeutic_context": "First-line mucosal anti-inflammatory & lympholytic nuclear receptor for prednisolone, budesonide, and dexamethasone in feline IBD and LGITL (cross-linked to Project 1e HPA-axis audit)",
+      "coordinate_convention_note": "Human 1-based canonical 777-aa isoform alpha (NP_000167.1 -> Fca126 NP_001291960.1, 780 aa); separates the 4-Cys DBD Zn-finger I structural core from the 5-residue steroid LBD pocket.",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_000167.1",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "glucocorticoid receptor isoform alpha [Homo sapiens]",
+          "length_aa": 777,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "c1fd6a3590b53159505eb6b17dec8d5d5f5e8fbe40b0c075bea4b0b518dcca11"
+        },
+        "cat": {
+          "accession": "NP_001291960.1",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "glucocorticoid receptor [Felis catus]",
+          "length_aa": 780,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "26a3fc502ac5b0ccbfe30d7768484773074b992788281e4786880ff2bfc5d4e3"
+        },
+        "dog": {
+          "accession": "NP_001289757.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "glucocorticoid receptor [Canis lupus familiaris]",
+          "length_aa": 780,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "4afa2253517632dd455c61b3e944c21fa8167827c78a3ad208137e6ca8c3cc68"
+        },
+        "mouse": {
+          "accession": "NP_001348138.1",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "glucocorticoid receptor [Mus musculus]",
+          "length_aa": 792,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "6ce97f124d6b6be2fb2a92aad98bb6337bd096d7356b0071e058032acbc168e5"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 92.95,
+        "human_vs_dog": 93.08,
+        "human_vs_mouse": 88.64,
+        "cat_vs_dog": 95.9
+      },
+      "human_to_cat_conservation_total": "9/9",
+      "cat_to_dog_conservation_total": "9/9",
+      "human_to_cat_conservation_by_domain": {
+        "zn_finger_structural_core": {
+          "conserved": 4,
+          "total": 4,
+          "ratio_str": "4/4"
+        },
+        "nuclear_receptor_lbd_pocket": {
+          "conserved": 5,
+          "total": 5,
+          "ratio_str": "5/5"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_pos_1based": 421,
+          "human_aa": "C",
+          "structural_coord": "DBD_Zn1:C421",
+          "domain_category": "zn_finger_structural_core",
+          "functional_role": "DBD first Zn-finger coordinating Cys421",
+          "cat_fca126_pos_1based": 424,
+          "cat_aa": "C",
+          "dog_pos_1based": 424,
+          "dog_aa": "C",
+          "mouse_pos_1based": 437,
+          "mouse_aa": "C",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 424,
+          "human_aa": "C",
+          "structural_coord": "DBD_Zn1:C424",
+          "domain_category": "zn_finger_structural_core",
+          "functional_role": "DBD first Zn-finger coordinating Cys424",
+          "cat_fca126_pos_1based": 427,
+          "cat_aa": "C",
+          "dog_pos_1based": 427,
+          "dog_aa": "C",
+          "mouse_pos_1based": 440,
+          "mouse_aa": "C",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 438,
+          "human_aa": "C",
+          "structural_coord": "DBD_Zn1:C438",
+          "domain_category": "zn_finger_structural_core",
+          "functional_role": "DBD first Zn-finger coordinating Cys438",
+          "cat_fca126_pos_1based": 441,
+          "cat_aa": "C",
+          "dog_pos_1based": 441,
+          "dog_aa": "C",
+          "mouse_pos_1based": 454,
+          "mouse_aa": "C",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 441,
+          "human_aa": "C",
+          "structural_coord": "DBD_Zn1:C441",
+          "domain_category": "zn_finger_structural_core",
+          "functional_role": "DBD first Zn-finger coordinating Cys441",
+          "cat_fca126_pos_1based": 444,
+          "cat_aa": "C",
+          "dog_pos_1based": 444,
+          "dog_aa": "C",
+          "mouse_pos_1based": 457,
+          "mouse_aa": "C",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 564,
+          "human_aa": "N",
+          "structural_coord": "LBD:N564",
+          "domain_category": "nuclear_receptor_lbd_pocket",
+          "functional_role": "LBD C11-beta-hydroxyl steroid H-bond anchor Asn564 (requires 11-OH prednisolone, not 11-keto prednisone)",
+          "cat_fca126_pos_1based": 567,
+          "cat_aa": "N",
+          "dog_pos_1based": 567,
+          "dog_aa": "N",
+          "mouse_pos_1based": 579,
+          "mouse_aa": "N",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 570,
+          "human_aa": "Q",
+          "structural_coord": "LBD:Q570",
+          "domain_category": "nuclear_receptor_lbd_pocket",
+          "functional_role": "LBD A-ring C3-ketone H-bond Gln570",
+          "cat_fca126_pos_1based": 573,
+          "cat_aa": "Q",
+          "dog_pos_1based": 573,
+          "dog_aa": "Q",
+          "mouse_pos_1based": 585,
+          "mouse_aa": "Q",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 611,
+          "human_aa": "R",
+          "structural_coord": "LBD:R611",
+          "domain_category": "nuclear_receptor_lbd_pocket",
+          "functional_role": "LBD A-ring C3-ketone H-bond Arg611",
+          "cat_fca126_pos_1based": 614,
+          "cat_aa": "R",
+          "dog_pos_1based": 614,
+          "dog_aa": "R",
+          "mouse_pos_1based": 626,
+          "mouse_aa": "R",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 642,
+          "human_aa": "Q",
+          "structural_coord": "LBD:Q642",
+          "domain_category": "nuclear_receptor_lbd_pocket",
+          "functional_role": "LBD D-ring C17-alpha-OH H-bond Gln642",
+          "cat_fca126_pos_1based": 645,
+          "cat_aa": "Q",
+          "dog_pos_1based": 645,
+          "dog_aa": "Q",
+          "mouse_pos_1based": 657,
+          "mouse_aa": "Q",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 739,
+          "human_aa": "T",
+          "structural_coord": "LBD:T739",
+          "domain_category": "nuclear_receptor_lbd_pocket",
+          "functional_role": "LBD C20/C21 side-chain polar contact Thr739",
+          "cat_fca126_pos_1based": 742,
+          "cat_aa": "T",
+          "dog_pos_1based": 742,
+          "dog_aa": "T",
+          "mouse_pos_1based": 754,
+          "mouse_aa": "T",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "HSD11B1",
+      "protein_name": "11-beta-hydroxysteroid dehydrogenase type 1",
+      "functional_axis": "glucocorticoid_receptor_and_bioactivation",
+      "therapeutic_context": "ER-luminal H6PD/NADPH-driven oxoreductase converting inactive 11-keto prednisone to active 11-beta-OH prednisolone (Center et al. 2013 PMID:23473553; Atanasov et al. 2004 PMID:15280030)",
+      "coordinate_convention_note": "Human 1-based canonical 292-aa enzyme (NP_005516.1; X-ray PDB 1XU7 ternary NADP+/inhibitor complex). Audits 8 coordinate-verified Rossmann NADP(H), SDR catalytic-triad, and active-site steroid-channel residues (excluding distal V256 at ~12.87 A). Notably, the two human-vs-carnivore active-site substitutions (L126M, Y177S) are 100% IDENTICAL between domestic cat (XP_003999381.1: M126, S177) and dog (NP_001005756.1: M126, S177 -> 8/8 = 100% cat-vs-dog active-site identity).",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_005516.1",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "11-beta-hydroxysteroid dehydrogenase 1 [Homo sapiens]",
+          "length_aa": 292,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "ddd04e390c6c6a21de3d05d005744796031167d578e9155c8d9f9ecf067e881f"
+        },
+        "cat": {
+          "accession": "XP_003999381.1",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "corticosteroid 11-beta-dehydrogenase isozyme 1 isoform X1 [Felis catus]",
+          "length_aa": 292,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "7303cc02f1a24f2ff2a423d4109e0f95a51d908f1c9d0d061fe9905b4dba86d5"
+        },
+        "dog": {
+          "accession": "NP_001005756.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "11-beta-hydroxysteroid dehydrogenase 1 [Canis lupus familiaris]",
+          "length_aa": 293,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "858ed61283630022bf40fd3a850267212dc3e3bcbd5df42785e73befae279da0"
+        },
+        "mouse": {
+          "accession": "NP_001038216.1",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "11-beta-hydroxysteroid dehydrogenase 1 isoform 1 [Mus musculus]",
+          "length_aa": 292,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "d90190045af40a8ad9895a8b384c0bbddcc39f5ae1c6fd12c5ce66d8da0b68c9"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 81.51,
+        "human_vs_dog": 82.25,
+        "human_vs_mouse": 78.42,
+        "cat_vs_dog": 90.1
+      },
+      "human_to_cat_conservation_total": "6/8",
+      "cat_to_dog_conservation_total": "8/8",
+      "human_to_cat_conservation_by_domain": {
+        "sdr_cofactor_and_catalytic_triad": {
+          "conserved": 5,
+          "total": 5,
+          "ratio_str": "5/5"
+        },
+        "hsd11b1_steroid_substrate_pocket_1XU7": {
+          "conserved": 1,
+          "total": 3,
+          "ratio_str": "1/3"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_pos_1based": 41,
+          "human_aa": "G",
+          "structural_coord": "1XU7_Rossmann:G41",
+          "domain_category": "sdr_cofactor_and_catalytic_triad",
+          "functional_role": "Rossmann fold GXXXGIG NADP(H)-binding motif Gly41",
+          "cat_fca126_pos_1based": 41,
+          "cat_aa": "G",
+          "dog_pos_1based": 41,
+          "dog_aa": "G",
+          "mouse_pos_1based": 41,
+          "mouse_aa": "G",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 45,
+          "human_aa": "G",
+          "structural_coord": "1XU7_Rossmann:G45",
+          "domain_category": "sdr_cofactor_and_catalytic_triad",
+          "functional_role": "Rossmann fold GXXXGIG NADP(H)-binding motif Gly45",
+          "cat_fca126_pos_1based": 45,
+          "cat_aa": "G",
+          "dog_pos_1based": 45,
+          "dog_aa": "G",
+          "mouse_pos_1based": 45,
+          "mouse_aa": "G",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 126,
+          "human_aa": "L",
+          "structural_coord": "1XU7_pocket:L126",
+          "domain_category": "hsd11b1_steroid_substrate_pocket_1XU7",
+          "functional_role": "Active-site hydrophobic substrate-wall Leu126 (-> Met126 in BOTH cat and dog)",
+          "cat_fca126_pos_1based": 126,
+          "cat_aa": "M",
+          "dog_pos_1based": 126,
+          "dog_aa": "M",
+          "mouse_pos_1based": 126,
+          "mouse_aa": "L",
+          "conserved_human_to_cat": false,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": "L126M (cat pos 126)"
+        },
+        {
+          "human_pos_1based": 170,
+          "human_aa": "S",
+          "structural_coord": "1XU7_triad:S170",
+          "domain_category": "sdr_cofactor_and_catalytic_triad",
+          "functional_role": "SDR catalytic triad C11-carbonyl polarization Ser170",
+          "cat_fca126_pos_1based": 170,
+          "cat_aa": "S",
+          "dog_pos_1based": 170,
+          "dog_aa": "S",
+          "mouse_pos_1based": 170,
+          "mouse_aa": "S",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 177,
+          "human_aa": "Y",
+          "structural_coord": "1XU7_pocket:Y177",
+          "domain_category": "hsd11b1_steroid_substrate_pocket_1XU7",
+          "functional_role": "Steroid-pocket aromatic/polar wall Tyr177 (-> Ser177 in BOTH cat and dog; Gln177 in mouse)",
+          "cat_fca126_pos_1based": 177,
+          "cat_aa": "S",
+          "dog_pos_1based": 177,
+          "dog_aa": "S",
+          "mouse_pos_1based": 177,
+          "mouse_aa": "Q",
+          "conserved_human_to_cat": false,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": "Y177S (cat pos 177)"
+        },
+        {
+          "human_pos_1based": 183,
+          "human_aa": "Y",
+          "structural_coord": "1XU7_triad:Y183",
+          "domain_category": "sdr_cofactor_and_catalytic_triad",
+          "functional_role": "SDR catalytic triad general acid/proton donor Tyr183",
+          "cat_fca126_pos_1based": 183,
+          "cat_aa": "Y",
+          "dog_pos_1based": 183,
+          "dog_aa": "Y",
+          "mouse_pos_1based": 183,
+          "mouse_aa": "Y",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 187,
+          "human_aa": "K",
+          "structural_coord": "1XU7_triad:K187",
+          "domain_category": "sdr_cofactor_and_catalytic_triad",
+          "functional_role": "SDR catalytic triad Tyr183-pKa lowering & nicotinamide ribose anchor Lys187",
+          "cat_fca126_pos_1based": 187,
+          "cat_aa": "K",
+          "dog_pos_1based": 187,
+          "dog_aa": "K",
+          "mouse_pos_1based": 187,
+          "mouse_aa": "K",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 217,
+          "human_aa": "L",
+          "structural_coord": "1XU7_pocket:L217",
+          "domain_category": "hsd11b1_steroid_substrate_pocket_1XU7",
+          "functional_role": "Active-site steroid-ring hydrophobic floor Leu217",
+          "cat_fca126_pos_1based": 217,
+          "cat_aa": "L",
+          "dog_pos_1based": 217,
+          "dog_aa": "L",
+          "mouse_pos_1based": 217,
+          "mouse_aa": "L",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "PPIA",
+      "protein_name": "Peptidyl-prolyl cis-trans isomerase A (Cyclophilin A)",
+      "functional_axis": "calcineurin_immunomodulator_complex",
+      "therapeutic_context": "Intracellular immunophilin receptor forming the inhibitory cyclosporine-cyclophilin A complex",
+      "coordinate_convention_note": "Human 1-based canonical 165-aa protein (NP_066953.1; X-ray PDB 1CWA cyclosporine A complex); feline NP_001009370.1 (164 aa) preserves 1-to-1 numbering across all 10 cyclosporine-contact residues.",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_066953.1",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "peptidyl-prolyl cis-trans isomerase A isoform 1 [Homo sapiens]",
+          "length_aa": 165,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "71376b3a50a1cc063e09d51d93e09c4aacc3b77edd60a922db188157a62b0de4"
+        },
+        "cat": {
+          "accession": "NP_001009370.1",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "peptidyl-prolyl cis-trans isomerase A [Felis catus]",
+          "length_aa": 164,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "c1983545a617fed73f141a3acb5523ea473e822b22680dfe5259d41656549f32"
+        },
+        "dog": {
+          "accession": "XP_038308507.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "peptidyl-prolyl cis-trans isomerase A isoform X1 [Canis lupus familiaris]",
+          "length_aa": 164,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "edc3b25b45964c5d962c332a5fcea2206d479979425a3f019413bea7a2855633"
+        },
+        "mouse": {
+          "accession": "NP_032933.1",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "peptidyl-prolyl cis-trans isomerase A [Mus musculus]",
+          "length_aa": 164,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "c0014d3ab65827c7d999e682aa5e44d2b9f4b67aa2218fd665a91ae0bf092be6"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 96.36,
+        "human_vs_dog": 98.18,
+        "human_vs_mouse": 95.76,
+        "cat_vs_dog": 98.17
+      },
+      "human_to_cat_conservation_total": "10/10",
+      "cat_to_dog_conservation_total": "10/10",
+      "human_to_cat_conservation_by_domain": {
+        "immunophilin_cyclosporine_pocket_1CWA": {
+          "conserved": 10,
+          "total": 10,
+          "ratio_str": "10/10"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_pos_1based": 55,
+          "human_aa": "R",
+          "structural_coord": "1CWA:R55",
+          "domain_category": "immunophilin_cyclosporine_pocket_1CWA",
+          "functional_role": "Catalytic/MeBmt-adjacent guanidinium H-bond anchor Arg55",
+          "cat_fca126_pos_1based": 55,
+          "cat_aa": "R",
+          "dog_pos_1based": 55,
+          "dog_aa": "R",
+          "mouse_pos_1based": 55,
+          "mouse_aa": "R",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 60,
+          "human_aa": "F",
+          "structural_coord": "1CWA:F60",
+          "domain_category": "immunophilin_cyclosporine_pocket_1CWA",
+          "functional_role": "Hydrophobic Abu2/MeVal11 binding cradle Phe60",
+          "cat_fca126_pos_1based": 60,
+          "cat_aa": "F",
+          "dog_pos_1based": 60,
+          "dog_aa": "F",
+          "mouse_pos_1based": 60,
+          "mouse_aa": "F",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 61,
+          "human_aa": "M",
+          "structural_coord": "1CWA:M61",
+          "domain_category": "immunophilin_cyclosporine_pocket_1CWA",
+          "functional_role": "Pocket floor hydrophobic contact Met61",
+          "cat_fca126_pos_1based": 61,
+          "cat_aa": "M",
+          "dog_pos_1based": 61,
+          "dog_aa": "M",
+          "mouse_pos_1based": 61,
+          "mouse_aa": "M",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 63,
+          "human_aa": "Q",
+          "structural_coord": "1CWA:Q63",
+          "domain_category": "immunophilin_cyclosporine_pocket_1CWA",
+          "functional_role": "Cyclosporine macrocycle polar H-bond Gln63",
+          "cat_fca126_pos_1based": 63,
+          "cat_aa": "Q",
+          "dog_pos_1based": 63,
+          "dog_aa": "Q",
+          "mouse_pos_1based": 63,
+          "mouse_aa": "Q",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 102,
+          "human_aa": "N",
+          "structural_coord": "1CWA:N102",
+          "domain_category": "immunophilin_cyclosporine_pocket_1CWA",
+          "functional_role": "Backbone/side-chain macrocycle H-bond ledge Asn102",
+          "cat_fca126_pos_1based": 102,
+          "cat_aa": "N",
+          "dog_pos_1based": 102,
+          "dog_aa": "N",
+          "mouse_pos_1based": 102,
+          "mouse_aa": "N",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 111,
+          "human_aa": "Q",
+          "structural_coord": "1CWA:Q111",
+          "domain_category": "immunophilin_cyclosporine_pocket_1CWA",
+          "functional_role": "S2 pocket polar wall Gln111",
+          "cat_fca126_pos_1based": 111,
+          "cat_aa": "Q",
+          "dog_pos_1based": 111,
+          "dog_aa": "Q",
+          "mouse_pos_1based": 111,
+          "mouse_aa": "Q",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 113,
+          "human_aa": "F",
+          "structural_coord": "1CWA:F113",
+          "domain_category": "immunophilin_cyclosporine_pocket_1CWA",
+          "functional_role": "Deep hydrophobic pocket base Phe113",
+          "cat_fca126_pos_1based": 113,
+          "cat_aa": "F",
+          "dog_pos_1based": 113,
+          "dog_aa": "F",
+          "mouse_pos_1based": 113,
+          "mouse_aa": "F",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 121,
+          "human_aa": "W",
+          "structural_coord": "1CWA:W121",
+          "domain_category": "immunophilin_cyclosporine_pocket_1CWA",
+          "functional_role": "Signature cyclosporine MeLeu9 H-bond & aromatic wall Trp121",
+          "cat_fca126_pos_1based": 121,
+          "cat_aa": "W",
+          "dog_pos_1based": 121,
+          "dog_aa": "W",
+          "mouse_pos_1based": 121,
+          "mouse_aa": "W",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 122,
+          "human_aa": "L",
+          "structural_coord": "1CWA:L122",
+          "domain_category": "immunophilin_cyclosporine_pocket_1CWA",
+          "functional_role": "Hydrophobic macrocycle contact Leu122",
+          "cat_fca126_pos_1based": 122,
+          "cat_aa": "L",
+          "dog_pos_1based": 122,
+          "dog_aa": "L",
+          "mouse_pos_1based": 122,
+          "mouse_aa": "L",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 126,
+          "human_aa": "H",
+          "structural_coord": "1CWA:H126",
+          "domain_category": "immunophilin_cyclosporine_pocket_1CWA",
+          "functional_role": "Pocket rim polar/aromatic contact His126",
+          "cat_fca126_pos_1based": 126,
+          "cat_aa": "H",
+          "dog_pos_1based": 126,
+          "dog_aa": "H",
+          "mouse_pos_1based": 126,
+          "mouse_aa": "H",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "PPP3CA",
+      "protein_name": "Protein phosphatase 3 catalytic subunit alpha (Calcineurin A-alpha)",
+      "functional_axis": "calcineurin_immunomodulator_complex",
+      "therapeutic_context": "T-cell NFAT phosphatase inhibited by the ternary cyclosporine-PPIA complex in steroid-refractory feline IBD",
+      "coordinate_convention_note": "Human 1-based canonical 521-aa isoform 1 (NP_000935.1; ternary X-ray PDB 1MF8 cyclosporine-PPIA-calcineurin complex); 521 aa across all 4 species with 99.81% full-length human-cat identity. Audits 7 Fe-Zn phosphatase catalytic residues plus all 7 coordinate-verified direct <= 3.5 A heavy-atom contacts between PPP3CA (Chain A) and Cyclosporine A (Chain D) in PDB 1MF8 (L312 [3.34 A], V314 [3.40 A], Y341 [3.21 A], W342 [3.22 A], P344 [3.09 A], W352 [2.56 A], F356 [3.49 A]).",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_000935.1",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "protein phosphatase 3 catalytic subunit alpha isoform 1 [Homo sapiens]",
+          "length_aa": 521,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "f6aaf7e71a1fc00010820206a124962549475105134324cb83accc64b6d4e9c4"
+        },
+        "cat": {
+          "accession": "XP_003985185.1",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "serine/threonine-protein phosphatase 2B catalytic subunit alpha isoform isoform X1 [Felis catus]",
+          "length_aa": 521,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "843e69e6d8a5d84e465c4cd20d3000f590679360d1cb8ec7fdca42e945999be8"
+        },
+        "dog": {
+          "accession": "NP_001184025.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "protein phosphatase 3 catalytic subunit alpha isoform 1 [Canis lupus familiaris]",
+          "length_aa": 521,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "f6aaf7e71a1fc00010820206a124962549475105134324cb83accc64b6d4e9c4"
+        },
+        "mouse": {
+          "accession": "NP_032939.1",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "protein phosphatase 3 catalytic subunit alpha isoform 1 [Mus musculus]",
+          "length_aa": 521,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "a0db7b7b575506cc8bb72734c2a0936f538b42197a7d0bb779f18024a8b1d564"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 99.81,
+        "human_vs_dog": 100.0,
+        "human_vs_mouse": 99.62,
+        "cat_vs_dog": 99.81
+      },
+      "human_to_cat_conservation_total": "14/14",
+      "cat_to_dog_conservation_total": "14/14",
+      "human_to_cat_conservation_by_domain": {
+        "calcineurin_fe_zn_catalytic_core_1MF8": {
+          "conserved": 7,
+          "total": 7,
+          "ratio_str": "7/7"
+        },
+        "calcineurin_cyclosporine_direct_pocket_1MF8": {
+          "conserved": 7,
+          "total": 7,
+          "ratio_str": "7/7"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_pos_1based": 90,
+          "human_aa": "D",
+          "structural_coord": "1MF8_metal:D90",
+          "domain_category": "calcineurin_fe_zn_catalytic_core_1MF8",
+          "functional_role": "Binuclear Fe3+-coordinating catalytic Asp90",
+          "cat_fca126_pos_1based": 90,
+          "cat_aa": "D",
+          "dog_pos_1based": 90,
+          "dog_aa": "D",
+          "mouse_pos_1based": 90,
+          "mouse_aa": "D",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 92,
+          "human_aa": "H",
+          "structural_coord": "1MF8_metal:H92",
+          "domain_category": "calcineurin_fe_zn_catalytic_core_1MF8",
+          "functional_role": "Binuclear Fe3+-coordinating catalytic His92",
+          "cat_fca126_pos_1based": 92,
+          "cat_aa": "H",
+          "dog_pos_1based": 92,
+          "dog_aa": "H",
+          "mouse_pos_1based": 92,
+          "mouse_aa": "H",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 118,
+          "human_aa": "D",
+          "structural_coord": "1MF8_metal:D118",
+          "domain_category": "calcineurin_fe_zn_catalytic_core_1MF8",
+          "functional_role": "Bridging Fe3+/Zn2+ bidentate ligand Asp118",
+          "cat_fca126_pos_1based": 118,
+          "cat_aa": "D",
+          "dog_pos_1based": 118,
+          "dog_aa": "D",
+          "mouse_pos_1based": 118,
+          "mouse_aa": "D",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 122,
+          "human_aa": "R",
+          "structural_coord": "1MF8_cat:R122",
+          "domain_category": "calcineurin_fe_zn_catalytic_core_1MF8",
+          "functional_role": "Phosphate-oxyanion transition-state stabilizer Arg122",
+          "cat_fca126_pos_1based": 122,
+          "cat_aa": "R",
+          "dog_pos_1based": 122,
+          "dog_aa": "R",
+          "mouse_pos_1based": 122,
+          "mouse_aa": "R",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 150,
+          "human_aa": "N",
+          "structural_coord": "1MF8_metal:N150",
+          "domain_category": "calcineurin_fe_zn_catalytic_core_1MF8",
+          "functional_role": "Zn2+ coordination & hydroxide nucleophile orienting Asn150",
+          "cat_fca126_pos_1based": 150,
+          "cat_aa": "N",
+          "dog_pos_1based": 150,
+          "dog_aa": "N",
+          "mouse_pos_1based": 150,
+          "mouse_aa": "N",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 151,
+          "human_aa": "H",
+          "structural_coord": "1MF8_cat:H151",
+          "domain_category": "calcineurin_fe_zn_catalytic_core_1MF8",
+          "functional_role": "General-acid catalytic proton donor His151",
+          "cat_fca126_pos_1based": 151,
+          "cat_aa": "H",
+          "dog_pos_1based": 151,
+          "dog_aa": "H",
+          "mouse_pos_1based": 151,
+          "mouse_aa": "H",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 281,
+          "human_aa": "H",
+          "structural_coord": "1MF8_metal:H281",
+          "domain_category": "calcineurin_fe_zn_catalytic_core_1MF8",
+          "functional_role": "Zn2+-coordinating catalytic His281",
+          "cat_fca126_pos_1based": 281,
+          "cat_aa": "H",
+          "dog_pos_1based": 281,
+          "dog_aa": "H",
+          "mouse_pos_1based": 281,
+          "mouse_aa": "H",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 312,
+          "human_aa": "L",
+          "structural_coord": "1MF8_CsA:L312",
+          "domain_category": "calcineurin_cyclosporine_direct_pocket_1MF8",
+          "functional_role": "Direct Cyclosporine A hydrophobic groove contact Leu312 (3.34 A to CsA in 1MF8)",
+          "cat_fca126_pos_1based": 312,
+          "cat_aa": "L",
+          "dog_pos_1based": 312,
+          "dog_aa": "L",
+          "mouse_pos_1based": 312,
+          "mouse_aa": "L",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 314,
+          "human_aa": "V",
+          "structural_coord": "1MF8_CsA:V314",
+          "domain_category": "calcineurin_cyclosporine_direct_pocket_1MF8",
+          "functional_role": "Direct Cyclosporine A hydrophobic groove contact Val314 (3.40 A to CsA MeLeu in 1MF8)",
+          "cat_fca126_pos_1based": 314,
+          "cat_aa": "V",
+          "dog_pos_1based": 314,
+          "dog_aa": "V",
+          "mouse_pos_1based": 314,
+          "mouse_aa": "V",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 341,
+          "human_aa": "Y",
+          "structural_coord": "1MF8_CsA:Y341",
+          "domain_category": "calcineurin_cyclosporine_direct_pocket_1MF8",
+          "functional_role": "Direct Cyclosporine A aromatic contact Tyr341 (3.21 A to CsA in 1MF8)",
+          "cat_fca126_pos_1based": 341,
+          "cat_aa": "Y",
+          "dog_pos_1based": 341,
+          "dog_aa": "Y",
+          "mouse_pos_1based": 341,
+          "mouse_aa": "Y",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 342,
+          "human_aa": "W",
+          "structural_coord": "1MF8_CsA:W342",
+          "domain_category": "calcineurin_cyclosporine_direct_pocket_1MF8",
+          "functional_role": "Direct Cyclosporine A aromatic cradle Trp342 (3.22 A to CsA in 1MF8)",
+          "cat_fca126_pos_1based": 342,
+          "cat_aa": "W",
+          "dog_pos_1based": 342,
+          "dog_aa": "W",
+          "mouse_pos_1based": 342,
+          "mouse_aa": "W",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 344,
+          "human_aa": "P",
+          "structural_coord": "1MF8_CsA:P344",
+          "domain_category": "calcineurin_cyclosporine_direct_pocket_1MF8",
+          "functional_role": "Direct Cyclosporine A hydrophobic contact Pro344 (3.09 A to CsA in 1MF8)",
+          "cat_fca126_pos_1based": 344,
+          "cat_aa": "P",
+          "dog_pos_1based": 344,
+          "dog_aa": "P",
+          "mouse_pos_1based": 344,
+          "mouse_aa": "P",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 352,
+          "human_aa": "W",
+          "structural_coord": "1MF8_CsA:W352",
+          "domain_category": "calcineurin_cyclosporine_direct_pocket_1MF8",
+          "functional_role": "Primary composite Cyclosporine A hydrophobic wedge Trp352 (2.56 A to CsA in 1MF8)",
+          "cat_fca126_pos_1based": 352,
+          "cat_aa": "W",
+          "dog_pos_1based": 352,
+          "dog_aa": "W",
+          "mouse_pos_1based": 352,
+          "mouse_aa": "W",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 356,
+          "human_aa": "F",
+          "structural_coord": "1MF8_CsA:F356",
+          "domain_category": "calcineurin_cyclosporine_direct_pocket_1MF8",
+          "functional_role": "Direct Cyclosporine A latch aromatic contact Phe356 (3.49 A to CsA in 1MF8)",
+          "cat_fca126_pos_1based": 356,
+          "cat_aa": "F",
+          "dog_pos_1based": 356,
+          "dog_aa": "F",
+          "mouse_pos_1based": 356,
+          "mouse_aa": "F",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "CUBN",
+      "protein_name": "Cubilin (intrinsic factor-cobalamin receptor)",
+      "functional_axis": "ileal_cobalamin_cubam_endocytosis",
+      "therapeutic_context": "Distal-ileal brush-border receptor mediating intrinsic-factor-cobalamin (vitamin B12) uptake; malabsorption in ileal IBD/LGITL causes clinical feline hypocobalaminemia (PMID:20237569, PMID:39268979)",
+      "coordinate_convention_note": "Human 1-based canonical 3623-aa precursor (NP_001072.2; X-ray PDB 3KQ4 CUB5-8 bound to IF-Cbl, Andersen et al. 2010 Nature PMID:20237569, spanning CUB6 aa 1048-1161 and CUB8 aa 1278-1390). Audits ALL 20 heavy-atom coordinate-measured CUB6/CUB8 residues within <= 3.0 A of Ca2+ or <= 4.0 A of Intrinsic Factor in PDB 3KQ4 (Chain B vs Chain A), plus CUB8's human IGS1 disease turn Pro1297 (21 sites total): all 9/9 direct CUB8 Ca2+/IF contacts (E1328, S1334, T1335, D1336, Y1337, D1373, G1374, V1375, G1376), CUB8 Pro1297 (1/1), and CUB6's 3 acidic side-chain Ca2+ ligands + 2 hydrophobic/glycine IF contacts (E1096, I1099, G1100, D1105, D1146: 5/5) are 100% conserved in Fca126 cat (15/15), whereas 6 direct CUB6 IF-contact and backbone-carbonyl Ca2+-loop positions diverge in cat (N1101->E1098, Y1102->C1099, T1104->A1101, Q1147->F1144, I1148->F1145, D1149->G1146 -> 15/21 = 71.43% overall).",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_001072.2",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "cubilin precursor [Homo sapiens]",
+          "length_aa": 3623,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "0615d4350117b21f1a17be3e0f26b89420b231167b023208436ecdea0fca665e"
+        },
+        "cat": {
+          "accession": "XP_003988178.2",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "cubilin isoform X1 [Felis catus]",
+          "length_aa": 3620,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "78dc1ed58e44093be51748a66ab9f656f8b2a3498ea5112c4b44961309772c82"
+        },
+        "dog": {
+          "accession": "NP_001003148.2",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "cubilin precursor [Canis lupus familiaris]",
+          "length_aa": 3620,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "00a2af85b297fa4912b7d9796a7b000c8eb937d1709c7f6de11cef9cd0011ca3"
+        },
+        "mouse": {
+          "accession": "NP_001074553.1",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "cubilin precursor [Mus musculus]",
+          "length_aa": 3623,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "96ed02f72745d8d03e3353422571fdda5a9bf1e7c074ed76c9d5533807a0b4a5"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 82.56,
+        "human_vs_dog": 83.05,
+        "human_vs_mouse": 70.0,
+        "cat_vs_dog": 88.48
+      },
+      "human_to_cat_conservation_total": "15/21",
+      "cat_to_dog_conservation_total": "18/21",
+      "human_to_cat_conservation_by_domain": {
+        "cubn_3KQ4_conserved_ca2_and_if_contacts": {
+          "conserved": 14,
+          "total": 14,
+          "ratio_str": "14/14"
+        },
+        "cubn_3KQ4_cub6_variable_if_and_backbone_ca2_loop": {
+          "conserved": 0,
+          "total": 6,
+          "ratio_str": "0/6"
+        },
+        "cubn_igs1_hereditary_disease_turn": {
+          "conserved": 1,
+          "total": 1,
+          "ratio_str": "1/1"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_pos_1based": 1096,
+          "human_aa": "E",
+          "structural_coord": "3KQ4_CUB6:E1096",
+          "domain_category": "cubn_3KQ4_conserved_ca2_and_if_contacts",
+          "functional_role": "CUB6 direct side-chain Ca2+ ligand (2.29 A) & IF contact (2.70 A) Glu1096 (-> cat Glu1092)",
+          "cat_fca126_pos_1based": 1092,
+          "cat_aa": "E",
+          "dog_pos_1based": 1092,
+          "dog_aa": "E",
+          "mouse_pos_1based": 1096,
+          "mouse_aa": "E",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1099,
+          "human_aa": "I",
+          "structural_coord": "3KQ4_CUB6:I1099",
+          "domain_category": "cubn_3KQ4_conserved_ca2_and_if_contacts",
+          "functional_role": "CUB6 direct side-chain hydrophobic IF contact (2.99 A) Ile1099 (-> cat Ile1095)",
+          "cat_fca126_pos_1based": 1095,
+          "cat_aa": "I",
+          "dog_pos_1based": 1095,
+          "dog_aa": "I",
+          "mouse_pos_1based": 1099,
+          "mouse_aa": "F",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1100,
+          "human_aa": "G",
+          "structural_coord": "3KQ4_CUB6:G1100",
+          "domain_category": "cubn_3KQ4_conserved_ca2_and_if_contacts",
+          "functional_role": "CUB6 direct loop IF contact (3.98 A) Gly1100 (-> cat Gly1097)",
+          "cat_fca126_pos_1based": 1097,
+          "cat_aa": "G",
+          "dog_pos_1based": 1096,
+          "dog_aa": "G",
+          "mouse_pos_1based": 1100,
+          "mouse_aa": "G",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1101,
+          "human_aa": "N",
+          "structural_coord": "3KQ4_CUB6:N1101",
+          "domain_category": "cubn_3KQ4_cub6_variable_if_and_backbone_ca2_loop",
+          "functional_role": "CUB6 direct IF contact (2.90 A main-chain / 3.03 A side-chain) Asn1101 (-> cat Glu1098, dog Gly1097, mouse Pro1101)",
+          "cat_fca126_pos_1based": 1098,
+          "cat_aa": "E",
+          "dog_pos_1based": 1097,
+          "dog_aa": "G",
+          "mouse_pos_1based": 1101,
+          "mouse_aa": "P",
+          "conserved_human_to_cat": false,
+          "conserved_cat_to_dog": false,
+          "substitution_human_to_cat": "N1101E (cat pos 1098)"
+        },
+        {
+          "human_pos_1based": 1102,
+          "human_aa": "Y",
+          "structural_coord": "3KQ4_CUB6:Y1102",
+          "domain_category": "cubn_3KQ4_cub6_variable_if_and_backbone_ca2_loop",
+          "functional_role": "CUB6 direct side-chain IF H-bond contact (3.04 A to IF Asn164) Tyr1102 (-> cat Cys1099, dog Gln1098, mouse Lys1102)",
+          "cat_fca126_pos_1based": 1099,
+          "cat_aa": "C",
+          "dog_pos_1based": 1098,
+          "dog_aa": "Q",
+          "mouse_pos_1based": 1102,
+          "mouse_aa": "K",
+          "conserved_human_to_cat": false,
+          "conserved_cat_to_dog": false,
+          "substitution_human_to_cat": "Y1102C (cat pos 1099)"
+        },
+        {
+          "human_pos_1based": 1104,
+          "human_aa": "T",
+          "structural_coord": "3KQ4_CUB6:T1104",
+          "domain_category": "cubn_3KQ4_cub6_variable_if_and_backbone_ca2_loop",
+          "functional_role": "CUB6 direct side-chain IF contact (3.32 A) Thr1104 (-> cat Ala1101, dog Ala1101, mouse Val1104)",
+          "cat_fca126_pos_1based": 1101,
+          "cat_aa": "A",
+          "dog_pos_1based": 1101,
+          "dog_aa": "A",
+          "mouse_pos_1based": 1104,
+          "mouse_aa": "V",
+          "conserved_human_to_cat": false,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": "T1104A (cat pos 1101)"
+        },
+        {
+          "human_pos_1based": 1105,
+          "human_aa": "D",
+          "structural_coord": "3KQ4_CUB6:D1105",
+          "domain_category": "cubn_3KQ4_conserved_ca2_and_if_contacts",
+          "functional_role": "CUB6 direct side-chain Ca2+ ligand (2.31 A) Asp1105 (-> cat Asp1102)",
+          "cat_fca126_pos_1based": 1102,
+          "cat_aa": "D",
+          "dog_pos_1based": 1102,
+          "dog_aa": "D",
+          "mouse_pos_1based": 1105,
+          "mouse_aa": "D",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1146,
+          "human_aa": "D",
+          "structural_coord": "3KQ4_CUB6:D1146",
+          "domain_category": "cubn_3KQ4_conserved_ca2_and_if_contacts",
+          "functional_role": "CUB6 bidentate side-chain Ca2+ ligand (2.29 A) & direct IF anchor (2.88 A) Asp1146 (-> cat Asp1143)",
+          "cat_fca126_pos_1based": 1143,
+          "cat_aa": "D",
+          "dog_pos_1based": 1143,
+          "dog_aa": "D",
+          "mouse_pos_1based": 1146,
+          "mouse_aa": "D",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1147,
+          "human_aa": "Q",
+          "structural_coord": "3KQ4_CUB6:Q1147",
+          "domain_category": "cubn_3KQ4_cub6_variable_if_and_backbone_ca2_loop",
+          "functional_role": "CUB6 direct side-chain IF contact (3.02 A) Gln1147 (-> cat Phe1144, dog Phe1144, mouse Thr1147)",
+          "cat_fca126_pos_1based": 1144,
+          "cat_aa": "F",
+          "dog_pos_1based": 1144,
+          "dog_aa": "F",
+          "mouse_pos_1based": 1147,
+          "mouse_aa": "T",
+          "conserved_human_to_cat": false,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": "Q1147F (cat pos 1144)"
+        },
+        {
+          "human_pos_1based": 1148,
+          "human_aa": "I",
+          "structural_coord": "3KQ4_CUB6:I1148",
+          "domain_category": "cubn_3KQ4_cub6_variable_if_and_backbone_ca2_loop",
+          "functional_role": "CUB6 backbone-carbonyl Ca2+ ligand (2.30 A) & direct side-chain IF contact (3.27 A) Ile1148 (-> cat Phe1145, dog Leu1145)",
+          "cat_fca126_pos_1based": 1145,
+          "cat_aa": "F",
+          "dog_pos_1based": 1145,
+          "dog_aa": "L",
+          "mouse_pos_1based": 1148,
+          "mouse_aa": "A",
+          "conserved_human_to_cat": false,
+          "conserved_cat_to_dog": false,
+          "substitution_human_to_cat": "I1148F (cat pos 1145)"
+        },
+        {
+          "human_pos_1based": 1149,
+          "human_aa": "D",
+          "structural_coord": "3KQ4_CUB6:D1149",
+          "domain_category": "cubn_3KQ4_cub6_variable_if_and_backbone_ca2_loop",
+          "functional_role": "CUB6 backbone-carbonyl Ca2+ ligand (2.28 A) Asp1149 (-> cat Gly1146, dog Gly1146)",
+          "cat_fca126_pos_1based": 1146,
+          "cat_aa": "G",
+          "dog_pos_1based": 1146,
+          "dog_aa": "G",
+          "mouse_pos_1based": 1149,
+          "mouse_aa": "L",
+          "conserved_human_to_cat": false,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": "D1149G (cat pos 1146)"
+        },
+        {
+          "human_pos_1based": 1297,
+          "human_aa": "P",
+          "structural_coord": "3KQ4_CUB8_IGS1:P1297",
+          "domain_category": "cubn_igs1_hereditary_disease_turn",
+          "functional_role": "CUB8 structural beta-turn Pro1297 (human P1297L causes Imerslund-Grasbeck cobalamin malabsorption; -> cat Pro1294)",
+          "cat_fca126_pos_1based": 1294,
+          "cat_aa": "P",
+          "dog_pos_1based": 1294,
+          "dog_aa": "P",
+          "mouse_pos_1based": 1297,
+          "mouse_aa": "P",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1328,
+          "human_aa": "E",
+          "structural_coord": "3KQ4_CUB8:E1328",
+          "domain_category": "cubn_3KQ4_conserved_ca2_and_if_contacts",
+          "functional_role": "CUB8 direct side-chain Ca2+ ligand (2.28 A) & IF-alpha contact (3.23 A) Glu1328 (-> cat Glu1325)",
+          "cat_fca126_pos_1based": 1325,
+          "cat_aa": "E",
+          "dog_pos_1based": 1325,
+          "dog_aa": "E",
+          "mouse_pos_1based": 1328,
+          "mouse_aa": "E",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1334,
+          "human_aa": "S",
+          "structural_coord": "3KQ4_CUB8:S1334",
+          "domain_category": "cubn_3KQ4_conserved_ca2_and_if_contacts",
+          "functional_role": "CUB8 direct IF-alpha contact (2.73 A main-chain / 3.62 A side-chain) Ser1334 (-> cat Ser1331)",
+          "cat_fca126_pos_1based": 1331,
+          "cat_aa": "S",
+          "dog_pos_1based": 1331,
+          "dog_aa": "S",
+          "mouse_pos_1based": 1334,
+          "mouse_aa": "S",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1335,
+          "human_aa": "T",
+          "structural_coord": "3KQ4_CUB8:T1335",
+          "domain_category": "cubn_3KQ4_conserved_ca2_and_if_contacts",
+          "functional_role": "CUB8 direct side-chain IF-alpha contact (3.23 A) Thr1335 (-> cat Thr1332)",
+          "cat_fca126_pos_1based": 1332,
+          "cat_aa": "T",
+          "dog_pos_1based": 1332,
+          "dog_aa": "T",
+          "mouse_pos_1based": 1335,
+          "mouse_aa": "T",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1336,
+          "human_aa": "D",
+          "structural_coord": "3KQ4_CUB8:D1336",
+          "domain_category": "cubn_3KQ4_conserved_ca2_and_if_contacts",
+          "functional_role": "CUB8 direct side-chain Ca2+ ligand (2.30 A) Asp1336 (-> cat Asp1333)",
+          "cat_fca126_pos_1based": 1333,
+          "cat_aa": "D",
+          "dog_pos_1based": 1333,
+          "dog_aa": "D",
+          "mouse_pos_1based": 1336,
+          "mouse_aa": "D",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1337,
+          "human_aa": "Y",
+          "structural_coord": "3KQ4_CUB8:Y1337",
+          "domain_category": "cubn_3KQ4_conserved_ca2_and_if_contacts",
+          "functional_role": "CUB8 direct aromatic side-chain IF-alpha contact (3.69 A) Tyr1337 (-> cat Tyr1334)",
+          "cat_fca126_pos_1based": 1334,
+          "cat_aa": "Y",
+          "dog_pos_1based": 1334,
+          "dog_aa": "Y",
+          "mouse_pos_1based": 1337,
+          "mouse_aa": "Y",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1373,
+          "human_aa": "D",
+          "structural_coord": "3KQ4_CUB8:D1373",
+          "domain_category": "cubn_3KQ4_conserved_ca2_and_if_contacts",
+          "functional_role": "CUB8 bidentate side-chain Ca2+ ligand (2.31 A) & direct IF-alpha anchor (2.86 A) Asp1373 (-> cat Asp1370)",
+          "cat_fca126_pos_1based": 1370,
+          "cat_aa": "D",
+          "dog_pos_1based": 1370,
+          "dog_aa": "D",
+          "mouse_pos_1based": 1373,
+          "mouse_aa": "D",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1374,
+          "human_aa": "G",
+          "structural_coord": "3KQ4_CUB8:G1374",
+          "domain_category": "cubn_3KQ4_conserved_ca2_and_if_contacts",
+          "functional_role": "CUB8 direct loop IF-alpha contact (3.32 A) Gly1374 (-> cat Gly1371)",
+          "cat_fca126_pos_1based": 1371,
+          "cat_aa": "G",
+          "dog_pos_1based": 1371,
+          "dog_aa": "G",
+          "mouse_pos_1based": 1374,
+          "mouse_aa": "G",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1375,
+          "human_aa": "V",
+          "structural_coord": "3KQ4_CUB8:V1375",
+          "domain_category": "cubn_3KQ4_conserved_ca2_and_if_contacts",
+          "functional_role": "CUB8 backbone-carbonyl Ca2+ ligand (2.29 A) & direct side-chain IF-alpha contact (3.07 A) Val1375 (-> cat Val1372)",
+          "cat_fca126_pos_1based": 1372,
+          "cat_aa": "V",
+          "dog_pos_1based": 1372,
+          "dog_aa": "V",
+          "mouse_pos_1based": 1375,
+          "mouse_aa": "V",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1376,
+          "human_aa": "G",
+          "structural_coord": "3KQ4_CUB8:G1376",
+          "domain_category": "cubn_3KQ4_conserved_ca2_and_if_contacts",
+          "functional_role": "CUB8 direct loop IF-alpha contact (3.46 A) Gly1376 (-> cat Gly1373, dog Gly1373, mouse Asp1376)",
+          "cat_fca126_pos_1based": 1373,
+          "cat_aa": "G",
+          "dog_pos_1based": 1373,
+          "dog_aa": "G",
+          "mouse_pos_1based": 1376,
+          "mouse_aa": "D",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "AMN",
+      "protein_name": "Protein amnionless (cubam transmembrane endocytic subunit)",
+      "functional_axis": "ileal_cobalamin_cubam_endocytosis",
+      "therapeutic_context": "Essential transmembrane chaperone and clathrin-internalization subunit partnering with CUBN for ileal B12 uptake",
+      "coordinate_convention_note": "Human 1-based canonical 453-aa precursor (NP_112205.2 -> Fca126 XP_023111854.2 [455 aa], canine NP_001002960.1 [458 aa], true murine Amn GeneID 93835 NP_291081.2 [458 aa]); audits both tandem cytoplasmic FXNPXF ARH/Dab2 clathrin-adaptor internalization motifs.",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_112205.2",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "protein amnionless isoform 1 precursor [Homo sapiens]",
+          "length_aa": 453,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "8c83cc678a9016eb055b1c40b3942ac34999f9021c5df65830c1ebf670299895"
+        },
+        "cat": {
+          "accession": "XP_023111854.2",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "protein amnionless [Felis catus]",
+          "length_aa": 455,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "b9360c75ed5d4bc7d142e3c255d79c86dde44b4ed7e6f3831bc3961225a8cdbd"
+        },
+        "dog": {
+          "accession": "NP_001002960.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "protein amnionless precursor [Canis lupus familiaris]",
+          "length_aa": 458,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "cd6949821dd6cbbd0189f9222a9e5f45ca175ea15725c0928fe0d7b59e6badbf"
+        },
+        "mouse": {
+          "accession": "NP_291081.2",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "protein amnionless precursor [Mus musculus]",
+          "length_aa": 458,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "a1eb3e168552a2431494c4235d10f576888d2f34113508ac0e3f17046da9f73f"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 73.41,
+        "human_vs_dog": 72.49,
+        "human_vs_mouse": 67.47,
+        "cat_vs_dog": 82.75
+      },
+      "human_to_cat_conservation_total": "8/8",
+      "cat_to_dog_conservation_total": "8/8",
+      "human_to_cat_conservation_by_domain": {
+        "amn_fxnpxf_clathrin_endocytic_motifs": {
+          "conserved": 8,
+          "total": 8,
+          "ratio_str": "8/8"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_pos_1based": 406,
+          "human_aa": "F",
+          "structural_coord": "FXNPXF_1:F406",
+          "domain_category": "amn_fxnpxf_clathrin_endocytic_motifs",
+          "functional_role": "Proximal FXNPXF motif position 1 Phe406",
+          "cat_fca126_pos_1based": 416,
+          "cat_aa": "F",
+          "dog_pos_1based": 412,
+          "dog_aa": "F",
+          "mouse_pos_1based": 408,
+          "mouse_aa": "F",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 408,
+          "human_aa": "N",
+          "structural_coord": "FXNPXF_1:N408",
+          "domain_category": "amn_fxnpxf_clathrin_endocytic_motifs",
+          "functional_role": "Proximal FXNPXF motif position 3 Asn408",
+          "cat_fca126_pos_1based": 418,
+          "cat_aa": "N",
+          "dog_pos_1based": 414,
+          "dog_aa": "N",
+          "mouse_pos_1based": 410,
+          "mouse_aa": "N",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 409,
+          "human_aa": "P",
+          "structural_coord": "FXNPXF_1:P409",
+          "domain_category": "amn_fxnpxf_clathrin_endocytic_motifs",
+          "functional_role": "Proximal FXNPXF motif beta-turn Pro409",
+          "cat_fca126_pos_1based": 419,
+          "cat_aa": "P",
+          "dog_pos_1based": 415,
+          "dog_aa": "P",
+          "mouse_pos_1based": 411,
+          "mouse_aa": "P",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 411,
+          "human_aa": "F",
+          "structural_coord": "FXNPXF_1:F411",
+          "domain_category": "amn_fxnpxf_clathrin_endocytic_motifs",
+          "functional_role": "Proximal FXNPXF motif position 6 Phe411",
+          "cat_fca126_pos_1based": 421,
+          "cat_aa": "F",
+          "dog_pos_1based": 417,
+          "dog_aa": "F",
+          "mouse_pos_1based": 413,
+          "mouse_aa": "F",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 441,
+          "human_aa": "F",
+          "structural_coord": "FXNPXF_2:F441",
+          "domain_category": "amn_fxnpxf_clathrin_endocytic_motifs",
+          "functional_role": "Distal FXNPXF motif position 1 Phe441",
+          "cat_fca126_pos_1based": 445,
+          "cat_aa": "F",
+          "dog_pos_1based": 448,
+          "dog_aa": "F",
+          "mouse_pos_1based": 445,
+          "mouse_aa": "F",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 443,
+          "human_aa": "N",
+          "structural_coord": "FXNPXF_2:N443",
+          "domain_category": "amn_fxnpxf_clathrin_endocytic_motifs",
+          "functional_role": "Distal FXNPXF motif position 3 Asn443",
+          "cat_fca126_pos_1based": 447,
+          "cat_aa": "N",
+          "dog_pos_1based": 450,
+          "dog_aa": "N",
+          "mouse_pos_1based": 447,
+          "mouse_aa": "N",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 444,
+          "human_aa": "P",
+          "structural_coord": "FXNPXF_2:P444",
+          "domain_category": "amn_fxnpxf_clathrin_endocytic_motifs",
+          "functional_role": "Distal FXNPXF motif beta-turn Pro444",
+          "cat_fca126_pos_1based": 448,
+          "cat_aa": "P",
+          "dog_pos_1based": 451,
+          "dog_aa": "P",
+          "mouse_pos_1based": 448,
+          "mouse_aa": "P",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 446,
+          "human_aa": "F",
+          "structural_coord": "FXNPXF_2:F446",
+          "domain_category": "amn_fxnpxf_clathrin_endocytic_motifs",
+          "functional_role": "Distal FXNPXF motif position 6 Phe446",
+          "cat_fca126_pos_1based": 450,
+          "cat_aa": "F",
+          "dog_pos_1based": 453,
+          "dog_aa": "F",
+          "mouse_pos_1based": 450,
+          "mouse_aa": "F",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "ABCB1",
+      "protein_name": "ATP-binding cassette sub-family B member 1 (MDR1 / P-glycoprotein)",
+      "functional_axis": "enteric_and_lymphoma_multidrug_efflux",
+      "therapeutic_context": "Apical enterocyte, canalicular & T-lymphocyte efflux pump governing oral bioavailability and toxicity of cyclosporine, budesonide, vincristine, and doxorubicin (feline c.1930_1931delTC, PMID:25660379)",
+      "coordinate_convention_note": "Human 1-based canonical 1280-aa transporter (NP_000918.2 -> Fca126 NP_001164535.1, 1279 aa). Wild-type feline reference catalytic and drug-cavity sites are 11/11 conserved, whereas the heritable feline frameshift/nonsense polymorphism ABCB1 c.1930_1931delTC (Mealey & Burke 2015 PMID:25660379) truncates P-gp prior to full-length efflux function: PMID:25660379 identified 1 phenotyped homozygous ivermectin-sensitive cat plus 1 homozygote and 3 heterozygotes in non-phenotyped population screening (n = 100), so enhanced clinical toxicity or altered exposure for P-gp substrates such as vincristine, doxorubicin, and cyclosporine represents a mechanistic P-gp loss-of-function / gene-dosage extrapolation in both homozygous and heterozygous cats awaiting genotype-stratified feline PK data.",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_000918.2",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "ATP-dependent translocase ABCB1 isoform 2 [Homo sapiens]",
+          "length_aa": 1280,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "e104bd0942475592d1b9846250cd047178657b11a0718e3dc71de016002d13f9"
+        },
+        "cat": {
+          "accession": "NP_001164535.1",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "ATP-dependent translocase ABCB1 [Felis catus]",
+          "length_aa": 1279,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "4d1592ee9fc76017656258926197cb68b0968bf2feefc3be41c7578afa1fd5cd"
+        },
+        "dog": {
+          "accession": "NP_001003215.2",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "ATP-dependent translocase ABCB1 [Canis lupus familiaris]",
+          "length_aa": 1281,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "ec911712fb13c792f90225fc7b1fd8cd99086f5a20130c36461e6d7942ebf671"
+        },
+        "mouse": {
+          "accession": "NP_035205.1",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "ATP-dependent translocase ABCB1 [Mus musculus]",
+          "length_aa": 1276,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "a4aca09e1f59d0fb54f6981aca5957b73562829ff9e8eab107c7847acc52d5e9"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 91.02,
+        "human_vs_dog": 90.87,
+        "human_vs_mouse": 80.62,
+        "cat_vs_dog": 94.22
+      },
+      "human_to_cat_conservation_total": "11/11",
+      "cat_to_dog_conservation_total": "11/11",
+      "human_to_cat_conservation_by_domain": {
+        "abcb1_substrate_cavity_aromatics": {
+          "conserved": 3,
+          "total": 3,
+          "ratio_str": "3/3"
+        },
+        "abcb1_nbd_walker_atpase_core": {
+          "conserved": 8,
+          "total": 8,
+          "ratio_str": "8/8"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_pos_1based": 336,
+          "human_aa": "F",
+          "structural_coord": "TM6_cavity:F336",
+          "domain_category": "abcb1_substrate_cavity_aromatics",
+          "functional_role": "TM6 central polyspecific drug-binding cavity Phe336",
+          "cat_fca126_pos_1based": 336,
+          "cat_aa": "F",
+          "dog_pos_1based": 338,
+          "dog_aa": "F",
+          "mouse_pos_1based": 335,
+          "mouse_aa": "F",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 433,
+          "human_aa": "K",
+          "structural_coord": "NBD1_WalkerA:K433",
+          "domain_category": "abcb1_nbd_walker_atpase_core",
+          "functional_role": "NBD1 Walker-A ATP phosphate-binding Lys433",
+          "cat_fca126_pos_1based": 433,
+          "cat_aa": "K",
+          "dog_pos_1based": 435,
+          "dog_aa": "K",
+          "mouse_pos_1based": 432,
+          "mouse_aa": "K",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 434,
+          "human_aa": "S",
+          "structural_coord": "NBD1_WalkerA:S434",
+          "domain_category": "abcb1_nbd_walker_atpase_core",
+          "functional_role": "NBD1 Walker-A Mg2+-coordinating Ser434",
+          "cat_fca126_pos_1based": 434,
+          "cat_aa": "S",
+          "dog_pos_1based": 436,
+          "dog_aa": "S",
+          "mouse_pos_1based": 433,
+          "mouse_aa": "S",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 555,
+          "human_aa": "D",
+          "structural_coord": "NBD1_WalkerB:D555",
+          "domain_category": "abcb1_nbd_walker_atpase_core",
+          "functional_role": "NBD1 Walker-B Mg2+-coordinating Asp555",
+          "cat_fca126_pos_1based": 555,
+          "cat_aa": "D",
+          "dog_pos_1based": 557,
+          "dog_aa": "D",
+          "mouse_pos_1based": 554,
+          "mouse_aa": "D",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 556,
+          "human_aa": "E",
+          "structural_coord": "NBD1_WalkerB:E556",
+          "domain_category": "abcb1_nbd_walker_atpase_core",
+          "functional_role": "NBD1 Walker-B catalytic ATP-hydrolysis base Glu556",
+          "cat_fca126_pos_1based": 556,
+          "cat_aa": "E",
+          "dog_pos_1based": 558,
+          "dog_aa": "E",
+          "mouse_pos_1based": 555,
+          "mouse_aa": "E",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 728,
+          "human_aa": "F",
+          "structural_coord": "TM7_cavity:F728",
+          "domain_category": "abcb1_substrate_cavity_aromatics",
+          "functional_role": "TM7 cyclosporine/macrocycle aromatic contact Phe728",
+          "cat_fca126_pos_1based": 728,
+          "cat_aa": "F",
+          "dog_pos_1based": 730,
+          "dog_aa": "F",
+          "mouse_pos_1based": 726,
+          "mouse_aa": "F",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 983,
+          "human_aa": "F",
+          "structural_coord": "TM12_cavity:F983",
+          "domain_category": "abcb1_substrate_cavity_aromatics",
+          "functional_role": "TM12 central drug-binding pocket aromatic gate Phe983",
+          "cat_fca126_pos_1based": 983,
+          "cat_aa": "F",
+          "dog_pos_1based": 985,
+          "dog_aa": "F",
+          "mouse_pos_1based": 981,
+          "mouse_aa": "F",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1076,
+          "human_aa": "K",
+          "structural_coord": "NBD2_WalkerA:K1076",
+          "domain_category": "abcb1_nbd_walker_atpase_core",
+          "functional_role": "NBD2 Walker-A ATP phosphate-binding Lys1076",
+          "cat_fca126_pos_1based": 1076,
+          "cat_aa": "K",
+          "dog_pos_1based": 1078,
+          "dog_aa": "K",
+          "mouse_pos_1based": 1074,
+          "mouse_aa": "K",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1077,
+          "human_aa": "S",
+          "structural_coord": "NBD2_WalkerA:S1077",
+          "domain_category": "abcb1_nbd_walker_atpase_core",
+          "functional_role": "NBD2 Walker-A Mg2+-coordinating Ser1077",
+          "cat_fca126_pos_1based": 1077,
+          "cat_aa": "S",
+          "dog_pos_1based": 1079,
+          "dog_aa": "S",
+          "mouse_pos_1based": 1075,
+          "mouse_aa": "S",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1200,
+          "human_aa": "D",
+          "structural_coord": "NBD2_WalkerB:D1200",
+          "domain_category": "abcb1_nbd_walker_atpase_core",
+          "functional_role": "NBD2 Walker-B Mg2+-coordinating Asp1200",
+          "cat_fca126_pos_1based": 1200,
+          "cat_aa": "D",
+          "dog_pos_1based": 1202,
+          "dog_aa": "D",
+          "mouse_pos_1based": 1198,
+          "mouse_aa": "D",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 1201,
+          "human_aa": "E",
+          "structural_coord": "NBD2_WalkerB:E1201",
+          "domain_category": "abcb1_nbd_walker_atpase_core",
+          "functional_role": "NBD2 Walker-B catalytic ATP-hydrolysis base Glu1201",
+          "cat_fca126_pos_1based": 1201,
+          "cat_aa": "E",
+          "dog_pos_1based": 1203,
+          "dog_aa": "E",
+          "mouse_pos_1based": 1199,
+          "mouse_aa": "E",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "STAT5B",
+      "protein_name": "Signal transducer and activator of transcription 5B",
+      "functional_axis": "alimentary_t_cell_lymphoma_oncogenic_driver",
+      "therapeutic_context": "JAK-STAT transcription factor harboring the recurrent somatic STAT5B N642H gain-of-function driver mutation in feline alimentary small-cell/indolent T-cell lymphoma (PMID:34680385, PMID:43210927)",
+      "coordinate_convention_note": "Human 1-based canonical 787-aa protein (NP_036580.2 -> Fca126 XP_023100377.2, 787 aa, 97.71% identity). Separates wild-type germline reference conservation at Asn642 from somatic tumor N642H mutation prevalence by cohort and assay (Kieslinger et al. 2021 PMID:34680385: 7/42 [16.7%] feline alimentary T-cell lymphomas overall and 5/17 [29.4%] EATL type II / small-cell subtype identified by ARMS-qPCR, with minor mutant peaks also detected by Sanger sequencing in 4 cases; Burnett et al. 2026 PMID:43210927: 30/41 [~73%] in feline LGITL / indolent T-cell neoplasms using high-sensitivity droplet-digital PCR) and from ACVIM consensus diagnostic guidelines (Marsilio et al. 2023 PMID:37130034: histomorphology remains the diagnostic mainstay, with ancillary IHC and PARR clonality particularly valuable in ambiguous cases).",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_036580.2",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "signal transducer and activator of transcription 5B [Homo sapiens]",
+          "length_aa": 787,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "3022e4ecd19d9622d20a4bcf5a82abbbbc2392dea73200afda92048e136c000f"
+        },
+        "cat": {
+          "accession": "XP_023100377.2",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "signal transducer and activator of transcription 5B isoform X1 [Felis catus]",
+          "length_aa": 787,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "b617ffcb751757051fe9206a59a6dca3b00123d709087733e1dc1eb9ca9d9466"
+        },
+        "dog": {
+          "accession": "XP_038403221.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "signal transducer and activator of transcription 5B isoform X1 [Canis lupus familiaris]",
+          "length_aa": 787,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "9794f51031103981a890579aac958005b2449fd5b7d97e85c4d13bd3c4681904"
+        },
+        "mouse": {
+          "accession": "NP_001107035.1",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "signal transducer and activator of transcription 5B [Mus musculus]",
+          "length_aa": 786,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "7370b01def0d81299e630da779b0231d3543ced186874af25777df7f1cebc632"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 97.71,
+        "human_vs_dog": 97.08,
+        "human_vs_mouse": 96.82,
+        "cat_vs_dog": 99.24
+      },
+      "human_to_cat_conservation_total": "6/6",
+      "cat_to_dog_conservation_total": "6/6",
+      "human_to_cat_conservation_by_domain": {
+        "stat5b_sh2_and_tyr_activation_core": {
+          "conserved": 5,
+          "total": 5,
+          "ratio_str": "5/5"
+        },
+        "stat5b_somatic_lymphoma_hotspot_codon": {
+          "conserved": 1,
+          "total": 1,
+          "ratio_str": "1/1"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_pos_1based": 604,
+          "human_aa": "H",
+          "structural_coord": "SH2:H604",
+          "domain_category": "stat5b_sh2_and_tyr_activation_core",
+          "functional_role": "SH2 beta-B5 phosphotyrosine pocket rim His604",
+          "cat_fca126_pos_1based": 604,
+          "cat_aa": "H",
+          "dog_pos_1based": 604,
+          "dog_aa": "H",
+          "mouse_pos_1based": 604,
+          "mouse_aa": "H",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 618,
+          "human_aa": "R",
+          "structural_coord": "SH2:R618",
+          "domain_category": "stat5b_sh2_and_tyr_activation_core",
+          "functional_role": "Invariant SH2 FLVRES phosphotyrosine-coordinating Arg618",
+          "cat_fca126_pos_1based": 618,
+          "cat_aa": "R",
+          "dog_pos_1based": 618,
+          "dog_aa": "R",
+          "mouse_pos_1based": 618,
+          "mouse_aa": "R",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 620,
+          "human_aa": "S",
+          "structural_coord": "SH2:S620",
+          "domain_category": "stat5b_sh2_and_tyr_activation_core",
+          "functional_role": "SH2 FLVRES phosphate H-bond Ser620",
+          "cat_fca126_pos_1based": 620,
+          "cat_aa": "S",
+          "dog_pos_1based": 620,
+          "dog_aa": "S",
+          "mouse_pos_1based": 620,
+          "mouse_aa": "S",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 622,
+          "human_aa": "S",
+          "structural_coord": "SH2:S622",
+          "domain_category": "stat5b_sh2_and_tyr_activation_core",
+          "functional_role": "SH2 phosphotyrosine pocket polar floor Ser622",
+          "cat_fca126_pos_1based": 622,
+          "cat_aa": "S",
+          "dog_pos_1based": 622,
+          "dog_aa": "S",
+          "mouse_pos_1based": 622,
+          "mouse_aa": "S",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 642,
+          "human_aa": "N",
+          "structural_coord": "SH2_dimer_hotspot:N642",
+          "domain_category": "stat5b_somatic_lymphoma_hotspot_codon",
+          "functional_role": "Germline wild-type SH2 dimerization Asn642 (mutated somatically to N642H in feline LGITL, PMID:34680385 & PMID:43210927)",
+          "cat_fca126_pos_1based": 642,
+          "cat_aa": "N",
+          "dog_pos_1based": 642,
+          "dog_aa": "N",
+          "mouse_pos_1based": 642,
+          "mouse_aa": "N",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        },
+        {
+          "human_pos_1based": 699,
+          "human_aa": "Y",
+          "structural_coord": "Cterm_pTyr:Y699",
+          "domain_category": "stat5b_sh2_and_tyr_activation_core",
+          "functional_role": "Canonical JAK-phosphorylated reciprocal SH2-dimerization Tyr699",
+          "cat_fca126_pos_1based": 699,
+          "cat_aa": "Y",
+          "dog_pos_1based": 699,
+          "dog_aa": "Y",
+          "mouse_pos_1based": 699,
+          "mouse_aa": "Y",
+          "conserved_human_to_cat": true,
+          "conserved_cat_to_dog": true,
+          "substitution_human_to_cat": null
+        }
+      ]
+    }
+  ],
+  "geo_feline_ibd_lymphoma_omics_audit": {
+    "retrieval_date_utc": "2026-12-20",
+    "database": "NCBI GEO DataSets (gds)",
+    "queries_executed": [
+      {
+        "query_id": "Q1_primary_ibd_enteropathy_gi_lymphoma",
+        "term": "\"Felis catus\"[Organism] AND (\"enteropathy\" OR \"inflammatory bowel\" OR \"IBD\" OR \"alimentary lymphoma\" OR \"gastrointestinal lymphoma\" OR \"intestinal lymphoma\" OR \"small cell lymphoma\" OR \"duodenum\" OR \"ileum\" OR \"jejunum\" OR \"colon\" OR \"intestine\" OR \"intestinal\")",
+        "querytranslation": "\"Felis catus\"[Organism] AND (\"enteropathy\"[All Fields] OR \"inflammatory bowel\"[All Fields] OR \"IBD\"[All Fields] OR (alimentary[All Fields] AND (\"lymphoma\"[MeSH Terms] OR lymphoma[All Fields])) OR (gastrointestinal[All Fields] AND (\"lymphoma\"[MeSH Terms] OR lymphoma[All Fields])) OR \"intestinal lymphoma\"[All Fields] OR \"duodenum\"[All Fields] OR \"ileum\"[All Fields] OR \"jejunum\"[All Fields] OR \"colon\"[All Fields] OR \"intestine\"[All Fields] OR \"intestinal\"[All Fields])",
+        "errorlist": {},
+        "warninglist": {
+          "phrasesignored": [],
+          "quotedphrasesnotfound": [
+            "\"alimentary lymphoma\"",
+            "\"gastrointestinal lymphoma\"",
+            "\"small cell lymphoma\"",
+            "\"small cell lymphoma\"[All Fields]"
+          ],
+          "outputmessages": []
+        },
+        "total_gds_records_returned": 18
+      },
+      {
+        "query_id": "Q2_broad_feline_lymphoma_or_gut_rnaseq",
+        "term": "\"Felis catus\"[Organism] AND (\"lymphoma\" OR \"enteritis\" OR \"colitis\" OR \"gut\" OR \"mucosa\" OR \"enterocyte\") AND \"Expression profiling by high throughput sequencing\"[DataSet Type]",
+        "querytranslation": "\"Felis catus\"[Organism] AND (\"lymphoma\"[All Fields] OR \"enteritis\"[All Fields] OR \"colitis\"[All Fields] OR \"gut\"[All Fields] OR \"mucosa\"[All Fields] OR \"enterocyte\"[All Fields]) AND \"Expression profiling by high throughput sequencing\"[DataSet Type]",
+        "errorlist": {},
+        "warninglist": {},
+        "total_gds_records_returned": 4
+      }
+    ],
+    "unique_gse_series_inspected_n": 9,
+    "series_classifications": [
+      {
+        "accession": "GSE137896",
+        "n_samples": 6,
+        "assay": "Non-coding RNA profiling by high throughput sequencing; Expression profiling by high throughput sequencing",
+        "eligibility": "EXCLUDED",
+        "reason": "In vitro feline panleukopenia virus (FPV) infection in F81 feline kidney cell line, not clinical intestinal IBD/LGITL tissue."
+      },
+      {
+        "accession": "GSE149881",
+        "n_samples": 6,
+        "assay": "Expression profiling by high throughput sequencing",
+        "eligibility": "EXCLUDED",
+        "reason": "Oral mucosal biopsies from feline chronic gingivostomatitis (FCGS), not gastrointestinal enteropathy or lymphoma."
+      },
+      {
+        "accession": "GSE152676",
+        "n_samples": 24,
+        "assay": "Expression profiling by high throughput sequencing",
+        "eligibility": "EXCLUDED",
+        "reason": "Mesenteric lymph node whole-transcriptome RNA-seq of natural feline coronavirus / feline infectious peritonitis (FIP), not chronic IBD or LGITL."
+      },
+      {
+        "accession": "GSE162148",
+        "n_samples": 553,
+        "assay": "Expression profiling by high throughput sequencing; ChIP-seq; ncRNA-seq",
+        "eligibility": "EXCLUDED_FROM_DISEASE_BIOPSY_COHORTS_HEALTHY_SUBSERIES_GSE162142_USED_FOR_HEPATIC_RENAL_ADME",
+        "reason": "Healthy multi-species BodyMap SuperSeries (whose feline/canine healthy organ subseries GSE162142 is analyzed below for hepatic/renal HSD11B1 & TPMT, without small-intestinal sampling)."
+      },
+      {
+        "accession": "GSE182952",
+        "n_samples": 70,
+        "assay": "Genome binding/occupancy profiling by high throughput sequencing",
+        "eligibility": "EXCLUDED",
+        "reason": "Healthy 7-tissue feline histone-mark/CTCF ChIP-seq regulatory atlas, not IBD/LGITL mRNA-seq."
+      },
+      {
+        "accession": "GSE183300",
+        "n_samples": 29,
+        "assay": "Expression profiling by high throughput sequencing",
+        "eligibility": "EXCLUDED",
+        "reason": "Pan-species single-nucleus viral-entry (ACE2/TMPRSS2) atlas, not feline IBD or alimentary lymphoma."
+      },
+      {
+        "accession": "GSE195869",
+        "n_samples": 3023,
+        "assay": "Methylation profiling by high throughput sequencing",
+        "eligibility": "EXCLUDED",
+        "reason": "580-species comparative DNA methylation study, not feline intestinal RNA-seq."
+      },
+      {
+        "accession": "GSE223748",
+        "n_samples": 15043,
+        "assay": "Methylation profiling by array",
+        "eligibility": "EXCLUDED",
+        "reason": "Mammalian Methylation Consortium DNA methylation array, not feline intestinal RNA-seq."
+      },
+      {
+        "accession": "GSE230491",
+        "n_samples": 29,
+        "assay": "Expression profiling by high throughput sequencing",
+        "eligibility": "EXCLUDED",
+        "reason": "Oral mucosal RNA-seq of feline chronic gingivostomatitis (FCGS), not intestinal enteropathy or GI lymphoma."
+      }
+    ],
+    "cached_healthy_baseline_organ_check": {
+      "GSE162142_feline_organs_sampled": [
+        "Kidney",
+        "Liver",
+        "Lung",
+        "Spleen",
+        "Skeletal-muscle",
+        "Heart",
+        "Adipose"
+      ],
+      "GSE43013_feline_organs_sampled": [
+        "Liver",
+        "Kidney",
+        "Brain"
+      ],
+      "small_or_large_intestine_sampled_in_cached_baselines": false
+    },
+    "eligible_primary_feline_ibd_or_lgitl_intestinal_rnaseq_series_n": 0,
+    "conclusion": "Across 18 Q1 and 4 Q2 NCBI GEO gds records (9 unique GSE series inspected as of 2026-12-20), 0 public primary clinical feline IBD or alimentary small-cell lymphoma intestinal-biopsy mRNA-seq cohorts were identified (whereas targeted proteomics/mass-spectrometry and DNA-sequencing studies exist outside GEO RNA-seq, e.g., PMID:32100916, PMID:34680385). No canine, murine, or human IBD transcriptome is substituted as surrogate feline intestinal mucosa; instead, systemic pre-receptor bioactivation (HSD11B1/H6PD/HSD11B2) and thiopurine detoxification (TPMT) are quantified directly from primary feline vs canine Liver and Kidney RNA-seq in GSE162142 and GSE43013."
+  },
+  "multiorgan_hsd11b1_tpmt_transcriptomics": {
+    "normalization_methodology": {
+      "primary_estimator_1_all_pcTPM": "Per-sample protein-coding rescaled TPM (each biological replicate rescaled independently over all protein_coding genes in its Ensembl 88 [cat] or Ensembl 92 [dog] GTF before taking species means \u2014 eliminating the 59.37% CanFam3.1 hepatic Rfam small-ncRNA dilution artifact documented in Project 1f).",
+      "primary_estimator_2_four_arm_o_pcTPM": "Project 1f 4-arm cross-species normalization over 13,751 uniquely symbol-matched nuclear 1:1 protein-coding orthologs in GSE162142 (8,768 in GSE43013 Ensembl 62): o_pcTPM, unweighted_tmm_o_pcTPM, mor_o_pcTPM, and top1pct_excluded_o_pcTPM, with Filtered Smyth (2004) empirical Bayes moderated t on log2(o_pcTPM + 0.5) and global 13,751-gene Benjamini-Hochberg FDR.",
+      "causal_boundary": "Baseline hepatic and renal mRNA abundance establishes tissue-specific transcriptomic capacity in healthy cats versus dogs; it does not directly measure hepatic microsomal 11-beta-HSD1 enzymatic Vmax or unmeasured small-intestinal enterocyte first-pass metabolism/absorption."
+    },
+    "panel_quantification": [
+      {
+        "gene_symbol": "HSD11B1",
+        "axis_group": "bioactivation_axis",
+        "functional_role": "11-beta-HSD1 oxoreductase activating 11-keto prednisone -> 11-beta-OH prednisolone",
+        "cat_ensembl_id_fc62": "ENSFCAG00000030682",
+        "dog_ensembl_id_canfam31": "ENSCAFG00000011925",
+        "gse162142_liver_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            5.81,
+            4.766,
+            3.826
+          ],
+          "dog_raw_tpm_reps": [
+            179.74,
+            120.238,
+            143.155
+          ],
+          "cat_raw_tpm_mean": 4.8007,
+          "dog_raw_tpm_mean": 147.711,
+          "cat_per_sample_all_pcTPM_reps": [
+            8.9513,
+            6.1494,
+            6.1455
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            603.3122,
+            534.2926,
+            612.8009
+          ],
+          "cat_per_sample_all_pcTPM_mean": 7.0821,
+          "dog_per_sample_all_pcTPM_mean": 583.4686,
+          "dog_over_cat_all_pcTPM_fold": 82.39,
+          "cat_o_pcTPM_reps": [
+            12.5465,
+            8.9617,
+            8.8619
+          ],
+          "dog_o_pcTPM_reps": [
+            967.11,
+            846.5654,
+            969.1738
+          ],
+          "cat_o_pcTPM_mean": 10.12,
+          "dog_o_pcTPM_mean": 927.62,
+          "dog_over_cat_o_pcTPM_fold": 91.63,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 10.1234,
+              "dog_mean": 927.6164,
+              "dog_over_cat_fold": 91.63,
+              "cat_over_dog_fold": 0.01
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 10.0418,
+              "dog_mean": 946.1711,
+              "dog_over_cat_fold": 94.22,
+              "cat_over_dog_fold": 0.01
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 9.9323,
+              "dog_mean": 954.7171,
+              "dog_over_cat_fold": 96.12,
+              "cat_over_dog_fold": 0.01
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 32.5621,
+              "dog_mean": 2642.9434,
+              "dog_over_cat_fold": 81.17,
+              "cat_over_dog_fold": 0.01
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": -6.4638,
+          "smyth_p_moderated": 6.170661238047597e-11,
+          "smyth_q_global_13751": 2.651648833887266e-08
+        },
+        "gse162142_kidney_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            196.268,
+            179.888,
+            159.132
+          ],
+          "dog_raw_tpm_reps": [
+            14.511,
+            24.133,
+            18.222
+          ],
+          "cat_raw_tpm_mean": 178.4293,
+          "dog_raw_tpm_mean": 18.9553,
+          "cat_per_sample_all_pcTPM_reps": [
+            358.5658,
+            306.6687,
+            277.2425
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            46.5153,
+            47.9751,
+            45.8539
+          ],
+          "cat_per_sample_all_pcTPM_mean": 314.159,
+          "dog_per_sample_all_pcTPM_mean": 46.7814,
+          "dog_over_cat_all_pcTPM_fold": 0.15,
+          "cat_o_pcTPM_reps": [
+            559.5846,
+            493.5075,
+            437.298
+          ],
+          "dog_o_pcTPM_reps": [
+            80.1873,
+            80.6801,
+            75.317
+          ],
+          "cat_o_pcTPM_mean": 496.8,
+          "dog_o_pcTPM_mean": 78.73,
+          "dog_over_cat_o_pcTPM_fold": 0.16,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 496.7967,
+              "dog_mean": 78.7281,
+              "dog_over_cat_fold": 0.16,
+              "cat_over_dog_fold": 6.31
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 591.2465,
+              "dog_mean": 66.6234,
+              "dog_over_cat_fold": 0.11,
+              "cat_over_dog_fold": 8.87
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 596.6913,
+              "dog_mean": 66.122,
+              "dog_over_cat_fold": 0.11,
+              "cat_over_dog_fold": 9.02
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 926.3458,
+              "dog_mean": 115.6066,
+              "dog_over_cat_fold": 0.12,
+              "cat_over_dog_fold": 8.01
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": 2.6434,
+          "smyth_p_moderated": 3.7038495197357107e-07,
+          "smyth_q_global_13751": 1.0793995064663988e-05
+        },
+        "within_cat_kidney_over_liver_ratio": {
+          "all_pcTPM_ratio": 44.36,
+          "o_pcTPM_ratio": 49.07,
+          "paired_cat_o_pcTPM_ratios": [
+            44.6,
+            55.07,
+            49.35
+          ]
+        },
+        "gse43013_replication_check": {
+          "in_shared_8768_ensembl62_ortholog_set": false,
+          "cat_id_present_in_gse43013_ensembl62": false,
+          "dog_id_present_in_gse43013": true,
+          "dog_liver_raw_fpkm_reps": [
+            308.96,
+            335.224
+          ],
+          "dog_liver_raw_fpkm_mean": 322.09,
+          "dog_kidney_raw_fpkm_reps": [
+            816.652,
+            566.927
+          ],
+          "dog_kidney_raw_fpkm_mean": 691.79,
+          "annotation_note": "Feline ENSFCAG00000030682 was introduced after Ensembl 62 and is absent from GSE43013 Cufflinks FPKM tables (whereas canine ENSCAFG00000011925 is present at 322.09 FPKM in dog liver and 691.79 FPKM in dog kidney)."
+        }
+      },
+      {
+        "gene_symbol": "H6PD",
+        "axis_group": "bioactivation_axis",
+        "functional_role": "ER-luminal hexose-6-phosphate dehydrogenase supplying NADPH that locks HSD11B1 in reductase direction (PMID:15280030)",
+        "cat_ensembl_id_fc62": "ENSFCAG00000031911",
+        "dog_ensembl_id_canfam31": "ENSCAFG00000019727",
+        "gse162142_liver_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            34.793,
+            27.647,
+            39.205
+          ],
+          "dog_raw_tpm_reps": [
+            9.754,
+            8.711,
+            7.997
+          ],
+          "cat_raw_tpm_mean": 33.8817,
+          "dog_raw_tpm_mean": 8.8207,
+          "cat_per_sample_all_pcTPM_reps": [
+            53.6043,
+            35.6722,
+            62.9734
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            32.7401,
+            38.7084,
+            34.2326
+          ],
+          "cat_per_sample_all_pcTPM_mean": 50.7499,
+          "dog_per_sample_all_pcTPM_mean": 35.227,
+          "dog_over_cat_all_pcTPM_fold": 0.69,
+          "cat_o_pcTPM_reps": [
+            75.1341,
+            51.9859,
+            90.8078
+          ],
+          "dog_o_pcTPM_reps": [
+            52.4824,
+            61.3319,
+            54.1405
+          ],
+          "cat_o_pcTPM_mean": 72.64,
+          "dog_o_pcTPM_mean": 55.98,
+          "dog_over_cat_o_pcTPM_fold": 0.77,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 72.6426,
+              "dog_mean": 55.985,
+              "dog_over_cat_fold": 0.77,
+              "cat_over_dog_fold": 1.3
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 70.7961,
+              "dog_mean": 57.1076,
+              "dog_over_cat_fold": 0.81,
+              "cat_over_dog_fold": 1.24
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 70.034,
+              "dog_mean": 57.6384,
+              "dog_over_cat_fold": 0.82,
+              "cat_over_dog_fold": 1.22
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 231.2357,
+              "dog_mean": 159.1711,
+              "dog_over_cat_fold": 0.69,
+              "cat_over_dog_fold": 1.45
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": 0.3393,
+          "smyth_p_moderated": 0.17941137995928802,
+          "smyth_q_global_13751": 0.2626515368700276
+        },
+        "gse162142_kidney_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            9.726,
+            9.007,
+            9.206
+          ],
+          "dog_raw_tpm_reps": [
+            7.745,
+            24.856,
+            17.526
+          ],
+          "cat_raw_tpm_mean": 9.313,
+          "dog_raw_tpm_mean": 16.709,
+          "cat_per_sample_all_pcTPM_reps": [
+            17.7686,
+            15.3549,
+            16.0389
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            24.8268,
+            49.4124,
+            44.1025
+          ],
+          "cat_per_sample_all_pcTPM_mean": 16.3875,
+          "dog_per_sample_all_pcTPM_mean": 39.4472,
+          "dog_over_cat_all_pcTPM_fold": 2.41,
+          "cat_o_pcTPM_reps": [
+            27.73,
+            24.7099,
+            25.2983
+          ],
+          "dog_o_pcTPM_reps": [
+            42.7986,
+            83.0972,
+            72.4402
+          ],
+          "cat_o_pcTPM_mean": 25.91,
+          "dog_o_pcTPM_mean": 66.11,
+          "dog_over_cat_o_pcTPM_fold": 2.55,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 25.9128,
+              "dog_mean": 66.112,
+              "dog_over_cat_fold": 2.55,
+              "cat_over_dog_fold": 0.39
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 30.7843,
+              "dog_mean": 54.8026,
+              "dog_over_cat_fold": 1.78,
+              "cat_over_dog_fold": 0.56
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 31.0648,
+              "dog_mean": 54.2307,
+              "dog_over_cat_fold": 1.75,
+              "cat_over_dog_fold": 0.57
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 48.3094,
+              "dog_mean": 96.1121,
+              "dog_over_cat_fold": 1.99,
+              "cat_over_dog_fold": 0.5
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": -1.282,
+          "smyth_p_moderated": 0.0012307326060698458,
+          "smyth_q_global_13751": 0.0033196947952268438
+        },
+        "within_cat_kidney_over_liver_ratio": {
+          "all_pcTPM_ratio": 0.32,
+          "o_pcTPM_ratio": 0.36,
+          "paired_cat_o_pcTPM_ratios": [
+            0.37,
+            0.48,
+            0.28
+          ]
+        },
+        "gse43013_replication_check": {
+          "in_shared_8768_ensembl62_ortholog_set": false,
+          "cat_id_present_in_gse43013_ensembl62": false,
+          "dog_id_present_in_gse43013": true,
+          "dog_liver_raw_fpkm_reps": [
+            41.882,
+            35.645
+          ],
+          "dog_liver_raw_fpkm_mean": 38.76,
+          "dog_kidney_raw_fpkm_reps": [
+            10.577,
+            14.229
+          ],
+          "dog_kidney_raw_fpkm_mean": 12.4,
+          "annotation_note": "Feline ENSFCAG00000031911 was introduced after Ensembl 62 and is absent from GSE43013 Cufflinks FPKM tables (whereas canine ENSCAFG00000019727 is present at 38.76 FPKM in dog liver and 12.4 FPKM in dog kidney)."
+        }
+      },
+      {
+        "gene_symbol": "HSD11B2",
+        "axis_group": "bioactivation_axis",
+        "functional_role": "NAD+-dependent 11-beta-HSD2 dehydrogenase inactivating 11-beta-OH glucocorticoids to 11-keto forms in mineralocorticoid tissues",
+        "cat_ensembl_id_fc62": "ENSFCAG00000027537",
+        "dog_ensembl_id_canfam31": "ENSCAFG00000020362",
+        "gse162142_liver_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            0.394,
+            0.432,
+            0.392
+          ],
+          "dog_raw_tpm_reps": [
+            0.129,
+            0.086,
+            0.131
+          ],
+          "cat_raw_tpm_mean": 0.406,
+          "dog_raw_tpm_mean": 0.1153,
+          "cat_per_sample_all_pcTPM_reps": [
+            0.607,
+            0.5574,
+            0.6297
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            0.433,
+            0.3822,
+            0.5608
+          ],
+          "cat_per_sample_all_pcTPM_mean": 0.598,
+          "dog_per_sample_all_pcTPM_mean": 0.4586,
+          "dog_over_cat_all_pcTPM_fold": 0.77,
+          "cat_o_pcTPM_reps": [
+            0.8508,
+            0.8123,
+            0.908
+          ],
+          "dog_o_pcTPM_reps": [
+            0.6941,
+            0.6055,
+            0.8869
+          ],
+          "cat_o_pcTPM_mean": 0.86,
+          "dog_o_pcTPM_mean": 0.73,
+          "dog_over_cat_o_pcTPM_fold": 0.85,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 0.857,
+              "dog_mean": 0.7288,
+              "dog_over_cat_fold": 0.85,
+              "cat_over_dog_fold": 1.18
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 0.8412,
+              "dog_mean": 0.7471,
+              "dog_over_cat_fold": 0.89,
+              "cat_over_dog_fold": 1.13
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 0.8334,
+              "dog_mean": 0.7541,
+              "dog_over_cat_fold": 0.9,
+              "cat_over_dog_fold": 1.11
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 2.7371,
+              "dog_mean": 2.085,
+              "dog_over_cat_fold": 0.76,
+              "cat_over_dog_fold": 1.31
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": 0.149,
+          "smyth_p_moderated": 0.4380897463545661,
+          "smyth_q_global_13751": 0.5553767956229039
+        },
+        "gse162142_kidney_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            55.923,
+            50.905,
+            59.136
+          ],
+          "dog_raw_tpm_reps": [
+            34.791,
+            274.771,
+            101.964
+          ],
+          "cat_raw_tpm_mean": 55.3213,
+          "dog_raw_tpm_mean": 137.1753,
+          "cat_per_sample_all_pcTPM_reps": [
+            102.1668,
+            86.7816,
+            103.0278
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            111.5233,
+            546.2302,
+            256.5824
+          ],
+          "cat_per_sample_all_pcTPM_mean": 97.3254,
+          "dog_per_sample_all_pcTPM_mean": 304.7786,
+          "dog_over_cat_all_pcTPM_fold": 3.13,
+          "cat_o_pcTPM_reps": [
+            159.4435,
+            139.6535,
+            162.5069
+          ],
+          "dog_o_pcTPM_reps": [
+            192.2539,
+            918.5987,
+            421.4478
+          ],
+          "cat_o_pcTPM_mean": 153.87,
+          "dog_o_pcTPM_mean": 510.77,
+          "dog_over_cat_o_pcTPM_fold": 3.32,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 153.868,
+              "dog_mean": 510.7668,
+              "dog_over_cat_fold": 3.32,
+              "cat_over_dog_fold": 0.3
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 182.5492,
+              "dog_mean": 416.6713,
+              "dog_over_cat_fold": 2.28,
+              "cat_over_dog_fold": 0.44
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 184.2087,
+              "dog_mean": 411.6965,
+              "dog_over_cat_fold": 2.23,
+              "cat_over_dog_fold": 0.45
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 286.8267,
+              "dog_mean": 735.0385,
+              "dog_over_cat_fold": 2.56,
+              "cat_over_dog_fold": 0.39
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": -1.4515,
+          "smyth_p_moderated": 0.01980584507710805,
+          "smyth_q_global_13751": 0.03465896865045976
+        },
+        "within_cat_kidney_over_liver_ratio": {
+          "all_pcTPM_ratio": 162.75,
+          "o_pcTPM_ratio": 179.54,
+          "paired_cat_o_pcTPM_ratios": [
+            187.4,
+            171.92,
+            178.98
+          ]
+        },
+        "gse43013_replication_check": {
+          "in_shared_8768_ensembl62_ortholog_set": false,
+          "cat_id_present_in_gse43013_ensembl62": false,
+          "dog_id_present_in_gse43013": true,
+          "dog_liver_raw_fpkm_reps": [
+            0.305,
+            0.81
+          ],
+          "dog_liver_raw_fpkm_mean": 0.56,
+          "dog_kidney_raw_fpkm_reps": [
+            453.849,
+            404.445
+          ],
+          "dog_kidney_raw_fpkm_mean": 429.15,
+          "annotation_note": "Feline ENSFCAG00000027537 was introduced after Ensembl 62 and is absent from GSE43013 Cufflinks FPKM tables (whereas canine ENSCAFG00000020362 is present at 0.56 FPKM in dog liver and 429.15 FPKM in dog kidney)."
+        }
+      },
+      {
+        "gene_symbol": "TPMT",
+        "axis_group": "thiopurine_pharmacogenetics",
+        "functional_role": "Thiopurine S-methyltransferase detoxifying mercaptopurine / azathioprine metabolites (PMID:11012121, PMID:14610243)",
+        "cat_ensembl_id_fc62": "ENSFCAG00000004266",
+        "dog_ensembl_id_canfam31": "ENSCAFG00000010160",
+        "gse162142_liver_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            8.448,
+            6.7,
+            8.659
+          ],
+          "dog_raw_tpm_reps": [
+            5.898,
+            4.223,
+            4.608
+          ],
+          "cat_raw_tpm_mean": 7.9357,
+          "dog_raw_tpm_mean": 4.9097,
+          "cat_per_sample_all_pcTPM_reps": [
+            13.0155,
+            8.6448,
+            13.9086
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            19.7971,
+            18.7654,
+            19.7254
+          ],
+          "cat_per_sample_all_pcTPM_mean": 11.8563,
+          "dog_per_sample_all_pcTPM_mean": 19.4293,
+          "dog_over_cat_all_pcTPM_fold": 1.64,
+          "cat_o_pcTPM_reps": [
+            18.2431,
+            12.5983,
+            20.0562
+          ],
+          "dog_o_pcTPM_reps": [
+            31.7348,
+            29.7331,
+            31.1966
+          ],
+          "cat_o_pcTPM_mean": 16.97,
+          "dog_o_pcTPM_mean": 30.89,
+          "dog_over_cat_o_pcTPM_fold": 1.82,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 16.9659,
+              "dog_mean": 30.8882,
+              "dog_over_cat_fold": 1.82,
+              "cat_over_dog_fold": 0.55
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 16.5889,
+              "dog_mean": 31.4908,
+              "dog_over_cat_fold": 1.9,
+              "cat_over_dog_fold": 0.53
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 16.4092,
+              "dog_mean": 31.7762,
+              "dog_over_cat_fold": 1.94,
+              "cat_over_dog_fold": 0.52
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 54.1112,
+              "dog_mean": 87.9276,
+              "dog_over_cat_fold": 1.62,
+              "cat_over_dog_fold": 0.62
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": -0.8713,
+          "smyth_p_moderated": 0.0026357080633873254,
+          "smyth_q_global_13751": 0.006896978416677281
+        },
+        "gse162142_kidney_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            5.299,
+            4.185,
+            2.619
+          ],
+          "dog_raw_tpm_reps": [
+            18.403,
+            20.847,
+            20.168
+          ],
+          "cat_raw_tpm_mean": 4.0343,
+          "dog_raw_tpm_mean": 19.806,
+          "cat_per_sample_all_pcTPM_reps": [
+            9.6808,
+            7.1345,
+            4.5629
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            58.9912,
+            41.4427,
+            50.7508
+          ],
+          "cat_per_sample_all_pcTPM_mean": 7.1261,
+          "dog_per_sample_all_pcTPM_mean": 50.3949,
+          "dog_over_cat_all_pcTPM_fold": 7.07,
+          "cat_o_pcTPM_reps": [
+            15.1081,
+            11.4812,
+            7.1971
+          ],
+          "dog_o_pcTPM_reps": [
+            101.6944,
+            69.6945,
+            83.3604
+          ],
+          "cat_o_pcTPM_mean": 11.26,
+          "dog_o_pcTPM_mean": 84.92,
+          "dog_over_cat_o_pcTPM_fold": 7.54,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 11.2621,
+              "dog_mean": 84.9164,
+              "dog_over_cat_fold": 7.54,
+              "cat_over_dog_fold": 0.13
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 13.4737,
+              "dog_mean": 72.5803,
+              "dog_over_cat_fold": 5.39,
+              "cat_over_dog_fold": 0.19
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 13.6059,
+              "dog_mean": 72.1209,
+              "dog_over_cat_fold": 5.3,
+              "cat_over_dog_fold": 0.19
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 21.0135,
+              "dog_mean": 125.3778,
+              "dog_over_cat_fold": 5.97,
+              "cat_over_dog_fold": 0.17
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": -2.9024,
+          "smyth_p_moderated": 9.739664773385271e-06,
+          "smyth_q_global_13751": 8.563307563863226e-05
+        },
+        "within_cat_kidney_over_liver_ratio": {
+          "all_pcTPM_ratio": 0.6,
+          "o_pcTPM_ratio": 0.66,
+          "paired_cat_o_pcTPM_ratios": [
+            0.83,
+            0.91,
+            0.36
+          ]
+        },
+        "gse43013_replication_check": {
+          "in_shared_8768_ensembl62_ortholog_set": true,
+          "cat_id_present_in_gse43013_ensembl62": true,
+          "dog_id_present_in_gse43013": true,
+          "dog_liver_raw_fpkm_reps": [
+            17.849,
+            18.584
+          ],
+          "dog_liver_raw_fpkm_mean": 18.22,
+          "dog_kidney_raw_fpkm_reps": [
+            91.756,
+            86.994
+          ],
+          "dog_kidney_raw_fpkm_mean": 89.38,
+          "liver_cat_o_pcTPM_mean": 13.14,
+          "liver_dog_o_pcTPM_mean": 47.57,
+          "liver_dog_over_cat_o_pcTPM_fold": 3.62,
+          "kidney_cat_o_pcTPM_mean": 10.22,
+          "kidney_dog_o_pcTPM_mean": 269.8,
+          "kidney_dog_over_cat_o_pcTPM_fold": 26.39
+        }
+      },
+      {
+        "gene_symbol": "NR3C1",
+        "axis_group": "enteric_lymphoma_target",
+        "functional_role": "Glucocorticoid nuclear receptor",
+        "cat_ensembl_id_fc62": "ENSFCAG00000026823",
+        "dog_ensembl_id_canfam31": "ENSCAFG00000006293",
+        "gse162142_liver_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            10.249,
+            14.23,
+            16.772
+          ],
+          "dog_raw_tpm_reps": [
+            1.884,
+            1.335,
+            1.772
+          ],
+          "cat_raw_tpm_mean": 13.7503,
+          "dog_raw_tpm_mean": 1.6637,
+          "cat_per_sample_all_pcTPM_reps": [
+            15.7903,
+            18.3606,
+            26.9402
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            6.3238,
+            5.9322,
+            7.5854
+          ],
+          "cat_per_sample_all_pcTPM_mean": 20.3637,
+          "dog_per_sample_all_pcTPM_mean": 6.6138,
+          "dog_over_cat_all_pcTPM_fold": 0.32,
+          "cat_o_pcTPM_reps": [
+            22.1323,
+            26.7573,
+            38.8478
+          ],
+          "dog_o_pcTPM_reps": [
+            10.1371,
+            9.3994,
+            11.9966
+          ],
+          "cat_o_pcTPM_mean": 29.25,
+          "dog_o_pcTPM_mean": 10.51,
+          "dog_over_cat_o_pcTPM_fold": 0.36,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 29.2458,
+              "dog_mean": 10.511,
+              "dog_over_cat_fold": 0.36,
+              "cat_over_dog_fold": 2.78
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 28.3069,
+              "dog_mean": 10.7559,
+              "dog_over_cat_fold": 0.38,
+              "cat_over_dog_fold": 2.63
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 28.0769,
+              "dog_mean": 10.8558,
+              "dog_over_cat_fold": 0.39,
+              "cat_over_dog_fold": 2.59
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 92.5853,
+              "dog_mean": 30.0143,
+              "dog_over_cat_fold": 0.32,
+              "cat_over_dog_fold": 3.08
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": 1.4018,
+          "smyth_p_moderated": 0.00019295959546070527,
+          "smyth_q_global_13751": 0.0007727224583196601
+        },
+        "gse162142_kidney_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            16.24,
+            15.585,
+            14.999
+          ],
+          "dog_raw_tpm_reps": [
+            4.648,
+            14.208,
+            13.398
+          ],
+          "cat_raw_tpm_mean": 15.608,
+          "dog_raw_tpm_mean": 10.7513,
+          "cat_per_sample_all_pcTPM_reps": [
+            29.6692,
+            26.5689,
+            26.1315
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            14.8993,
+            28.2448,
+            33.7148
+          ],
+          "cat_per_sample_all_pcTPM_mean": 27.4565,
+          "dog_per_sample_all_pcTPM_mean": 25.6196,
+          "dog_over_cat_all_pcTPM_fold": 0.93,
+          "cat_o_pcTPM_reps": [
+            46.3023,
+            42.7561,
+            41.2176
+          ],
+          "dog_o_pcTPM_reps": [
+            25.6847,
+            47.4994,
+            55.378
+          ],
+          "cat_o_pcTPM_mean": 43.43,
+          "dog_o_pcTPM_mean": 42.85,
+          "dog_over_cat_o_pcTPM_fold": 0.99,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 43.4253,
+              "dog_mean": 42.854,
+              "dog_over_cat_fold": 0.99,
+              "cat_over_dog_fold": 1.01
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 51.6043,
+              "dog_mean": 35.438,
+              "dog_over_cat_fold": 0.69,
+              "cat_over_dog_fold": 1.46
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 52.0709,
+              "dog_mean": 35.0428,
+              "dog_over_cat_fold": 0.67,
+              "cat_over_dog_fold": 1.49
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 80.9577,
+              "dog_mean": 62.3011,
+              "dog_over_cat_fold": 0.77,
+              "cat_over_dog_fold": 1.3
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": 0.0887,
+          "smyth_p_moderated": 0.7634022032172628,
+          "smyth_q_global_13751": 0.8214040451048968
+        },
+        "within_cat_kidney_over_liver_ratio": {
+          "all_pcTPM_ratio": 1.35,
+          "o_pcTPM_ratio": 1.48,
+          "paired_cat_o_pcTPM_ratios": [
+            2.09,
+            1.6,
+            1.06
+          ]
+        },
+        "gse43013_replication_check": {
+          "in_shared_8768_ensembl62_ortholog_set": false,
+          "cat_id_present_in_gse43013_ensembl62": false,
+          "dog_id_present_in_gse43013": true,
+          "dog_liver_raw_fpkm_reps": [
+            17.534,
+            17.432
+          ],
+          "dog_liver_raw_fpkm_mean": 17.48,
+          "dog_kidney_raw_fpkm_reps": [
+            12.741,
+            11.678
+          ],
+          "dog_kidney_raw_fpkm_mean": 12.21,
+          "annotation_note": "Feline ENSFCAG00000026823 was introduced after Ensembl 62 and is absent from GSE43013 Cufflinks FPKM tables (whereas canine ENSCAFG00000006293 is present at 17.48 FPKM in dog liver and 12.21 FPKM in dog kidney)."
+        }
+      },
+      {
+        "gene_symbol": "PPP3CA",
+        "axis_group": "enteric_lymphoma_target",
+        "functional_role": "Calcineurin catalytic subunit alpha",
+        "cat_ensembl_id_fc62": "ENSFCAG00000022635",
+        "dog_ensembl_id_canfam31": "ENSCAFG00000010644",
+        "gse162142_liver_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            1.471,
+            2.071,
+            1.834
+          ],
+          "dog_raw_tpm_reps": [
+            1.519,
+            0.712,
+            0.841
+          ],
+          "cat_raw_tpm_mean": 1.792,
+          "dog_raw_tpm_mean": 1.024,
+          "cat_per_sample_all_pcTPM_reps": [
+            2.2663,
+            2.6722,
+            2.9459
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            5.0986,
+            3.1639,
+            3.6001
+          ],
+          "cat_per_sample_all_pcTPM_mean": 2.6281,
+          "dog_per_sample_all_pcTPM_mean": 3.9542,
+          "dog_over_cat_all_pcTPM_fold": 1.5,
+          "cat_o_pcTPM_reps": [
+            3.1766,
+            3.8942,
+            4.248
+          ],
+          "dog_o_pcTPM_reps": [
+            8.1731,
+            5.013,
+            5.6937
+          ],
+          "cat_o_pcTPM_mean": 3.77,
+          "dog_o_pcTPM_mean": 6.29,
+          "dog_over_cat_o_pcTPM_fold": 1.67,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 3.7729,
+              "dog_mean": 6.2933,
+              "dog_over_cat_fold": 1.67,
+              "cat_over_dog_fold": 0.6
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 3.6859,
+              "dog_mean": 6.3746,
+              "dog_over_cat_fold": 1.73,
+              "cat_over_dog_fold": 0.58
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 3.6566,
+              "dog_mean": 6.4272,
+              "dog_over_cat_fold": 1.76,
+              "cat_over_dog_fold": 0.57
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 12.0078,
+              "dog_mean": 17.8781,
+              "dog_over_cat_fold": 1.49,
+              "cat_over_dog_fold": 0.67
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": -0.6496,
+          "smyth_p_moderated": 0.017243357873269922,
+          "smyth_q_global_13751": 0.03441913399845183
+        },
+        "gse162142_kidney_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            9.325,
+            7.656,
+            8.951
+          ],
+          "dog_raw_tpm_reps": [
+            4.955,
+            8.759,
+            8.541
+          ],
+          "cat_raw_tpm_mean": 8.644,
+          "dog_raw_tpm_mean": 7.4183,
+          "cat_per_sample_all_pcTPM_reps": [
+            17.036,
+            13.0518,
+            15.5946
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            15.8834,
+            17.4124,
+            21.4926
+          ],
+          "cat_per_sample_all_pcTPM_mean": 15.2275,
+          "dog_per_sample_all_pcTPM_mean": 18.2628,
+          "dog_over_cat_all_pcTPM_fold": 1.2,
+          "cat_o_pcTPM_reps": [
+            26.5867,
+            21.0036,
+            24.5975
+          ],
+          "dog_o_pcTPM_reps": [
+            27.3812,
+            29.2826,
+            35.3025
+          ],
+          "cat_o_pcTPM_mean": 24.06,
+          "dog_o_pcTPM_mean": 30.66,
+          "dog_over_cat_o_pcTPM_fold": 1.27,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 24.0626,
+              "dog_mean": 30.6554,
+              "dog_over_cat_fold": 1.27,
+              "cat_over_dog_fold": 0.78
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 28.5808,
+              "dog_mean": 25.7692,
+              "dog_over_cat_fold": 0.9,
+              "cat_over_dog_fold": 1.11
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 28.8485,
+              "dog_mean": 25.5433,
+              "dog_over_cat_fold": 0.89,
+              "cat_over_dog_fold": 1.13
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 44.8644,
+              "dog_mean": 44.9123,
+              "dog_over_cat_fold": 1.0,
+              "cat_over_dog_fold": 1.0
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": -0.3414,
+          "smyth_p_moderated": 0.09629645961883868,
+          "smyth_q_global_13751": 0.13819376082432172
+        },
+        "within_cat_kidney_over_liver_ratio": {
+          "all_pcTPM_ratio": 5.79,
+          "o_pcTPM_ratio": 6.38,
+          "paired_cat_o_pcTPM_ratios": [
+            8.37,
+            5.39,
+            5.79
+          ]
+        },
+        "gse43013_replication_check": {
+          "in_shared_8768_ensembl62_ortholog_set": false,
+          "cat_id_present_in_gse43013_ensembl62": false,
+          "dog_id_present_in_gse43013": true,
+          "dog_liver_raw_fpkm_reps": [
+            6.796,
+            9.498
+          ],
+          "dog_liver_raw_fpkm_mean": 8.15,
+          "dog_kidney_raw_fpkm_reps": [
+            12.528,
+            11.447
+          ],
+          "dog_kidney_raw_fpkm_mean": 11.99,
+          "annotation_note": "Feline ENSFCAG00000022635 was introduced after Ensembl 62 and is absent from GSE43013 Cufflinks FPKM tables (whereas canine ENSCAFG00000010644 is present at 8.15 FPKM in dog liver and 11.99 FPKM in dog kidney)."
+        }
+      },
+      {
+        "gene_symbol": "ABCB1",
+        "axis_group": "enteric_lymphoma_target",
+        "functional_role": "Apical/canalicular MDR1 P-glycoprotein efflux transporter",
+        "cat_ensembl_id_fc62": "ENSFCAG00000027959",
+        "dog_ensembl_id_canfam31": "ENSCAFG00000001835",
+        "gse162142_liver_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            18.345,
+            13.587,
+            10.234
+          ],
+          "dog_raw_tpm_reps": [
+            5.19,
+            3.627,
+            3.056
+          ],
+          "cat_raw_tpm_mean": 14.0553,
+          "dog_raw_tpm_mean": 3.9577,
+          "cat_per_sample_all_pcTPM_reps": [
+            28.2635,
+            17.5309,
+            16.4385
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            17.4207,
+            16.117,
+            13.0818
+          ],
+          "cat_per_sample_all_pcTPM_mean": 20.7443,
+          "dog_per_sample_all_pcTPM_mean": 15.5398,
+          "dog_over_cat_all_pcTPM_fold": 0.75,
+          "cat_o_pcTPM_reps": [
+            39.6153,
+            25.5483,
+            23.7043
+          ],
+          "dog_o_pcTPM_reps": [
+            27.9253,
+            25.5368,
+            20.6894
+          ],
+          "cat_o_pcTPM_mean": 29.62,
+          "dog_o_pcTPM_mean": 24.72,
+          "dog_over_cat_o_pcTPM_fold": 0.83,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 29.6226,
+              "dog_mean": 24.7172,
+              "dog_over_cat_fold": 0.83,
+              "cat_over_dog_fold": 1.2
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 29.509,
+              "dog_mean": 25.0684,
+              "dog_over_cat_fold": 0.85,
+              "cat_over_dog_fold": 1.18
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 29.1686,
+              "dog_mean": 25.2866,
+              "dog_over_cat_fold": 0.87,
+              "cat_over_dog_fold": 1.15
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 95.5552,
+              "dog_mean": 70.0754,
+              "dog_over_cat_fold": 0.73,
+              "cat_over_dog_fold": 1.36
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": 0.2298,
+          "smyth_p_moderated": 0.3639553323364644,
+          "smyth_q_global_13751": 0.47659744547745186
+        },
+        "gse162142_kidney_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            0.262,
+            0.328,
+            0.772
+          ],
+          "dog_raw_tpm_reps": [
+            5.766,
+            7.955,
+            9.065
+          ],
+          "cat_raw_tpm_mean": 0.454,
+          "dog_raw_tpm_mean": 7.5953,
+          "cat_per_sample_all_pcTPM_reps": [
+            0.4787,
+            0.5592,
+            1.345
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            18.483,
+            15.8141,
+            22.8112
+          ],
+          "cat_per_sample_all_pcTPM_mean": 0.7943,
+          "dog_per_sample_all_pcTPM_mean": 19.0361,
+          "dog_over_cat_all_pcTPM_fold": 23.97,
+          "cat_o_pcTPM_reps": [
+            0.747,
+            0.8998,
+            2.1215
+          ],
+          "dog_o_pcTPM_reps": [
+            31.8627,
+            26.5947,
+            37.4684
+          ],
+          "cat_o_pcTPM_mean": 1.26,
+          "dog_o_pcTPM_mean": 31.98,
+          "dog_over_cat_o_pcTPM_fold": 25.46,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 1.2561,
+              "dog_mean": 31.9753,
+              "dog_over_cat_fold": 25.46,
+              "cat_over_dog_fold": 0.04
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 1.4716,
+              "dog_mean": 27.0353,
+              "dog_over_cat_fold": 18.37,
+              "cat_over_dog_fold": 0.05
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 1.4835,
+              "dog_mean": 26.8171,
+              "dog_over_cat_fold": 18.08,
+              "cat_over_dog_fold": 0.06
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 2.3383,
+              "dog_mean": 46.9966,
+              "dog_over_cat_fold": 20.1,
+              "cat_over_dog_fold": 0.05
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": -4.2763,
+          "smyth_p_moderated": 8.513176562265652e-07,
+          "smyth_q_global_13751": 1.7927211471319293e-05
+        },
+        "within_cat_kidney_over_liver_ratio": {
+          "all_pcTPM_ratio": 0.04,
+          "o_pcTPM_ratio": 0.04,
+          "paired_cat_o_pcTPM_ratios": [
+            0.02,
+            0.04,
+            0.09
+          ]
+        },
+        "gse43013_replication_check": {
+          "in_shared_8768_ensembl62_ortholog_set": false,
+          "cat_id_present_in_gse43013_ensembl62": false,
+          "dog_id_present_in_gse43013": true,
+          "dog_liver_raw_fpkm_reps": [
+            31.873,
+            50.505
+          ],
+          "dog_liver_raw_fpkm_mean": 41.19,
+          "dog_kidney_raw_fpkm_reps": [
+            7.971,
+            7.5
+          ],
+          "dog_kidney_raw_fpkm_mean": 7.74,
+          "annotation_note": "Feline ENSFCAG00000027959 was introduced after Ensembl 62 and is absent from GSE43013 Cufflinks FPKM tables (whereas canine ENSCAFG00000001835 is present at 41.19 FPKM in dog liver and 7.74 FPKM in dog kidney)."
+        }
+      },
+      {
+        "gene_symbol": "CUBN",
+        "axis_group": "enteric_lymphoma_target",
+        "functional_role": "Intrinsic-factor-cobalamin (cubam) endocytic receptor cubilin (high physiological renal proximal-tubule expression)",
+        "cat_ensembl_id_fc62": "ENSFCAG00000013560",
+        "dog_ensembl_id_canfam31": "ENSCAFG00000004568",
+        "gse162142_liver_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            0.063,
+            0.05,
+            0.088
+          ],
+          "dog_raw_tpm_reps": [
+            0.189,
+            0.217,
+            0.108
+          ],
+          "cat_raw_tpm_mean": 0.067,
+          "dog_raw_tpm_mean": 0.1713,
+          "cat_per_sample_all_pcTPM_reps": [
+            0.0971,
+            0.0645,
+            0.1414
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            0.6344,
+            0.9643,
+            0.4623
+          ],
+          "cat_per_sample_all_pcTPM_mean": 0.101,
+          "dog_per_sample_all_pcTPM_mean": 0.687,
+          "dog_over_cat_all_pcTPM_fold": 6.8,
+          "cat_o_pcTPM_reps": [
+            0.136,
+            0.094,
+            0.2038
+          ],
+          "dog_o_pcTPM_reps": [
+            1.0169,
+            1.5278,
+            0.7312
+          ],
+          "cat_o_pcTPM_mean": 0.14,
+          "dog_o_pcTPM_mean": 1.09,
+          "dog_over_cat_o_pcTPM_fold": 7.55,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 0.1446,
+              "dog_mean": 1.092,
+              "dog_over_cat_fold": 7.55,
+              "cat_over_dog_fold": 0.13
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 0.1399,
+              "dog_mean": 1.1071,
+              "dog_over_cat_fold": 7.92,
+              "cat_over_dog_fold": 0.13
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 0.1384,
+              "dog_mean": 1.1173,
+              "dog_over_cat_fold": 8.07,
+              "cat_over_dog_fold": 0.12
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 0.4583,
+              "dog_mean": 3.0818,
+              "dog_over_cat_fold": 6.72,
+              "cat_over_dog_fold": 0.15
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": -1.2774,
+          "smyth_p_moderated": 0.00024047043936165834,
+          "smyth_q_global_13751": 0.0009280687655521088
+        },
+        "gse162142_kidney_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            114.062,
+            109.377,
+            109.226
+          ],
+          "dog_raw_tpm_reps": [
+            119.424,
+            223.609,
+            183.379
+          ],
+          "cat_raw_tpm_mean": 110.8883,
+          "dog_raw_tpm_mean": 175.4707,
+          "cat_per_sample_all_pcTPM_reps": [
+            208.3821,
+            186.4632,
+            190.2954
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            382.8161,
+            444.5228,
+            461.4553
+          ],
+          "cat_per_sample_all_pcTPM_mean": 195.0469,
+          "dog_per_sample_all_pcTPM_mean": 429.5981,
+          "dog_over_cat_all_pcTPM_fold": 2.2,
+          "cat_o_pcTPM_reps": [
+            325.205,
+            300.0665,
+            300.1553
+          ],
+          "dog_o_pcTPM_reps": [
+            659.9331,
+            747.5568,
+            757.9604
+          ],
+          "cat_o_pcTPM_mean": 308.48,
+          "dog_o_pcTPM_mean": 721.82,
+          "dog_over_cat_o_pcTPM_fold": 2.34,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 308.4756,
+              "dog_mean": 721.8168,
+              "dog_over_cat_fold": 2.34,
+              "cat_over_dog_fold": 0.43
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 366.4213,
+              "dog_mean": 607.3799,
+              "dog_over_cat_fold": 1.66,
+              "cat_over_dog_fold": 0.6
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 369.7288,
+              "dog_mean": 602.2595,
+              "dog_over_cat_fold": 1.63,
+              "cat_over_dog_fold": 0.61
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 575.0684,
+              "dog_mean": 1057.3867,
+              "dog_over_cat_fold": 1.84,
+              "cat_over_dog_fold": 0.54
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": -1.2234,
+          "smyth_p_moderated": 6.29508309687056e-05,
+          "smyth_q_global_13751": 0.00032841600300372725
+        },
+        "within_cat_kidney_over_liver_ratio": {
+          "all_pcTPM_ratio": 1931.16,
+          "o_pcTPM_ratio": 2132.85,
+          "paired_cat_o_pcTPM_ratios": [
+            2390.41,
+            3191.61,
+            1472.59
+          ]
+        },
+        "gse43013_replication_check": {
+          "in_shared_8768_ensembl62_ortholog_set": true,
+          "cat_id_present_in_gse43013_ensembl62": true,
+          "dog_id_present_in_gse43013": true,
+          "dog_liver_raw_fpkm_reps": [
+            1.015,
+            0.598
+          ],
+          "dog_liver_raw_fpkm_mean": 0.81,
+          "dog_kidney_raw_fpkm_reps": [
+            176.874,
+            233.92
+          ],
+          "dog_kidney_raw_fpkm_mean": 205.4,
+          "liver_cat_o_pcTPM_mean": 0.24,
+          "liver_dog_o_pcTPM_mean": 2.1,
+          "liver_dog_over_cat_o_pcTPM_fold": 8.77,
+          "kidney_cat_o_pcTPM_mean": 337.81,
+          "kidney_dog_o_pcTPM_mean": 623.12,
+          "kidney_dog_over_cat_o_pcTPM_fold": 1.84
+        }
+      },
+      {
+        "gene_symbol": "STAT5B",
+        "axis_group": "enteric_lymphoma_target",
+        "functional_role": "JAK-STAT5B T-cell transcription factor",
+        "cat_ensembl_id_fc62": "ENSFCAG00000028112",
+        "dog_ensembl_id_canfam31": "ENSCAFG00000015509",
+        "gse162142_liver_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            5.081,
+            5.752,
+            5.343
+          ],
+          "dog_raw_tpm_reps": [
+            3.462,
+            2.318,
+            2.424
+          ],
+          "cat_raw_tpm_mean": 5.392,
+          "dog_raw_tpm_mean": 2.7347,
+          "cat_per_sample_all_pcTPM_reps": [
+            7.8281,
+            7.4216,
+            8.5822
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            11.6205,
+            10.3003,
+            10.3764
+          ],
+          "cat_per_sample_all_pcTPM_mean": 7.944,
+          "dog_per_sample_all_pcTPM_mean": 10.7657,
+          "dog_over_cat_all_pcTPM_fold": 1.36,
+          "cat_o_pcTPM_reps": [
+            10.9722,
+            10.8158,
+            12.3756
+          ],
+          "dog_o_pcTPM_reps": [
+            18.6277,
+            16.3205,
+            16.4107
+          ],
+          "cat_o_pcTPM_mean": 11.39,
+          "dog_o_pcTPM_mean": 17.12,
+          "dog_over_cat_o_pcTPM_fold": 1.5,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 11.3879,
+              "dog_mean": 17.1196,
+              "dog_over_cat_fold": 1.5,
+              "cat_over_dog_fold": 0.67
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 11.1608,
+              "dog_mean": 17.4183,
+              "dog_over_cat_fold": 1.56,
+              "cat_over_dog_fold": 0.64
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 11.0596,
+              "dog_mean": 17.5728,
+              "dog_over_cat_fold": 1.59,
+              "cat_over_dog_fold": 0.63
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 36.3339,
+              "dog_mean": 48.6776,
+              "dog_over_cat_fold": 1.34,
+              "cat_over_dog_fold": 0.75
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": -0.5676,
+          "smyth_p_moderated": 0.011182079149196538,
+          "smyth_q_global_13751": 0.023619780396405773
+        },
+        "gse162142_kidney_n3_vs_n3": {
+          "cat_raw_tpm_reps": [
+            8.51,
+            7.658,
+            7.621
+          ],
+          "dog_raw_tpm_reps": [
+            5.122,
+            14.107,
+            8.522
+          ],
+          "cat_raw_tpm_mean": 7.9297,
+          "dog_raw_tpm_mean": 9.2503,
+          "cat_per_sample_all_pcTPM_reps": [
+            15.5471,
+            13.0552,
+            13.2774
+          ],
+          "dog_per_sample_all_pcTPM_reps": [
+            16.4187,
+            28.044,
+            21.4448
+          ],
+          "cat_per_sample_all_pcTPM_mean": 13.9599,
+          "dog_per_sample_all_pcTPM_mean": 21.9691,
+          "dog_over_cat_all_pcTPM_fold": 1.57,
+          "cat_o_pcTPM_reps": [
+            24.2631,
+            21.0091,
+            20.9427
+          ],
+          "dog_o_pcTPM_reps": [
+            28.304,
+            47.1617,
+            35.224
+          ],
+          "cat_o_pcTPM_mean": 22.07,
+          "dog_o_pcTPM_mean": 36.9,
+          "dog_over_cat_o_pcTPM_fold": 1.67,
+          "four_arm_o_pcTPM_sensitivity": {
+            "o_pcTPM": {
+              "cat_mean": 22.0716,
+              "dog_mean": 36.8966,
+              "dog_over_cat_fold": 1.67,
+              "cat_over_dog_fold": 0.6
+            },
+            "unweighted_tmm_o_pcTPM": {
+              "cat_mean": 26.2381,
+              "dog_mean": 30.786,
+              "dog_over_cat_fold": 1.17,
+              "cat_over_dog_fold": 0.85
+            },
+            "mor_o_pcTPM": {
+              "cat_mean": 26.4795,
+              "dog_mean": 30.4995,
+              "dog_over_cat_fold": 1.15,
+              "cat_over_dog_fold": 0.87
+            },
+            "top1pct_excluded_o_pcTPM": {
+              "cat_mean": 41.152,
+              "dog_mean": 53.7757,
+              "dog_over_cat_fold": 1.31,
+              "cat_over_dog_fold": 0.77
+            }
+          },
+          "smyth_log2_fc_cat_vs_dog_pseudocount_0p5": -0.7008,
+          "smyth_p_moderated": 0.012690717512096099,
+          "smyth_q_global_13751": 0.023649553667005482
+        },
+        "within_cat_kidney_over_liver_ratio": {
+          "all_pcTPM_ratio": 1.76,
+          "o_pcTPM_ratio": 1.94,
+          "paired_cat_o_pcTPM_ratios": [
+            2.21,
+            1.94,
+            1.69
+          ]
+        },
+        "gse43013_replication_check": {
+          "in_shared_8768_ensembl62_ortholog_set": false,
+          "cat_id_present_in_gse43013_ensembl62": false,
+          "dog_id_present_in_gse43013": true,
+          "dog_liver_raw_fpkm_reps": [
+            21.723,
+            23.889
+          ],
+          "dog_liver_raw_fpkm_mean": 22.81,
+          "dog_kidney_raw_fpkm_reps": [
+            29.682,
+            30.03
+          ],
+          "dog_kidney_raw_fpkm_mean": 29.86,
+          "annotation_note": "Feline ENSFCAG00000028112 was introduced after Ensembl 62 and is absent from GSE43013 Cufflinks FPKM tables (whereas canine ENSCAFG00000015509 is present at 22.81 FPKM in dog liver and 29.86 FPKM in dog kidney)."
+        }
+      }
+    ],
+    "feline_only_ortholog_disclosures": [
+      {
+        "gene_symbol": "PPIA",
+        "cat_ensembl_id_fc62": "ENSFCAG00000009159",
+        "cat_liver_all_pcTPM_mean": 365.48,
+        "cat_kidney_all_pcTPM_mean": 596.71,
+        "note": "Present in feline Ensembl 88 (ENSFCAG00000009159) but lacks a uniquely named 1:1 CanFam3.1 Ensembl 92 symbol entry; excluded from 13,751 cross-species o_pcTPM denominator."
+      },
+      {
+        "gene_symbol": "AMN",
+        "cat_ensembl_id_fc62": "ENSFCAG00000025432",
+        "cat_liver_all_pcTPM_mean": 28.08,
+        "cat_kidney_all_pcTPM_mean": 840.46,
+        "note": "Present in feline Ensembl 88 (ENSFCAG00000025432) but lacks a uniquely named 1:1 CanFam3.1 Ensembl 92 symbol entry; excluded from 13,751 cross-species o_pcTPM denominator."
+      }
+    ]
+  },
+  "ibd_lymphoma_pharmacology_triage": {
+    "non_overlap_audit": {
+      "prior_base_library_n": 161,
+      "prior_project1f_extension_n": 8,
+      "prior_project1d_extension_n": 6,
+      "prior_project1e_extension_n": 6,
+      "prior_total_n": 181,
+      "project1g_new_compounds_n": 6,
+      "new_total_unique_corpus_n": 187,
+      "overlap_checked_by": [
+        "canonical_id",
+        "normalized_id",
+        "wl_canonical_graph_sha256",
+        "pubchem_cid"
+      ],
+      "duplicate_conflicts_found": 0
+    },
+    "compounds": [
+      {
+        "id": "prednisone",
+        "name": "Prednisone",
+        "drug_class": "Inactive 11-keto glucocorticoid prodrug requiring HSD11B1 reduction to prednisolone",
+        "primary_targets": [
+          "HSD11B1",
+          "NR3C1"
+        ],
+        "pubchem_cid": 5865,
+        "formula": "C21H26O5",
+        "mw": 358.43,
+        "inchikey": "XOFYZVNMUHMLCC-ZPOLXVRWSA-N",
+        "connectivity_smiles": "CC12CC(=O)C3C(C1CCC2(C(=O)CO)O)CCC4=CC(=O)C=CC34C",
+        "isomeric_smiles": "C[C@]12CC(=O)[C@H]3[C@H]([C@@H]1CC[C@@]2(C(=O)CO)O)CCC4=CC(=O)C=C[C@]34C",
+        "wl_graph_sha256": "e81160109d450a1d0d052b61a87e6c12197543e2df53bac4e32caed9e94a5867",
+        "parent_only_prediction": {
+          "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "parent_triggered_flags": [],
+          "inferred_ionic_class": "neutral",
+          "estimated_logP": 3.254,
+          "estimated_TPSA": 91.67,
+          "likely_renal_clearance_ckd_adjust_flag": false,
+          "ml_all_pathway_prob": 0.1594,
+          "ml_glucuronidation_prob": 0.0594
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "prometabolite_category": "CLEAN_PARENT_AND_PHASE1",
+          "n_metabolites_generated": 0,
+          "n_tier1_hidden_traps": 0,
+          "n_tier2_oxidative_watches": 0,
+          "unmasked_flags": [],
+          "tier1_reactions": [],
+          "tier2_reactions": [],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "CLINICALLY INFERIOR PRODRUG IN DOMESTIC CATS: feline IBD and alimentary small-cell lymphoma protocols specify active oral prednisolone (or parenteral methylprednisolone/dexamethasone) rather than oral prednisone (Viviano 2022 PMID:35379498; Marsilio et al. 2023 PMID:37130034).",
+          "published_feline_pk_or_clinical_studies": "In healthy domestic cats given equimolar oral doses, oral prednisone produced ~4-fold lower plasma prednisolone AUC and lower Cmax than direct oral prednisolone administration (Center et al. 2013 PMID:23473553), consistent with impaired oral absorption and/or reduced first-pass 11-keto reduction (the clinical PK study alone did not separate intestinal vs hepatic contributions).",
+          "native_classifier_and_prometabolite_prediction": "Neutral 11-ketosteroid scores LOW_FELINE_CONJUGATION_DEFICIENCY_RISK (0 parent conjugation flags, 0 Tier-1/2 Phase I scanner alerts; estimated_logP = 3.254, estimated_TPSA = 91.67) \u2014 demonstrating that low Phase II conjugation-toxicity risk is orthogonal to pre-receptor prodrug bioactivation failure.",
+          "curated_mechanistic_hypothesis": "Although feline and canine HSD11B1 share 8/8 (100%) active-site identity in PDB 1XU7 (including shared M126 and S177) and feline liver expresses abundant NADPH-supplying H6PD (50.75 vs 35.23 all_pcTPM in dog, PMID:15280030), primary feline liver in GSE162142 expresses 82.39-fold lower HSD11B1 all_pcTPM (7.0821 vs 583.4686) and 91.63-fold lower o_pcTPM (10.12 vs 927.62, q = 2.65e-8) than canine liver (whereas feline renal HSD11B1 is 49.07x higher than feline hepatic HSD11B1 by ratio-of-means o_pcTPM; paired cats 44.60x, 55.07x, 49.35x). This offers a testable hepatic first-pass transcriptomic bottleneck hypothesis \u2014 alongside unmeasured small-intestinal mucosal transport/metabolism \u2014 for lower feline plasma prednisolone exposure after oral prednisone."
+        }
+      },
+      {
+        "id": "dexamethasone",
+        "name": "Dexamethasone",
+        "drug_class": "Potent 9-alpha-fluoro, 16-alpha-methyl active glucocorticoid agonist (bypasses HSD11B1)",
+        "primary_targets": [
+          "NR3C1"
+        ],
+        "pubchem_cid": 5743,
+        "formula": "C22H29FO5",
+        "mw": 392.46,
+        "inchikey": "UREBDLICKHMUKA-CXSFZGCWSA-N",
+        "connectivity_smiles": "CC1CC2C3CCC4=CC(=O)C=CC4(C3(C(CC2(C1(C(=O)CO)O)C)O)F)C",
+        "isomeric_smiles": "C[C@@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@@]4([C@]3([C@H](C[C@@]2([C@]1(C(=O)CO)O)C)O)F)C",
+        "wl_graph_sha256": "d7ef7bebf2d502983943cdd38c6fc8ac2a832e41ffe9f9830df30b1197a68fb9",
+        "parent_only_prediction": {
+          "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "parent_triggered_flags": [],
+          "inferred_ionic_class": "neutral",
+          "estimated_logP": 3.728,
+          "estimated_TPSA": 94.83,
+          "likely_renal_clearance_ckd_adjust_flag": false,
+          "ml_all_pathway_prob": 0.1087,
+          "ml_glucuronidation_prob": 0.0574
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "prometabolite_category": "CLEAN_PARENT_AND_PHASE1",
+          "n_metabolites_generated": 0,
+          "n_tier1_hidden_traps": 0,
+          "n_tier2_oxidative_watches": 0,
+          "unmasked_flags": [],
+          "tier1_reactions": [],
+          "tier2_reactions": [],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "Active 11-beta-hydroxyl glucocorticoid used parenterally or orally in cats with severe malabsorptive enteropathy, acute vomiting, or lymphoma induction when oral prednisolone absorption is compromised; chronic use carries heightened feline diabetogenic risk (cross-referenced to Project 1c).",
+          "published_feline_pk_or_clinical_studies": "Well-documented feline glucocorticoid pharmacology and marked feline beta-cell insulin-resistance / glucosuria induction during repeated administration (Viviano 2022 PMID:35379498).",
+          "native_classifier_and_prometabolite_prediction": "Scores LOW_FELINE_CONJUGATION_DEFICIENCY_RISK (0 parent flags, 0 Tier-1/2 Phase I alerts; estimated_logP = 3.728, estimated_TPSA = 94.83); cleared primarily via hepatic CYP3A 6-beta-hydroxylation and biliary excretion rather than UGT1A6/2B31 glucuronidation.",
+          "curated_mechanistic_hypothesis": "Bypasses the feline hepatic HSD11B1 reduction bottleneck because C11 is already in the active 11-beta-OH state (engaging conserved NR3C1 Asn564, 9/9 conserved) and 9-alpha-fluorination resists renal HSD11B2 oxidation, explaining reliable systemic potency in malabsorptive IBD/LGITL cats at the cost of stronger HPA suppression and islet-amyloid diabetogenic stress."
+        }
+      },
+      {
+        "id": "cyclosporine",
+        "name": "Cyclosporine (Ciclosporin / Atopica for Cats)",
+        "drug_class": "Cyclic undecapeptide calcineurin inhibitor (PPIA-PPP3CA ternary complex)",
+        "primary_targets": [
+          "PPIA",
+          "PPP3CA",
+          "ABCB1"
+        ],
+        "pubchem_cid": 5284373,
+        "formula": "C62H111N11O12",
+        "mw": 1202.61,
+        "inchikey": "PMATZTZNYRCHOR-CGLBZJNRSA-N",
+        "connectivity_smiles": "CCC1C(=O)N(CC(=O)N(C(C(=O)NC(C(=O)N(C(C(=O)NC(C(=O)NC(C(=O)N(C(C(=O)N(C(C(=O)N(C(C(=O)N(C(C(=O)N1)C(C(C)CC=CC)O)C)C(C)C)C)CC(C)C)C)CC(C)C)C)C)C)CC(C)C)C)C(C)C)CC(C)C)C)C",
+        "isomeric_smiles": "CC[C@H]1C(=O)N(CC(=O)N([C@H](C(=O)N[C@H](C(=O)N([C@H](C(=O)N[C@H](C(=O)N[C@@H](C(=O)N([C@H](C(=O)N([C@H](C(=O)N([C@H](C(=O)N([C@H](C(=O)N1)[C@@H]([C@H](C)C/C=C/C)O)C)C(C)C)C)CC(C)C)C)CC(C)C)C)C)C)CC(C)C)C)C(C)C)CC(C)C)C)C",
+        "wl_graph_sha256": "fe70aab09f946458ac0b7cd4ada4faaebc91f95c09f800f78586d831a98c3dd9",
+        "parent_only_prediction": {
+          "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "parent_triggered_flags": [],
+          "inferred_ionic_class": "neutral",
+          "estimated_logP": 6.688,
+          "estimated_TPSA": 278.8,
+          "likely_renal_clearance_ckd_adjust_flag": false,
+          "ml_all_pathway_prob": 0.0571,
+          "ml_glucuronidation_prob": 0.0545
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "prometabolite_category": "CLEAN_PARENT_AND_PHASE1",
+          "n_metabolites_generated": 0,
+          "n_tier1_hidden_traps": 0,
+          "n_tier2_oxidative_watches": 0,
+          "unmasked_flags": [],
+          "tier1_reactions": [],
+          "tier2_reactions": [],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "FDA-approved feline oral microemulsion (Atopica for Cats; Roberts et al. 2014 PMID:24134659) and recommended second-line T-cell immunomodulator for steroid-refractory or diabetic feline IBD (Viviano 2022 PMID:35379498; Tham & Olivry 2024 PMID:38708551). Requires Toxoplasma gondii / FeLV / FIV screening (PMID:31480322) and vigilance against unmasking occult alimentary lymphoma or post-immunosuppression malignancy (PMID:19222830, PMID:25303015).",
+          "published_feline_pk_or_clinical_studies": "6-month daily oral dosing safety and PK characterized in cats (Roberts et al. 2014 PMID:24134659), exhibiting wide inter-individual oral bioavailability variability driven by intestinal and hepatic CYP3A + ABCB1 P-glycoprotein efflux (and strong ketoconazole/itraconazole CYP3A/P-gp inhibition).",
+          "native_classifier_and_prometabolite_prediction": "N-methylated cyclic undecapeptide (MW 1202.61) scores LOW_FELINE_CONJUGATION_DEFICIENCY_RISK (0 parent conjugation flags, 0 Tier-1/2 Phase I alerts) \u2014 structurally free of phenolic, arylamine, or carboxylic-acid UGT/NAT2 traps.",
+          "curated_mechanistic_hypothesis": "Both intracellular target interfaces \u2014 PPIA (10/10 in 1CWA) and PPP3CA (14/14 in 1MF8, including all 7/7 direct <= 3.5 A CsA contacts L312, V314, Y341, W342, P344, W352, F356) \u2014 are 100% conserved in Fca126 cat, and hepatic clearance relies on CYP3A hydroxylation/N-demethylation + biliary ABCB1 efflux rather than defective feline UGT1A6/2B31/NAT2; because Mealey & Burke 2015 (PMID:25660379) established the ABCB1 c.1930_1931delTC truncation in 1 phenotyped ivermectin-sensitive homozygote (plus 1 homozygote and 3 heterozygotes in non-phenotyped screening), altered cyclosporine exposure in homozygous or heterozygous carriers is a mechanistic P-gp extrapolation alongside documented feline CYP3A/P-gp DDIs."
+        }
+      },
+      {
+        "id": "tylosin",
+        "name": "Tylosin",
+        "drug_class": "16-membered macrolide antimicrobial used empirically in antibiotic-responsive enteropathy",
+        "primary_targets": [
+          "bacterial_50S_23S_rRNA_microbiome_stewardship_boundary",
+          "ABCB1"
+        ],
+        "pubchem_cid": 5280440,
+        "formula": "C46H77NO17",
+        "mw": 916.1,
+        "inchikey": "WBPYTXDJUQJLPQ-VMXQISHHSA-N",
+        "connectivity_smiles": "CCC1C(C=C(C=CC(=O)C(CC(C(C(C(CC(=O)O1)O)C)OC2C(C(C(C(O2)C)OC3CC(C(C(O3)C)O)(C)O)N(C)C)O)CC=O)C)C)COC4C(C(C(C(O4)C)O)OC)OC",
+        "isomeric_smiles": "CC[C@@H]1[C@H](/C=C(/C=C/C(=O)[C@@H](C[C@@H]([C@@H]([C@H]([C@@H](CC(=O)O1)O)C)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)C)O[C@H]3C[C@@]([C@H]([C@@H](O3)C)O)(C)O)N(C)C)O)CC=O)C)\\C)CO[C@H]4[C@@H]([C@@H]([C@@H]([C@H](O4)C)O)OC)OC",
+        "wl_graph_sha256": "832cc884d44498e608558ae7ed9c1addde19343b3564c553fb21c5e1cbe4856a",
+        "parent_only_prediction": {
+          "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "parent_triggered_flags": [],
+          "inferred_ionic_class": "cation",
+          "estimated_logP": 5.254,
+          "estimated_TPSA": 238.67,
+          "likely_renal_clearance_ckd_adjust_flag": false,
+          "ml_all_pathway_prob": 0.0547,
+          "ml_glucuronidation_prob": 0.0369
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "prometabolite_category": "CLEAN_PARENT_AND_PHASE1",
+          "n_metabolites_generated": 1,
+          "n_tier1_hidden_traps": 0,
+          "n_tier2_oxidative_watches": 0,
+          "unmasked_flags": [],
+          "tier1_reactions": [],
+          "tier2_reactions": [],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "Used extra-label in veterinary chronic diarrhea/enteropathy protocols, but modern feline chronic enteropathy guidelines emphasize hydrolyzed or novel-protein dietary trials and microbiome stewardship before empirical antimicrobial courses (Marsilio et al. 2023 PMID:37130034).",
+          "published_feline_pk_or_clinical_studies": "Eliminated predominantly via biliary/fecal excretion in mammals; bitter oral taste frequently impairs feline compliance unless compounded in capsules, and controlled feline IBD RCTs are lacking.",
+          "native_classifier_and_prometabolite_prediction": "16-membered macrolactone glycoside (MW 916.10) scores LOW_FELINE_CONJUGATION_DEFICIENCY_RISK (0 parent flags, 0 Tier-1 traps, 0 Tier-2 watches). Technical transparency note: because the pure-Python SSSR ring perception bounds ring search at max_size = 8, the 16-membered macrolactone ester is cleaved in silico as an acyclic ester to 1 neutral aliphatic seco-acid candidate (C46H79NO18, n_metabolites_generated = 1), which triggers 0 aryl/fibrate UGT flags.",
+          "curated_mechanistic_hypothesis": "Avoids feline UGT1A6, UGT2B31, and NAT2 conjugation bottlenecks (biliary/ABCB1 clearance) and lacks metronidazole's central neurotoxicity/genotoxicity hazard, though clinical restraint is governed by intestinal bile-acid dysbiosis and antimicrobial resistance stewardship."
+        }
+      },
+      {
+        "id": "mesalamine",
+        "name": "Mesalamine (5-Aminosalicylic acid / 5-ASA)",
+        "drug_class": "Human IBD mucosal aminosalicylate \u2014 TRIPLE FELINE CONJUGATION DEFICIENCY TRAP",
+        "primary_targets": [
+          "mucosal_PPARG_NFKB_salicylate_hazard"
+        ],
+        "pubchem_cid": 4075,
+        "formula": "C7H7NO3",
+        "mw": 153.13,
+        "inchikey": "KBOPZPXVLCULAV-UHFFFAOYSA-N",
+        "connectivity_smiles": "C1=CC(=C(C=C1N)C(=O)O)O",
+        "isomeric_smiles": "C1=CC(=C(C=C1N)C(=O)O)O",
+        "wl_graph_sha256": "f6c0d76df639b57f5b6a2a271b5d7e8e8bb97653d5ba7764113eb8adc2f417b2",
+        "parent_only_prediction": {
+          "parent_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
+          "parent_triggered_flags": [
+            "UGT1A6_planar_or_polyphenol",
+            "UGT2B31_acyl_or_glycine_carboxylate",
+            "NAT2_arylamine_RBC_oxidant"
+          ],
+          "inferred_ionic_class": "anion",
+          "estimated_logP": -1.198,
+          "estimated_TPSA": 83.55,
+          "likely_renal_clearance_ckd_adjust_flag": false,
+          "ml_all_pathway_prob": 0.8721,
+          "ml_glucuronidation_prob": 0.7774
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "HIGH_RISK_CONCORDANT_METABOLIC_TRAP",
+          "prometabolite_category": "PARENT_DIRECTLY_FLAGGED",
+          "n_metabolites_generated": 0,
+          "n_tier1_hidden_traps": 0,
+          "n_tier2_oxidative_watches": 0,
+          "unmasked_flags": [],
+          "tier1_reactions": [],
+          "tier2_reactions": [],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "First-line human ulcerative colitis maintenance drug that should NOT be extrapolated casually from human IBD to domestic cats due to feline salicylate conjugation deficiency and oxidative erythrocyte/renal toxicity hazards.",
+          "published_feline_pk_or_clinical_studies": "Lacks any controlled feline IBD efficacy or safety approval; veterinary toxicology classifies 5-aminosalicylates under feline salicylate sensitivity (prolonged elimination, GI ulceration, methemoglobinemia/Heinz-body oxidative injury).",
+          "native_classifier_and_prometabolite_prediction": "Parent directly fires HIGH_RISK_CONCORDANT_METABOLIC_TRAP (ml_all_pathway_prob = 0.8721, ml_glucuronidation_prob = 0.7774) and simultaneously triggers ALL THREE feline structural pathway alerts: UGT1A6_planar_or_polyphenol (phenolic OH), UGT2B31_acyl_or_glycine_carboxylate (aryl-COOH; alongside limited feline ACSM glycine conjugation, Project 1 v2), and NAT2_arylamine_RBC_oxidant (para-aminophenol / primary arylamine core).",
+          "curated_mechanistic_hypothesis": "Mesalamine is a simultaneous 3-pathway feline ADME collision: (1) cats lack functional UGT1A6 and UGT2B31 for salicylate phenolic/acyl glucuronidation; (2) cats lack NAT2 (retaining only NAT1; FC-03), whereas humans clear 5-ASA extensively via intestinal/hepatic NAT N-acetylation to N-acetyl-5-ASA; and (3) unacetylated 5-aminosalicylate is a para-aminophenol redox-cycling quinoneimine precursor threatening sulfhydryl-rich feline hemoglobin."
+        }
+      },
+      {
+        "id": "sulfasalazine",
+        "name": "Sulfasalazine",
+        "drug_class": "Colonic azo-linked prodrug of mesalamine (5-ASA) + sulfapyridine \u2014 FELINE SALICYLATE/SULFONAMIDE HAZARD",
+        "primary_targets": [
+          "colonic_azoreduction_to_mesalamine_and_sulfapyridine"
+        ],
+        "pubchem_cid": 5339,
+        "formula": "C18H14N4O5S",
+        "mw": 398.39,
+        "inchikey": "NCEXYHBECQHGNR-UHFFFAOYSA-N",
+        "connectivity_smiles": "C1=CC=NC(=C1)NS(=O)(=O)C2=CC=C(C=C2)N=NC3=CC(=C(C=C3)O)C(=O)O",
+        "isomeric_smiles": "C1=CC=NC(=C1)NS(=O)(=O)C2=CC=C(C=C2)N=NC3=CC(=C(C=C3)O)C(=O)O",
+        "wl_graph_sha256": "68e3c56d034623d318e9df0ff282033017167d4d0a21d18d40d37223e8aeccc9",
+        "parent_only_prediction": {
+          "parent_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
+          "parent_triggered_flags": [
+            "UGT1A6_planar_or_polyphenol",
+            "UGT2B31_acyl_or_glycine_carboxylate",
+            "RBC_direct_redox_oxidant"
+          ],
+          "inferred_ionic_class": "anion",
+          "estimated_logP": -1.22,
+          "estimated_TPSA": 157.21,
+          "likely_renal_clearance_ckd_adjust_flag": false,
+          "ml_all_pathway_prob": 0.5487,
+          "ml_glucuronidation_prob": 0.2409
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "HIGH_RISK_MECHANISTIC_PATHWAY_ALERT",
+          "prometabolite_category": "PARENT_DIRECTLY_FLAGGED",
+          "n_metabolites_generated": 0,
+          "n_tier1_hidden_traps": 0,
+          "n_tier2_oxidative_watches": 0,
+          "unmasked_flags": [],
+          "tier1_reactions": [],
+          "tier2_reactions": [],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "Legacy human/canine colitis sulfonamide-salicylate azo-prodrug; generally avoided or used only with extreme salicylate-toxicity, keratoconjunctivitis sicca, and anemia precautions in cats.",
+          "published_feline_pk_or_clinical_studies": "No controlled feline colitis RCTs; veterinary pharmacology warns that colonic bacterial azoreductases liberate systemic/mucosal 5-aminosalicylic acid (mesalamine) and sulfapyridine directly into a salicylate- and arylamine-intolerant species.",
+          "native_classifier_and_prometabolite_prediction": "Intact parent directly triggers HIGH_RISK_MECHANISTIC_PATHWAY_ALERT across three structural pathways (UGT1A6_planar_or_polyphenol, UGT2B31_acyl_or_glycine_carboxylate, and RBC_direct_redox_oxidant on the salicylate-diazenyl core; note colonic microbial azoreduction -N=N- cleavage is outside hepatic CYP Phase I scanner operators and is explicitly linked to mesalamine [CID 4075]).",
+          "curated_mechanistic_hypothesis": "Combines intact-parent salicylate/diazenyl alerts with quantitative colonic bacterial azoreduction into TWO feline NAT2/UGT bottleneck products simultaneously: mesalamine (C7H7NO3: UGT1A6 + UGT2B31 + NAT2 para-aminophenol trap) plus sulfapyridine (an arylamine sulfonamide normally cleared in humans by polymorphic NAT2 N-acetylation, completely absent in Felidae)."
+        }
+      }
+    ],
+    "cross_referenced_existing_corpus_compounds": [
+      {
+        "id": "prednisolone",
+        "name": "Prednisolone",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C21H28O5",
+        "ibd_lymphoma_role": "First-line active oral glucocorticoid backbone for feline IBD and alimentary small-cell lymphoma (LGITL)",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth. Active 11-beta-OH glucocorticoid engaging conserved NR3C1 (9/9) without requiring hepatic HSD11B1 reduction (~4x higher feline plasma prednisolone AUC than equimolar oral prednisone, Center et al. 2013 PMID:23473553); standard induction/maintenance partner with chlorambucil in feline LGITL (PMID:18241108, PMID:21041334, PMID:35379498)."
+      },
+      {
+        "id": "budesonide",
+        "name": "Budesonide",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C25H34O6",
+        "ibd_lymphoma_role": "Locally active enteric glucocorticoid with high CYP3A/ABCB1 first-pass clearance",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical. Used extra-label in feline IBD/LGITL cats with diabetes mellitus or glucocorticoid-intolerant heart disease (Project 1b/1c), though systemic HPA-axis suppression still occurs in cats due to mucosal absorption and variable hepatic CYP3A / ABCB1 efflux (Viviano 2022 PMID:35379498)."
+      },
+      {
+        "id": "chlorambucil",
+        "name": "Chlorambucil",
+        "existing_source_panel": "v1_vet_otc",
+        "formula": "C14H19Cl2NO2",
+        "ibd_lymphoma_role": "FIRST-LINE oral alkylating chemotherapy standard (+ prednisolone) for feline alimentary small-cell lymphoma & refractory IBD",
+        "clinical_and_feline_adme_summary": "Already in v1_vet_otc. Cornerstone oral protocol (pulsed high-dose or every-48-72h continuous dosing + prednisolone) achieving long median remission/survival in feline gastrointestinal small-cell lymphoma (Kiselow et al. 2008 PMID:18241108; Stein et al. 2010 PMID:21041334; Paulin et al. 2018 PMID:30305106); requires CBC monitoring for delayed cumulative myelosuppression/thrombocytopenia and rare myoclonus."
+      },
+      {
+        "id": "lomustine",
+        "name": "Lomustine (CCNU)",
+        "existing_source_panel": "v1_vet_otc",
+        "formula": "C9H16ClN3O2",
+        "ibd_lymphoma_role": "Rescue nitrosourea alkylating agent for relapsed small-cell or intermediate/large-cell feline GI lymphoma",
+        "clinical_and_feline_adme_summary": "Already in v1_vet_otc. Lipophilic CYP-activated nitrosourea used in rescue feline GI lymphoma protocols; dose-limiting delayed feline neutropenia (nadir 7-28 days) and cumulative pulmonary/hepatic monitoring required."
+      },
+      {
+        "id": "cyclophosphamide",
+        "name": "Cyclophosphamide",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C7H15Cl2N2O2P",
+        "ibd_lymphoma_role": "Rescue / COP- or CHOP-protocol oxazaphosphorine alkylating prodrug for refractory or high-grade feline GI lymphoma",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical (C7H15Cl2N2O2P). Requires hepatic CYP2B/2C/3A 4-hydroxylation (intersecting feline CYP2C collapse, Project 1 v3) and carries myelosuppression plus sterile hemorrhagic cystitis precautions."
+      },
+      {
+        "id": "vincristine",
+        "name": "Vincristine",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C46H56N4O10",
+        "ibd_lymphoma_role": "COP / CHOP mitotic-spindle Vinca alkaloid for intermediate/high-grade feline alimentary lymphoma",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical. Cleared almost exclusively via hepatic CYP3A and canalicular/intestinal ABCB1 P-glycoprotein efflux -> mechanistic P-gp loss-of-function toxicity hazard in homozygous ABCB1 c.1930_1931delTC mutant cats (Mealey & Burke 2015 PMID:25660379 identified the feline frameshift mutation and non-phenotyped population heterozygotes; specific vincristine toxicity and any intermediate heterozygote sensitivity represent mechanistic extrapolations from P-gp efflux loss) or during CYP3A/P-gp co-inhibition."
+      },
+      {
+        "id": "doxorubicin",
+        "name": "Doxorubicin",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C27H29NO11",
+        "ibd_lymphoma_role": "CHOP anthracycline for high-grade / large-cell feline alimentary lymphoma",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical. Canonical ABCB1 P-gp substrate (homozygous feline ABCB1 c.1930_1931delTC loss-of-function mechanistic watch extrapolated from PMID:25660379); in cats, cumulative nephrotoxicity (azotemic CKD progression) and myelosuppression/anorexia predominate alongside cardiac monitoring."
+      },
+      {
+        "id": "methotrexate",
+        "name": "Methotrexate",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C20H22N8O5",
+        "ibd_lymphoma_role": "Antifolate antimetabolite occasionally included in multi-agent lymphoma rescue protocols",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical. Primarily cleared unchanged by renal glomerular filtration + tubular secretion -> severe GI mucosal ulceration and myelotoxicity hazard in cats with comorbid IRIS Stage 2-4 CKD."
+      },
+      {
+        "id": "azathioprine",
+        "name": "Azathioprine",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C9H7N7O2S",
+        "ibd_lymphoma_role": "CONTRAINDICATED / EXTREME MYELOSUPPRESSION HAZARD human/canine IBD thiopurine prodrug",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth. Converts to 6-mercaptopurine and cytotoxic 6-thioguanine nucleotides. Domestic cats exhibit markedly lower erythrocyte TPMT activity than dogs or humans (Foster et al. 2000 PMID:11012121; White et al. 2000 PMID:11012112), polymorphic feline TPMT coding variants (Salavaggione et al. 2004 PMID:14610243), replicated lower hepatic and renal TPMT mRNA across GSE162142 & GSE43013, and severe life-threatening feline neutropenia/thrombocytopenia (Klar 2024 PMID:38662994; Viviano 2022 PMID:35379498; LeVine et al. 2024 PMID:38779941)."
+      },
+      {
+        "id": "mercaptopurine",
+        "name": "6-Mercaptopurine",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C5H4N4S",
+        "ibd_lymphoma_role": "CONTRAINDICATED / SEVERE FELINE MYELOSUPPRESSION active thiopurine antimetabolite (6-MP)",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth. Direct TPMT substrate sharing azathioprine's severe feline bone-marrow aplasia/neutropenia hazard due to low feline TPMT activity and pharmacogenetic variability (PMID:11012121, PMID:11012112, PMID:14610243)."
+      },
+      {
+        "id": "mycophenolic_acid",
+        "name": "Mycophenolic acid (active metabolite of MMF)",
+        "existing_source_panel": "v1_vet_otc",
+        "formula": "C17H20O6",
+        "ibd_lymphoma_role": "IMPDH lymphocyte inhibitor (active moiety of mycophenolate mofetil) \u2014 HIGH FELINE GI TOXICITY & UGT WATCH",
+        "clinical_and_feline_adme_summary": "Already in v1_vet_otc. Carries both phenolic OH and carboxylic acid functions; deficient feline phenolic/acyl glucuronidation impairs clearance (and enterohepatic MPAG cycling differs markedly from humans/dogs), associated clinically with dose-limiting hemorrhagic enterocolitis/diarrhea in cats (Viviano 2022 PMID:35379498; Rieder & Mischke 2018 PMID:29727898)."
+      },
+      {
+        "id": "metronidazole",
+        "name": "Metronidazole",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C6H9N3O3",
+        "ibd_lymphoma_role": "Nitroimidazole antimicrobial historically used in feline IBD \u2014 NEUROTOXICITY & STEWARDSHIP BOUNDARY",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth. Induces long-lasting feline gut microbiome/bile-acid dysbiosis, bitter-palatability ptyalism, reversible central vestibular neurotoxicity at elevated/prolonged doses, and lymphocyte DNA-damage concerns; modern ACVIM consensus favors dietary trials before empirical metronidazole (PMID:37130034)."
+      },
+      {
+        "id": "ondansetron",
+        "name": "Ondansetron",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C18H19N3O",
+        "ibd_lymphoma_role": "5-HT3 receptor antagonist antiemetic for acute IBD/LGITL or chemotherapy-associated nausea",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth (0 Tier-1 / 0 Tier-2 native scanner alerts; its fused tricyclic carbazolone core lies outside the scanner's unfused mono-phenyl para-hydroxylation rule). Exhibits low oral bioavailability and short feline elimination half-life due to rapid hepatic CYP1A/2D/3A hydroxylation."
+      },
+      {
+        "id": "maropitant",
+        "name": "Maropitant (Cerenia)",
+        "existing_source_panel": "v1_vet_otc",
+        "formula": "C32H40N2O",
+        "ibd_lymphoma_role": "Feline-approved NK1R (TACR1) antagonist antiemetic (Cerenia) for chronic enteropathy & chemotherapy vomiting",
+        "clinical_and_feline_adme_summary": "Already in v1_vet_otc. TACR1 pocket 8/8 conserved (Project 1e); CYP2D/3A clearance with Tier-1 methoxybenzyl O-demethylation metabolite watch requiring hepatic dose caution in cholestatic/triaditis cats (Project 1f)."
+      },
+      {
+        "id": "mirtazapine",
+        "name": "Mirtazapine (Mirataz)",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C17H19N3",
+        "ibd_lymphoma_role": "Feline-approved transdermal/oral appetite stimulant & antiemetic adjunct (Mirataz)",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth. Critical nutritional support adjunct in weight-losing IBD/LGITL cats to prevent secondary feline hepatic lipidosis (Project 1f); lacks quaternary N+-glucuronidation in cats and requires 48h interval extension in comorbid CKD or hepatic disease."
+      }
+    ],
+    "organometallic_corrinoid_boundaries": [
+      {
+        "id": "cyanocobalamin",
+        "name": "Cyanocobalamin (Vitamin B12)",
+        "pubchem_cid": "5311498",
+        "formula": "C63H88CoN14O14P",
+        "chemical_form": "Hexacoordinate Co(III) corrinoid organometallic complex (outside organic C/H/N/O/S/P/halogen SMILES parser scope)",
+        "feline_status": "ESSENTIAL_SUPPORTIVE_THERAPY_ORAL_OR_SUBCUTANEOUS_VALIDATED_BY_2024_FELINE_RCT",
+        "clinical_and_structural_evidence": "Distal-ileal mucosal inflammation or T-cell lymphoma infiltration disrupts cubam (CUBN/AMN)-mediated intrinsic-factor-cobalamin endocytosis, making hypocobalaminemia a frequent, prognostically relevant complication of feline chronic enteropathy and LGITL (Hunt & Jugan 2021 PMID:33226151; Park et al. 2026 PMID:42132356; Hanisch et al. 2018 PMID:30541171). High-dose oral cyanocobalamin normalizes serum cobalamin and methylmalonic acid comparably to parenteral subcutaneous administration \u2014 first reported retrospectively (Toresson et al. 2017 PMID:28128683) and directly confirmed in a prospective randomized oral-versus-subcutaneous cyanocobalamin clinical trial in hypocobalaminemic cats with chronic gastrointestinal disease or EPI (Chang et al. 2024 PMID:39268979; note that while ~1% receptor-independent passive mucosal diffusion is hypothesized by analogy to human studies, Chang et al. explicitly note the exact intestinal absorption mechanism of oral cobalamin in cats remains uncertain)."
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Feline-health compute program — scope (2026-10-23)
 
-**Status: v0, v1, AND v2 DELIVERED ON PROJECTS 1 AND 2 (updated 2026-11-27; scoped 2026-10-23).** Pivot from the
+**Status: `v1.3.0` DELIVERED ACROSS PROJECTS 1 (`v0`–`v3d`, `1b`–`1g`), PROJECT 2 (`v0`–`v4`), AND ZERO-BACKEND EXPLORER (`25` CONJECTURES `FC-01`–`FC-25`, `187` VERIFIED COMPOUNDS, `1,015` VIRAL ANTIGEN RECORDS; updated 2026-12-20; v2 milestone logged 2026-11-27; scoped 2026-10-23).** See [`README.md`](../README.md) and [`docs/feline-conjectures-catalog.md`](feline-conjectures-catalog.md) for the complete `v1.3.0` release ledger; original `v0`–`v2` scoping history is preserved below. Pivot from the
 AIM molecular-engineering thread (now parked — lab-blocked; see
 `docs/md-glycan-wedge-plan.md` GATE FAIL and the feline-SRCR3 literature note)
 toward foundational, reusable, **lab-independent** compute resources for feline

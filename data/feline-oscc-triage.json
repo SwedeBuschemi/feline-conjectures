@@ -1,0 +1,3446 @@
+{
+  "schema_version": "1.3.0-p1d.3",
+  "project": "Project 1d \u2014 Feline Oral Squamous Cell Carcinoma (OSCC) Target Genomics, Primary Clinical Tumor RNA-seq & Oncology Pharmacology Triage",
+  "purpose_context": "Open, non-commercial veterinary comparative oncology and species-aware feline clinical pharmacology synthesis created under the NioLiv / Feline Conjectures initiative for domestic cat health and welfare.",
+  "reproducibility_environment": {
+    "requirements_file": "requirements.txt",
+    "lockfile": "requirements-lock.txt",
+    "tested_byte_exact_scikit_learn_range": ">=1.7.2,<1.9",
+    "reference_build_versions": {
+      "python": "3.13.4",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0",
+      "biopython": "1.88"
+    },
+    "policy": "ML ensemble probabilities (ml_all_prob, ml_glucuronidation_prob) are verified byte-identical across scikit-learn 1.7.2 and 1.8.0; migrations to scikit-learn >= 1.9 alter solver/tree internals and must be executed as explicit versioned scientific updates."
+  },
+  "alignment_methodology": {
+    "algorithm": "Biopython PairwiseAligner global alignment",
+    "substitution_matrix": "BLOSUM62",
+    "open_gap_score": -10.0,
+    "extend_gap_score": -0.5,
+    "feline_reference_assembly_proteins": "F.catus_Fca126_mat1.0 NCBI RefSeq",
+    "total_ortholog_records_verified": 28
+  },
+  "headline_findings": {
+    "intracellular_small_molecule_pocket_conservation_in_cat": {
+      "conserved": 56,
+      "total": 56,
+      "pct": 100.0,
+      "breakdown": "EGFR kinase 18/18, ERBB2 kinase 13/13, PTGS2 active/side-pocket 7/7, KDR kinase 8/8, PDGFRB kinase 10/10"
+    },
+    "ectodomain_biologic_surface_conservation_in_cat": {
+      "conserved": 15,
+      "total": 19,
+      "pct": 78.95,
+      "breakdown": "EGFR Domain III 1YY9 cetuximab epitope 6/8 (K467Q [mature K443Q], S492N [mature S468N]); CD274 4ZQK PD-1 face 9/11 (R113C, M115L)"
+    },
+    "tp53_dna_binding_and_comparative_hotspots_in_cat": "11/11 (100.0%)",
+    "primary_feline_oscc_geo_rnaseq_series_identified": 2,
+    "gse287276_day1_pretreatment_targets_detected_ge10_counts_19_of_19_cats": 7,
+    "gse287276_day1_pretreatment_targets_detected_ge1_tpm_19_of_19_cats": 6,
+    "new_non_overlapping_compounds_added": 6,
+    "prior_corpus_compounds": 169,
+    "expanded_total_unique_corpus_compounds": 175,
+    "new_tier1_hidden_prometabolite_traps_uncovered": [
+      "gefitinib"
+    ]
+  },
+  "excluded_retracted_literature": [
+    {
+      "retracted_pmid": "30998743",
+      "retraction_notice_pmid": "42044066",
+      "topic": "Retracted feline oral squamous cell carcinoma p53 report",
+      "policy": "Strictly excluded from all target-genomics and somatic-mutation evidence syntheses in Project 1d."
+    }
+  ],
+  "verified_literature_manifest": {
+    "22270724": {
+      "pmid": "22270724",
+      "first_author": "Montagut C",
+      "authors_count": 19,
+      "pubdate": "2012 Jan 22",
+      "source": "Nat Med",
+      "title": "Identification of a mutation in the extracellular domain of the Epidermal Growth Factor Receptor conferring cetuximab resistance in colorectal cancer.",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "33540147": {
+      "pmid": "33540147",
+      "first_author": "Rood JJM",
+      "authors_count": 5,
+      "pubdate": "2021 Mar 1",
+      "source": "J Chromatogr B Analyt Technol Biomed Life Sci",
+      "title": "Bioanalysis of erlotinib, its O-demethylated metabolites OSI-413 and OSI-420, and other metabolites by liquid chromatography-tandem mass spectrometry with additional ion mobility identification.",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    "18289304": {
+      "pmid": "18289304",
+      "first_author": "Wypij JM",
+      "authors_count": 6,
+      "pubdate": "2008 Jan-Feb",
+      "source": "J Vet Intern Med",
+      "title": "In vivo and in vitro efficacy of zoledronate for treating oral squamous cell carcinoma in cats.",
+      "pubtype": [
+        "Clinical Trial",
+        "Journal Article"
+      ]
+    },
+    "35561080": {
+      "pmid": "35561080",
+      "first_author": "Lundberg AP",
+      "authors_count": 4,
+      "pubdate": "2022 Dec",
+      "source": "Vet Comp Oncol",
+      "title": "Combining radiation therapy with zoledronate for the treatment of osteo-invasive feline oral squamous cell carcinoma.",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    "26755491": {
+      "pmid": "26755491",
+      "first_author": "Wiles V",
+      "authors_count": 6,
+      "pubdate": "2017 Feb",
+      "source": "J Feline Med Surg",
+      "title": "Retrospective evaluation of toceranib phosphate (Palladia) in cats with oral squamous cell carcinoma.",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    "26951557": {
+      "pmid": "26951557",
+      "first_author": "Olmsted GA",
+      "authors_count": 4,
+      "pubdate": "2017 Jun",
+      "source": "J Feline Med Surg",
+      "title": "Tolerability of toceranib phosphate (Palladia) when used in conjunction with other therapies in 35 cats with feline oral squamous cell carcinoma: 2009-2013.",
+      "pubtype": [
+        "Journal Article",
+        "Multicenter Study"
+      ]
+    },
+    "31679945": {
+      "pmid": "31679945",
+      "first_author": "Burtness B",
+      "authors_count": 25,
+      "pubdate": "2019 Nov 23",
+      "source": "Lancet",
+      "title": "Pembrolizumab alone or with chemotherapy versus cetuximab with chemotherapy for recurrent or metastatic squamous cell carcinoma of the head and neck (KEYNOTE-048): a randomised, open-label, phase 3 study.",
+      "pubtype": [
+        "Clinical Trial, Phase III",
+        "Journal Article",
+        "Multicenter Study",
+        "Randomized Controlled Trial",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "24007333": {
+      "pmid": "24007333",
+      "first_author": "Saba CF",
+      "authors_count": 4,
+      "pubdate": "2013 Dec",
+      "source": "Vet Comp Oncol",
+      "title": "Indirect assessment of dihydropyrimidine dehydrogenase activity in cats.",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "3218507": {
+      "pmid": "3218507",
+      "first_author": "Okeda R",
+      "authors_count": 4,
+      "pubdate": "1988 Oct",
+      "source": "Acta Pathol Jpn",
+      "title": "Subacute neurotoxicity of 5-fluorouracil and its derivative, carmofur, in cats.",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    "893213": {
+      "pmid": "893213",
+      "first_author": "Harvey HJ",
+      "authors_count": 3,
+      "pubdate": "1977 Aug 1",
+      "source": "J Am Vet Med Assoc",
+      "title": "Neurotoxicosis associated with use of 5-fluorouracil in five dogs and one cat.",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    "20956676": {
+      "pmid": "20956676",
+      "first_author": "Snavely NR",
+      "authors_count": 3,
+      "pubdate": "2010 Oct",
+      "source": "Arch Dermatol",
+      "title": "Toxic effects of fluorouracil cream ingestion on dogs and cats.",
+      "pubtype": [
+        "Case Reports",
+        "Letter"
+      ]
+    },
+    "3506619": {
+      "pmid": "3506619",
+      "first_author": "Knapp DW",
+      "authors_count": 5,
+      "pubdate": "1987 Jan-Mar",
+      "source": "J Vet Intern Med",
+      "title": "Cisplatin toxicity in cats.",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "15566088": {
+      "pmid": "15566088",
+      "first_author": "Bailey DB",
+      "authors_count": 6,
+      "pubdate": "2004 Nov",
+      "source": "Am J Vet Res",
+      "title": "Effect of glomerular filtration rate on clearance and myelotoxicity of carboplatin in cats with tumors.",
+      "pubtype": [
+        "Comparative Study",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "30998743": {
+      "pmid": "30998743",
+      "first_author": "Renzi A",
+      "authors_count": 9,
+      "pubdate": "2019",
+      "source": "PLoS One",
+      "title": "Prevalence of p53 dysregulations in feline oral squamous cell carcinoma and non-neoplastic oral mucosa.",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Retracted Publication"
+      ]
+    },
+    "42044066": {
+      "pmid": "42044066",
+      "first_author": "PLOS One Editors",
+      "authors_count": 1,
+      "pubdate": "2026",
+      "source": "PLoS One",
+      "title": "Retraction: Prevalence of p53 dysregulations in feline oral squamous cell carcinoma and non-neoplastic oral mucosa.",
+      "pubtype": [
+        "Journal Article",
+        "Retraction Notice"
+      ]
+    }
+  },
+  "comparative_target_genomics": [
+    {
+      "gene": "TP53",
+      "protein_name": "Cellular tumor antigen p53",
+      "structural_class": "intracellular_dna_binding_domain",
+      "therapeutic_context": "Core OSCC tumor suppressor (Zn-coordinating DNA-binding domain & comparative cancer mutation hotspots; PMC10229771)",
+      "coordinate_convention_note": "Human 1-based canonical isoform a (NP_000537.3, 393 aa). Feline NP_001009294.1 (386 aa) aligns at -8 aa across residues 175-179 (feline R167, C168, H171) and -7 aa across residues 220-282 (feline Y213, C231, C235, G238, R241, R242, R266, R275) due to N-terminal length differences and a 1-residue gap between human H179 and Y220. Gene-level feline OSCC TP53 somatic alterations are supported by targeted sequencing (PMC10229771); human codon hotspot frequencies are NOT asserted as feline-proven frequencies, and retracted PMID:30998743 (PMID:42044066) is excluded.",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_000537.3",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "cellular tumor antigen p53 isoform a [Homo sapiens]",
+          "length_aa": 393,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "e3ca60f18e3b6e98986ad6749215ee3b7a3abc09c191675213d1f243c035c9a3"
+        },
+        "cat": {
+          "accession": "NP_001009294.1",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "cellular tumor antigen p53 [Felis catus]",
+          "length_aa": 386,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "76c2d1ba1ce05d77c0da42582fbd9dd306a58de5318612e503cf9338097e6ca5"
+        },
+        "dog": {
+          "accession": "NP_001376147.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "cellular tumor antigen p53 [Canis lupus familiaris]",
+          "length_aa": 381,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "775a1933a6f3bf886389688e5ffc77b936b2bb4ca87b2e3a974626907e63e7d0"
+        },
+        "mouse": {
+          "accession": "NP_035770.2",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "cellular tumor antigen p53 isoform a [Mus musculus]",
+          "length_aa": 390,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "e95b3ae45719a56f4af91dfec1464be7de5afeae0ddf846650c92ac2527b2b35"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 80.66,
+        "human_vs_dog": 81.42,
+        "human_vs_mouse": 77.35,
+        "cat_vs_dog": 86.53
+      },
+      "cat_conservation_total": "11/11",
+      "cat_conservation_by_region": {
+        "structural_hotspot": {
+          "conserved": 5,
+          "total": 5,
+          "ratio_str": "5/5"
+        },
+        "zn_coordination": {
+          "conserved": 4,
+          "total": 4,
+          "ratio_str": "4/4"
+        },
+        "dna_minor_groove_contact": {
+          "conserved": 1,
+          "total": 1,
+          "ratio_str": "1/1"
+        },
+        "dna_backbone_contact": {
+          "conserved": 1,
+          "total": 1,
+          "ratio_str": "1/1"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_precursor_pos_1based": 175,
+          "human_aa": "R",
+          "literature_or_mature_coord": "R175",
+          "region_category": "structural_hotspot",
+          "functional_role": "Comparative cancer hotspot Arg175 (L2 loop adjacent to Zn finger)",
+          "cat_fca126_pos_1based": 167,
+          "cat_aa": "R",
+          "dog_pos_1based": 162,
+          "dog_aa": "R",
+          "mouse_pos_1based": 172,
+          "mouse_aa": "R",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 176,
+          "human_aa": "C",
+          "literature_or_mature_coord": "C176",
+          "region_category": "zn_coordination",
+          "functional_role": "Zn2+-coordinating tetrad Cys176 (site 1)",
+          "cat_fca126_pos_1based": 168,
+          "cat_aa": "C",
+          "dog_pos_1based": 163,
+          "dog_aa": "C",
+          "mouse_pos_1based": 173,
+          "mouse_aa": "C",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 179,
+          "human_aa": "H",
+          "literature_or_mature_coord": "H179",
+          "region_category": "zn_coordination",
+          "functional_role": "Zn2+-coordinating tetrad His179 (site 2)",
+          "cat_fca126_pos_1based": 171,
+          "cat_aa": "H",
+          "dog_pos_1based": 166,
+          "dog_aa": "H",
+          "mouse_pos_1based": 176,
+          "mouse_aa": "H",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 220,
+          "human_aa": "Y",
+          "literature_or_mature_coord": "Y220",
+          "region_category": "structural_hotspot",
+          "functional_role": "Comparative cancer pocket hotspot Tyr220 (beta-sandwich crevice)",
+          "cat_fca126_pos_1based": 213,
+          "cat_aa": "Y",
+          "dog_pos_1based": 208,
+          "dog_aa": "Y",
+          "mouse_pos_1based": 217,
+          "mouse_aa": "Y",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 238,
+          "human_aa": "C",
+          "literature_or_mature_coord": "C238",
+          "region_category": "zn_coordination",
+          "functional_role": "Zn2+-coordinating tetrad Cys238 (site 3)",
+          "cat_fca126_pos_1based": 231,
+          "cat_aa": "C",
+          "dog_pos_1based": 226,
+          "dog_aa": "C",
+          "mouse_pos_1based": 235,
+          "mouse_aa": "C",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 242,
+          "human_aa": "C",
+          "literature_or_mature_coord": "C242",
+          "region_category": "zn_coordination",
+          "functional_role": "Zn2+-coordinating tetrad Cys242 (site 4)",
+          "cat_fca126_pos_1based": 235,
+          "cat_aa": "C",
+          "dog_pos_1based": 230,
+          "dog_aa": "C",
+          "mouse_pos_1based": 239,
+          "mouse_aa": "C",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 245,
+          "human_aa": "G",
+          "literature_or_mature_coord": "G245",
+          "region_category": "structural_hotspot",
+          "functional_role": "Comparative cancer L3-loop hotspot Gly245",
+          "cat_fca126_pos_1based": 238,
+          "cat_aa": "G",
+          "dog_pos_1based": 233,
+          "dog_aa": "G",
+          "mouse_pos_1based": 242,
+          "mouse_aa": "G",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 248,
+          "human_aa": "R",
+          "literature_or_mature_coord": "R248",
+          "region_category": "dna_minor_groove_contact",
+          "functional_role": "Direct minor-groove DNA contact Arg248",
+          "cat_fca126_pos_1based": 241,
+          "cat_aa": "R",
+          "dog_pos_1based": 236,
+          "dog_aa": "R",
+          "mouse_pos_1based": 245,
+          "mouse_aa": "R",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 249,
+          "human_aa": "R",
+          "literature_or_mature_coord": "R249",
+          "region_category": "structural_hotspot",
+          "functional_role": "Comparative L3-loop stabilizing Arg249",
+          "cat_fca126_pos_1based": 242,
+          "cat_aa": "R",
+          "dog_pos_1based": 237,
+          "dog_aa": "R",
+          "mouse_pos_1based": 246,
+          "mouse_aa": "R",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 273,
+          "human_aa": "R",
+          "literature_or_mature_coord": "R273",
+          "region_category": "dna_backbone_contact",
+          "functional_role": "Direct DNA phosphate-backbone contact Arg273",
+          "cat_fca126_pos_1based": 266,
+          "cat_aa": "R",
+          "dog_pos_1based": 261,
+          "dog_aa": "R",
+          "mouse_pos_1based": 270,
+          "mouse_aa": "R",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 282,
+          "human_aa": "R",
+          "literature_or_mature_coord": "R282",
+          "region_category": "structural_hotspot",
+          "functional_role": "H2-helix packing hotspot Arg282",
+          "cat_fca126_pos_1based": 275,
+          "cat_aa": "R",
+          "dog_pos_1based": 270,
+          "dog_aa": "R",
+          "mouse_pos_1based": 279,
+          "mouse_aa": "R",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "EGFR",
+      "protein_name": "Epidermal growth factor receptor",
+      "structural_class": "dual_intracellular_kinase_and_ectodomain_epitope",
+      "therapeutic_context": "Primary OSCC driver RTK: intracellular ATP/TKI pocket (gefitinib, erlotinib, afatinib, lapatinib) vs extracellular Domain III 1YY9 cetuximab Fab epitope",
+      "coordinate_convention_note": "Human 1-based canonical 1210-aa precursor (NP_005219.2; 24-aa N-terminal signal peptide). Small-molecule TKI literature universally uses 1210-aa precursor numbering (T790, C797, L858), whereas the PDB 1YY9 cetuximab crystal structure uses mature (-24 aa) ectodomain numbering (mature Q384..N469 = precursor Q408..N493). Both coordinate systems are stored explicitly.",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_005219.2",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "epidermal growth factor receptor isoform a precursor [Homo sapiens]",
+          "length_aa": 1210,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "dbb4583267ad40a7dfd854ee3c44ce4be38e137d0570e3eb76cf1854a74e7246"
+        },
+        "cat": {
+          "accession": "XP_006929148.2",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "epidermal growth factor receptor isoform X1 [Felis catus]",
+          "length_aa": 1207,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "2ce7712b21d9e335f6e11bd22611c6671bdb3fb5eeb924865f4b685c168901c3"
+        },
+        "dog": {
+          "accession": "XP_038279602.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "epidermal growth factor receptor isoform X1 [Canis lupus familiaris]",
+          "length_aa": 1207,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "ef32052b8f1610dbeacc7857da43e8a0ab3cf6697f5bcd84db696a044afa8898"
+        },
+        "mouse": {
+          "accession": "NP_997538.1",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "epidermal growth factor receptor isoform 1 precursor [Mus musculus]",
+          "length_aa": 1210,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "c16a6f28adbeb0309523e4ef7910d9a33d8c16e44393c4e0acc3ca42aa27a68d"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 91.57,
+        "human_vs_dog": 90.99,
+        "human_vs_mouse": 90.5,
+        "cat_vs_dog": 96.11
+      },
+      "cat_conservation_total": "24/26",
+      "cat_conservation_by_region": {
+        "ectodomain_cetuximab_1YY9": {
+          "conserved": 6,
+          "total": 8,
+          "ratio_str": "6/8"
+        },
+        "intracellular_small_molecule_pocket": {
+          "conserved": 18,
+          "total": 18,
+          "ratio_str": "18/18"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_precursor_pos_1based": 408,
+          "human_aa": "Q",
+          "literature_or_mature_coord": "mature_1YY9:Q384",
+          "region_category": "ectodomain_cetuximab_1YY9",
+          "functional_role": "Domain III cetuximab Fab contact Gln408 (mature Gln384)",
+          "cat_fca126_pos_1based": 408,
+          "cat_aa": "Q",
+          "dog_pos_1based": 408,
+          "dog_aa": "Q",
+          "mouse_pos_1based": 408,
+          "mouse_aa": "Q",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 432,
+          "human_aa": "Q",
+          "literature_or_mature_coord": "mature_1YY9:Q408",
+          "region_category": "ectodomain_cetuximab_1YY9",
+          "functional_role": "Domain III cetuximab Fab H-bond Gln432 (mature Gln408)",
+          "cat_fca126_pos_1based": 432,
+          "cat_aa": "Q",
+          "dog_pos_1based": 432,
+          "dog_aa": "Q",
+          "mouse_pos_1based": 432,
+          "mouse_aa": "Q",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 433,
+          "human_aa": "H",
+          "literature_or_mature_coord": "mature_1YY9:H409",
+          "region_category": "ectodomain_cetuximab_1YY9",
+          "functional_role": "Domain III cetuximab Fab contact His433 (mature His409)",
+          "cat_fca126_pos_1based": 433,
+          "cat_aa": "H",
+          "dog_pos_1based": 433,
+          "dog_aa": "H",
+          "mouse_pos_1based": 433,
+          "mouse_aa": "H",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 467,
+          "human_aa": "K",
+          "literature_or_mature_coord": "mature_1YY9:K443",
+          "region_category": "ectodomain_cetuximab_1YY9",
+          "functional_role": "Domain III cetuximab salt-bridge/H-bond Lys467 (mature Lys443 -> feline Gln467)",
+          "cat_fca126_pos_1based": 467,
+          "cat_aa": "Q",
+          "dog_pos_1based": 467,
+          "dog_aa": "R",
+          "mouse_pos_1based": 467,
+          "mouse_aa": "R",
+          "conserved_in_cat": false,
+          "substitution_in_cat": "K467Q (cat pos 467)"
+        },
+        {
+          "human_precursor_pos_1based": 489,
+          "human_aa": "K",
+          "literature_or_mature_coord": "mature_1YY9:K465",
+          "region_category": "ectodomain_cetuximab_1YY9",
+          "functional_role": "Domain III cetuximab CDR contact Lys489 (mature Lys465)",
+          "cat_fca126_pos_1based": 489,
+          "cat_aa": "K",
+          "dog_pos_1based": 489,
+          "dog_aa": "K",
+          "mouse_pos_1based": 489,
+          "mouse_aa": "K",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 491,
+          "human_aa": "I",
+          "literature_or_mature_coord": "mature_1YY9:I467",
+          "region_category": "ectodomain_cetuximab_1YY9",
+          "functional_role": "Domain III cetuximab hydrophobic contact Ile491 (mature Ile467)",
+          "cat_fca126_pos_1based": 491,
+          "cat_aa": "I",
+          "dog_pos_1based": 491,
+          "dog_aa": "I",
+          "mouse_pos_1based": 491,
+          "mouse_aa": "M",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 492,
+          "human_aa": "S",
+          "literature_or_mature_coord": "mature_1YY9:S468",
+          "region_category": "ectodomain_cetuximab_1YY9",
+          "functional_role": "Domain III cetuximab resistance gate Ser492 (mature Ser468 -> feline Asn492; human S492R blocks cetuximab [PMID:22270724], feline S492N binding unverified)",
+          "cat_fca126_pos_1based": 492,
+          "cat_aa": "N",
+          "dog_pos_1based": 492,
+          "dog_aa": "N",
+          "mouse_pos_1based": 492,
+          "mouse_aa": "N",
+          "conserved_in_cat": false,
+          "substitution_in_cat": "S492N (cat pos 492)"
+        },
+        {
+          "human_precursor_pos_1based": 493,
+          "human_aa": "N",
+          "literature_or_mature_coord": "mature_1YY9:N469",
+          "region_category": "ectodomain_cetuximab_1YY9",
+          "functional_role": "Domain III cetuximab H-bond Asn493 (mature Asn469)",
+          "cat_fca126_pos_1based": 493,
+          "cat_aa": "N",
+          "dog_pos_1based": 493,
+          "dog_aa": "N",
+          "mouse_pos_1based": 493,
+          "mouse_aa": "N",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 718,
+          "human_aa": "L",
+          "literature_or_mature_coord": "L718",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "P-loop hydrophobic TKI ceiling Leu718",
+          "cat_fca126_pos_1based": 718,
+          "cat_aa": "L",
+          "dog_pos_1based": 718,
+          "dog_aa": "L",
+          "mouse_pos_1based": 720,
+          "mouse_aa": "L",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 726,
+          "human_aa": "V",
+          "literature_or_mature_coord": "V726",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Beta-2 strand ATP/quinazoline contact Val726",
+          "cat_fca126_pos_1based": 726,
+          "cat_aa": "V",
+          "dog_pos_1based": 726,
+          "dog_aa": "V",
+          "mouse_pos_1based": 728,
+          "mouse_aa": "V",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 743,
+          "human_aa": "A",
+          "literature_or_mature_coord": "A743",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "VAIK motif hydrophobic ceiling Ala743",
+          "cat_fca126_pos_1based": 743,
+          "cat_aa": "A",
+          "dog_pos_1based": 743,
+          "dog_aa": "A",
+          "mouse_pos_1based": 745,
+          "mouse_aa": "A",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 745,
+          "human_aa": "K",
+          "literature_or_mature_coord": "K745",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Catalytic beta-3 ATP-anchoring Lys745",
+          "cat_fca126_pos_1based": 745,
+          "cat_aa": "K",
+          "dog_pos_1based": 745,
+          "dog_aa": "K",
+          "mouse_pos_1based": 747,
+          "mouse_aa": "K",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 790,
+          "human_aa": "T",
+          "literature_or_mature_coord": "T790",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Gatekeeper Thr790 (reversible TKI specificity gate)",
+          "cat_fca126_pos_1based": 790,
+          "cat_aa": "T",
+          "dog_pos_1based": 790,
+          "dog_aa": "T",
+          "mouse_pos_1based": 792,
+          "mouse_aa": "T",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 791,
+          "human_aa": "Q",
+          "literature_or_mature_coord": "Q791",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Hinge N-anchor Gln791",
+          "cat_fca126_pos_1based": 791,
+          "cat_aa": "Q",
+          "dog_pos_1based": 791,
+          "dog_aa": "Q",
+          "mouse_pos_1based": 793,
+          "mouse_aa": "Q",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 792,
+          "human_aa": "L",
+          "literature_or_mature_coord": "L792",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Hinge central Leu792",
+          "cat_fca126_pos_1based": 792,
+          "cat_aa": "L",
+          "dog_pos_1based": 792,
+          "dog_aa": "L",
+          "mouse_pos_1based": 794,
+          "mouse_aa": "L",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 793,
+          "human_aa": "M",
+          "literature_or_mature_coord": "M793",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Hinge quinazoline N1 H-bond donor Met793",
+          "cat_fca126_pos_1based": 793,
+          "cat_aa": "M",
+          "dog_pos_1based": 793,
+          "dog_aa": "M",
+          "mouse_pos_1based": 795,
+          "mouse_aa": "M",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 794,
+          "human_aa": "P",
+          "literature_or_mature_coord": "P794",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Post-hinge linker Pro794",
+          "cat_fca126_pos_1based": 794,
+          "cat_aa": "P",
+          "dog_pos_1based": 794,
+          "dog_aa": "P",
+          "mouse_pos_1based": 796,
+          "mouse_aa": "P",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 795,
+          "human_aa": "F",
+          "literature_or_mature_coord": "F795",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Solvent-front Phe795",
+          "cat_fca126_pos_1based": 795,
+          "cat_aa": "F",
+          "dog_pos_1based": 795,
+          "dog_aa": "F",
+          "mouse_pos_1based": 797,
+          "mouse_aa": "Y",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 796,
+          "human_aa": "G",
+          "literature_or_mature_coord": "G796",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Solvent-front turn Gly796",
+          "cat_fca126_pos_1based": 796,
+          "cat_aa": "G",
+          "dog_pos_1based": 796,
+          "dog_aa": "G",
+          "mouse_pos_1based": 798,
+          "mouse_aa": "G",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 797,
+          "human_aa": "C",
+          "literature_or_mature_coord": "C797",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Covalent acrylamido Michael-acceptor anchor Cys797 (afatinib)",
+          "cat_fca126_pos_1based": 797,
+          "cat_aa": "C",
+          "dog_pos_1based": 797,
+          "dog_aa": "C",
+          "mouse_pos_1based": 799,
+          "mouse_aa": "C",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 841,
+          "human_aa": "R",
+          "literature_or_mature_coord": "R841",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Catalytic-loop HRD+4 Arg841",
+          "cat_fca126_pos_1based": 841,
+          "cat_aa": "R",
+          "dog_pos_1based": 841,
+          "dog_aa": "R",
+          "mouse_pos_1based": 843,
+          "mouse_aa": "R",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 844,
+          "human_aa": "L",
+          "literature_or_mature_coord": "L844",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "C-lobe ATP floor Leu844",
+          "cat_fca126_pos_1based": 844,
+          "cat_aa": "L",
+          "dog_pos_1based": 844,
+          "dog_aa": "L",
+          "mouse_pos_1based": 846,
+          "mouse_aa": "L",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 854,
+          "human_aa": "T",
+          "literature_or_mature_coord": "T854",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Pre-DFG TKI contact Thr854",
+          "cat_fca126_pos_1based": 854,
+          "cat_aa": "T",
+          "dog_pos_1based": 854,
+          "dog_aa": "T",
+          "mouse_pos_1based": 856,
+          "mouse_aa": "T",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 855,
+          "human_aa": "D",
+          "literature_or_mature_coord": "D855",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "DFG Mg2+-coordinating Asp855",
+          "cat_fca126_pos_1based": 855,
+          "cat_aa": "D",
+          "dog_pos_1based": 855,
+          "dog_aa": "D",
+          "mouse_pos_1based": 857,
+          "mouse_aa": "D",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 856,
+          "human_aa": "F",
+          "literature_or_mature_coord": "F856",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "DFG spine Phe856",
+          "cat_fca126_pos_1based": 856,
+          "cat_aa": "F",
+          "dog_pos_1based": 856,
+          "dog_aa": "F",
+          "mouse_pos_1based": 858,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 857,
+          "human_aa": "G",
+          "literature_or_mature_coord": "G857",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "DFG hinge Gly857",
+          "cat_fca126_pos_1based": 857,
+          "cat_aa": "G",
+          "dog_pos_1based": 857,
+          "dog_aa": "G",
+          "mouse_pos_1based": 859,
+          "mouse_aa": "G",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "ERBB2",
+      "protein_name": "Receptor tyrosine-protein kinase erbB-2 (HER2)",
+      "structural_class": "intracellular_small_molecule_pocket",
+      "therapeutic_context": "ErbB heterodimer partner targeted by dual/pan-ErbB TKIs lapatinib and afatinib",
+      "coordinate_convention_note": "Human 1-based canonical isoform a precursor (NP_004439.2, 1255 aa).",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_004439.2",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "receptor tyrosine-protein kinase erbB-2 isoform a precursor [Homo sapiens]",
+          "length_aa": 1255,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "a5f256fc653515d110f6dd48ad55b8ea21bf6d45af33b7f5c182c6c31455b636"
+        },
+        "cat": {
+          "accession": "NP_001041628.1",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "receptor tyrosine-protein kinase erbB-2 precursor [Felis catus]",
+          "length_aa": 1260,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "318e7452619af9b70404814412e0d508900b5b824f52ef1983680665637874bd"
+        },
+        "dog": {
+          "accession": "NP_001003217.3",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "receptor tyrosine-protein kinase erbB-2 precursor [Canis lupus familiaris]",
+          "length_aa": 1260,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "65e99707cd7e33b086a34fdc55efcb837e393bfbc92e1a2f27754401bc24388f"
+        },
+        "mouse": {
+          "accession": "NP_001003817.1",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "receptor tyrosine-protein kinase erbB-2 precursor [Mus musculus]",
+          "length_aa": 1256,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "9b67ca82b857f2d6918c9eab44b18627fda9c272f0e7461bb6780c96c6b41363"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 93.73,
+        "human_vs_dog": 92.94,
+        "human_vs_mouse": 87.66,
+        "cat_vs_dog": 96.35
+      },
+      "cat_conservation_total": "13/13",
+      "cat_conservation_by_region": {
+        "intracellular_small_molecule_pocket": {
+          "conserved": 13,
+          "total": 13,
+          "ratio_str": "13/13"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_precursor_pos_1based": 726,
+          "human_aa": "L",
+          "literature_or_mature_coord": "L726",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "P-loop hydrophobic ceiling Leu726",
+          "cat_fca126_pos_1based": 726,
+          "cat_aa": "L",
+          "dog_pos_1based": 726,
+          "dog_aa": "L",
+          "mouse_pos_1based": 727,
+          "mouse_aa": "L",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 734,
+          "human_aa": "V",
+          "literature_or_mature_coord": "V734",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Beta-2 ATP/TKI contact Val734",
+          "cat_fca126_pos_1based": 734,
+          "cat_aa": "V",
+          "dog_pos_1based": 734,
+          "dog_aa": "V",
+          "mouse_pos_1based": 735,
+          "mouse_aa": "V",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 751,
+          "human_aa": "A",
+          "literature_or_mature_coord": "A751",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "VAIK pocket ceiling Ala751",
+          "cat_fca126_pos_1based": 751,
+          "cat_aa": "A",
+          "dog_pos_1based": 751,
+          "dog_aa": "A",
+          "mouse_pos_1based": 752,
+          "mouse_aa": "A",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 753,
+          "human_aa": "K",
+          "literature_or_mature_coord": "K753",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Catalytic ATP-anchoring Lys753",
+          "cat_fca126_pos_1based": 753,
+          "cat_aa": "K",
+          "dog_pos_1based": 753,
+          "dog_aa": "K",
+          "mouse_pos_1based": 754,
+          "mouse_aa": "K",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 798,
+          "human_aa": "T",
+          "literature_or_mature_coord": "T798",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Gatekeeper Thr798",
+          "cat_fca126_pos_1based": 798,
+          "cat_aa": "T",
+          "dog_pos_1based": 798,
+          "dog_aa": "T",
+          "mouse_pos_1based": 799,
+          "mouse_aa": "T",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 799,
+          "human_aa": "Q",
+          "literature_or_mature_coord": "Q799",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Hinge Gln799",
+          "cat_fca126_pos_1based": 799,
+          "cat_aa": "Q",
+          "dog_pos_1based": 799,
+          "dog_aa": "Q",
+          "mouse_pos_1based": 800,
+          "mouse_aa": "Q",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 800,
+          "human_aa": "L",
+          "literature_or_mature_coord": "L800",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Hinge Leu800",
+          "cat_fca126_pos_1based": 800,
+          "cat_aa": "L",
+          "dog_pos_1based": 800,
+          "dog_aa": "L",
+          "mouse_pos_1based": 801,
+          "mouse_aa": "L",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 801,
+          "human_aa": "M",
+          "literature_or_mature_coord": "M801",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Hinge quinazoline H-bond donor Met801",
+          "cat_fca126_pos_1based": 801,
+          "cat_aa": "M",
+          "dog_pos_1based": 801,
+          "dog_aa": "M",
+          "mouse_pos_1based": 802,
+          "mouse_aa": "M",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 805,
+          "human_aa": "C",
+          "literature_or_mature_coord": "C805",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Covalent irreversible pan-ErbB TKI nucleophile Cys805 (afatinib)",
+          "cat_fca126_pos_1based": 805,
+          "cat_aa": "C",
+          "dog_pos_1based": 805,
+          "dog_aa": "C",
+          "mouse_pos_1based": 806,
+          "mouse_aa": "C",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 862,
+          "human_aa": "T",
+          "literature_or_mature_coord": "T862",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Pre-DFG pocket Thr862",
+          "cat_fca126_pos_1based": 862,
+          "cat_aa": "T",
+          "dog_pos_1based": 862,
+          "dog_aa": "T",
+          "mouse_pos_1based": 863,
+          "mouse_aa": "T",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 863,
+          "human_aa": "D",
+          "literature_or_mature_coord": "D863",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "DFG Mg2+-binding Asp863",
+          "cat_fca126_pos_1based": 863,
+          "cat_aa": "D",
+          "dog_pos_1based": 863,
+          "dog_aa": "D",
+          "mouse_pos_1based": 864,
+          "mouse_aa": "D",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 864,
+          "human_aa": "F",
+          "literature_or_mature_coord": "F864",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "DFG Phe864",
+          "cat_fca126_pos_1based": 864,
+          "cat_aa": "F",
+          "dog_pos_1based": 864,
+          "dog_aa": "F",
+          "mouse_pos_1based": 865,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 865,
+          "human_aa": "G",
+          "literature_or_mature_coord": "G865",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "DFG Gly865",
+          "cat_fca126_pos_1based": 865,
+          "cat_aa": "G",
+          "dog_pos_1based": 865,
+          "dog_aa": "G",
+          "mouse_pos_1based": 866,
+          "mouse_aa": "G",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "PTGS2",
+      "protein_name": "Prostaglandin G/H synthase 2 (COX-2)",
+      "structural_class": "intracellular_small_molecule_pocket",
+      "therapeutic_context": "Palliative feline OSCC NSAID/coxib target (piroxicam, meloxicam, robenacoxib)",
+      "coordinate_convention_note": "Human 1-based canonical 604-aa precursor (NP_000954.1). Classical structural COX literature uses ovine COX-1 numbering, which shifts by +15 at human His75 (ovine His90) due to an N-terminal gap and by +14 across human Arg106..Ser516 (ovine Arg120, Tyr355, Tyr385, Arg513, Val523, Ser530). All 4 species (human, Fca126 cat, dog, mouse) have identical 604-aa precursor coordinates.",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_000954.1",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "prostaglandin G/H synthase 2 precursor [Homo sapiens]",
+          "length_aa": 604,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "e68aee34450b6e76702b13eaa365d21b896beea374590ad39bfdd7e8d6c145a8"
+        },
+        "cat": {
+          "accession": "NP_001103919.1",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "prostaglandin G/H synthase 2 precursor [Felis catus]",
+          "length_aa": 604,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "95b1860189993e450ed27b14ab52dd51324bf40cea0d45b279547bb111d3efea"
+        },
+        "dog": {
+          "accession": "NP_001003354.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "prostaglandin G/H synthase 2 precursor [Canis lupus familiaris]",
+          "length_aa": 604,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "bfcfad5a94f18fed82b0e0cfb248396704358f17a20fe66191c4c20caf78bad0"
+        },
+        "mouse": {
+          "accession": "NP_035328.2",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "prostaglandin G/H synthase 2 precursor [Mus musculus]",
+          "length_aa": 604,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "9e80e7fc4245e685ef4e7991dc698152f60b628caf067ee592cf8a36866956e3"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 90.07,
+        "human_vs_dog": 90.07,
+        "human_vs_mouse": 86.75,
+        "cat_vs_dog": 96.85
+      },
+      "cat_conservation_total": "7/7",
+      "cat_conservation_by_region": {
+        "intracellular_small_molecule_pocket": {
+          "conserved": 7,
+          "total": 7,
+          "ratio_str": "7/7"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_precursor_pos_1based": 75,
+          "human_aa": "H",
+          "literature_or_mature_coord": "ovine_COX1_lit:H90",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Coxib selectivity side-pocket entrance His75 (classical COX-1 numbering His90)",
+          "cat_fca126_pos_1based": 75,
+          "cat_aa": "H",
+          "dog_pos_1based": 75,
+          "dog_aa": "H",
+          "mouse_pos_1based": 75,
+          "mouse_aa": "H",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 106,
+          "human_aa": "R",
+          "literature_or_mature_coord": "ovine_COX1_lit:R120",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Substrate/acidic-NSAID carboxylate gate Arg106 (classical Arg120)",
+          "cat_fca126_pos_1based": 106,
+          "cat_aa": "R",
+          "dog_pos_1based": 106,
+          "dog_aa": "R",
+          "mouse_pos_1based": 106,
+          "mouse_aa": "R",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 341,
+          "human_aa": "Y",
+          "literature_or_mature_coord": "ovine_COX1_lit:Y355",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Channel constriction H-bond gate Tyr341 (classical Tyr355)",
+          "cat_fca126_pos_1based": 341,
+          "cat_aa": "Y",
+          "dog_pos_1based": 341,
+          "dog_aa": "Y",
+          "mouse_pos_1based": 341,
+          "mouse_aa": "Y",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 371,
+          "human_aa": "Y",
+          "literature_or_mature_coord": "ovine_COX1_lit:Y385",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Catalytic radical-transfer Tyr371 (classical Tyr385)",
+          "cat_fca126_pos_1based": 371,
+          "cat_aa": "Y",
+          "dog_pos_1based": 371,
+          "dog_aa": "Y",
+          "mouse_pos_1based": 371,
+          "mouse_aa": "Y",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 499,
+          "human_aa": "R",
+          "literature_or_mature_coord": "ovine_COX1_lit:R513",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Coxib sulfonamide/sulfone side-pocket H-bond Arg499 (classical Arg513)",
+          "cat_fca126_pos_1based": 499,
+          "cat_aa": "R",
+          "dog_pos_1based": 499,
+          "dog_aa": "R",
+          "mouse_pos_1based": 499,
+          "mouse_aa": "R",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 509,
+          "human_aa": "V",
+          "literature_or_mature_coord": "ovine_COX1_lit:V523",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Critical COX-2 side-pocket steric gate Val509 (classical Val523; Ile in COX-1)",
+          "cat_fca126_pos_1based": 509,
+          "cat_aa": "V",
+          "dog_pos_1based": 509,
+          "dog_aa": "V",
+          "mouse_pos_1based": 509,
+          "mouse_aa": "V",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 516,
+          "human_aa": "S",
+          "literature_or_mature_coord": "ovine_COX1_lit:S530",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Active-site channel Ser516 (classical aspirin-acetylation site Ser530)",
+          "cat_fca126_pos_1based": 516,
+          "cat_aa": "S",
+          "dog_pos_1based": 516,
+          "dog_aa": "S",
+          "mouse_pos_1based": 516,
+          "mouse_aa": "S",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "KDR",
+      "protein_name": "Vascular endothelial growth factor receptor 2 (VEGFR2)",
+      "structural_class": "intracellular_small_molecule_pocket",
+      "therapeutic_context": "Angiogenic RTK targeted by veterinary toceranib (Palladia) and human sorafenib",
+      "coordinate_convention_note": "Human 1-based canonical 1356-aa precursor (NP_002244.1); feline XP_011280181.3 is also 1356 aa with identical pocket coordinates.",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_002244.1",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "vascular endothelial growth factor receptor 2 precursor [Homo sapiens]",
+          "length_aa": 1356,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "fc7e217443f8e66fc4af3971109e40c570f998fb293d1bf4f799cffcc127e76b"
+        },
+        "cat": {
+          "accession": "XP_011280181.3",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "vascular endothelial growth factor receptor 2 [Felis catus]",
+          "length_aa": 1356,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "cd1d400e357a6f5ce62122f655beb6e1fb391ccb6cba4150bb5be9dfd62a720b"
+        },
+        "dog": {
+          "accession": "NP_001041489.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "vascular endothelial growth factor receptor 2 precursor [Canis lupus familiaris]",
+          "length_aa": 1355,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "21e7c90a39e318c88b2d1d3b8e2cf8dc96f75acf6907cfe7d6d8a80de3b10cb2"
+        },
+        "mouse": {
+          "accession": "NP_001390070.1",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "vascular endothelial growth factor receptor 2 isoform 1 precursor [Mus musculus]",
+          "length_aa": 1345,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "98748cef655b746b7bbacfcea0856912d5c4447662bf49a721b99e005aefc43f"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 93.29,
+        "human_vs_dog": 92.99,
+        "human_vs_mouse": 85.91,
+        "cat_vs_dog": 96.9
+      },
+      "cat_conservation_total": "8/8",
+      "cat_conservation_by_region": {
+        "intracellular_small_molecule_pocket": {
+          "conserved": 8,
+          "total": 8,
+          "ratio_str": "8/8"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_precursor_pos_1based": 868,
+          "human_aa": "K",
+          "literature_or_mature_coord": "K868",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Catalytic beta-3 ATP-binding Lys868",
+          "cat_fca126_pos_1based": 868,
+          "cat_aa": "K",
+          "dog_pos_1based": 867,
+          "dog_aa": "K",
+          "mouse_pos_1based": 866,
+          "mouse_aa": "K",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 885,
+          "human_aa": "E",
+          "literature_or_mature_coord": "E885",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Alpha-C helix salt-bridge/urea-TKI H-bond Glu885 (sorafenib)",
+          "cat_fca126_pos_1based": 885,
+          "cat_aa": "E",
+          "dog_pos_1based": 884,
+          "dog_aa": "E",
+          "mouse_pos_1based": 883,
+          "mouse_aa": "E",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 916,
+          "human_aa": "V",
+          "literature_or_mature_coord": "V916",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Gatekeeper Val916",
+          "cat_fca126_pos_1based": 916,
+          "cat_aa": "V",
+          "dog_pos_1based": 915,
+          "dog_aa": "V",
+          "mouse_pos_1based": 914,
+          "mouse_aa": "V",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 919,
+          "human_aa": "C",
+          "literature_or_mature_coord": "C919",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Hinge H-bond anchor Cys919 (toceranib / sorafenib)",
+          "cat_fca126_pos_1based": 919,
+          "cat_aa": "C",
+          "dog_pos_1based": 918,
+          "dog_aa": "C",
+          "mouse_pos_1based": 917,
+          "mouse_aa": "C",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 1028,
+          "human_aa": "D",
+          "literature_or_mature_coord": "D1028",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Catalytic-loop HRD Asp1028",
+          "cat_fca126_pos_1based": 1028,
+          "cat_aa": "D",
+          "dog_pos_1based": 1027,
+          "dog_aa": "D",
+          "mouse_pos_1based": 1026,
+          "mouse_aa": "D",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 1046,
+          "human_aa": "D",
+          "literature_or_mature_coord": "D1046",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "DFG Mg2+-binding Asp1046 (DFG-out pocket for sorafenib)",
+          "cat_fca126_pos_1based": 1046,
+          "cat_aa": "D",
+          "dog_pos_1based": 1045,
+          "dog_aa": "D",
+          "mouse_pos_1based": 1044,
+          "mouse_aa": "D",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 1047,
+          "human_aa": "F",
+          "literature_or_mature_coord": "F1047",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "DFG Phe1047",
+          "cat_fca126_pos_1based": 1047,
+          "cat_aa": "F",
+          "dog_pos_1based": 1046,
+          "dog_aa": "F",
+          "mouse_pos_1based": 1045,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 1048,
+          "human_aa": "G",
+          "literature_or_mature_coord": "G1048",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "DFG Gly1048",
+          "cat_fca126_pos_1based": 1048,
+          "cat_aa": "G",
+          "dog_pos_1based": 1047,
+          "dog_aa": "G",
+          "mouse_pos_1based": 1046,
+          "mouse_aa": "G",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "PDGFRB",
+      "protein_name": "Platelet-derived growth factor receptor beta",
+      "structural_class": "intracellular_small_molecule_pocket",
+      "therapeutic_context": "Desmoplastic stromal/tumor RTK targeted by toceranib (Palladia), masitinib, imatinib, and sorafenib",
+      "coordinate_convention_note": "Human 1-based canonical 1106-aa precursor (NP_002600.1). Asp826 is the HRD catalytic-loop aspartate (HRDLAARN), whereas the true DFG magnesium-binding motif is Asp844-Phe845-Gly846. Feline XP_011284405.3 (1096 aa) shifts by -6 aa across the kinase domain (feline K628..D838-F839-G840).",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_002600.1",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "platelet-derived growth factor receptor beta isoform 1 precursor [Homo sapiens]",
+          "length_aa": 1106,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "809c105e2a6e885c842e5d098845d69476d417336b2a21c12259fdcbc240cb32"
+        },
+        "cat": {
+          "accession": "XP_011284405.3",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "platelet-derived growth factor receptor beta isoform X1 [Felis catus]",
+          "length_aa": 1096,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "27aa6fa850269485a296b27599220e42c12fc034357788dd313323860f423b79"
+        },
+        "dog": {
+          "accession": "NP_001003382.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "platelet-derived growth factor receptor beta precursor [Canis lupus familiaris]",
+          "length_aa": 1103,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "f630897956d287dd9c82afc2529d3fe3637da82d21430c4bc2f121e47c370f71"
+        },
+        "mouse": {
+          "accession": "NP_001139740.1",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "platelet-derived growth factor receptor beta isoform 1 precursor [Mus musculus]",
+          "length_aa": 1099,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "490c9f9b17989f358cc38bc7ef6edb6047542e2298efe4e7be02e84058db2f65"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 89.42,
+        "human_vs_dog": 90.33,
+        "human_vs_mouse": 85.44,
+        "cat_vs_dog": 95.47
+      },
+      "cat_conservation_total": "10/10",
+      "cat_conservation_by_region": {
+        "intracellular_small_molecule_pocket": {
+          "conserved": 10,
+          "total": 10,
+          "ratio_str": "10/10"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_precursor_pos_1based": 634,
+          "human_aa": "K",
+          "literature_or_mature_coord": "K634",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Catalytic beta-3 ATP-binding Lys634",
+          "cat_fca126_pos_1based": 628,
+          "cat_aa": "K",
+          "dog_pos_1based": 634,
+          "dog_aa": "K",
+          "mouse_pos_1based": 634,
+          "mouse_aa": "K",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 651,
+          "human_aa": "E",
+          "literature_or_mature_coord": "E651",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Alpha-C helix salt-bridge Glu651",
+          "cat_fca126_pos_1based": 645,
+          "cat_aa": "E",
+          "dog_pos_1based": 651,
+          "dog_aa": "E",
+          "mouse_pos_1based": 651,
+          "mouse_aa": "E",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 681,
+          "human_aa": "T",
+          "literature_or_mature_coord": "T681",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Gatekeeper Thr681",
+          "cat_fca126_pos_1based": 675,
+          "cat_aa": "T",
+          "dog_pos_1based": 681,
+          "dog_aa": "T",
+          "mouse_pos_1based": 681,
+          "mouse_aa": "T",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 682,
+          "human_aa": "E",
+          "literature_or_mature_coord": "E682",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Hinge N-anchor Glu682",
+          "cat_fca126_pos_1based": 676,
+          "cat_aa": "E",
+          "dog_pos_1based": 682,
+          "dog_aa": "E",
+          "mouse_pos_1based": 682,
+          "mouse_aa": "E",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 683,
+          "human_aa": "Y",
+          "literature_or_mature_coord": "Y683",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Hinge central Tyr683",
+          "cat_fca126_pos_1based": 677,
+          "cat_aa": "Y",
+          "dog_pos_1based": 683,
+          "dog_aa": "Y",
+          "mouse_pos_1based": 683,
+          "mouse_aa": "Y",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 684,
+          "human_aa": "C",
+          "literature_or_mature_coord": "C684",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Hinge H-bond backbone Cys684",
+          "cat_fca126_pos_1based": 678,
+          "cat_aa": "C",
+          "dog_pos_1based": 684,
+          "dog_aa": "C",
+          "mouse_pos_1based": 684,
+          "mouse_aa": "C",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 826,
+          "human_aa": "D",
+          "literature_or_mature_coord": "HRD:D826",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "Catalytic-loop HRD motif Asp826",
+          "cat_fca126_pos_1based": 820,
+          "cat_aa": "D",
+          "dog_pos_1based": 826,
+          "dog_aa": "D",
+          "mouse_pos_1based": 826,
+          "mouse_aa": "D",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 844,
+          "human_aa": "D",
+          "literature_or_mature_coord": "DFG:D844",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "True DFG motif Mg2+-binding Asp844",
+          "cat_fca126_pos_1based": 838,
+          "cat_aa": "D",
+          "dog_pos_1based": 844,
+          "dog_aa": "D",
+          "mouse_pos_1based": 844,
+          "mouse_aa": "D",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 845,
+          "human_aa": "F",
+          "literature_or_mature_coord": "DFG:F845",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "True DFG motif Phe845",
+          "cat_fca126_pos_1based": 839,
+          "cat_aa": "F",
+          "dog_pos_1based": 845,
+          "dog_aa": "F",
+          "mouse_pos_1based": 845,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 846,
+          "human_aa": "G",
+          "literature_or_mature_coord": "DFG:G846",
+          "region_category": "intracellular_small_molecule_pocket",
+          "functional_role": "True DFG motif Gly846",
+          "cat_fca126_pos_1based": 840,
+          "cat_aa": "G",
+          "dog_pos_1based": 846,
+          "dog_aa": "G",
+          "mouse_pos_1based": 846,
+          "mouse_aa": "G",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "CD274",
+      "protein_name": "Programmed cell death 1 ligand 1 (PD-L1)",
+      "structural_class": "ectodomain_pd1_4ZQK_surface",
+      "therapeutic_context": "Immune checkpoint IgV ectodomain (PDB 4ZQK endogenous PD-1 interaction face; felinized vs human anti-PD-L1 mAb context)",
+      "coordinate_convention_note": "Human 1-based canonical 290-aa isoform a precursor (NP_054862.1); all 11 listed residues lie within 3.9 A of human PD-1 in PDB 4ZQK. Distinguishes endogenous PD-1 interface conservation (9/11; feline R113C & M115L) from therapeutic mAb epitope conservation (e.g., atezolizumab/avelumab/durvalumab bind broader IgV loops across a 73.54%-identical ectodomain and carry feline anti-human antibody [FAHA] immunogenicity risk unless felinized and empirically validated).",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_054862.1",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "programmed cell death 1 ligand 1 isoform a precursor [Homo sapiens]",
+          "length_aa": 290,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "b1b17c7fca3cbab15bc66b90bd4c07f73617cb5a03db105b0a38084fe7bca48b"
+        },
+        "cat": {
+          "accession": "XP_006939101.1",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "programmed cell death 1 ligand 1 [Felis catus]",
+          "length_aa": 291,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "546f2b9795bb15de8745f978e7e8cd0c06926fd570d38f88659fc92ae81a9390"
+        },
+        "dog": {
+          "accession": "NP_001278901.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "programmed cell death 1 ligand 1 precursor [Canis lupus familiaris]",
+          "length_aa": 289,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "12d0b33172e54ce50be49342a0a40c066a24e7f2bc11902ff1459d7ad3afd88f"
+        },
+        "mouse": {
+          "accession": "NP_068693.1",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "programmed cell death 1 ligand 1 precursor [Mus musculus]",
+          "length_aa": 290,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "678d7b3f7557c6b0a761f45cc3319a80ea88d6c4860a8d040f55f282752ac541"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 73.54,
+        "human_vs_dog": 76.21,
+        "human_vs_mouse": 69.66,
+        "cat_vs_dog": 83.16
+      },
+      "cat_conservation_total": "9/11",
+      "cat_conservation_by_region": {
+        "ectodomain_pd1_4ZQK_surface": {
+          "conserved": 9,
+          "total": 11,
+          "ratio_str": "9/11"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_precursor_pos_1based": 54,
+          "human_aa": "I",
+          "literature_or_mature_coord": "4ZQK:I54",
+          "region_category": "ectodomain_pd1_4ZQK_surface",
+          "functional_role": "IgV C-strand hydrophobic contact Ile54",
+          "cat_fca126_pos_1based": 54,
+          "cat_aa": "I",
+          "dog_pos_1based": 54,
+          "dog_aa": "I",
+          "mouse_pos_1based": 54,
+          "mouse_aa": "V",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 56,
+          "human_aa": "Y",
+          "literature_or_mature_coord": "4ZQK:Y56",
+          "region_category": "ectodomain_pd1_4ZQK_surface",
+          "functional_role": "IgV C-strand central aromatic anchor Tyr56",
+          "cat_fca126_pos_1based": 56,
+          "cat_aa": "Y",
+          "dog_pos_1based": 56,
+          "dog_aa": "Y",
+          "mouse_pos_1based": 56,
+          "mouse_aa": "Y",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 58,
+          "human_aa": "E",
+          "literature_or_mature_coord": "4ZQK:E58",
+          "region_category": "ectodomain_pd1_4ZQK_surface",
+          "functional_role": "IgV C-strand polar contact Glu58",
+          "cat_fca126_pos_1based": 58,
+          "cat_aa": "E",
+          "dog_pos_1based": 58,
+          "dog_aa": "E",
+          "mouse_pos_1based": 58,
+          "mouse_aa": "E",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 66,
+          "human_aa": "Q",
+          "literature_or_mature_coord": "4ZQK:Q66",
+          "region_category": "ectodomain_pd1_4ZQK_surface",
+          "functional_role": "IgV C'-strand H-bond Gln66",
+          "cat_fca126_pos_1based": 66,
+          "cat_aa": "Q",
+          "dog_pos_1based": 66,
+          "dog_aa": "Q",
+          "mouse_pos_1based": 66,
+          "mouse_aa": "Q",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 113,
+          "human_aa": "R",
+          "literature_or_mature_coord": "4ZQK:R113",
+          "region_category": "ectodomain_pd1_4ZQK_surface",
+          "functional_role": "IgV F-strand cationic contact Arg113 (-> Cys113 in cat/dog/mouse)",
+          "cat_fca126_pos_1based": 113,
+          "cat_aa": "C",
+          "dog_pos_1based": 113,
+          "dog_aa": "C",
+          "mouse_pos_1based": 113,
+          "mouse_aa": "C",
+          "conserved_in_cat": false,
+          "substitution_in_cat": "R113C (cat pos 113)"
+        },
+        {
+          "human_precursor_pos_1based": 115,
+          "human_aa": "M",
+          "literature_or_mature_coord": "4ZQK:M115",
+          "region_category": "ectodomain_pd1_4ZQK_surface",
+          "functional_role": "IgV F-strand central hydrophobic Met115 (-> Leu115 in cat/dog)",
+          "cat_fca126_pos_1based": 115,
+          "cat_aa": "L",
+          "dog_pos_1based": 115,
+          "dog_aa": "L",
+          "mouse_pos_1based": 115,
+          "mouse_aa": "I",
+          "conserved_in_cat": false,
+          "substitution_in_cat": "M115L (cat pos 115)"
+        },
+        {
+          "human_precursor_pos_1based": 121,
+          "human_aa": "A",
+          "literature_or_mature_coord": "4ZQK:A121",
+          "region_category": "ectodomain_pd1_4ZQK_surface",
+          "functional_role": "IgV G-strand core pocket Ala121",
+          "cat_fca126_pos_1based": 121,
+          "cat_aa": "A",
+          "dog_pos_1based": 121,
+          "dog_aa": "A",
+          "mouse_pos_1based": 121,
+          "mouse_aa": "A",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 122,
+          "human_aa": "D",
+          "literature_or_mature_coord": "4ZQK:D122",
+          "region_category": "ectodomain_pd1_4ZQK_surface",
+          "functional_role": "IgV G-strand H-bond Asp122",
+          "cat_fca126_pos_1based": 122,
+          "cat_aa": "D",
+          "dog_pos_1based": 122,
+          "dog_aa": "D",
+          "mouse_pos_1based": 122,
+          "mouse_aa": "D",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 123,
+          "human_aa": "Y",
+          "literature_or_mature_coord": "4ZQK:Y123",
+          "region_category": "ectodomain_pd1_4ZQK_surface",
+          "functional_role": "IgV G-strand aromatic anchor Tyr123",
+          "cat_fca126_pos_1based": 123,
+          "cat_aa": "Y",
+          "dog_pos_1based": 123,
+          "dog_aa": "Y",
+          "mouse_pos_1based": 123,
+          "mouse_aa": "Y",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 124,
+          "human_aa": "K",
+          "literature_or_mature_coord": "4ZQK:K124",
+          "region_category": "ectodomain_pd1_4ZQK_surface",
+          "functional_role": "IgV G-strand polar contact Lys124",
+          "cat_fca126_pos_1based": 124,
+          "cat_aa": "K",
+          "dog_pos_1based": 124,
+          "dog_aa": "K",
+          "mouse_pos_1based": 124,
+          "mouse_aa": "K",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_precursor_pos_1based": 125,
+          "human_aa": "R",
+          "literature_or_mature_coord": "4ZQK:R125",
+          "region_category": "ectodomain_pd1_4ZQK_surface",
+          "functional_role": "IgV G-strand PD-1 interface contact Arg125 (backbone contact in 4ZQK; terminal guanidinium atoms unresolved beyond CD)",
+          "cat_fca126_pos_1based": 125,
+          "cat_aa": "R",
+          "dog_pos_1based": 125,
+          "dog_aa": "R",
+          "mouse_pos_1based": 125,
+          "mouse_aa": "R",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        }
+      ]
+    }
+  ],
+  "geo_feline_oscc_transcriptomics": {
+    "retrieval_date_utc": "2026-12-20",
+    "database": "NCBI GEO DataSets (gds)",
+    "queries_executed": [
+      {
+        "query_id": "Q1_broad_oral_oscc",
+        "term": "\"Felis catus\"[Organism] AND (\"squamous cell carcinoma\" OR \"OSCC\" OR \"oral tumor\" OR \"gingival\" OR \"head and neck\")",
+        "querytranslation": "\"Felis catus\"[Organism] AND (\"squamous cell carcinoma\"[All Fields] OR \"OSCC\"[All Fields] OR \"oral tumor\"[All Fields] OR \"gingival\"[All Fields] OR \"head and neck\"[All Fields])",
+        "warninglist": {},
+        "total_gds_records_returned": 27
+      },
+      {
+        "query_id": "Q2_targeted_feline_scc_rnaseq",
+        "term": "\"Felis catus\"[Organism] AND (\"squamous cell carcinoma\" OR \"oral squamous\") AND \"Expression profiling by high throughput sequencing\"[DataSet Type]",
+        "querytranslation": "\"Felis catus\"[Organism] AND (\"squamous cell carcinoma\"[All Fields] OR \"oral squamous\"[All Fields]) AND \"Expression profiling by high throughput sequencing\"[DataSet Type]",
+        "warninglist": {},
+        "total_gds_records_returned": 2
+      }
+    ],
+    "q1_record_breakdown": {
+      "total_gds_records": 27,
+      "gse_series_records": 4,
+      "gsm_sample_records": 23,
+      "eligible_primary_feline_oscc_rnaseq_series": [
+        "GSE287276",
+        "GSE277930"
+      ],
+      "excluded_series": [
+        {
+          "accession": "GSE149881",
+          "n_samples": 6,
+          "assay": "Expression profiling by high throughput sequencing",
+          "exclusion_reason": "Feline chronic gingivostomatitis (FCGS) inflammatory mucosal biopsies, not oral squamous cell carcinoma."
+        },
+        {
+          "accession": "GSE157436",
+          "n_samples": 120,
+          "assay": "Methylation profiling by high throughput sequencing",
+          "exclusion_reason": "Multispecies evolutionary cancer DNA methylation study (RRBS), not feline OSCC transcriptomic RNA-seq."
+        }
+      ]
+    },
+    "eligible_series_provenance": {
+      "GSE287276": {
+        "accession": "GSE287276",
+        "bioproject": "PRJNA1212010",
+        "publication_pmcid": "PMC12404672",
+        "title": "Safety and Efficacy of a STAT3-Targeted Cyclic Oligonucleotide: From Murine Models to a Phase I Clinical Trial in Pet Cats with Oral Cancer",
+        "n_libraries_total": 38,
+        "n_biological_cats": 19,
+        "paired_subject_ids": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20"
+        ],
+        "note_on_subject_numbering": "Subject IDs span 1..5 and 7..20 (subject 6 absent; 19 paired cats total, each with Day-1 pretreatment and Day-8 biopsy).",
+        "day1_pretreatment_batch_counts": {
+          "batch_1": 19,
+          "batch_2": 0
+        },
+        "day1_library_size_reads": {
+          "min": 10603088,
+          "median": 17907435,
+          "max": 22564720
+        },
+        "reference_annotation": "Source matrix aligned to Felis_catus_9.0 (26,681 Ensembl gene rows; point release not specified in GSE287276 metadata). Downstream union-exon TPM/pcTPM denominator uses our local Ensembl 104 Felis_catus_9.0.104 GTF (22,482 length-matched genes; 18,365 protein-coding; the 4,199 unmatched rows account for 3.86%-11.21% of Day-1 assigned reads).",
+        "tpm_denominator_matched_genes_n": 22482,
+        "pctpm_denominator_matched_protein_coding_genes_n": 18365,
+        "day1_unmatched_assigned_reads_pct_min_max": [
+          3.86,
+          11.21
+        ],
+        "supplementary_file": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE287nnn/GSE287276/suppl/GSE287276_counts.csv.gz",
+          "bytes": 1146995,
+          "sha256": "06004538436cf018eb5d9fbb972e2e3f77cf609e554b491004f895718766ea2b"
+        }
+      },
+      "GSE277930": {
+        "accession": "GSE277930",
+        "bioproject": "PRJNA1164193",
+        "title": "Lysine-specific demethylase 1 controls key OSCC preneoplasia inducer STAT3 through CDK7 phosphorylation during oncogenic progression and immunosuppression [Feline]",
+        "n_libraries_total": 6,
+        "n_biological_cats": 1,
+        "experimental_design": "Single feline tongue OSCC patient: 3 Vehicle technical/condition replicates vs 3 SP2577 (LSD1/KDM1A inhibitor) replicates.",
+        "reference_annotation": "Source processed FPKM matrix aligned to Felis_catus_9.0 (Ensembl release 93 per GSM8534818 processing metadata; 26,681 rows).",
+        "supplementary_file": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE277nnn/GSE277930/suppl/GSE277930_Feline_Vehicle_SP2577_FPKM.txt.gz",
+          "bytes": 693948,
+          "sha256": "99d26145b6ea68ab427b8e338937e6498bf8a6f6fa65b495cfa0edd2af0aa685"
+        }
+      }
+    },
+    "methodological_constraints": [
+      "Neither GSE287276 nor GSE277930 includes an independent healthy feline oral mucosa control cohort; Day-1 pretreatment CPM/TPM/pcTPM establishes baseline transcript presence in spontaneous feline oral tumors, NOT tumor-versus-normal differential overexpression.",
+      "GSE287276 Day-8 samples reflect longitudinal post-biopsy/treatment-protocol observations and are excluded from baseline pretreatment summaries.",
+      "GSE277930 comprises 6 RNA-seq libraries derived from 1 single biological feline patient and is reported strictly as n = 1 descriptive corroboration, never as n = 6 independent animals.",
+      "Source GEO matrices use Felis_catus_9.0 ENSFCAG identifiers (Ensembl 93 in GSE277930; release unspecified in GSE287276), quantified downstream for union-exon TPM/pcTPM across 22,482/26,681 genes matched in Ensembl 104 Felis_catus_9.0.104 GTF (3.86%-11.21% of Day-1 assigned reads fall in the 4,199 unmatched rows), whereas 4-species pocket alignments use current F.catus_Fca126_mat1.0 NCBI RefSeq proteins; symbol-verified NCBI Entrez GeneIDs are separated from historical multi-gene Ensembl 104 xrefs (and ENSFCAG00000009700 spans shared UGT1A constant exons).",
+      "Bulk biopsy mRNA abundance reflects mixed tumor-cell, stromal CAF/pericyte, endothelial, and immune-infiltrate compartments and cannot by itself establish protein phosphorylation state or clinical drug efficacy."
+    ],
+    "baseline_expression_panel": [
+      {
+        "role_group": "1_OSCC_Core_Target",
+        "gene_symbol": "TP53",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000009623",
+        "entrez_gene_ids": [
+          "493847"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "493847"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 2503,
+        "functional_role": "Tumor suppressor p53 (DNA-binding checkpoint)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 1407,
+          "cpm_median": 82.7448,
+          "cpm_mean": 76.7234,
+          "tpm_median": 58.0939,
+          "tpm_iqr_q25_q75": [
+            29.4737,
+            63.5965
+          ],
+          "tpm_min_max": [
+            10.1607,
+            105.2715
+          ],
+          "pctpm_median": 58.9287
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 14.072,
+          "vehicle_3rep_min_max_fpkm": [
+            13.038,
+            15.043
+          ],
+          "sp2577_3rep_mean_fpkm": 19.888
+        }
+      },
+      {
+        "role_group": "1_OSCC_Core_Target",
+        "gene_symbol": "EGFR",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000015468",
+        "entrez_gene_ids": [
+          "100510799"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "100510799"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 5090,
+        "functional_role": "Epidermal growth factor receptor (gefitinib/erlotinib/afatinib/lapatinib target)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 993,
+          "cpm_median": 66.0578,
+          "cpm_mean": 145.469,
+          "tpm_median": 20.3002,
+          "tpm_iqr_q25_q75": [
+            15.4522,
+            31.2173
+          ],
+          "tpm_min_max": [
+            9.4984,
+            345.0746
+          ],
+          "pctpm_median": 20.5745
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 8.121,
+          "vehicle_3rep_min_max_fpkm": [
+            7.119,
+            8.888
+          ],
+          "sp2577_3rep_mean_fpkm": 1.015
+        }
+      },
+      {
+        "role_group": "1_OSCC_Core_Target",
+        "gene_symbol": "ERBB2",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000009903",
+        "entrez_gene_ids": [
+          "751824"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "751824"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 5042,
+        "functional_role": "ErbB2 / HER2 receptor tyrosine kinase (afatinib/lapatinib heterodimer target)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 3271,
+          "cpm_median": 180.2735,
+          "cpm_mean": 249.656,
+          "tpm_median": 58.1243,
+          "tpm_iqr_q25_q75": [
+            49.8249,
+            75.5227
+          ],
+          "tpm_min_max": [
+            37.5604,
+            282.6024
+          ],
+          "pctpm_median": 59.1228
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 20.046,
+          "vehicle_3rep_min_max_fpkm": [
+            19.98,
+            20.103
+          ],
+          "sp2577_3rep_mean_fpkm": 9.788
+        }
+      },
+      {
+        "role_group": "1_OSCC_Core_Target",
+        "gene_symbol": "PTGS2",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000023081",
+        "entrez_gene_ids": [
+          "100126581"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "100126581"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 2561,
+        "functional_role": "Inducible COX-2 (piroxicam/meloxicam/robenacoxib target)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 122,
+          "cpm_median": 5.8674,
+          "cpm_mean": 14.3401,
+          "tpm_median": 3.6892,
+          "tpm_iqr_q25_q75": [
+            2.9728,
+            10.9246
+          ],
+          "tpm_min_max": [
+            1.4346,
+            31.9955
+          ],
+          "pctpm_median": 3.7491
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 18.514,
+          "vehicle_3rep_min_max_fpkm": [
+            17.879,
+            18.942
+          ],
+          "sp2577_3rep_mean_fpkm": 6.536
+        }
+      },
+      {
+        "role_group": "1_OSCC_Core_Target",
+        "gene_symbol": "KDR",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000009679",
+        "entrez_gene_ids": [
+          "101090260"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "101090260"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 4705,
+        "functional_role": "VEGFR2 angiogenic RTK (toceranib/sorafenib target)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 803,
+          "cpm_median": 47.0695,
+          "cpm_mean": 51.8157,
+          "tpm_median": 16.2633,
+          "tpm_iqr_q25_q75": [
+            13.8953,
+            22.7862
+          ],
+          "tpm_min_max": [
+            8.1977,
+            30.3347
+          ],
+          "pctpm_median": 16.5427
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 6.508,
+          "vehicle_3rep_min_max_fpkm": [
+            6.388,
+            6.696
+          ],
+          "sp2577_3rep_mean_fpkm": 11.483
+        }
+      },
+      {
+        "role_group": "1_OSCC_Core_Target",
+        "gene_symbol": "PDGFRB",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000003634",
+        "entrez_gene_ids": [
+          "101084600"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "101084600"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 3645,
+        "functional_role": "PDGFR-beta stromal/pericyte & tumor RTK (toceranib/masitinib/imatinib/sorafenib target)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 3122,
+          "cpm_median": 174.341,
+          "cpm_mean": 188.0535,
+          "tpm_median": 74.9372,
+          "tpm_iqr_q25_q75": [
+            64.1014,
+            116.0071
+          ],
+          "tpm_min_max": [
+            19.9698,
+            181.3164
+          ],
+          "pctpm_median": 76.0169
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 55.552,
+          "vehicle_3rep_min_max_fpkm": [
+            55.359,
+            55.706
+          ],
+          "sp2577_3rep_mean_fpkm": 47.833
+        }
+      },
+      {
+        "role_group": "1_OSCC_Core_Target",
+        "gene_symbol": "CD274",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000009047",
+        "entrez_gene_ids": [
+          "100127110"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "100127110"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 4285,
+        "functional_role": "PD-L1 immune checkpoint ligand",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 18,
+          "raw_count_median": 176,
+          "cpm_median": 9.8283,
+          "cpm_mean": 13.8471,
+          "tpm_median": 4.0011,
+          "tpm_iqr_q25_q75": [
+            2.4332,
+            5.2179
+          ],
+          "tpm_min_max": [
+            0.6443,
+            17.9357
+          ],
+          "pctpm_median": 4.0561
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 5.174,
+          "vehicle_3rep_min_max_fpkm": [
+            4.296,
+            6.182
+          ],
+          "sp2577_3rep_mean_fpkm": 2.131
+        }
+      },
+      {
+        "role_group": "2_Companion_OSCC_Pathway",
+        "gene_symbol": "STAT3",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000002154",
+        "entrez_gene_ids": [
+          "101095698"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "101095698"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 3188,
+        "functional_role": "Oncogenic transcription factor STAT3 (clinical trial target of CS3D decoy in GSE287276, PMC12404672)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 3941,
+          "cpm_median": 258.8304,
+          "cpm_mean": 247.2016,
+          "tpm_median": 133.3205,
+          "tpm_iqr_q25_q75": [
+            105.3837,
+            148.5211
+          ],
+          "tpm_min_max": [
+            49.9177,
+            197.4611
+          ],
+          "pctpm_median": 135.6107
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 61.3,
+          "vehicle_3rep_min_max_fpkm": [
+            60.354,
+            62.98
+          ],
+          "sp2577_3rep_mean_fpkm": 29.348
+        }
+      },
+      {
+        "role_group": "2_Companion_OSCC_Pathway",
+        "gene_symbol": "KDM1A",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000013801",
+        "entrez_gene_ids": [
+          "101096583"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "101096583"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 3309,
+        "functional_role": "Lysine-specific demethylase 1 / LSD1 (target of SP2577 in GSE277930)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 1584,
+          "cpm_median": 89.2035,
+          "cpm_mean": 89.931,
+          "tpm_median": 44.2444,
+          "tpm_iqr_q25_q75": [
+            42.5208,
+            46.6896
+          ],
+          "tpm_min_max": [
+            39.2756,
+            55.7682
+          ],
+          "pctpm_median": 44.8053
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 8.626,
+          "vehicle_3rep_min_max_fpkm": [
+            8.225,
+            9.263
+          ],
+          "sp2577_3rep_mean_fpkm": 9.534
+        }
+      },
+      {
+        "role_group": "2_Companion_OSCC_Pathway",
+        "gene_symbol": "PTGS1",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000011194",
+        "entrez_gene_ids": [
+          "101092557"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "101092304",
+          "101092557"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [
+          {
+            "entrez_id": "101092304",
+            "current_ncbi_symbol": "MRRF",
+            "description": "mitochondrial ribosome recycling factor"
+          }
+        ],
+        "locus_mapping_note": "Historical Ensembl 104 xref table also listed adjacent/paralogous NCBI GeneID(s): 101092304 (MRRF).",
+        "biotype": "protein_coding",
+        "union_exon_bp": 3124,
+        "functional_role": "Constitutive COX-1 (gastrointestinal/renal selectivity comparator vs PTGS2)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 1637,
+          "cpm_median": 90.2747,
+          "cpm_mean": 99.8615,
+          "tpm_median": 46.9252,
+          "tpm_iqr_q25_q75": [
+            34.5782,
+            64.143
+          ],
+          "tpm_min_max": [
+            10.6244,
+            112.3599
+          ],
+          "pctpm_median": 47.6012
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 20.512,
+          "vehicle_3rep_min_max_fpkm": [
+            19.988,
+            20.873
+          ],
+          "sp2577_3rep_mean_fpkm": 6.212
+        }
+      },
+      {
+        "role_group": "2_Companion_OSCC_Pathway",
+        "gene_symbol": "VEGFA",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000026462",
+        "entrez_gene_ids": [
+          "493845"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "493845"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 1754,
+        "functional_role": "Vascular endothelial growth factor A (endogenous KDR ligand)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 1770,
+          "cpm_median": 125.6598,
+          "cpm_mean": 155.7789,
+          "tpm_median": 128.4629,
+          "tpm_iqr_q25_q75": [
+            86.0316,
+            178.4558
+          ],
+          "tpm_min_max": [
+            59.3495,
+            377.5476
+          ],
+          "pctpm_median": 130.383
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 33.361,
+          "vehicle_3rep_min_max_fpkm": [
+            32.677,
+            34.099
+          ],
+          "sp2577_3rep_mean_fpkm": 21.712
+        }
+      },
+      {
+        "role_group": "2_Companion_OSCC_Pathway",
+        "gene_symbol": "PDCD1",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000014287",
+        "entrez_gene_ids": [
+          "100135770"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "100135770"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 2066,
+        "functional_role": "Infiltrating T-cell PD-1 receptor (endogenous CD274 partner)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 172,
+          "cpm_median": 13.1839,
+          "cpm_mean": 17.2031,
+          "tpm_median": 11.605,
+          "tpm_iqr_q25_q75": [
+            6.957,
+            13.4157
+          ],
+          "tpm_min_max": [
+            1.6604,
+            59.3529
+          ],
+          "pctpm_median": 11.793
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 3.981,
+          "vehicle_3rep_min_max_fpkm": [
+            3.939,
+            4.011
+          ],
+          "sp2577_3rep_mean_fpkm": 4.119
+        }
+      },
+      {
+        "role_group": "3_Intratumoral_ADME_Efflux",
+        "gene_symbol": "TYMS",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000009230",
+        "entrez_gene_ids": [
+          "101091231"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "101091231"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 1559,
+        "functional_role": "Thymidylate synthase (5-FU pharmacodynamic target; systemic 5-FU remains strictly contraindicated in cats)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 812,
+          "cpm_median": 51.2457,
+          "cpm_mean": 54.8157,
+          "tpm_median": 56.186,
+          "tpm_iqr_q25_q75": [
+            44.0941,
+            68.3439
+          ],
+          "tpm_min_max": [
+            20.68,
+            103.3258
+          ],
+          "pctpm_median": 57.0296
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 14.299,
+          "vehicle_3rep_min_max_fpkm": [
+            14.154,
+            14.429
+          ],
+          "sp2577_3rep_mean_fpkm": 19.956
+        }
+      },
+      {
+        "role_group": "3_Intratumoral_ADME_Efflux",
+        "gene_symbol": "DPYD",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000039421",
+        "entrez_gene_ids": [
+          "101084380"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "101084380"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 3264,
+        "functional_role": "Dihydropyrimidine dehydrogenase (rate-limiting pyrimidine catabolism step 1)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 695,
+          "cpm_median": 40.7579,
+          "cpm_mean": 45.0041,
+          "tpm_median": 21.4533,
+          "tpm_iqr_q25_q75": [
+            17.971,
+            28.1861
+          ],
+          "tpm_min_max": [
+            10.3817,
+            35.8714
+          ],
+          "pctpm_median": 21.8358
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 4.374,
+          "vehicle_3rep_min_max_fpkm": [
+            4.285,
+            4.423
+          ],
+          "sp2577_3rep_mean_fpkm": 2.233
+        }
+      },
+      {
+        "role_group": "3_Intratumoral_ADME_Efflux",
+        "gene_symbol": "DPYS",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000008985",
+        "entrez_gene_ids": [
+          "101085020"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "101085020"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 2338,
+        "functional_role": "Dihydropyrimidinase (pyrimidine catabolism step 2)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 149,
+          "cpm_median": 7.7641,
+          "cpm_mean": 10.2304,
+          "tpm_median": 5.9546,
+          "tpm_iqr_q25_q75": [
+            2.9038,
+            9.0931
+          ],
+          "tpm_min_max": [
+            1.7795,
+            28.5059
+          ],
+          "pctpm_median": 6.0436
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 1.132,
+          "vehicle_3rep_min_max_fpkm": [
+            0.964,
+            1.251
+          ],
+          "sp2577_3rep_mean_fpkm": 0.679
+        }
+      },
+      {
+        "role_group": "3_Intratumoral_ADME_Efflux",
+        "gene_symbol": "UPB1",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000001510",
+        "entrez_gene_ids": [
+          "101081004"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "101081004"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 2071,
+        "functional_role": "Beta-ureidopropionase (pyrimidine catabolism step 3; near-absent intratumorally)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 3,
+          "detected_ge1_tpm_n": 0,
+          "raw_count_median": 4,
+          "cpm_median": 0.2271,
+          "cpm_mean": 0.2673,
+          "tpm_median": 0.187,
+          "tpm_iqr_q25_q75": [
+            0.0877,
+            0.3553
+          ],
+          "tpm_min_max": [
+            0.0,
+            0.5235
+          ],
+          "pctpm_median": 0.1898
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 0.019,
+          "vehicle_3rep_min_max_fpkm": [
+            0.0,
+            0.028
+          ],
+          "sp2577_3rep_mean_fpkm": 0.206
+        }
+      },
+      {
+        "role_group": "3_Intratumoral_ADME_Efflux",
+        "gene_symbol": "UGT1A1",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000009700",
+        "entrez_gene_ids": [
+          "493955"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "493955",
+          "494146"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [
+          {
+            "entrez_id": "494146",
+            "current_ncbi_symbol": "UGT1A3",
+            "description": "UDP-glucuronosyltransferase 1A3"
+          }
+        ],
+        "locus_mapping_note": "Ensembl Felis_catus_9.0 ENSFCAG00000009700 spans shared UGT1A constant exons 2-5 (cross-referencing both UGT1A1 [493955] and UGT1A3 [494146]); gene-level counts reflect combined retained UGT1A-cluster transcription rather than exon-1 isoform-resolved UGT1A1 alone.",
+        "biotype": "protein_coding",
+        "union_exon_bp": 3653,
+        "functional_role": "Retained feline UGT1A1 locus (bilirubin/bulky-phenol glucuronidation; UGT1A6 is pseudogenized)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 102,
+          "cpm_median": 5.9627,
+          "cpm_mean": 5.6992,
+          "tpm_median": 2.6914,
+          "tpm_iqr_q25_q75": [
+            1.8324,
+            3.3645
+          ],
+          "tpm_min_max": [
+            1.2098,
+            4.7353
+          ],
+          "pctpm_median": 2.7317
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 0.294,
+          "vehicle_3rep_min_max_fpkm": [
+            0.256,
+            0.339
+          ],
+          "sp2577_3rep_mean_fpkm": 0.152
+        }
+      },
+      {
+        "role_group": "3_Intratumoral_ADME_Efflux",
+        "gene_symbol": "ABCB1",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000027959",
+        "entrez_gene_ids": [
+          "493707"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "109497287",
+          "493707"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [
+          {
+            "entrez_id": "109497287",
+            "current_ncbi_symbol": "ABCB4",
+            "description": "ATP binding cassette subfamily B member 4"
+          }
+        ],
+        "locus_mapping_note": "Historical Ensembl 104 xref table also listed adjacent/paralogous NCBI GeneID(s): 109497287 (ABCB4).",
+        "biotype": "protein_coding",
+        "union_exon_bp": 9419,
+        "functional_role": "P-glycoprotein / MDR1 efflux pump (exports gefitinib, erlotinib, afatinib, lapatinib, sorafenib)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 466,
+          "cpm_median": 26.4629,
+          "cpm_mean": 29.2662,
+          "tpm_median": 4.79,
+          "tpm_iqr_q25_q75": [
+            3.0987,
+            5.6797
+          ],
+          "tpm_min_max": [
+            1.5102,
+            12.6913
+          ],
+          "pctpm_median": 4.8608
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 0.991,
+          "vehicle_3rep_min_max_fpkm": [
+            0.836,
+            1.086
+          ],
+          "sp2577_3rep_mean_fpkm": 0.561
+        }
+      },
+      {
+        "role_group": "3_Intratumoral_ADME_Efflux",
+        "gene_symbol": "ABCG2",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000002841",
+        "entrez_gene_ids": [
+          "101094017"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "101094017"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 2123,
+        "functional_role": "BCRP multidrug efflux pump (exports quinazoline EGFR TKIs & mitoxantrone)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 125,
+          "cpm_median": 8.4613,
+          "cpm_mean": 10.536,
+          "tpm_median": 6.795,
+          "tpm_iqr_q25_q75": [
+            5.2543,
+            8.7975
+          ],
+          "tpm_min_max": [
+            1.1429,
+            29.1608
+          ],
+          "pctpm_median": 6.8955
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 5.394,
+          "vehicle_3rep_min_max_fpkm": [
+            4.527,
+            6.369
+          ],
+          "sp2577_3rep_mean_fpkm": 8.094
+        }
+      },
+      {
+        "role_group": "3_Intratumoral_ADME_Efflux",
+        "gene_symbol": "CYP1B1",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000043102",
+        "entrez_gene_ids": [
+          "101099873"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "101099873"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 2198,
+        "functional_role": "Extrahepatic squamous-tumor aryl-hydrocarbon monooxygenase CYP1B1",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 255,
+          "cpm_median": 19.9917,
+          "cpm_mean": 25.0338,
+          "tpm_median": 14.2859,
+          "tpm_iqr_q25_q75": [
+            8.3901,
+            30.2897
+          ],
+          "tpm_min_max": [
+            1.0156,
+            64.7931
+          ],
+          "pctpm_median": 14.5004
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 7.24,
+          "vehicle_3rep_min_max_fpkm": [
+            6.582,
+            7.781
+          ],
+          "sp2577_3rep_mean_fpkm": 21.851
+        }
+      },
+      {
+        "role_group": "3_Intratumoral_ADME_Efflux",
+        "gene_symbol": "GSTP1",
+        "ensembl_gene_id_felis_catus_9_0": "ENSFCAG00000001755",
+        "entrez_gene_ids": [
+          "101082184"
+        ],
+        "raw_ensembl104_entrez_xrefs": [
+          "101082184"
+        ],
+        "additional_non_matching_ensembl104_xrefs": [],
+        "locus_mapping_note": null,
+        "biotype": "protein_coding",
+        "union_exon_bp": 2264,
+        "functional_role": "Glutathione S-transferase pi-1 (electrophile/quinoneimine detoxification)",
+        "gse287276_day1_pretreatment_n19_cats": {
+          "detected_ge10_counts_n": 19,
+          "detected_ge1_tpm_n": 19,
+          "raw_count_median": 5703,
+          "cpm_median": 371.024,
+          "cpm_mean": 439.3644,
+          "tpm_median": 281.7879,
+          "tpm_iqr_q25_q75": [
+            244.3626,
+            344.7473
+          ],
+          "tpm_min_max": [
+            159.3321,
+            625.6561
+          ],
+          "pctpm_median": 285.5897
+        },
+        "gse277930_tongue_oscc_n1_cat_6libs": {
+          "vehicle_3rep_mean_fpkm": 170.908,
+          "vehicle_3rep_min_max_fpkm": [
+            169.381,
+            173.753
+          ],
+          "sp2577_3rep_mean_fpkm": 333.307
+        }
+      }
+    ]
+  },
+  "oscc_pharmacology_triage": {
+    "non_overlap_audit": {
+      "prior_base_library_n": 161,
+      "prior_project1f_extension_n": 8,
+      "prior_total_n": 169,
+      "project1d_new_compounds_n": 6,
+      "new_total_unique_corpus_n": 175,
+      "overlap_checked_by": [
+        "canonical_id",
+        "normalized_id",
+        "wl_canonical_graph_sha256",
+        "pubchem_cid"
+      ],
+      "duplicate_conflicts_found": 0
+    },
+    "compounds": [
+      {
+        "id": "gefitinib",
+        "name": "Gefitinib (Iressa)",
+        "drug_class": "Reversible quinazoline EGFR tyrosine kinase inhibitor",
+        "primary_targets": [
+          "EGFR"
+        ],
+        "pubchem_cid": 123631,
+        "formula": "C22H24ClFN4O3",
+        "mw": 446.9,
+        "inchikey": "XGALLCVXEZPNRQ-UHFFFAOYSA-N",
+        "connectivity_smiles": "COC1=C(C=C2C(=C1)N=CN=C2NC3=CC(=C(C=C3)F)Cl)OCCCN4CCOCC4",
+        "isomeric_smiles": "COC1=C(C=C2C(=C1)N=CN=C2NC3=CC(=C(C=C3)F)Cl)OCCCN4CCOCC4",
+        "wl_graph_sha256": "280db8ee1aedd6f764dd28f2cccd074c0a2320aa906e532603a0704c2b8a0ad4",
+        "parent_only_prediction": {
+          "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "parent_triggered_flags": [],
+          "inferred_ionic_class": "cation",
+          "estimated_logP": 3.194,
+          "estimated_TPSA": 68.74,
+          "likely_renal_clearance_ckd_adjust_flag": false,
+          "ml_all_pathway_prob": 0.0804,
+          "ml_glucuronidation_prob": 0.059
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "HIGH_RISK_PHASE1_PRODRUG_METABOLIC_TRAP",
+          "prometabolite_category": "TIER1_HIDDEN_PRO_METABOLITE_BLINDSPOT",
+          "n_tier1_hidden_traps": 1,
+          "n_tier2_oxidative_watches": 1,
+          "unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "tier1_reactions": [
+            {
+              "reaction": "aryl_O_demethylation",
+              "metabolite_formula": "C21H22ClFN4O3",
+              "newly_unmasked_flags": [
+                "UGT1A6_planar_or_polyphenol"
+              ]
+            }
+          ],
+          "tier2_reactions": [
+            {
+              "reaction": "aryl_O_cyclic_or_branched_ether_dealkylation",
+              "metabolite_formula": "C15H11ClFN3O2",
+              "newly_unmasked_flags": [
+                "UGT1A6_planar_or_polyphenol"
+              ]
+            }
+          ],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "Human oncology reversible EGFR TKI; no FDA-approved feline veterinary label and no established safe feline clinical dosing regimen.",
+          "published_feline_pk_or_clinical_studies": "Preclinical feline OSCC cell-line studies demonstrate in vitro EGFR phosphorylation inhibition and anti-proliferative activity at micromolar concentrations, but prospective feline clinical PK and in vivo metabolite-accumulation trials remain absent.",
+          "native_classifier_and_prometabolite_prediction": "Parent scores LOW_FELINE_CONJUGATION_DEFICIENCY_RISK (0 direct parent flags), BUT Phase I pro-metabolite scanning unmasks 1 Tier-1 hidden trap (aryl_O_demethylation at the C7 methoxy group -> phenolic C21H22ClFN4O3, triggering UGT1A6_planar_or_polyphenol and escalating effective tier to HIGH_RISK_PHASE1_PRODRUG_METABOLIC_TRAP) plus 1 Tier-2 morpholinopropoxy aryl-ether cleavage watch (C15H11ClFN3O2).",
+          "curated_mechanistic_hypothesis": "Despite 18/18 (100%) feline EGFR kinase-pocket conservation and 19/19 pretreatment tumor expression in GSE287276, gefitinib's major human CYP2D6 pathway generates O-desmethyl-gefitinib (M523595, exact formula C21H22ClFN4O3), which in humans undergoes extensive phenolic glucuronidation and fecal elimination. Feline UGT1A6 pseudogenization creates a plausible phenolic-metabolite clearance bottleneck (and hepatic/GI toxicity watch) relative to non-aryl-methoxy EGFR TKIs."
+        }
+      },
+      {
+        "id": "erlotinib",
+        "name": "Erlotinib (Tarceva)",
+        "drug_class": "Reversible quinazoline EGFR tyrosine kinase inhibitor",
+        "primary_targets": [
+          "EGFR"
+        ],
+        "pubchem_cid": 176870,
+        "formula": "C22H23N3O4",
+        "mw": 393.44,
+        "inchikey": "AAKJLRGGTJKAMG-UHFFFAOYSA-N",
+        "connectivity_smiles": "COCCOC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC=CC(=C3)C#C)OCCOC",
+        "isomeric_smiles": "COCCOC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC=CC(=C3)C#C)OCCOC",
+        "wl_graph_sha256": "5c7bcab356f24118df79df1135f286cd09858f4c3f8c50009ba10ea869a42947",
+        "parent_only_prediction": {
+          "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "parent_triggered_flags": [],
+          "inferred_ionic_class": "neutral",
+          "estimated_logP": 2.224,
+          "estimated_TPSA": 74.73,
+          "likely_renal_clearance_ckd_adjust_flag": false,
+          "ml_all_pathway_prob": 0.0849,
+          "ml_glucuronidation_prob": 0.046
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "prometabolite_category": "TIER2_OXIDATIVE_WATCH",
+          "n_tier1_hidden_traps": 0,
+          "n_tier2_oxidative_watches": 2,
+          "unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "tier1_reactions": [],
+          "tier2_reactions": [
+            {
+              "reaction": "aryl_O_cyclic_or_branched_ether_dealkylation",
+              "metabolite_formula": "C19H17N3O3",
+              "newly_unmasked_flags": [
+                "UGT1A6_planar_or_polyphenol"
+              ]
+            },
+            {
+              "reaction": "aryl_O_cyclic_or_branched_ether_dealkylation",
+              "metabolite_formula": "C19H17N3O3",
+              "newly_unmasked_flags": [
+                "UGT1A6_planar_or_polyphenol"
+              ]
+            }
+          ],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "Human oncology reversible EGFR TKI; no veterinary feline approval or established feline PK dosing.",
+          "published_feline_pk_or_clinical_studies": "Evaluated in vitro in feline SCC cell models; no published primary feline in vivo pharmacokinetic or metabolite-profiling study.",
+          "native_classifier_and_prometabolite_prediction": "Parent scores LOW_FELINE_CONJUGATION_DEFICIENCY_RISK with 0 Tier-1 hidden traps and 2 hypothetical Tier-2 aryl-ether cleavage watches (removal of either 2-methoxyethyl group -> phenolic C19H17N3O3, flagging UGT1A6_planar_or_polyphenol as a secondary oxidative watch).",
+          "curated_mechanistic_hypothesis": "Chemically distinct from gefitinib: in humans (FDA NDA 21-743; PMID:33540147), CYP3A4/CYP1A2 O-desmethylation occurs at a terminal aliphatic methyl (Ar-O-CH2CH2OCH3 -> Ar-O-CH2CH2OH, isomeric metabolites OSI-420/OSI-413, C21H21N3O4), yielding an aliphatic alcohol rather than a phenol. However, minor CYP3A4 oxidation of the ethynylphenyl ring to reactive ketene/oxirene or p-aminophenol species and full O-dealkylation (captured by the 2 Tier-2 watches) still warrant feline hepatic microsome verification prior to clinical exploration."
+        }
+      },
+      {
+        "id": "afatinib",
+        "name": "Afatinib (Gilotrif)",
+        "drug_class": "Irreversible covalent pan-ErbB (EGFR C797 / ERBB2 C805) tyrosine kinase inhibitor",
+        "primary_targets": [
+          "EGFR",
+          "ERBB2"
+        ],
+        "pubchem_cid": 10184653,
+        "formula": "C24H25ClFN5O3",
+        "mw": 485.94,
+        "inchikey": "ULXXDDBFHOBEHA-CWDCEQMOSA-N",
+        "connectivity_smiles": "CN(C)CC=CC(=O)NC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)F)Cl)OC4CCOC4",
+        "isomeric_smiles": "CN(C)C/C=C/C(=O)NC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)F)Cl)O[C@H]4CCOC4",
+        "wl_graph_sha256": "0f26def6206c43722786d72c9d158561b940253d50f183773a641c3657cb0ea8",
+        "parent_only_prediction": {
+          "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "parent_triggered_flags": [],
+          "inferred_ionic_class": "cation",
+          "estimated_logP": 2.422,
+          "estimated_TPSA": 88.61,
+          "likely_renal_clearance_ckd_adjust_flag": false,
+          "ml_all_pathway_prob": 0.0886,
+          "ml_glucuronidation_prob": 0.0577
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "prometabolite_category": "TIER2_OXIDATIVE_WATCH",
+          "n_tier1_hidden_traps": 0,
+          "n_tier2_oxidative_watches": 1,
+          "unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "tier1_reactions": [],
+          "tier2_reactions": [
+            {
+              "reaction": "aryl_O_cyclic_or_branched_ether_dealkylation",
+              "metabolite_formula": "C20H19ClFN5O2",
+              "newly_unmasked_flags": [
+                "UGT1A6_planar_or_polyphenol"
+              ]
+            }
+          ],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "Human irreversible pan-ErbB TKI (approved in human NSCLC and evaluated in recurrent/metastatic HNSCC); unapproved in cats, with class-typical ErbB diarrhea/mucositis dose-limiting toxicity.",
+          "published_feline_pk_or_clinical_studies": "No published feline in vivo PK trial; both covalent target cysteines (EGFR Cys797 and ERBB2 Cys805) are 100% conserved in Fca126 and both transcripts are expressed in 19/19 pretreatment feline OSCC biopsies in GSE287276 (ERBB2 median 58.12 TPM; EGFR median 20.30 TPM).",
+          "native_classifier_and_prometabolite_prediction": "Parent scores LOW_FELINE_CONJUGATION_DEFICIENCY_RISK with 0 Tier-1 hidden traps and 1 Tier-2 cyclic tetrahydrofuran-3-yloxy aryl-ether cleavage watch (C20H19ClFN5O2), verified identically on both connectivity SMILES and chiral [C@H] isomeric SMILES.",
+          "curated_mechanistic_hypothesis": "Among human ErbB TKIs, afatinib exhibits minimal oxidative CYP450 or UGT glucuronidation clearance in mammals (~85% excreted unchanged in feces via P-gp/ABCB1 plus non-enzymatic covalent Michael adducts to plasma/cellular proteins), making it structurally the least dependent on feline UGT1A6/2B conjugation \u2014 though intratumoral ABCB1/ABCG2 expression (19/19 GSE287276 tumors) and feline GI epithelial tolerability require cautious dose-finding."
+        }
+      },
+      {
+        "id": "lapatinib",
+        "name": "Lapatinib (Tykerb)",
+        "drug_class": "Reversible dual EGFR / ERBB2 tyrosine kinase inhibitor",
+        "primary_targets": [
+          "EGFR",
+          "ERBB2"
+        ],
+        "pubchem_cid": 208908,
+        "formula": "C29H26ClFN4O4S",
+        "mw": 581.06,
+        "inchikey": "BCFGMOOMADDAQU-UHFFFAOYSA-N",
+        "connectivity_smiles": "CS(=O)(=O)CCNCC1=CC=C(O1)C2=CC3=C(C=C2)N=CN=C3NC4=CC(=C(C=C4)OCC5=CC(=CC=C5)F)Cl",
+        "isomeric_smiles": "CS(=O)(=O)CCNCC1=CC=C(O1)C2=CC3=C(C=C2)N=CN=C3NC4=CC(=C(C=C4)OCC5=CC(=CC=C5)F)Cl",
+        "wl_graph_sha256": "176b226c5e0ebf10faf96966bbf43cd558ad7c8b4e6696dd722449ae479ab1cd",
+        "parent_only_prediction": {
+          "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "parent_triggered_flags": [],
+          "inferred_ionic_class": "cation",
+          "estimated_logP": 4.202,
+          "estimated_TPSA": 140.49,
+          "likely_renal_clearance_ckd_adjust_flag": false,
+          "ml_all_pathway_prob": 0.106,
+          "ml_glucuronidation_prob": 0.1031
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "prometabolite_category": "TIER2_OXIDATIVE_WATCH",
+          "n_tier1_hidden_traps": 0,
+          "n_tier2_oxidative_watches": 1,
+          "unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "tier1_reactions": [],
+          "tier2_reactions": [
+            {
+              "reaction": "aryl_O_cyclic_or_branched_ether_dealkylation",
+              "metabolite_formula": "C22H21ClN4O4S",
+              "newly_unmasked_flags": [
+                "UGT1A6_planar_or_polyphenol"
+              ]
+            }
+          ],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "Human dual EGFR/HER2 TKI carrying an FDA boxed warning for idiosyncratic hepatotoxicity; investigational in canine urothelial carcinoma, with no established feline safety or dosing.",
+          "published_feline_pk_or_clinical_studies": "Studied in canine HER2-expressing tumors; no published feline clinical PK/safety study.",
+          "native_classifier_and_prometabolite_prediction": "Parent scores LOW_FELINE_CONJUGATION_DEFICIENCY_RISK with 0 Tier-1 traps and 1 Tier-2 benzylic 3-fluorobenzyl aryl-ether O-dealkylation watch (-> p-aminophenol metabolite C22H21ClN4O4S, unmasking UGT1A6_planar_or_polyphenol).",
+          "curated_mechanistic_hypothesis": "The scanner's Tier-2 O-debenzylated product (C22H21ClN4O4S) matches the known human CYP3A4 phenolic metabolite GW690006, which can undergo further bioactivation to a hepatotoxic quinoneimine intermediate unless detoxified by phenolic O-glucuronidation (primarily human UGT1A1) and glutathione/GSTP1 conjugation. Given feline sensitivity to p-aminophenol/quinoneimine toxicity (analogous to acetaminophen) and absence of UGT1A6/UGT2B backup isoforms, lapatinib carries a mechanistic feline hepatotoxicity watch."
+        }
+      },
+      {
+        "id": "sorafenib",
+        "name": "Sorafenib (Nexavar)",
+        "drug_class": "Multi-kinase VEGFR2 (KDR) / PDGFRB / RAF biaryl-urea inhibitor",
+        "primary_targets": [
+          "KDR",
+          "PDGFRB"
+        ],
+        "pubchem_cid": 216239,
+        "formula": "C21H16ClF3N4O3",
+        "mw": 464.82,
+        "inchikey": "MLDQJTXFUGDVEO-UHFFFAOYSA-N",
+        "connectivity_smiles": "CNC(=O)C1=NC=CC(=C1)OC2=CC=C(C=C2)NC(=O)NC3=CC(=C(C=C3)Cl)C(F)(F)F",
+        "isomeric_smiles": "CNC(=O)C1=NC=CC(=C1)OC2=CC=C(C=C2)NC(=O)NC3=CC(=C(C=C3)Cl)C(F)(F)F",
+        "wl_graph_sha256": "7e4b96badc498b764eb2c013c688bcc6b710053d4d9e108b0c91857e457aca69",
+        "parent_only_prediction": {
+          "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "parent_triggered_flags": [],
+          "inferred_ionic_class": "neutral",
+          "estimated_logP": 1.942,
+          "estimated_TPSA": 92.35,
+          "likely_renal_clearance_ckd_adjust_flag": false,
+          "ml_all_pathway_prob": 0.1721,
+          "ml_glucuronidation_prob": 0.1257
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "prometabolite_category": "CLEAN_PARENT_AND_PHASE1",
+          "n_tier1_hidden_traps": 0,
+          "n_tier2_oxidative_watches": 0,
+          "unmasked_flags": [],
+          "tier1_reactions": [],
+          "tier2_reactions": [],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "Human multi-kinase angiogenic/RAF inhibitor; evaluated in small canine oncology cohorts, not established or approved for domestic cats.",
+          "published_feline_pk_or_clinical_studies": "No published feline OSCC clinical trial; veterinary clinical use on the KDR/PDGFRB angiogenic axis currently relies primarily on off-label toceranib (Palladia).",
+          "native_classifier_and_prometabolite_prediction": "Parent scores LOW_FELINE_CONJUGATION_DEFICIENCY_RISK with 0 direct parent flags, 0 Tier-1 traps, and 0 Tier-2 watches (diaryl ether Ar-O-Ar linkage resists single-step aliphatic O-dealkylation).",
+          "curated_mechanistic_hypothesis": "Both KDR (8/8) and PDGFRB (10/10, including DFG-out Asp844) binding pockets are 100% conserved in Fca126. However, ~15% of a human sorafenib dose is cleared via UGT1A9-mediated glucuronidation (alongside CYP3A4 pyridine N-oxidation): while cats lack functional UGT1A6 and UGT2B31, they retain UGT1A1 and a single UGT1A7/8/9-cluster isoform whose activity toward sorafenib remains uncharacterized, making off-label toceranib better-grounded clinically until feline sorafenib PK is measured."
+        }
+      },
+      {
+        "id": "zoledronic_acid",
+        "name": "Zoledronic acid (Zoledronate / Zometa)",
+        "drug_class": "Nitrogen-containing imidazole bisphosphonate (osteoclast bone-resorption inhibitor)",
+        "primary_targets": [
+          "FDPS_osteoclast_bone_invasion_supportive"
+        ],
+        "pubchem_cid": 68740,
+        "formula": "C5H10N2O7P2",
+        "mw": 272.09,
+        "inchikey": "XRASPMIURGNCCH-UHFFFAOYSA-N",
+        "connectivity_smiles": "C1=CN(C=N1)CC(O)(P(=O)(O)O)P(=O)(O)O",
+        "isomeric_smiles": "C1=CN(C=N1)CC(O)(P(=O)(O)O)P(=O)(O)O",
+        "wl_graph_sha256": "285c2c6590b8cc2e6a54303bf3b74e0747c06663ddbdfeda0622cf8d5a2d5a16",
+        "parent_only_prediction": {
+          "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "parent_triggered_flags": [],
+          "inferred_ionic_class": "neutral",
+          "estimated_logP": -4.818,
+          "estimated_TPSA": 161.07,
+          "likely_renal_clearance_ckd_adjust_flag": true,
+          "ml_all_pathway_prob": 0.145,
+          "ml_glucuronidation_prob": 0.0875
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "prometabolite_category": "CLEAN_PARENT_AND_PHASE1",
+          "n_tier1_hidden_traps": 0,
+          "n_tier2_oxidative_watches": 0,
+          "unmasked_flags": [],
+          "tier1_reactions": [],
+          "tier2_reactions": [],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "Human IV nitrogen-containing bisphosphonate carrying human FDA renal-toxicity warnings (serum creatinine monitoring, hydration, and contraindication in severe renal impairment); used off-label in veterinary oncology for malignant osteolysis including bone-invasive feline OSCC.",
+          "published_feline_pk_or_clinical_studies": "Evaluated directly in bone-invasive feline OSCC cohorts demonstrating anti-osteolytic biomarker (serum C-telopeptide) reduction and tolerability in short-term protocols (Wypij et al. 2008 PMID:18289304; Lundberg et al. 2022 accelerated radiation + zoledronate PMID:35561080).",
+          "native_classifier_and_prometabolite_prediction": "Parent scores LOW_FELINE_CONJUGATION_DEFICIENCY_RISK (0 hepatic conjugation flags, 0 Tier-1/2 metabolites; zero hepatic metabolism) and triggers likely_renal_clearance_ckd_adjust_flag = True (estimated_logP = -4.818, estimated_TPSA = 161.07). Classifier limitation disclosed: frozen-v0 organic valence rules assign inferred_ionic_class = 'neutral' rather than physiological bisphosphonate polyanion ionization.",
+          "curated_mechanistic_hypothesis": "Zoledronate undergoes zero hepatic metabolism and exhibits a triphasic plasma concentration decline governed by two principal disposition pathways: rapid skeletal hydroxyapatite binding/retention paired with renal elimination of unbound unchanged drug (~39 +/- 16% recovered in human urine within 24 h per human DailyMed Section 12.3). Because feline OSCC predominantly affects geriatric cats with high comorbid IRIS Stage 2-4 CKD prevalence, baseline GFR/creatinine/SDMA staging, IV hydration, and caution with concurrent COX-2 NSAIDs (meloxicam/piroxicam/robenacoxib) are critical to mitigate additive renal injury."
+        }
+      }
+    ],
+    "cross_referenced_existing_corpus_compounds": [
+      {
+        "id": "toceranib",
+        "name": "Toceranib (Palladia)",
+        "existing_source_panel": "v1_vet_otc",
+        "formula": "C22H25FN4O2",
+        "oscc_role": "Off-label veterinary multi-RTKI (PDGFRB / KDR / KIT; Palladia)",
+        "clinical_and_feline_adme_summary": "Already in v1_vet_otc (CID 5329106, C22H25FN4O2; Low parent, 0 Tier-1, 0 Tier-2). Targets the two consistently expressed angiogenic/stromal RTKs in GSE287276 feline OSCC (PDGFRB median 74.94 TPM & KDR 16.26 TPM, >=10 counts in 19/19 tumors; 100% pocket conservation). Retrospective feline OSCC cohorts report biological activity and clinical tolerability (Wiles et al. 2017 PMID:26755491; Olmsted et al. 2017 PMID:26951557), though concurrent NSAID co-administration and retrospective treatment selection confound attribution of single-agent efficacy."
+      },
+      {
+        "id": "piroxicam",
+        "name": "Piroxicam",
+        "existing_source_panel": "v1_vet_otc",
+        "formula": "C15H13N3O4S",
+        "oscc_role": "Legacy palliative COX-1/COX-2 oxicam NSAID",
+        "clinical_and_feline_adme_summary": "Already in v1_vet_otc (PTGS2 7/7 conserved; GSE287276 PTGS2 3.69 TPM & PTGS1 46.93 TPM in 19/19 tumors). Human CYP2C9 clearance pathway intersects feline CYP2C21P/CYP2C41 loss (v3c); renal papillary & GI ulceration risk in geriatric/CKD cats."
+      },
+      {
+        "id": "meloxicam",
+        "name": "Meloxicam",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C14H13N3O4S2",
+        "oscc_role": "COX-2-preferential oxicam NSAID (extra-label veterinary oncology use vs US FDA repeated-dose boxed warning)",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth. Predominantly oxidative CYP clearance in cats (~24 h t1/2). Carries a US FDA boxed warning stating that repeated use of meloxicam in cats has been associated with acute renal failure and death ('Do not administer additional injectable or oral meloxicam to cats' on US FDA labeling, which does not approve oral meloxicam for cats); any extra-label multi-day palliative protocols reported in non-US jurisdictions or veterinary oncology literature carry explicit acute/chronic renal-injury risk and require strict hydration and renal monitoring."
+      },
+      {
+        "id": "robenacoxib",
+        "name": "Robenacoxib (Onsior)",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C16H13F4NO2",
+        "oscc_role": "Feline-approved COX-2-selective arylacetic NSAID (Onsior)",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth (0 native classifier parent flags; curated caution notes arylacetic acyl-glucuronidation pathway context alongside CYP oxidation). Short blood half-life with rapid inflammatory-exudate concentration improves COX-1 sparing relative to non-selective NSAIDs, though dehydration and comorbid CKD remain strict feline NSAID precautions."
+      },
+      {
+        "id": "fluorouracil",
+        "name": "5-Fluorouracil",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C4H3FN2O2",
+        "oscc_role": "STRICTLY CONTRAINDICATED in cats (standard human HNSCC first-line backbone with platinum, KEYNOTE-048 PMID:31679945)",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth (C4H3FN2O2). Causes rapidly fatal feline neurotoxicosis, seizures, and cerebellar/brainstem lesions across both systemic administration (Harvey et al. 1977 PMID:893213; Okeda et al. 1988 PMID:3218507) and accidental topical 5-FU cream ingestion/exposure (Snavely et al. 2010 PMID:20956676), despite measurable indirect feline DPD activity (Saba et al. 2013 PMID:24007333; FC-05). Critical comparative oncology trap: although TYMS is expressed in 19/19 feline OSCC biopsies (median 56.19 TPM) and platinum + 5-FU is standard in human HNSCC, 5-FU must NEVER be given to cats."
+      },
+      {
+        "id": "capecitabine",
+        "name": "Capecitabine (5-FU oral prodrug)",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C15H22FN3O6",
+        "oscc_role": "STRICTLY CONTRAINDICATED in cats (oral 5-FU triple-enzyme prodrug hazard, FC-15)",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical (C15H22FN3O6). Mechanistic triple-enzyme prodrug hazard: oral carbamate nucleoside designed for sequential CES -> CDA -> TYMP conversion directly into systemic and intratumoral 5-fluorouracil, which is an established lethal feline neurotoxin (PMID:893213; PMID:3218507; PMID:20956676)."
+      },
+      {
+        "id": "mitoxantrone",
+        "name": "Mitoxantrone",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C22H28N4O6",
+        "oscc_role": "Cytotoxic anthracenedione (used with radiation in feline OSCC)",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical. Polyphenolic anthraquinone parent flagged for UGT/biliary watch; intratumoral ABCG2 (BCRP) efflux transporter is expressed in 19/19 GSE287276 feline OSCC tumors."
+      },
+      {
+        "id": "gemcitabine",
+        "name": "Gemcitabine",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C9H11F2N3O4",
+        "oscc_role": "Deoxycytidine nucleoside radiosensitizer evaluated in feline OSCC",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical. Cleared primarily by cytidine deaminase (CDA -> dFdU) and renal excretion; low feline hepatic conjugation dependency, though radiosensitized feline oral mucositis and hematologic toxicity limit dose intensity."
+      },
+      {
+        "id": "masitinib",
+        "name": "Masitinib (Kinavet)",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C28H30N6OS",
+        "oscc_role": "Veterinary KIT / PDGFRB tyrosine kinase inhibitor",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical. PDGFRB pocket 10/10 conserved (median 74.94 TPM in 19/19 tumors); requires feline proteinuria / nephrotic-syndrome and hypoalbuminemia monitoring."
+      },
+      {
+        "id": "imatinib",
+        "name": "Imatinib (Gleevec)",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C29H31N7O",
+        "oscc_role": "KIT / PDGFRB / ABL tyrosine kinase inhibitor",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical. Clean on feline UGT1A6/2B rules (CYP3A N-demethylation + fecal biliary excretion), targeting conserved PDGFRB."
+      },
+      {
+        "id": "doxorubicin",
+        "name": "Doxorubicin",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C27H29NO11",
+        "oscc_role": "Anthracycline cytotoxic antibiotic",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical. Limited single-agent feline OSCC efficacy and documented feline cumulative nephrotoxicity watch in geriatric/CKD patients."
+      },
+      {
+        "id": "methotrexate",
+        "name": "Methotrexate",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C20H22N8O5",
+        "oscc_role": "Antifolate cytotoxic (human HNSCC palliative option)",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical. Predominantly renal unchanged clearance via glomerular filtration and active organic-anion tubular transport -> severe accumulation hazard in feline OAT3 silencing (FC-01) and comorbid IRIS Stage 2-4 CKD."
+      }
+    ],
+    "inorganic_platinum_clinical_boundaries": [
+      {
+        "id": "cisplatin",
+        "name": "Cisplatin (cis-diamminedichloroplatinum(II))",
+        "pubchem_cid": "5702198",
+        "formula": "Cl2H6N2Pt",
+        "feline_status": "STRICTLY_CONTRAINDICATED_FATAL_FELINE_PULMONARY_EDEMA",
+        "evidence_summary": "Inorganic square-planar Pt(II) complex (outside organic SMILES graph scope). Standard human HNSCC first-line radiosensitizer and systemic backbone (often paired with 5-FU, PMID:31679945), but causes species-specific, rapidly fatal acute pulmonary edema, severe dyspnea, and hydrothorax in domestic cats at therapeutic doses (Knapp et al. 1987 PMID:3506619 \u2014 ' Cisplatin splats cats')."
+      },
+      {
+        "id": "carboplatin",
+        "name": "Carboplatin",
+        "pubchem_cid": "426756",
+        "formula": "C6H12N2O4Pt",
+        "feline_status": "FELINE_TOLERABLE_PLATINUM_REQUIRES_GFR_INDIVIDUALIZED_DOSING",
+        "evidence_summary": "Second-generation Pt(II) cyclobutanedicarboxylate complex (outside organic SMILES graph scope). Does NOT induce cisplatin-type fatal feline pulmonary edema and is used as a feline OSCC radiation sensitizer; however, clearance is governed almost entirely by glomerular filtration rate (GFR), requiring feline GFR-based dosing to prevent severe neutropenia/thrombocytopenia in geriatric cats with reduced renal function (Bailey et al. 2004 PMID:15566088)."
+      }
+    ]
+  }
+}

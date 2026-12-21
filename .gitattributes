@@ -1,0 +1,7 @@
+# Pin generated HTML, JSON, Markdown, and Python files to LF across Windows/POSIX checkouts
+*.md text eol=lf
+*.txt text eol=lf
+*.cff text eol=lf
+*.py text eol=lf
+docs/explorer.html text eol=lf
+data/*.json text eol=lf

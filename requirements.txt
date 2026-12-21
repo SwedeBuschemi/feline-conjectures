@@ -1,4 +1,7 @@
+# Tested byte-exact deterministic range for v1.3.0 ML probabilities & risk tiers:
+# scikit-learn 1.7.2 and 1.8.0 produce byte-identical JSON and HTML artifacts;
+# treat future scikit-learn >= 1.9 migrations as explicit classifier updates.
 numpy>=2.0
 scipy>=1.10
-scikit-learn>=1.3
+scikit-learn>=1.7.2,<1.9
 biopython>=1.81

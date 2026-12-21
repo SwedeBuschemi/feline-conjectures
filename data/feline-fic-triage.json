@@ -1,0 +1,2362 @@
+{
+  "schema_version": "1.3.0-p1e.4",
+  "project": "Project 1e \u2014 Feline Idiopathic Cystitis (FIC / FLUTD) Neuro-Urothelial Target Genomics, GEO Bladder Omics Audit & Pharmacology Triage",
+  "purpose_context": "Open, non-commercial veterinary clinical pharmacology and translational urinary/neuro-urothelial health synthesis created under the NioLiv / Feline Conjectures initiative for domestic cat welfare.",
+  "reproducibility_environment": {
+    "requirements_file": "requirements.txt",
+    "lockfile": "requirements-lock.txt",
+    "tested_byte_exact_scikit_learn_range": ">=1.7.2,<1.9",
+    "reference_build_versions": {
+      "python": "3.13.4",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0",
+      "biopython": "1.88"
+    }
+  },
+  "alignment_methodology": {
+    "algorithm": "Biopython PairwiseAligner global alignment",
+    "substitution_matrix": "BLOSUM62",
+    "open_gap_score": -10.0,
+    "extend_gap_score": -0.5,
+    "feline_reference_assembly_proteins": "F.catus_Fca126_mat1.0 NCBI RefSeq",
+    "total_ortholog_records_verified": 28,
+    "total_human_positions_audited": 63
+  },
+  "headline_findings": {
+    "cat_conservation_by_domain_category": {
+      "sensory_vanilloid_pocket": {
+        "conserved": 5,
+        "total": 6,
+        "ratio_str": "5/6"
+      },
+      "sensory_proton_gating": {
+        "conserved": 2,
+        "total": 2,
+        "ratio_str": "2/2"
+      },
+      "allosteric_antagonist_cleft": {
+        "conserved": 2,
+        "total": 2,
+        "ratio_str": "2/2"
+      },
+      "orthosteric_atp_pocket": {
+        "conserved": 7,
+        "total": 7,
+        "ratio_str": "7/7"
+      },
+      "orthosteric_gpcr_pocket": {
+        "conserved": 28,
+        "total": 28,
+        "ratio_str": "28/28"
+      },
+      "zn_finger_structural_core": {
+        "conserved": 4,
+        "total": 4,
+        "ratio_str": "4/4"
+      },
+      "nuclear_receptor_lbd_pocket": {
+        "conserved": 5,
+        "total": 5,
+        "ratio_str": "5/5"
+      },
+      "transporter_s1_orthosteric_pocket": {
+        "conserved": 9,
+        "total": 9,
+        "ratio_str": "9/9"
+      }
+    },
+    "sole_feline_target_pocket_substitution": "TRPV1 L547M (human Leu547 -> feline Met549, canine/murine Met548)",
+    "eligible_primary_feline_fic_or_bladder_geo_rnaseq_series": 0,
+    "new_non_overlapping_compounds_added": 6,
+    "prior_corpus_compounds": 175,
+    "expanded_total_unique_corpus_compounds": 181,
+    "existing_corpus_fic_cross_references_n": 15,
+    "new_tier1_hidden_prometabolite_traps_uncovered": [
+      "tamsulosin",
+      "alfuzosin"
+    ]
+  },
+  "verified_literature_manifest": {
+    "15869946": {
+      "pmid": "15869946",
+      "first_author": "Sculptoreanu A",
+      "authors_count": 4,
+      "pubdate": "2005 Jun",
+      "source": "Exp Neurol",
+      "title": "Abnormal excitability in capsaicin-responsive DRG neurons from cats with feline interstitial cystitis.",
+      "pubtype": [
+        "Comparative Study",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    "15882787": {
+      "pmid": "15882787",
+      "first_author": "Sculptoreanu A",
+      "authors_count": 4,
+      "pubdate": "2005 Jun 10-17",
+      "source": "Neurosci Lett",
+      "title": "Protein kinase C contributes to abnormal capsaicin responses in DRG neurons from cats with feline interstitial cystitis.",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, U.S. Gov't, P.H.S."
+      ]
+    },
+    "28510274": {
+      "pmid": "28510274",
+      "first_author": "Reineke EL",
+      "authors_count": 5,
+      "pubdate": "2017 Jul",
+      "source": "J Vet Emerg Crit Care (San Antonio)",
+      "title": "The effect of prazosin on outcome in feline urethral obstruction.",
+      "pubtype": [
+        "Controlled Clinical Trial",
+        "Journal Article"
+      ]
+    },
+    "33749375": {
+      "pmid": "33749375",
+      "first_author": "Hanson KR",
+      "authors_count": 5,
+      "pubdate": "2021 Dec",
+      "source": "J Feline Med Surg",
+      "title": "Effect of prazosin on feline recurrent urethral obstruction.",
+      "pubtype": [
+        "Journal Article",
+        "Randomized Controlled Trial, Veterinary",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "35290210": {
+      "pmid": "35290210",
+      "first_author": "Conway DS",
+      "authors_count": 3,
+      "pubdate": "2022 May 21",
+      "source": "J Am Vet Med Assoc",
+      "title": "Prazosin administration increases the rate of recurrent urethral obstruction in cats: 388 cases.",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    "38381462": {
+      "pmid": "38381462",
+      "first_author": "Wang Z",
+      "authors_count": 6,
+      "pubdate": "2024 Feb",
+      "source": "J Feline Med Surg",
+      "title": "Effect of tamsulosin on urethral tone in healthy male cats.",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "15265477": {
+      "pmid": "15265477",
+      "first_author": "Gunn-Moore DA",
+      "authors_count": 2,
+      "pubdate": "2004 Aug",
+      "source": "J Feline Med Surg",
+      "title": "Oral glucosamine and the management of feline idiopathic cystitis.",
+      "pubtype": [
+        "Clinical Trial",
+        "Journal Article",
+        "Randomized Controlled Trial",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "21627533": {
+      "pmid": "21627533",
+      "first_author": "Panchaphanpong J",
+      "authors_count": 3,
+      "pubdate": "2011 Jun",
+      "source": "Am J Vet Res",
+      "title": "Effects of oral administration of N-acetyl-d-glucosamine on plasma and urine concentrations of glycosaminoglycans in cats with idiopathic cystitis.",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "18996037": {
+      "pmid": "18996037",
+      "first_author": "Wallius BM",
+      "authors_count": 2,
+      "pubdate": "2009 Jun",
+      "source": "J Feline Med Surg",
+      "title": "Use of pentosan polysulphate in cats with idiopathic, non-obstructive lower urinary tract disease: a double-blind, randomised, placebo-controlled trial.",
+      "pubtype": [
+        "Journal Article",
+        "Randomized Controlled Trial"
+      ]
+    },
+    "26116618": {
+      "pmid": "26116618",
+      "first_author": "Delille M",
+      "authors_count": 5,
+      "pubdate": "2016 Jun",
+      "source": "J Feline Med Surg",
+      "title": "Efficacy of intravesical pentosan polysulfate sodium in cats with obstructive feline idiopathic cystitis.",
+      "pubtype": [
+        "Journal Article",
+        "Randomized Controlled Trial"
+      ]
+    },
+    "12765630": {
+      "pmid": "12765630",
+      "first_author": "Kraijer M",
+      "authors_count": 3,
+      "pubdate": "2003 Jun",
+      "source": "J Feline Med Surg",
+      "title": "The short-term clinical efficacy of amitriptyline in the management of idiopathic feline lower urinary tract disease: a controlled clinical study.",
+      "pubtype": [
+        "Clinical Trial",
+        "Journal Article",
+        "Randomized Controlled Trial",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "12675297": {
+      "pmid": "12675297",
+      "first_author": "Kruger JM",
+      "authors_count": 7,
+      "pubdate": "2003 Mar 15",
+      "source": "J Am Vet Med Assoc",
+      "title": "Randomized controlled trial of the efficacy of short-term amitriptyline administration for treatment of acute, nonobstructive, idiopathic lower urinary tract disease in cats.",
+      "pubtype": [
+        "Clinical Trial",
+        "Journal Article",
+        "Randomized Controlled Trial",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "16616567": {
+      "pmid": "16616567",
+      "first_author": "Buffington CA",
+      "authors_count": 4,
+      "pubdate": "2006 Aug",
+      "source": "J Feline Med Surg",
+      "title": "Clinical evaluation of multimodal environmental modification (MEMO) in the management of cats with idiopathic cystitis.",
+      "pubtype": [
+        "Clinical Trial",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "30736893": {
+      "pmid": "30736893",
+      "first_author": "Westropp JL",
+      "authors_count": 3,
+      "pubdate": "2019 Mar",
+      "source": "Vet Clin North Am Small Anim Pract",
+      "title": "Chronic Lower Urinary Tract Signs in Cats: Current Understanding of Pathophysiology and Management.",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    "8755982": {
+      "pmid": "8755982",
+      "first_author": "Center SA",
+      "authors_count": 12,
+      "pubdate": "1996 Aug 1",
+      "source": "J Am Vet Med Assoc",
+      "title": "Fulminant hepatic failure associated with oral administration of diazepam in 11 cats.",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    "956020": {
+      "pmid": "956020",
+      "first_author": "Harvey JW",
+      "authors_count": 2,
+      "pubdate": "1976 Aug 1",
+      "source": "J Am Vet Med Assoc",
+      "title": "Phenazopyridine toxicosis in the cat.",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    "4683541": {
+      "pmid": "4683541",
+      "first_author": "Schechter RD",
+      "authors_count": 3,
+      "pubdate": "1973 Jan 1",
+      "source": "J Am Vet Med Assoc",
+      "title": "Heinz body hemolytic anemia associated with the use of urinary antiseptics containing methylene blue in the cat.",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    "1509670": {
+      "pmid": "1509670",
+      "first_author": "Rumbeiha WK",
+      "authors_count": 2,
+      "pubdate": "1992 Apr",
+      "source": "Vet Hum Toxicol",
+      "title": "Methylene blue can be used to treat methemoglobinemia in cats without inducing Heinz body hemolytic anemia.",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "9849639": {
+      "pmid": "9849639",
+      "first_author": "Kamimura H",
+      "authors_count": 8,
+      "pubdate": "1998 Oct",
+      "source": "Xenobiotica",
+      "title": "Identification of cytochrome P450 isozymes involved in metabolism of the alpha1-adrenoceptor blocker tamsulosin in human liver microsomes.",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    "8810034": {
+      "pmid": "8810034",
+      "first_author": "Soeishi Y",
+      "authors_count": 6,
+      "pubdate": "1996 Jun",
+      "source": "Xenobiotica",
+      "title": "Absorption, metabolism and excretion of tamsulosin hydrochloride in man.",
+      "pubtype": [
+        "Journal Article"
+      ]
+    },
+    "29522712": {
+      "pmid": "29522712",
+      "first_author": "Amano T",
+      "authors_count": 7,
+      "pubdate": "2018 May",
+      "source": "Biochem Pharmacol",
+      "title": "Identification of enzymes responsible for dantrolene metabolism in the human liver: A clue to uncover the cause of liver injury.",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    "35195476": {
+      "pmid": "35195476",
+      "first_author": "Quimby JM",
+      "authors_count": 13,
+      "pubdate": "2022 Dec",
+      "source": "J Feline Med Surg",
+      "title": "Serum concentrations of gabapentin in cats with chronic kidney disease.",
+      "pubtype": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    "35966899": {
+      "pmid": "35966899",
+      "first_author": "DiCiccio VK",
+      "authors_count": 2,
+      "pubdate": "2022 Jul-Dec",
+      "source": "JFMS Open Rep",
+      "title": "Fluoxetine-induced urinary retention in a cat.",
+      "pubtype": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    "7600909": {
+      "pmid": "7600909",
+      "first_author": "Radulovic LL",
+      "authors_count": 9,
+      "pubdate": "1995 Apr",
+      "source": "Drug Metab Dispos",
+      "title": "Disposition of gabapentin (neurontin) in mice, rats, dogs, and monkeys.",
+      "pubtype": [
+        "Comparative Study",
+        "Journal Article"
+      ]
+    }
+  },
+  "comparative_target_genomics": [
+    {
+      "gene": "TRPV1",
+      "protein_name": "Transient receptor potential cation channel subfamily V member 1",
+      "functional_axis": "sensory_afferent_nociceptor",
+      "therapeutic_context": "Capsaicin/proton/heat C-fiber bladder nociceptor hyperexcitable in feline FIC dorsal root ganglia (Sculptoreanu et al. 2005 PMID:15869946, PMID:15882787)",
+      "coordinate_convention_note": "Human 1-based canonical 839-aa protein (NP_542437.2). Human Glu649 corresponds to rat 838-aa Glu648 (MGDLEFT outer-pore proton sensor; human L648 precedes E649). Feline XP_003996439.1 (841 aa) carries Met549 at human Leu547 (matching canine/murine Met548), the classic vanilloid-pocket species switch.",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_542437.2",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "transient receptor potential cation channel subfamily V member 1 [Homo sapiens]",
+          "length_aa": 839,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "ed2277a5b7e4e7c44a5a8b9cb05f59452041ffcfcca4654de1a91e4705570cda"
+        },
+        "cat": {
+          "accession": "XP_003996439.1",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "transient receptor potential cation channel subfamily V member 1 isoform X1 [Felis catus]",
+          "length_aa": 841,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "b2a4d2422882ac1906852c3707685f771bbfbaaee0bff353822db5c319188a36"
+        },
+        "dog": {
+          "accession": "NP_001003970.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "transient receptor potential cation channel subfamily V member 1 [Canis lupus familiaris]",
+          "length_aa": 840,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "0ce7b1a57dce273619bc0e5041065da35318840a3d74c0eb7b32533b3f5b18d3"
+        },
+        "mouse": {
+          "accession": "NP_001001445.1",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "transient receptor potential cation channel subfamily V member 1 [Mus musculus]",
+          "length_aa": 839,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "89037d086f0700955410bdc1625144613f8091e4bdbb6cd6c4b67ec580bce7f0"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 89.18,
+        "human_vs_dog": 89.29,
+        "human_vs_mouse": 86.89,
+        "cat_vs_dog": 96.91
+      },
+      "cat_conservation_total": "7/8",
+      "cat_conservation_by_domain": {
+        "sensory_vanilloid_pocket": {
+          "conserved": 5,
+          "total": 6,
+          "ratio_str": "5/6"
+        },
+        "sensory_proton_gating": {
+          "conserved": 2,
+          "total": 2,
+          "ratio_str": "2/2"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_pos_1based": 511,
+          "human_aa": "Y",
+          "structural_or_bw_coord": "S3:Y511",
+          "domain_category": "sensory_vanilloid_pocket",
+          "functional_role": "Vanilloid aromatic ring pi-stacking/flip switch Tyr511",
+          "cat_fca126_pos_1based": 513,
+          "cat_aa": "Y",
+          "dog_pos_1based": 512,
+          "dog_aa": "Y",
+          "mouse_pos_1based": 512,
+          "mouse_aa": "Y",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 512,
+          "human_aa": "S",
+          "structural_or_bw_coord": "S3:S512",
+          "domain_category": "sensory_vanilloid_pocket",
+          "functional_role": "Vanilloid neck H-bond Ser512",
+          "cat_fca126_pos_1based": 514,
+          "cat_aa": "S",
+          "dog_pos_1based": 513,
+          "dog_aa": "S",
+          "mouse_pos_1based": 513,
+          "mouse_aa": "S",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 547,
+          "human_aa": "L",
+          "structural_or_bw_coord": "S4:L547_rat_M547",
+          "domain_category": "sensory_vanilloid_pocket",
+          "functional_role": "Species-variable vanilloid hydrophobicity gate Leu547 (-> Met549 in cat, Met548 in dog/mouse)",
+          "cat_fca126_pos_1based": 549,
+          "cat_aa": "M",
+          "dog_pos_1based": 548,
+          "dog_aa": "M",
+          "mouse_pos_1based": 548,
+          "mouse_aa": "M",
+          "conserved_in_cat": false,
+          "substitution_in_cat": "L547M (cat pos 549)"
+        },
+        {
+          "human_pos_1based": 550,
+          "human_aa": "T",
+          "structural_or_bw_coord": "S4:T550",
+          "domain_category": "sensory_vanilloid_pocket",
+          "functional_role": "Vanilloid amide H-bond anchor Thr550",
+          "cat_fca126_pos_1based": 552,
+          "cat_aa": "T",
+          "dog_pos_1based": 551,
+          "dog_aa": "T",
+          "mouse_pos_1based": 551,
+          "mouse_aa": "T",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 551,
+          "human_aa": "N",
+          "structural_or_bw_coord": "S4:N551",
+          "domain_category": "sensory_vanilloid_pocket",
+          "functional_role": "S4 vanilloid pocket polar floor Asn551",
+          "cat_fca126_pos_1based": 553,
+          "cat_aa": "N",
+          "dog_pos_1based": 552,
+          "dog_aa": "N",
+          "mouse_pos_1based": 552,
+          "mouse_aa": "N",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 570,
+          "human_aa": "E",
+          "structural_or_bw_coord": "S4-S5:E570",
+          "domain_category": "sensory_vanilloid_pocket",
+          "functional_role": "S4-S5 linker vanilloid headgroup H-bond/gating transducer Glu570",
+          "cat_fca126_pos_1based": 572,
+          "cat_aa": "E",
+          "dog_pos_1based": 571,
+          "dog_aa": "E",
+          "mouse_pos_1based": 571,
+          "mouse_aa": "E",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 600,
+          "human_aa": "E",
+          "structural_or_bw_coord": "pore:E600",
+          "domain_category": "sensory_proton_gating",
+          "functional_role": "Extracellular acid-sensitization proton sensor Glu600",
+          "cat_fca126_pos_1based": 602,
+          "cat_aa": "E",
+          "dog_pos_1based": 601,
+          "dog_aa": "E",
+          "mouse_pos_1based": 601,
+          "mouse_aa": "E",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 649,
+          "human_aa": "E",
+          "structural_or_bw_coord": "pore:E649_rat_E648",
+          "domain_category": "sensory_proton_gating",
+          "functional_role": "Outer-pore direct proton-activation sensor Glu649 (rat Glu648)",
+          "cat_fca126_pos_1based": 651,
+          "cat_aa": "E",
+          "dog_pos_1based": 650,
+          "dog_aa": "E",
+          "mouse_pos_1based": 649,
+          "mouse_aa": "E",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "P2RX3",
+      "protein_name": "P2X purinoceptor 3",
+      "functional_axis": "sensory_afferent_nociceptor",
+      "therapeutic_context": "Suburothelial ATP-gated mechanosensory nociceptor activated by urothelial stretch-evoked ATP release",
+      "coordinate_convention_note": "Human 1-based canonical 397-aa protein (NP_002550.2; PDB 5SVK ATP-bound & 5YVE AF-219/gefapixant biological trimer, auditing coordinate-supported allosteric contacts Val61 and Asn190); all 4 species share identical 397-aa length and 1-to-1 coordinates.",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_002550.2",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "P2X purinoceptor 3 [Homo sapiens]",
+          "length_aa": 397,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "0ade5cb5055eb17bde6b4f539f3f72f19246f20d8d5ee17be1f1cfac3fba4f44"
+        },
+        "cat": {
+          "accession": "XP_003993411.1",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "P2X purinoceptor 3 isoform X1 [Felis catus]",
+          "length_aa": 397,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "e807a596dc9c805b534e735bf7b8c74c1bf6b60bbf219a103e2828c751bdee86"
+        },
+        "dog": {
+          "accession": "XP_038280235.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "P2X purinoceptor 3 isoform X2 [Canis lupus familiaris]",
+          "length_aa": 397,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "d8afd95e7f75c21c741430452d54024d466809a94c23255161bbbd3f2797d195"
+        },
+        "mouse": {
+          "accession": "NP_663501.2",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "P2X purinoceptor 3 [Mus musculus]",
+          "length_aa": 397,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "45988481d02e86dfbb79211591ebcb3f50d4e74cf918aa2f545cc95a1ee31c74"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 94.21,
+        "human_vs_dog": 94.71,
+        "human_vs_mouse": 93.7,
+        "cat_vs_dog": 97.98
+      },
+      "cat_conservation_total": "9/9",
+      "cat_conservation_by_domain": {
+        "allosteric_antagonist_cleft": {
+          "conserved": 2,
+          "total": 2,
+          "ratio_str": "2/2"
+        },
+        "orthosteric_atp_pocket": {
+          "conserved": 7,
+          "total": 7,
+          "ratio_str": "7/7"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_pos_1based": 61,
+          "human_aa": "V",
+          "structural_or_bw_coord": "5YVE:V61",
+          "domain_category": "allosteric_antagonist_cleft",
+          "functional_role": "Negative allosteric antagonist (AF-219) inner-portal hydrophobic contact Val61",
+          "cat_fca126_pos_1based": 61,
+          "cat_aa": "V",
+          "dog_pos_1based": 61,
+          "dog_aa": "V",
+          "mouse_pos_1based": 61,
+          "mouse_aa": "V",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 63,
+          "human_aa": "K",
+          "structural_or_bw_coord": "5SVK:K63",
+          "domain_category": "orthosteric_atp_pocket",
+          "functional_role": "ATP gamma-phosphate salt-bridge Lys63",
+          "cat_fca126_pos_1based": 63,
+          "cat_aa": "K",
+          "dog_pos_1based": 63,
+          "dog_aa": "K",
+          "mouse_pos_1based": 63,
+          "mouse_aa": "K",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 65,
+          "human_aa": "K",
+          "structural_or_bw_coord": "5SVK:K65",
+          "domain_category": "orthosteric_atp_pocket",
+          "functional_role": "Shared ATP triphosphate & allosteric-cleft anchor Lys65",
+          "cat_fca126_pos_1based": 65,
+          "cat_aa": "K",
+          "dog_pos_1based": 65,
+          "dog_aa": "K",
+          "mouse_pos_1based": 65,
+          "mouse_aa": "K",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 172,
+          "human_aa": "T",
+          "structural_or_bw_coord": "5SVK:T172",
+          "domain_category": "orthosteric_atp_pocket",
+          "functional_role": "Adenine N1/N6 specific H-bond recognition Thr172",
+          "cat_fca126_pos_1based": 172,
+          "cat_aa": "T",
+          "dog_pos_1based": 172,
+          "dog_aa": "T",
+          "mouse_pos_1based": 172,
+          "mouse_aa": "T",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 174,
+          "human_aa": "F",
+          "structural_or_bw_coord": "5SVK:F174",
+          "domain_category": "orthosteric_atp_pocket",
+          "functional_role": "Adenine purine ring pi-stacking Phe174",
+          "cat_fca126_pos_1based": 174,
+          "cat_aa": "F",
+          "dog_pos_1based": 174,
+          "dog_aa": "F",
+          "mouse_pos_1based": 174,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 190,
+          "human_aa": "N",
+          "structural_or_bw_coord": "5YVE:N190",
+          "domain_category": "allosteric_antagonist_cleft",
+          "functional_role": "Lower-body / left-flipper allosteric antagonist H-bond contact Asn190",
+          "cat_fca126_pos_1based": 190,
+          "cat_aa": "N",
+          "dog_pos_1based": 190,
+          "dog_aa": "N",
+          "mouse_pos_1based": 190,
+          "mouse_aa": "N",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 279,
+          "human_aa": "N",
+          "structural_or_bw_coord": "5SVK:N279",
+          "domain_category": "orthosteric_atp_pocket",
+          "functional_role": "Conserved NFR motif beta-phosphate H-bond Asn279",
+          "cat_fca126_pos_1based": 279,
+          "cat_aa": "N",
+          "dog_pos_1based": 279,
+          "dog_aa": "N",
+          "mouse_pos_1based": 279,
+          "mouse_aa": "N",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 281,
+          "human_aa": "R",
+          "structural_or_bw_coord": "5SVK:R281",
+          "domain_category": "orthosteric_atp_pocket",
+          "functional_role": "Conserved NFR motif alpha/gamma-phosphate coordinator Arg281",
+          "cat_fca126_pos_1based": 281,
+          "cat_aa": "R",
+          "dog_pos_1based": 281,
+          "dog_aa": "R",
+          "mouse_pos_1based": 281,
+          "mouse_aa": "R",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 299,
+          "human_aa": "K",
+          "structural_or_bw_coord": "5SVK:K299",
+          "domain_category": "orthosteric_atp_pocket",
+          "functional_role": "Pre-TM2 conserved ATP phosphate salt-bridge Lys299",
+          "cat_fca126_pos_1based": 299,
+          "cat_aa": "K",
+          "dog_pos_1based": 299,
+          "dog_aa": "K",
+          "mouse_pos_1based": 299,
+          "mouse_aa": "K",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "ADRA1A",
+      "protein_name": "Alpha-1A adrenergic receptor",
+      "functional_axis": "urethral_smooth_muscle_gpcr",
+      "therapeutic_context": "Primary pre-prostatic/urethral smooth-muscle alpha-1A target of tamsulosin, prazosin, alfuzosin, and phenoxybenzamine",
+      "coordinate_convention_note": "Human 1-based canonical 466-aa isoform 1 (NP_000671.2; cryo-EM PDB 7YMJ tamsulosin complex). Separates Phe308 (Ballesteros-Weinstein F7.35, Phe in alpha-1A/1D vs Leu in alpha-1B \u2014 direct tamsulosin ethoxybenzene subtype-selectivity gate) from conserved amine-lid Phe312 (F7.39).",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_000671.2",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "alpha-1A adrenergic receptor isoform 1 [Homo sapiens]",
+          "length_aa": 466,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "1e43c78d6315a3dc0ad9dc09a01362cc3af4e2b1d92c816a8b74702648515890"
+        },
+        "cat": {
+          "accession": "XP_011279735.1",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "alpha-1A adrenergic receptor isoform X1 [Felis catus]",
+          "length_aa": 466,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "37172c0cdb791c343d22df6bc36eb9f285ac88affc15b6dfbeca71b084fa6fa3"
+        },
+        "dog": {
+          "accession": "NP_001182772.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "alpha-1A adrenergic receptor [Canis lupus familiaris]",
+          "length_aa": 466,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "3c85ecf77e332628d2661a9c8a4339b1de56f42dd8fe4d4ccbb7df48ed5c760d"
+        },
+        "mouse": {
+          "accession": "NP_001258689.1",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "alpha-1A adrenergic receptor isoform 1 [Mus musculus]",
+          "length_aa": 466,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "25e49ba66f3bec8e7c97106ab354f079da32bcbba7b542c6a058e50e38ee1244"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 94.21,
+        "human_vs_dog": 92.92,
+        "human_vs_mouse": 91.85,
+        "cat_vs_dog": 97.85
+      },
+      "cat_conservation_total": "10/10",
+      "cat_conservation_by_domain": {
+        "orthosteric_gpcr_pocket": {
+          "conserved": 10,
+          "total": 10,
+          "ratio_str": "10/10"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_pos_1based": 106,
+          "human_aa": "D",
+          "structural_or_bw_coord": "BW:D3.32",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM3 protonated-amine salt-bridge anchor Asp106",
+          "cat_fca126_pos_1based": 106,
+          "cat_aa": "D",
+          "dog_pos_1based": 106,
+          "dog_aa": "D",
+          "mouse_pos_1based": 106,
+          "mouse_aa": "D",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 107,
+          "human_aa": "V",
+          "structural_or_bw_coord": "BW:V3.33",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM3 orthosteric hydrophobic wall Val107",
+          "cat_fca126_pos_1based": 107,
+          "cat_aa": "V",
+          "dog_pos_1based": 107,
+          "dog_aa": "V",
+          "mouse_pos_1based": 107,
+          "mouse_aa": "V",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 110,
+          "human_aa": "C",
+          "structural_or_bw_coord": "BW:C3.36",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM3 deep pocket floor Cys110",
+          "cat_fca126_pos_1based": 110,
+          "cat_aa": "C",
+          "dog_pos_1based": 110,
+          "dog_aa": "C",
+          "mouse_pos_1based": 110,
+          "mouse_aa": "C",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 188,
+          "human_aa": "S",
+          "structural_or_bw_coord": "BW:S5.42",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM5 catechol/methoxy H-bond donor Ser188",
+          "cat_fca126_pos_1based": 188,
+          "cat_aa": "S",
+          "dog_pos_1based": 188,
+          "dog_aa": "S",
+          "mouse_pos_1based": 188,
+          "mouse_aa": "S",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 192,
+          "human_aa": "S",
+          "structural_or_bw_coord": "BW:S5.46",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM5 polar H-bond network Ser192",
+          "cat_fca126_pos_1based": 192,
+          "cat_aa": "S",
+          "dog_pos_1based": 192,
+          "dog_aa": "S",
+          "mouse_pos_1based": 192,
+          "mouse_aa": "S",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 285,
+          "human_aa": "W",
+          "structural_or_bw_coord": "BW:W6.48",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM6 CWLPFF toggle-switch Trp285",
+          "cat_fca126_pos_1based": 285,
+          "cat_aa": "W",
+          "dog_pos_1based": 285,
+          "dog_aa": "W",
+          "mouse_pos_1based": 285,
+          "mouse_aa": "W",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 288,
+          "human_aa": "F",
+          "structural_or_bw_coord": "BW:F6.51",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM6 aromatic pi-stacking Phe288",
+          "cat_fca126_pos_1based": 288,
+          "cat_aa": "F",
+          "dog_pos_1based": 288,
+          "dog_aa": "F",
+          "mouse_pos_1based": 288,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 289,
+          "human_aa": "F",
+          "structural_or_bw_coord": "BW:F6.52",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM6 aromatic pocket wall Phe289",
+          "cat_fca126_pos_1based": 289,
+          "cat_aa": "F",
+          "dog_pos_1based": 289,
+          "dog_aa": "F",
+          "mouse_pos_1based": 289,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 308,
+          "human_aa": "F",
+          "structural_or_bw_coord": "7YMJ_BW:F7.35",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM7 alpha-1A/1D vs alpha-1B tamsulosin ethoxybenzene selectivity gate Phe308",
+          "cat_fca126_pos_1based": 308,
+          "cat_aa": "F",
+          "dog_pos_1based": 308,
+          "dog_aa": "F",
+          "mouse_pos_1based": 308,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 312,
+          "human_aa": "F",
+          "structural_or_bw_coord": "7YMJ_BW:F7.39",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM7 conserved amine-lid aromatic gate Phe312",
+          "cat_fca126_pos_1based": 312,
+          "cat_aa": "F",
+          "dog_pos_1based": 312,
+          "dog_aa": "F",
+          "mouse_pos_1based": 312,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "ADRA1D",
+      "protein_name": "Alpha-1D adrenergic receptor",
+      "functional_axis": "urethral_smooth_muscle_gpcr",
+      "therapeutic_context": "Detrusor, intramural distal ureteral & spinal afferent alpha-1D co-target of tamsulosin, prazosin, and alfuzosin",
+      "coordinate_convention_note": "Human 1-based canonical 572-aa protein (NP_000669.1). Relative to ADRA1A, N-terminal extension shifts TM3/TM5 by +70 aa (D176, S258, S262), while a 6-aa longer ICL3 shifts TM6 (CWFPFF motif C360..F365) and TM7 by +76 aa (W361, F364, F365, F384 [F7.35], F388 [F7.39]; murine NP_038488.4 is 6 aa shorter in ICL3/N-term, placing those murine residues at W355..F382). Marked as homologous GPCR pocket positions.",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_000669.1",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "alpha-1D adrenergic receptor [Homo sapiens]",
+          "length_aa": 572,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "c1e8f6aca3c3b64ebe03e5c2dfff0f224679af93562c365d090a3da723be87e2"
+        },
+        "cat": {
+          "accession": "XP_023107195.2",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "alpha-1D adrenergic receptor [Felis catus]",
+          "length_aa": 578,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "d227276f97b059600c0d0181285bd655bdd0eda99c0f258f401d6a88b25d61c0"
+        },
+        "dog": {
+          "accession": "XP_038289148.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "alpha-1D adrenergic receptor [Canis lupus familiaris]",
+          "length_aa": 570,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "0329b6c49b348b81d77b87eec85fb5891420986aa5d2942cb8038286d9165bfc"
+        },
+        "mouse": {
+          "accession": "NP_038488.4",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "alpha-1D adrenergic receptor [Mus musculus]",
+          "length_aa": 562,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "d5e9f10cccd3f3dea65491c9328a52b986fed1372eefaf4b850dad0ddba611c8"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 93.25,
+        "human_vs_dog": 91.61,
+        "human_vs_mouse": 85.31,
+        "cat_vs_dog": 93.25
+      },
+      "cat_conservation_total": "10/10",
+      "cat_conservation_by_domain": {
+        "orthosteric_gpcr_pocket": {
+          "conserved": 10,
+          "total": 10,
+          "ratio_str": "10/10"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_pos_1based": 176,
+          "human_aa": "D",
+          "structural_or_bw_coord": "homolog_BW:D3.32",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "Homologous TM3 amine salt-bridge Asp176",
+          "cat_fca126_pos_1based": 179,
+          "cat_aa": "D",
+          "dog_pos_1based": 177,
+          "dog_aa": "D",
+          "mouse_pos_1based": 170,
+          "mouse_aa": "D",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 177,
+          "human_aa": "V",
+          "structural_or_bw_coord": "homolog_BW:V3.33",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "Homologous TM3 hydrophobic wall Val177",
+          "cat_fca126_pos_1based": 180,
+          "cat_aa": "V",
+          "dog_pos_1based": 178,
+          "dog_aa": "V",
+          "mouse_pos_1based": 171,
+          "mouse_aa": "V",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 180,
+          "human_aa": "C",
+          "structural_or_bw_coord": "homolog_BW:C3.36",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "Homologous TM3 deep pocket Cys180",
+          "cat_fca126_pos_1based": 183,
+          "cat_aa": "C",
+          "dog_pos_1based": 181,
+          "dog_aa": "C",
+          "mouse_pos_1based": 174,
+          "mouse_aa": "C",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 258,
+          "human_aa": "S",
+          "structural_or_bw_coord": "homolog_BW:S5.42",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "Homologous TM5 H-bond Ser258",
+          "cat_fca126_pos_1based": 261,
+          "cat_aa": "S",
+          "dog_pos_1based": 259,
+          "dog_aa": "S",
+          "mouse_pos_1based": 252,
+          "mouse_aa": "S",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 262,
+          "human_aa": "S",
+          "structural_or_bw_coord": "homolog_BW:S5.46",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "Homologous TM5 polar Ser262",
+          "cat_fca126_pos_1based": 265,
+          "cat_aa": "S",
+          "dog_pos_1based": 263,
+          "dog_aa": "S",
+          "mouse_pos_1based": 256,
+          "mouse_aa": "S",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 361,
+          "human_aa": "W",
+          "structural_or_bw_coord": "homolog_BW:W6.48",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "Homologous TM6 CWFPFF toggle-switch Trp361",
+          "cat_fca126_pos_1based": 368,
+          "cat_aa": "W",
+          "dog_pos_1based": 361,
+          "dog_aa": "W",
+          "mouse_pos_1based": 355,
+          "mouse_aa": "W",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 364,
+          "human_aa": "F",
+          "structural_or_bw_coord": "homolog_BW:F6.51",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "Homologous TM6 CWFPFF aromatic Phe364",
+          "cat_fca126_pos_1based": 371,
+          "cat_aa": "F",
+          "dog_pos_1based": 364,
+          "dog_aa": "F",
+          "mouse_pos_1based": 358,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 365,
+          "human_aa": "F",
+          "structural_or_bw_coord": "homolog_BW:F6.52",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "Homologous TM6 CWFPFF aromatic Phe365",
+          "cat_fca126_pos_1based": 372,
+          "cat_aa": "F",
+          "dog_pos_1based": 365,
+          "dog_aa": "F",
+          "mouse_pos_1based": 359,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 384,
+          "human_aa": "F",
+          "structural_or_bw_coord": "homolog_BW:F7.35",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "Homologous TM7 alpha-1A/1D subtype-selectivity Phe384",
+          "cat_fca126_pos_1based": 391,
+          "cat_aa": "F",
+          "dog_pos_1based": 384,
+          "dog_aa": "F",
+          "mouse_pos_1based": 378,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 388,
+          "human_aa": "F",
+          "structural_or_bw_coord": "homolog_BW:F7.39",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "Homologous TM7 amine-lid aromatic Phe388",
+          "cat_fca126_pos_1based": 395,
+          "cat_aa": "F",
+          "dog_pos_1based": 388,
+          "dog_aa": "F",
+          "mouse_pos_1based": 382,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "TACR1",
+      "protein_name": "Substance-P / neurokinin-1 receptor (NK1R)",
+      "functional_axis": "neurogenic_inflammation_gpcr",
+      "therapeutic_context": "Neurogenic bladder inflammation & central pain receptor targeted by feline-approved maropitant (Cerenia)",
+      "coordinate_convention_note": "Human 1-based canonical 407-aa long isoform (NP_001049.1; PDB 6J20/6HLP); 407 aa across all 4 species.",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_001049.1",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "substance-P receptor isoform long [Homo sapiens]",
+          "length_aa": 407,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "c1c101b738eca478ffaa196b2d78ff3e3f458a1c435f855b3daeee103e85eedb"
+        },
+        "cat": {
+          "accession": "XP_003984209.1",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "substance-P receptor [Felis catus]",
+          "length_aa": 407,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "7f68d25bb16295693a003811ff9213919df477be029e3e65a72567fd64c42304"
+        },
+        "dog": {
+          "accession": "NP_001012637.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "substance-P receptor [Canis lupus familiaris]",
+          "length_aa": 407,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "f5544490c714e28b8fcb8acddfc71d09329cd4bd6cd626e028570b011145f9ff"
+        },
+        "mouse": {
+          "accession": "NP_033339.2",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "substance-P receptor [Mus musculus]",
+          "length_aa": 407,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "2ce1b5060e6a065634c0d46d86b81ea509edf53e493b42bb8c9593e8c041af82"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 97.54,
+        "human_vs_dog": 97.54,
+        "human_vs_mouse": 94.59,
+        "cat_vs_dog": 99.51
+      },
+      "cat_conservation_total": "8/8",
+      "cat_conservation_by_domain": {
+        "orthosteric_gpcr_pocket": {
+          "conserved": 8,
+          "total": 8,
+          "ratio_str": "8/8"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_pos_1based": 89,
+          "human_aa": "N",
+          "structural_or_bw_coord": "6J20_BW:N2.61",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM2 polar H-bond pocket Asn89",
+          "cat_fca126_pos_1based": 89,
+          "cat_aa": "N",
+          "dog_pos_1based": 89,
+          "dog_aa": "N",
+          "mouse_pos_1based": 89,
+          "mouse_aa": "N",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 109,
+          "human_aa": "N",
+          "structural_or_bw_coord": "6J20_BW:N3.29",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM3 antagonist H-bond Asn109",
+          "cat_fca126_pos_1based": 109,
+          "cat_aa": "N",
+          "dog_pos_1based": 109,
+          "dog_aa": "N",
+          "mouse_pos_1based": 109,
+          "mouse_aa": "N",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 165,
+          "human_aa": "Q",
+          "structural_or_bw_coord": "6J20_BW:Q4.60",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM4 key maropitant/aprepitant H-bond anchor Gln165",
+          "cat_fca126_pos_1based": 165,
+          "cat_aa": "Q",
+          "dog_pos_1based": 165,
+          "dog_aa": "Q",
+          "mouse_pos_1based": 165,
+          "mouse_aa": "Q",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 197,
+          "human_aa": "H",
+          "structural_or_bw_coord": "6J20_BW:H5.39",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM5 benzhydryl/quinuclidine aromatic His197",
+          "cat_fca126_pos_1based": 197,
+          "cat_aa": "H",
+          "dog_pos_1based": 197,
+          "dog_aa": "H",
+          "mouse_pos_1based": 197,
+          "mouse_aa": "H",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 264,
+          "human_aa": "F",
+          "structural_or_bw_coord": "6J20_BW:F6.51",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM6 deep hydrophobic stacking Phe264",
+          "cat_fca126_pos_1based": 264,
+          "cat_aa": "F",
+          "dog_pos_1based": 264,
+          "dog_aa": "F",
+          "mouse_pos_1based": 264,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 268,
+          "human_aa": "F",
+          "structural_or_bw_coord": "6J20_BW:F6.55",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM6 upper antagonist wall Phe268",
+          "cat_fca126_pos_1based": 268,
+          "cat_aa": "F",
+          "dog_pos_1based": 268,
+          "dog_aa": "F",
+          "mouse_pos_1based": 268,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 271,
+          "human_aa": "P",
+          "structural_or_bw_coord": "6J20_ECL3:P271",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM6/ECL3 turn Pro271",
+          "cat_fca126_pos_1based": 271,
+          "cat_aa": "P",
+          "dog_pos_1based": 271,
+          "dog_aa": "P",
+          "mouse_pos_1based": 271,
+          "mouse_aa": "P",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 287,
+          "human_aa": "Y",
+          "structural_or_bw_coord": "6J20_BW:Y7.35",
+          "domain_category": "orthosteric_gpcr_pocket",
+          "functional_role": "TM7 orthosteric lid Tyr287",
+          "cat_fca126_pos_1based": 287,
+          "cat_aa": "Y",
+          "dog_pos_1based": 287,
+          "dog_aa": "Y",
+          "mouse_pos_1based": 287,
+          "mouse_aa": "Y",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "NR3C1",
+      "protein_name": "Glucocorticoid receptor",
+      "functional_axis": "hpa_stress_nuclear_receptor",
+      "therapeutic_context": "HPA-axis / adrenal cortical stress-response receptor dysregulated in feline FIC (Westropp et al. 2019 PMID:30736893)",
+      "coordinate_convention_note": "Human 1-based canonical 777-aa isoform alpha (NP_000167.1); separates the 4-Cys Zn-finger I DNA-binding structural core from the 5-residue C-terminal steroid ligand-binding domain (LBD) pocket.",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_000167.1",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "glucocorticoid receptor isoform alpha [Homo sapiens]",
+          "length_aa": 777,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "c1fd6a3590b53159505eb6b17dec8d5d5f5e8fbe40b0c075bea4b0b518dcca11"
+        },
+        "cat": {
+          "accession": "NP_001291960.1",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "glucocorticoid receptor [Felis catus]",
+          "length_aa": 780,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "26a3fc502ac5b0ccbfe30d7768484773074b992788281e4786880ff2bfc5d4e3"
+        },
+        "dog": {
+          "accession": "NP_001289757.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "glucocorticoid receptor [Canis lupus familiaris]",
+          "length_aa": 780,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "4afa2253517632dd455c61b3e944c21fa8167827c78a3ad208137e6ca8c3cc68"
+        },
+        "mouse": {
+          "accession": "NP_001348138.1",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "glucocorticoid receptor [Mus musculus]",
+          "length_aa": 792,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "6ce97f124d6b6be2fb2a92aad98bb6337bd096d7356b0071e058032acbc168e5"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 92.95,
+        "human_vs_dog": 93.08,
+        "human_vs_mouse": 88.64,
+        "cat_vs_dog": 95.9
+      },
+      "cat_conservation_total": "9/9",
+      "cat_conservation_by_domain": {
+        "zn_finger_structural_core": {
+          "conserved": 4,
+          "total": 4,
+          "ratio_str": "4/4"
+        },
+        "nuclear_receptor_lbd_pocket": {
+          "conserved": 5,
+          "total": 5,
+          "ratio_str": "5/5"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_pos_1based": 421,
+          "human_aa": "C",
+          "structural_or_bw_coord": "DBD_Zn1:C421",
+          "domain_category": "zn_finger_structural_core",
+          "functional_role": "DBD first Zn-finger coordinating Cys421",
+          "cat_fca126_pos_1based": 424,
+          "cat_aa": "C",
+          "dog_pos_1based": 424,
+          "dog_aa": "C",
+          "mouse_pos_1based": 437,
+          "mouse_aa": "C",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 424,
+          "human_aa": "C",
+          "structural_or_bw_coord": "DBD_Zn1:C424",
+          "domain_category": "zn_finger_structural_core",
+          "functional_role": "DBD first Zn-finger coordinating Cys424",
+          "cat_fca126_pos_1based": 427,
+          "cat_aa": "C",
+          "dog_pos_1based": 427,
+          "dog_aa": "C",
+          "mouse_pos_1based": 440,
+          "mouse_aa": "C",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 438,
+          "human_aa": "C",
+          "structural_or_bw_coord": "DBD_Zn1:C438",
+          "domain_category": "zn_finger_structural_core",
+          "functional_role": "DBD first Zn-finger coordinating Cys438",
+          "cat_fca126_pos_1based": 441,
+          "cat_aa": "C",
+          "dog_pos_1based": 441,
+          "dog_aa": "C",
+          "mouse_pos_1based": 454,
+          "mouse_aa": "C",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 441,
+          "human_aa": "C",
+          "structural_or_bw_coord": "DBD_Zn1:C441",
+          "domain_category": "zn_finger_structural_core",
+          "functional_role": "DBD first Zn-finger coordinating Cys441",
+          "cat_fca126_pos_1based": 444,
+          "cat_aa": "C",
+          "dog_pos_1based": 444,
+          "dog_aa": "C",
+          "mouse_pos_1based": 457,
+          "mouse_aa": "C",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 564,
+          "human_aa": "N",
+          "structural_or_bw_coord": "LBD:N564",
+          "domain_category": "nuclear_receptor_lbd_pocket",
+          "functional_role": "LBD C11-hydroxyl steroid H-bond anchor Asn564",
+          "cat_fca126_pos_1based": 567,
+          "cat_aa": "N",
+          "dog_pos_1based": 567,
+          "dog_aa": "N",
+          "mouse_pos_1based": 579,
+          "mouse_aa": "N",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 570,
+          "human_aa": "Q",
+          "structural_or_bw_coord": "LBD:Q570",
+          "domain_category": "nuclear_receptor_lbd_pocket",
+          "functional_role": "LBD A-ring C3-ketone H-bond Gln570",
+          "cat_fca126_pos_1based": 573,
+          "cat_aa": "Q",
+          "dog_pos_1based": 573,
+          "dog_aa": "Q",
+          "mouse_pos_1based": 585,
+          "mouse_aa": "Q",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 611,
+          "human_aa": "R",
+          "structural_or_bw_coord": "LBD:R611",
+          "domain_category": "nuclear_receptor_lbd_pocket",
+          "functional_role": "LBD A-ring C3-ketone H-bond Arg611",
+          "cat_fca126_pos_1based": 614,
+          "cat_aa": "R",
+          "dog_pos_1based": 614,
+          "dog_aa": "R",
+          "mouse_pos_1based": 626,
+          "mouse_aa": "R",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 642,
+          "human_aa": "Q",
+          "structural_or_bw_coord": "LBD:Q642",
+          "domain_category": "nuclear_receptor_lbd_pocket",
+          "functional_role": "LBD D-ring C17-alpha-OH H-bond Gln642",
+          "cat_fca126_pos_1based": 645,
+          "cat_aa": "Q",
+          "dog_pos_1based": 645,
+          "dog_aa": "Q",
+          "mouse_pos_1based": 657,
+          "mouse_aa": "Q",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 739,
+          "human_aa": "T",
+          "structural_or_bw_coord": "LBD:T739",
+          "domain_category": "nuclear_receptor_lbd_pocket",
+          "functional_role": "LBD C20/C21 side-chain polar contact Thr739",
+          "cat_fca126_pos_1based": 742,
+          "cat_aa": "T",
+          "dog_pos_1based": 742,
+          "dog_aa": "T",
+          "mouse_pos_1based": 754,
+          "mouse_aa": "T",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        }
+      ]
+    },
+    {
+      "gene": "SLC6A4",
+      "protein_name": "Sodium-dependent serotonin transporter (SERT)",
+      "functional_axis": "central_monoamine_transporter",
+      "therapeutic_context": "Central S1 antidepressant binding site targeted by fluoxetine, amitriptyline, clomipramine, and trazodone",
+      "coordinate_convention_note": "Human 1-based canonical 630-aa transporter (NP_001036.1; cryo-EM/X-ray PDB 5I6X/5I71); identical 630-aa length across all 4 species, with Ile172 conserved in human, cat, dog, and mouse.",
+      "ortholog_provenance": {
+        "human": {
+          "accession": "NP_001036.1",
+          "organism": "Homo sapiens",
+          "taxid": 9606,
+          "definition": "sodium-dependent serotonin transporter [Homo sapiens]",
+          "length_aa": 630,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "08ab69187b319cff68eba5e95e6d06f77a7a8e75e4b1a83c000f7ed2c160d37f"
+        },
+        "cat": {
+          "accession": "XP_044900342.1",
+          "organism": "Felis catus",
+          "taxid": 9685,
+          "definition": "sodium-dependent serotonin transporter isoform X1 [Felis catus]",
+          "length_aa": 630,
+          "curated_status": "XP_model_refseq",
+          "low_quality_flag": false,
+          "sequence_sha256": "aee45c13de438aa5fb2f45eb3f3c76735c6d10aeaecd3b632c1c32f122cf4bd3"
+        },
+        "dog": {
+          "accession": "NP_001104241.1",
+          "organism": "Canis lupus familiaris",
+          "taxid": 9615,
+          "definition": "sodium-dependent serotonin transporter [Canis lupus familiaris]",
+          "length_aa": 630,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "7f1fc3be6da7e0f8dd7ab9a31ce15ba72284ab299aabdb4a0cf11556e979a3b6"
+        },
+        "mouse": {
+          "accession": "NP_034614.2",
+          "organism": "Mus musculus",
+          "taxid": 10090,
+          "definition": "sodium-dependent serotonin transporter [Mus musculus]",
+          "length_aa": 630,
+          "curated_status": "NP_curated",
+          "low_quality_flag": false,
+          "sequence_sha256": "38cd9fe76804a7211aecc5267871121fc6e03e156e72d2dfa8dc2a5cf239365a"
+        }
+      },
+      "full_protein_identity_pct": {
+        "human_vs_cat_fca126": 93.97,
+        "human_vs_dog": 93.49,
+        "human_vs_mouse": 92.54,
+        "cat_vs_dog": 94.29
+      },
+      "cat_conservation_total": "9/9",
+      "cat_conservation_by_domain": {
+        "transporter_s1_orthosteric_pocket": {
+          "conserved": 9,
+          "total": 9,
+          "ratio_str": "9/9"
+        }
+      },
+      "site_alignments": [
+        {
+          "human_pos_1based": 95,
+          "human_aa": "Y",
+          "structural_or_bw_coord": "5I6X_S1:Y95",
+          "domain_category": "transporter_s1_orthosteric_pocket",
+          "functional_role": "TM1 S1 floor gating Tyr95",
+          "cat_fca126_pos_1based": 95,
+          "cat_aa": "Y",
+          "dog_pos_1based": 95,
+          "dog_aa": "Y",
+          "mouse_pos_1based": 95,
+          "mouse_aa": "Y",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 98,
+          "human_aa": "D",
+          "structural_or_bw_coord": "5I6X_S1:D98",
+          "domain_category": "transporter_s1_orthosteric_pocket",
+          "functional_role": "TM1 protonated-amine salt-bridge Asp98",
+          "cat_fca126_pos_1based": 98,
+          "cat_aa": "D",
+          "dog_pos_1based": 98,
+          "dog_aa": "D",
+          "mouse_pos_1based": 98,
+          "mouse_aa": "D",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 172,
+          "human_aa": "I",
+          "structural_or_bw_coord": "5I6X_S1:I172",
+          "domain_category": "transporter_s1_orthosteric_pocket",
+          "functional_role": "TM3 central hydrophobic SSRI potency gate Ile172 (conserved Ile172 across human/cat/dog/mouse)",
+          "cat_fca126_pos_1based": 172,
+          "cat_aa": "I",
+          "dog_pos_1based": 172,
+          "dog_aa": "I",
+          "mouse_pos_1based": 172,
+          "mouse_aa": "I",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 176,
+          "human_aa": "Y",
+          "structural_or_bw_coord": "5I6X_S1:Y176",
+          "domain_category": "transporter_s1_orthosteric_pocket",
+          "functional_role": "TM3 aromatic extracellular-gate lid Tyr176",
+          "cat_fca126_pos_1based": 176,
+          "cat_aa": "Y",
+          "dog_pos_1based": 176,
+          "dog_aa": "Y",
+          "mouse_pos_1based": 176,
+          "mouse_aa": "Y",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 335,
+          "human_aa": "F",
+          "structural_or_bw_coord": "5I6X_S1:F335",
+          "domain_category": "transporter_s1_orthosteric_pocket",
+          "functional_role": "TM6a S1 extracellular gate Phe335",
+          "cat_fca126_pos_1based": 335,
+          "cat_aa": "F",
+          "dog_pos_1based": 335,
+          "dog_aa": "F",
+          "mouse_pos_1based": 335,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 336,
+          "human_aa": "S",
+          "structural_or_bw_coord": "5I6X_S1:S336",
+          "domain_category": "transporter_s1_orthosteric_pocket",
+          "functional_role": "TM6 Na1/Cl- coupling Ser336",
+          "cat_fca126_pos_1based": 336,
+          "cat_aa": "S",
+          "dog_pos_1based": 336,
+          "dog_aa": "S",
+          "mouse_pos_1based": 336,
+          "mouse_aa": "S",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 341,
+          "human_aa": "F",
+          "structural_or_bw_coord": "5I6X_S1:F341",
+          "domain_category": "transporter_s1_orthosteric_pocket",
+          "functional_role": "TM6b S1 aromatic cradle Phe341",
+          "cat_fca126_pos_1based": 341,
+          "cat_aa": "F",
+          "dog_pos_1based": 341,
+          "dog_aa": "F",
+          "mouse_pos_1based": 341,
+          "mouse_aa": "F",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 438,
+          "human_aa": "S",
+          "structural_or_bw_coord": "5I6X_S1:S438",
+          "domain_category": "transporter_s1_orthosteric_pocket",
+          "functional_role": "TM8 S1 subsite B polar contact Ser438",
+          "cat_fca126_pos_1based": 438,
+          "cat_aa": "S",
+          "dog_pos_1based": 438,
+          "dog_aa": "S",
+          "mouse_pos_1based": 438,
+          "mouse_aa": "S",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        },
+        {
+          "human_pos_1based": 497,
+          "human_aa": "T",
+          "structural_or_bw_coord": "5I6X_S1:T497",
+          "domain_category": "transporter_s1_orthosteric_pocket",
+          "functional_role": "TM10 halogen/trifluoromethyl pocket Thr497",
+          "cat_fca126_pos_1based": 497,
+          "cat_aa": "T",
+          "dog_pos_1based": 497,
+          "dog_aa": "T",
+          "mouse_pos_1based": 497,
+          "mouse_aa": "T",
+          "conserved_in_cat": true,
+          "substitution_in_cat": null
+        }
+      ]
+    }
+  ],
+  "geo_feline_fic_bladder_omics_audit": {
+    "retrieval_date_utc": "2026-12-20",
+    "database": "NCBI GEO DataSets (gds)",
+    "queries_executed": [
+      {
+        "query_id": "Q1_primary_fic_urothelial",
+        "term": "\"Felis catus\"[Organism] AND (\"cystitis\" OR \"FIC\" OR \"FLUTD\" OR \"urothelium\" OR \"urothelial\" OR \"urinary bladder\" OR \"lower urinary tract\")",
+        "querytranslation": "\"Felis catus\"[Organism] AND (\"cystitis\"[All Fields] OR \"FIC\"[All Fields] OR \"urothelium\"[All Fields] OR \"urothelial\"[All Fields] OR \"urinary bladder\"[All Fields] OR \"lower urinary tract\"[All Fields])",
+        "errorlist": {
+          "phrasesnotfound": [
+            "FLUTD"
+          ],
+          "fieldsnotfound": []
+        },
+        "warninglist": {
+          "phrasesignored": [],
+          "quotedphrasesnotfound": [
+            "\"FLUTD\""
+          ],
+          "outputmessages": []
+        },
+        "total_gds_records_returned": 0
+      },
+      {
+        "query_id": "Q2_urinary_rnaseq_filter",
+        "term": "\"Felis catus\"[Organism] AND (\"cystitis\" OR \"bladder\" OR \"urinary\" OR \"urothelial\") AND \"Expression profiling by high throughput sequencing\"[DataSet Type]",
+        "querytranslation": "\"Felis catus\"[Organism] AND (\"cystitis\"[All Fields] OR \"bladder\"[All Fields] OR \"urinary\"[All Fields] OR \"urothelial\"[All Fields]) AND \"Expression profiling by high throughput sequencing\"[DataSet Type]",
+        "errorlist": {},
+        "warninglist": {},
+        "total_gds_records_returned": 0
+      },
+      {
+        "query_id": "Q3_expanded_sensitivity_urinary_obstruction",
+        "term": "\"Felis catus\"[Organism] AND (\"bladder\" OR \"urethra\" OR \"urethral\" OR \"urine\" OR \"urinary\" OR \"obstruction\" OR \"urothel*\" OR \"urolithiasis\")",
+        "querytranslation": "\"Felis catus\"[Organism] AND (\"bladder\"[All Fields] OR \"urethra\"[All Fields] OR \"urethral\"[All Fields] OR \"urine\"[All Fields] OR \"urinary\"[All Fields] OR \"obstruction\"[All Fields] OR \"urothel*\"[All Fields] OR \"urolithiasis\"[All Fields])",
+        "errorlist": {},
+        "warninglist": {},
+        "total_gds_records_returned": 5
+      }
+    ],
+    "sensitivity_series_classifications": [
+      {
+        "accession": "GSE121156",
+        "n_samples": 4,
+        "assay": "Non-coding RNA profiling by high throughput sequencing",
+        "eligibility": "EXCLUDED_FROM_PRIMARY_FIC_UROTHELIAL_TRANSCRIPTOMICS",
+        "reason": "Profiles urinary exosomal miRNAs associated with feline/canine renal disease rather than FIC bladder/urothelial mRNA expression."
+      },
+      {
+        "accession": "GSE223748",
+        "n_samples": 15043,
+        "assay": "Methylation profiling by array",
+        "eligibility": "EXCLUDED",
+        "reason": "Mammalian Methylation Consortium DNA methylation array (feline blood/liver samples), not bladder/FIC RNA-seq."
+      },
+      {
+        "accession": "GSE255296",
+        "n_samples": 29,
+        "assay": "Expression profiling by high throughput sequencing",
+        "eligibility": "EXCLUDED",
+        "reason": "Feline MYBPC3-associated hypertrophic cardiomyopathy interventricular septum snRNA-seq (matched on generic word 'obstruction' in LVOT obstruction)."
+      }
+    ],
+    "cached_healthy_baseline_organ_check": {
+      "GSE162142_feline_organs_sampled": [
+        "Kidney",
+        "Liver",
+        "Lung",
+        "Spleen",
+        "Skeletal-muscle",
+        "Heart",
+        "Adipose"
+      ],
+      "GSE43013_feline_organs_sampled": [
+        "Liver",
+        "Kidney",
+        "Brain"
+      ],
+      "urinary_bladder_sampled_in_cached_baselines": false
+    },
+    "eligible_primary_feline_fic_or_bladder_rnaseq_series_n": 0,
+    "conclusion": "No eligible primary feline FIC or urinary-bladder/urothelial transcriptomic RNA-seq series was identified within the recorded NCBI GEO search boundaries as of 2026-12-20 (and neither GSE162142 nor GSE43013 sampled feline urinary bladder). In accordance with NioLiv epistemic guardrails, no renal, rodent, or human interstitial-cystitis matrix is substituted as surrogate feline bladder data."
+  },
+  "fic_pharmacology_triage": {
+    "non_overlap_audit": {
+      "prior_base_library_n": 161,
+      "prior_project1f_extension_n": 8,
+      "prior_project1d_extension_n": 6,
+      "prior_total_n": 175,
+      "project1e_new_compounds_n": 6,
+      "new_total_unique_corpus_n": 181,
+      "overlap_checked_by": [
+        "canonical_id",
+        "normalized_id",
+        "wl_canonical_graph_sha256",
+        "pubchem_cid"
+      ],
+      "duplicate_conflicts_found": 0
+    },
+    "compounds": [
+      {
+        "id": "tamsulosin",
+        "name": "Tamsulosin (Flomax)",
+        "drug_class": "Uroselective alpha-1A / alpha-1D adrenergic receptor antagonist",
+        "primary_targets": [
+          "ADRA1A",
+          "ADRA1D"
+        ],
+        "pubchem_cid": 129211,
+        "formula": "C20H28N2O5S",
+        "mw": 408.51,
+        "inchikey": "DRHKJLXJIQTDTD-OAHLLOKOSA-N",
+        "connectivity_smiles": "CCOC1=CC=CC=C1OCCNC(C)CC2=CC(=C(C=C2)OC)S(=O)(=O)N",
+        "isomeric_smiles": "CCOC1=CC=CC=C1OCCN[C@H](C)CC2=CC(=C(C=C2)OC)S(=O)(=O)N",
+        "wl_graph_sha256": "e508a7284dd379b892d25c2158baa677da6cb1d909a885e0158a6513eaad5bd7",
+        "parent_only_prediction": {
+          "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "parent_triggered_flags": [],
+          "inferred_ionic_class": "cation",
+          "estimated_logP": 2.458,
+          "estimated_TPSA": 134.02,
+          "likely_renal_clearance_ckd_adjust_flag": false,
+          "ml_all_pathway_prob": 0.0862,
+          "ml_glucuronidation_prob": 0.0531
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "HIGH_RISK_PHASE1_PRODRUG_METABOLIC_TRAP",
+          "prometabolite_category": "TIER1_HIDDEN_PRO_METABOLITE_BLINDSPOT",
+          "n_tier1_hidden_traps": 2,
+          "n_tier2_oxidative_watches": 1,
+          "unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "tier1_reactions": [
+            {
+              "reaction": "aryl_O_deethylation",
+              "metabolite_formula": "C18H24N2O5S",
+              "metabolite_graph_wl_hash": "b340dc52bfc19dd92c82159989dde0172d97f7d401883dc0db90b9f904160160",
+              "newly_unmasked_flags": [
+                "UGT1A6_planar_or_polyphenol"
+              ]
+            },
+            {
+              "reaction": "aryl_O_demethylation",
+              "metabolite_formula": "C19H26N2O5S",
+              "metabolite_graph_wl_hash": "ae780d209e49a4600178bc7d3827d781e6eec38dbce2e137320cadffe3d26f53",
+              "newly_unmasked_flags": [
+                "UGT1A6_planar_or_polyphenol"
+              ]
+            }
+          ],
+          "tier2_reactions": [
+            {
+              "reaction": "aryl_O_cyclic_or_branched_ether_dealkylation",
+              "metabolite_formula": "C8H10O2",
+              "metabolite_graph_wl_hash": "c9e9276ee06770b047c646564630fe0ad776805967fff47bfd95139015ad37ba",
+              "newly_unmasked_flags": [
+                "UGT1A6_planar_or_polyphenol"
+              ]
+            }
+          ],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "Human uroselective alpha-1A/1D antagonist; used extra-label in cats for ureteral calculi and occasionally urethral spasm, with no FDA-approved feline veterinary label or randomized FIC/UO recurrence efficacy clearance.",
+          "published_feline_pk_or_clinical_studies": "In a prospective urodynamic study of 5 healthy male cats, oral tamsulosin did not produce a consistent reduction in urethral pressure profile parameters (Wang et al. 2024 PMID:38381462; physiological healthy-cat urodynamics kept distinct from clinical FIC/urethral obstruction or ureteral calculi cohorts).",
+          "native_classifier_and_prometabolite_prediction": "Parent scores LOW_FELINE_CONJUGATION_DEFICIENCY_RISK (0 parent flags), BUT Phase I scanning unmasks 2 Tier-1 hidden phenolic traps (aryl_O_deethylation -> C18H24N2O5S and aryl_O_demethylation -> C19H26N2O5S, both flagging UGT1A6_planar_or_polyphenol and escalating effective tier to HIGH_RISK_PHASE1_PRODRUG_METABOLIC_TRAP \u2014 note tamsulosin is an active parent drug, not a pharmacological prodrug, under this inherited alert enum) plus 1 Tier-2 2-ethoxyphenol ether-cleavage watch (C8H10O2).",
+          "curated_mechanistic_hypothesis": "Although feline ADRA1A (10/10, including Phe308 [F7.35]) and ADRA1D (10/10, Phe384) pockets are 100% conserved, human CYP3A4/CYP2D6 clearance of tamsulosin (Kamimura et al. 1998 PMID:9849639; Soeishi et al. 1996 PMID:8810034) generates O-deethylated (M-1, C18H24N2O5S) and O-demethylated (M-4, C19H26N2O5S; distinct from AM-1 o-ethoxyphenoxyacetic acid) phenolic metabolites that undergo extensive Phase II glucuronide and sulfate conjugation prior to renal excretion \u2014 predicting potential feline phenolic-metabolite accumulation and hypotension risk under UGT1A6 loss and sulfation saturation."
+        }
+      },
+      {
+        "id": "alfuzosin",
+        "name": "Alfuzosin (Uroxatral)",
+        "drug_class": "Quinazoline alpha-1 adrenergic receptor antagonist",
+        "primary_targets": [
+          "ADRA1A",
+          "ADRA1D"
+        ],
+        "pubchem_cid": 2092,
+        "formula": "C19H27N5O4",
+        "mw": 389.45,
+        "inchikey": "WNMJYKCGWZFFKR-UHFFFAOYSA-N",
+        "connectivity_smiles": "CN(CCCNC(=O)C1CCCO1)C2=NC3=CC(=C(C=C3C(=N2)N)OC)OC",
+        "isomeric_smiles": "CN(CCCNC(=O)C1CCCO1)C2=NC3=CC(=C(C=C3C(=N2)N)OC)OC",
+        "wl_graph_sha256": "3c23b31b9849ec47a5b36ef80ae412f03435504a19ee3ccd558eee6aacdcd5b5",
+        "parent_only_prediction": {
+          "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "parent_triggered_flags": [],
+          "inferred_ionic_class": "neutral",
+          "estimated_logP": 0.278,
+          "estimated_TPSA": 111.83,
+          "likely_renal_clearance_ckd_adjust_flag": true,
+          "ml_all_pathway_prob": 0.0659,
+          "ml_glucuronidation_prob": 0.035
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "HIGH_RISK_PHASE1_PRODRUG_METABOLIC_TRAP",
+          "prometabolite_category": "TIER1_HIDDEN_PRO_METABOLITE_BLINDSPOT",
+          "n_tier1_hidden_traps": 2,
+          "n_tier2_oxidative_watches": 0,
+          "unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "tier1_reactions": [
+            {
+              "reaction": "aryl_O_demethylation",
+              "metabolite_formula": "C18H25N5O4",
+              "metabolite_graph_wl_hash": "0ce4a3674a3ef2c7b9a9c81cb7a7d1373086e974a31394fb59669c7406774868",
+              "newly_unmasked_flags": [
+                "UGT1A6_planar_or_polyphenol"
+              ]
+            },
+            {
+              "reaction": "aryl_O_demethylation",
+              "metabolite_formula": "C18H25N5O4",
+              "metabolite_graph_wl_hash": "ea4d2db9b5ba372f3b4bdbe833e63a4a64a3bfbf4ec773364b97cf04a2406aca",
+              "newly_unmasked_flags": [
+                "UGT1A6_planar_or_polyphenol"
+              ]
+            }
+          ],
+          "tier2_reactions": [],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "Human 6,7-dimethoxyquinazoline alpha-1 antagonist used off-label in limited veterinary urethral-spasm protocols; no feline regulatory approval or randomized feline recurrent-UO trial demonstrating efficacy.",
+          "published_feline_pk_or_clinical_studies": "Limited observational/experimental feline urethral pressure reports exist without published feline Phase I/II metabolite pharmacokinetics or controlled FIC recurrence trials.",
+          "native_classifier_and_prometabolite_prediction": "Parent scores LOW_FELINE_CONJUGATION_DEFICIENCY_RISK (0 parent flags), BUT Phase I scanning unmasks 2 regioisomeric Tier-1 hidden phenolic traps (C6- and C7-aryl_O_demethylation -> C18H25N5O4, flagging UGT1A6_planar_or_polyphenol and escalating effective tier to HIGH_RISK_PHASE1_PRODRUG_METABOLIC_TRAP on an active parent drug) with 0 Tier-2 watches.",
+          "curated_mechanistic_hypothesis": "Alfuzosin shares the exact 6,7-dimethoxyquinazoline core of prazosin: hepatic CYP3A4 O-demethylation unmasks catechol/guaiacol-like phenolic quinazolines (C18H25N5O4) normally cleared via glucuronidation/sulfation, representing the same computational feline UGT1A6 metabolic watch as prazosin."
+        }
+      },
+      {
+        "id": "phenoxybenzamine",
+        "name": "Phenoxybenzamine (Dibenzyline)",
+        "drug_class": "Irreversible covalent haloalkylamine alpha-1 / alpha-2 adrenergic antagonist",
+        "primary_targets": [
+          "ADRA1A",
+          "ADRA1D"
+        ],
+        "pubchem_cid": 4768,
+        "formula": "C18H22ClNO",
+        "mw": 303.83,
+        "inchikey": "QZVCTJOXCFMACW-UHFFFAOYSA-N",
+        "connectivity_smiles": "CC(COC1=CC=CC=C1)N(CCCl)CC2=CC=CC=C2",
+        "isomeric_smiles": "CC(COC1=CC=CC=C1)N(CCCl)CC2=CC=CC=C2",
+        "wl_graph_sha256": "4298eaa8c9915dbe8d867f8b95d95c41b4a7a95b407e54efc60009555430d58f",
+        "parent_only_prediction": {
+          "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "parent_triggered_flags": [],
+          "inferred_ionic_class": "cation",
+          "estimated_logP": 5.25,
+          "estimated_TPSA": 12.47,
+          "likely_renal_clearance_ckd_adjust_flag": false,
+          "ml_all_pathway_prob": 0.2987,
+          "ml_glucuronidation_prob": 0.2776
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "prometabolite_category": "TIER2_OXIDATIVE_WATCH",
+          "n_tier1_hidden_traps": 0,
+          "n_tier2_oxidative_watches": 3,
+          "unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "tier1_reactions": [],
+          "tier2_reactions": [
+            {
+              "reaction": "aryl_O_cyclic_or_branched_ether_dealkylation",
+              "metabolite_formula": "C6H6O",
+              "metabolite_graph_wl_hash": "ce61efd0bfaad3466083d270bce31b921e84d59c4252475de366a7ad6601299b",
+              "newly_unmasked_flags": [
+                "UGT1A6_planar_or_polyphenol"
+              ]
+            },
+            {
+              "reaction": "phenyl_para_hydroxylation",
+              "metabolite_formula": "C18H22ClNO2",
+              "metabolite_graph_wl_hash": "2e4d648f242d9f760dade6f7c895f68644336f6dfead04a3d30a927e950be44a",
+              "newly_unmasked_flags": [
+                "UGT1A6_planar_or_polyphenol"
+              ]
+            },
+            {
+              "reaction": "phenyl_para_hydroxylation",
+              "metabolite_formula": "C18H22ClNO2",
+              "metabolite_graph_wl_hash": "99bd6b02288284148558fcc4f27d2ff57bb00cb9b2e7f07b002ab0a0d2f5abdd",
+              "newly_unmasked_flags": [
+                "UGT1A6_planar_or_polyphenol"
+              ]
+            }
+          ],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "Legacy extra-label veterinary irreversible alpha-antagonist used for feline post-obstructive internal urethral sphincter spasm (3-5 day onset to peak irreversible blockade; reflex tachycardia and systemic hypotension precautions).",
+          "published_feline_pk_or_clinical_studies": "Evaluated in classic experimental feline urethral pressure studies alongside striated-sphincter relaxants, but lacks placebo-controlled feline clinical trials demonstrating reduced UO recurrence.",
+          "native_classifier_and_prometabolite_prediction": "Parent scores LOW_FELINE_CONJUGATION_DEFICIENCY_RISK with 0 Tier-1 traps and 3 Tier-2 oxidative watches (1 branched aryl-ether cleavage -> phenol C6H6O + 2 unblocked phenyl para-hydroxylation regioisomers -> C18H22ClNO2 on the phenoxy and N-benzyl rings).",
+          "curated_mechanistic_hypothesis": "Avoids immediate Tier-1 aryl-methoxy O-demethylation (unlike prazosin, alfuzosin, and tamsulosin), acting primarily via non-enzymatic intramolecular cyclization to a covalent ethylenimonium/aziridinium species, though CYP aryl hydroxylation and ether cleavage to phenol (captured by the 3 Tier-2 watches) plus prolonged irreversible vascular alpha-blockade require clinical caution in hypovolemic post-obstructive cats."
+        }
+      },
+      {
+        "id": "dantrolene",
+        "name": "Dantrolene (Dantrium)",
+        "drug_class": "Sarcoplasmic reticulum RYR1 skeletal muscle relaxant (external striated urethral sphincter)",
+        "primary_targets": [
+          "RYR1_striated_external_urethral_sphincter"
+        ],
+        "pubchem_cid": 6914273,
+        "formula": "C14H10N4O5",
+        "mw": 314.25,
+        "inchikey": "OZOMQRBLCMDCEG-VIZOYTHASA-N",
+        "connectivity_smiles": "C1C(=O)NC(=O)N1N=CC2=CC=C(O2)C3=CC=C(C=C3)[N+](=O)[O-]",
+        "isomeric_smiles": "C1C(=O)NC(=O)N1/N=C/C2=CC=C(O2)C3=CC=C(C=C3)[N+](=O)[O-]",
+        "wl_graph_sha256": "6c5b83952ee8fb247133b71da3383eeb4acc0ae42cd736dad042be746e04ff69",
+        "parent_only_prediction": {
+          "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "parent_triggered_flags": [],
+          "inferred_ionic_class": "cation",
+          "estimated_logP": -1.504,
+          "estimated_TPSA": 117.6,
+          "likely_renal_clearance_ckd_adjust_flag": true,
+          "ml_all_pathway_prob": 0.3363,
+          "ml_glucuronidation_prob": 0.1143
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "prometabolite_category": "CLEAN_PARENT_AND_PHASE1",
+          "n_tier1_hidden_traps": 0,
+          "n_tier2_oxidative_watches": 0,
+          "unmasked_flags": [],
+          "tier1_reactions": [],
+          "tier2_reactions": [],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "Skeletal muscle relaxant carrying a human FDA boxed warning for idiosyncratic/dose-related hepatotoxicity; historically used extra-label in cats to relax the distal striated external urethral sphincter while avoiding oral diazepam, though feline hepatic monitoring is advised.",
+          "published_feline_pk_or_clinical_studies": "Demonstrated striated distal-urethral pressure reduction in experimental feline urodynamic models, without modern randomized feline post-UO recurrence trials.",
+          "native_classifier_and_prometabolite_prediction": "Neutral (E)-dantrolene (CID 6914273, C14H10N4O5; distinct from dantrolene anion CID 2951 [C14H9N4O5-] and sodium salt CID 6604100) scores LOW_FELINE_CONJUGATION_DEFICIENCY_RISK with 0 parent flags, 0 Tier-1 traps, and 0 Tier-2 watches (4-nitrophenyl-substituted furan + hydantoin has no aryl-alkyl ether, ester, or unblocked mono-phenyl ring; zero scanner flags reflect only absence of those modeled operators, NOT clearance of reductive hepatic liabilities).",
+          "curated_mechanistic_hypothesis": "Dantrolene features a 4-nitrophenyl-substituted furan linked via an acylhydrazone-like =N-N< hydantoin bridge (not a direct 5-nitrofuran). In human liver, alongside 5-hydroxydantrolene oxidation, nitroreduction generates aminodantrolene (a primary arylamine Ar-NH2) detoxified by NAT2 N-acetylation to acetamidodantrolene (Amano et al. 2018 PMID:29522712) \u2014 directly colliding with complete feline NAT2 loss (cats retain only NAT1; FC-03), providing a mechanistic rationale for feline hepatic/oxidative caution despite 0 UGT-scanner alerts."
+        }
+      },
+      {
+        "id": "oxybutynin",
+        "name": "Oxybutynin (Ditropan)",
+        "drug_class": "Antimuscarinic (CHRM3 / CHRM2) detrusor smooth-muscle antispasmodic",
+        "primary_targets": [
+          "CHRM3_detrusor_antimuscarinic"
+        ],
+        "pubchem_cid": 4634,
+        "formula": "C22H31NO3",
+        "mw": 357.49,
+        "inchikey": "XIQVNETUBQGFHX-UHFFFAOYSA-N",
+        "connectivity_smiles": "CCN(CC)CC#CCOC(=O)C(C1CCCCC1)(C2=CC=CC=C2)O",
+        "isomeric_smiles": "CCN(CC)CC#CCOC(=O)C(C1CCCCC1)(C2=CC=CC=C2)O",
+        "wl_graph_sha256": "a6f9d719d78e134b58f89c28dec52a0e492ed976c455632577ffa64ba07909c0",
+        "parent_only_prediction": {
+          "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "parent_triggered_flags": [],
+          "inferred_ionic_class": "cation",
+          "estimated_logP": 4.742,
+          "estimated_TPSA": 49.77,
+          "likely_renal_clearance_ckd_adjust_flag": false,
+          "ml_all_pathway_prob": 0.1719,
+          "ml_glucuronidation_prob": 0.1274
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "prometabolite_category": "TIER2_OXIDATIVE_WATCH",
+          "n_tier1_hidden_traps": 0,
+          "n_tier2_oxidative_watches": 1,
+          "unmasked_flags": [
+            "UGT1A6_planar_or_polyphenol"
+          ],
+          "tier1_reactions": [],
+          "tier2_reactions": [
+            {
+              "reaction": "phenyl_para_hydroxylation",
+              "metabolite_formula": "C22H31NO4",
+              "metabolite_graph_wl_hash": "2be0f7c7159e256fd9dc3149a8f1c0c8ccd1fd41472b49ac6f77b5d761060fec",
+              "newly_unmasked_flags": [
+                "UGT1A6_planar_or_polyphenol"
+              ]
+            }
+          ],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "Human antimuscarinic bladder antispasmodic; STRICTLY CONTRAINDICATED in cats with active or suspected urethral obstruction, post-obstructive detrusor atony, glaucoma, or ileus due to anticholinergic urinary-retention hazard.",
+          "published_feline_pk_or_clinical_studies": "Occasionally cited empirically for refractory non-obstructive detrusor hyperreflexia; lacks controlled feline FIC clinical trials or feline pharmacokinetic validation.",
+          "native_classifier_and_prometabolite_prediction": "Parent scores LOW_FELINE_CONJUGATION_DEFICIENCY_RISK with 0 Tier-1 hidden traps and 1 Tier-2 phenyl_para_hydroxylation watch (-> phenolic C22H31NO4, unmasking UGT1A6_planar_or_polyphenol). Note: ester hydrolysis generates quaternary 2-cyclohexyl-2-hydroxy-2-phenylacetic acid (C14H18O3), which does not match Tier-1 aryl-COOH or gem-dimethyl fibrate-COOH rules.",
+          "curated_mechanistic_hypothesis": "Undergoes extensive first-pass CYP3A4 N-deethylation to active N-desethyloxybutynin (high antimuscarinic burden) plus esterase cleavage and phenyl ring hydroxylation; clinically, antimuscarinic urinary retention in a male cat at risk for urethral plug/spasm obstruction poses a far greater acute hazard than detrusor urgency."
+        }
+      },
+      {
+        "id": "n_acetylglucosamine",
+        "name": "N-Acetyl-D-glucosamine (NAG)",
+        "drug_class": "Oral aminosugar urothelial glycosaminoglycan (GAG) precursor nutraceutical",
+        "primary_targets": [
+          "urothelial_GAG_barrier_substrate"
+        ],
+        "pubchem_cid": 439174,
+        "formula": "C8H15NO6",
+        "mw": 221.21,
+        "inchikey": "OVRNDRQMDRJTHS-RTRLPJTCSA-N",
+        "connectivity_smiles": "CC(=O)NC1C(C(C(OC1O)CO)O)O",
+        "isomeric_smiles": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](OC1O)CO)O)O",
+        "wl_graph_sha256": "234d2a71e9ce71f6005f495d2ddfe702c3a998b44b1fe3b71d169942f2fe2f30",
+        "parent_only_prediction": {
+          "parent_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "parent_triggered_flags": [],
+          "inferred_ionic_class": "neutral",
+          "estimated_logP": -2.488,
+          "estimated_TPSA": 119.25,
+          "likely_renal_clearance_ckd_adjust_flag": true,
+          "ml_all_pathway_prob": 0.1512,
+          "ml_glucuronidation_prob": 0.0553
+        },
+        "phase1_prometabolite_prediction": {
+          "effective_risk_tier": "LOW_FELINE_CONJUGATION_DEFICIENCY_RISK",
+          "prometabolite_category": "CLEAN_PARENT_AND_PHASE1",
+          "n_tier1_hidden_traps": 0,
+          "n_tier2_oxidative_watches": 0,
+          "unmasked_flags": [],
+          "tier1_reactions": [],
+          "tier2_reactions": [],
+          "connectivity_vs_isomeric_invariant": true
+        },
+        "evidence_tiers": {
+          "established_clinical_guidance": "Widely marketed veterinary OTC oral urinary supplement for feline FIC; well tolerated orally, but clinical guidelines prioritize Multimodal Environmental Modification (MEMO, PMID:16616567; PMID:30736893), canned/wet-diet urinary dilution, and adequate analgesia over GAG nutraceuticals.",
+          "published_feline_pk_or_clinical_studies": "In a 40-cat randomized double-blind placebo-controlled 6-month FIC clinical trial, oral NAG showed no significant clinical advantage over placebo (Gunn-Moore & Shenoy 2004 PMID:15265477). A subsequent 19-cat FIC biomarker study demonstrated increased plasma GAG concentrations during high-dose oral NAG administration without establishing clinical recurrence prevention (Panchaphanpong et al. 2011 PMID:21627533).",
+          "native_classifier_and_prometabolite_prediction": "Endogenous hexosamine scores LOW_FELINE_CONJUGATION_DEFICIENCY_RISK (0 parent flags, 0 Tier-1/2 metabolites; hydrophilic sugar triggers likely_renal_clearance_ckd_adjust_flag = True, estimated_logP = -2.488, estimated_TPSA = 119.25).",
+          "curated_mechanistic_hypothesis": "Serves as an endogenous UDP-GlcNAc metabolic control: zero modeled feline Phase I/II scanner alerts, illustrating the core NioLiv principle that metabolic benignity does not imply clinical efficacy when randomized feline FIC outcome trials are null (PMID:15265477)."
+        }
+      }
+    ],
+    "cross_referenced_existing_corpus_compounds": [
+      {
+        "id": "prazosin",
+        "name": "Prazosin",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C19H21N5O4",
+        "fic_role": "Quinazoline alpha-1 antagonist (historical post-UO urethral spasm standard \u2014 NULL feline RCTs)",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical (Tier-1 hidden aryl_O_demethylation trap). Two randomized placebo-controlled feline post-UO trials found no statistically significant reduction in recurrent urethral obstruction versus placebo (Reineke et al. 2017 PMID:28510274 [n=47, underpowered null]; Hanson et al. 2021 PMID:33749375 [n=65 completers, 11/37 prazosin vs 5/28 placebo, P=0.27]), and a separate 388-case retrospective observational cohort associated prazosin use with higher recurrence (Conway et al. 2022 PMID:35290210)."
+      },
+      {
+        "id": "amitriptyline",
+        "name": "Amitriptyline",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C20H23N",
+        "fic_role": "Tricyclic antidepressant / neuropathic analgesic (NULL short-term acute FIC RCTs vs chronic refractory use)",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical (SLC6A4 9/9 conserved; 0 Tier-1 / 0 Tier-2 native scanner alerts, with literature hepatic CYP2C19 N-demethylation + CYP2D6 benzylic/aromatic hydroxylation intersecting feline CYP2C21P/CYP2C41 collapse [v3c]). Two controlled short-term acute idiopathic FLUTD/FIC trials showed no clinical benefit over placebo (Kraijer et al. 2003 PMID:12765630; Kruger et al. 2003 PMID:12675297, noting faster sign recurrence after abrupt withdrawal); anticholinergic urinary retention is hazardous in obstructed cats."
+      },
+      {
+        "id": "clomipramine",
+        "name": "Clomipramine (Clomicalm)",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C19H23ClN2",
+        "fic_role": "Tricyclic antidepressant (behavioral stress / urine-spraying adjunct)",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical. SLC6A4 9/9 conserved; human CYP2C19 N-demethylation + CYP2D6 ring hydroxylation intersect feline CYP2C21P/CYP2C41 collapse (v3c) and UGT1A6 phenolic-metabolite limits, with anticholinergic urinary-retention caution."
+      },
+      {
+        "id": "fluoxetine",
+        "name": "Fluoxetine",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C17H18F3NO",
+        "fic_role": "Selective serotonin reuptake inhibitor (chronic environmental/behavioral stress adjunct alongside MEMO)",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth. SLC6A4 S1 pocket 9/9 conserved (including Ile172). N-demethylated to active long-half-life norfluoxetine (CYP2C/CYP2D saturation prolongs feline steady-state accumulation); lacks tricyclic antimuscarinic affinity, though reversible feline fluoxetine-associated urinary retention has been reported clinically in a cat (2022 2-author case report, PMID:35966899)."
+      },
+      {
+        "id": "trazodone",
+        "name": "Trazodone",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C19H22ClN5O",
+        "fic_role": "Serotonin antagonist/reuptake inhibitor (acute hospital/vet-visit anxiolysis in FIC cats)",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth (0 Tier-1 / 0 Tier-2 native scanner alerts). Hepatic CYP3A4 cleavage generates active m-chlorophenylpiperazine (mCPP) alongside aromatic hydroxylation; sedative/hypotensive caution in azotemic post-UO cats."
+      },
+      {
+        "id": "buprenorphine",
+        "name": "Buprenorphine (Simbadol / Zorbium)",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C29H41NO4",
+        "fic_role": "First-line feline FIC visceral analgesic (partial mu-opioid agonist)",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical. Essential acute FIC analgesic standard alongside MEMO (PMID:30736893); carries a free phenolic OH flagged for feline UGT1A6 deficiency (cleared via retained feline UGT1A1/2B-independent biliary & CYP3A4 N-dealkylation pathways at slower rates than in dogs)."
+      },
+      {
+        "id": "butorphanol",
+        "name": "Butorphanol",
+        "existing_source_panel": "v3d_oncology_clinical",
+        "formula": "C21H29NO2",
+        "fic_role": "Short-acting kappa-agonist / mu-antagonist opioid analgesic",
+        "clinical_and_feline_adme_summary": "Already in v3d_oncology_clinical. Direct phenolic UGT1A6 alert; short duration (~1-2 h visceral analgesia in cats) often makes buprenorphine preferred for sustained FIC pain control."
+      },
+      {
+        "id": "gabapentin",
+        "name": "Gabapentin",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C9H17NO2",
+        "fic_role": "Alpha-2-delta calcium-channel neuromodulator / hospital-stress anxiolytic",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth (Project 1 CKD PBPK projection under a 100%-unchanged renal GFR-filtration model assumption: IRIS Stage 3 AUCu 3.225x, Stage 4 6.812x; exclusive unchanged renal elimination is established in humans whereas dogs convert ~34% of a dose to N-methylgabapentin alongside renal excretion [Radulovic et al. 1995 PMID:7600909] and direct feline metabolic mass-balance remains uncertain; elevated sampled serum gabapentin concentrations were documented clinically in cats with IRIS Stage 2-3 CKD by Quimby et al. 2022 PMID:35195476 without directly validating the Stage 4 AUCu point projection) -> warrants dose/interval reduction in post-obstructive azotemic AKI or comorbid CKD cats to avoid profound ataxia/obtundation."
+      },
+      {
+        "id": "pregabalin",
+        "name": "Pregabalin (Bonqat)",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C8H17NO2",
+        "fic_role": "Alpha-2-delta neuromodulator / feline transport-anxiolytic (Bonqat)",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth. Like gabapentin, modeled as predominantly cleared by renal glomerular filtration with minimal hepatic conjugation -> post-obstructive AKI / IRIS Stage 3-4 CKD dose adjustment caution."
+      },
+      {
+        "id": "maropitant",
+        "name": "Maropitant (Cerenia)",
+        "existing_source_panel": "v1_vet_otc",
+        "formula": "C32H40N2O",
+        "fic_role": "Feline-approved NK1R (TACR1) antagonist (anti-emetic; exploratory neurogenic bladder inflammation target)",
+        "clinical_and_feline_adme_summary": "Already in v1_vet_otc. TACR1 pocket 8/8 (100%) conserved (97.54% full-protein identity); Phase I scanner flags Tier-1 methoxybenzyl aryl_O_demethylation unmasking, and controlled clinical proof of feline FIC pain/recurrence efficacy remains unestablished."
+      },
+      {
+        "id": "meloxicam",
+        "name": "Meloxicam",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C14H13N3O4S2",
+        "fic_role": "Oxicam NSAID \u2014 STRICT POST-OBSTRUCTIVE AKI & US FDA REPEATED-DOSE BOXED WARNING",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth. Carries US FDA boxed warning stating repeated use of meloxicam in cats has been associated with acute renal failure and death, AND NSAIDs are strictly contraindicated in dehydrated or post-obstructive azotemic FLUTD/UO cats (moreover randomized feline post-UO NSAID trials have not demonstrated reduced recurrent obstruction)."
+      },
+      {
+        "id": "robenacoxib",
+        "name": "Robenacoxib (Onsior)",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C16H13F4NO2",
+        "fic_role": "Feline-approved COX-2-selective NSAID (Onsior) \u2014 STRICT POST-OBSTRUCTIVE AKI PRECAUTION",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth. Short blood half-life COX-2-selective arylacetic NSAID; must be withheld in dehydrated, hypotensive, or post-renal azotemic obstructed FLUTD cats until normovolemia and renal function are confirmed."
+      },
+      {
+        "id": "diazepam",
+        "name": "Diazepam (oral repeated)",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C16H13ClN2O",
+        "fic_role": "Benzodiazepine striated-sphincter relaxant \u2014 ROUTE-SPECIFIC ORAL FULMINANT HEPATIC FAILURE HAZARD",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth. Repeated ORAL diazepam administration in domestic cats is associated with idiosyncratic, rapidly fatal fulminant hepatic necrosis (11-cat clinical case series, Center et al. 1996 PMID:8755982); oral diazepam should be avoided for outpatient feline urethral-spasm management (keeping this route-specific oral hepatotoxicity distinct from single-dose IV emergency seizure use)."
+      },
+      {
+        "id": "phenazopyridine",
+        "name": "Phenazopyridine",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C11H11N5",
+        "fic_role": "STRICTLY CONTRAINDICATED human OTC urinary tract analgesic (AZO / Pyridium)",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth. Severe owner-medication hazard: causes rapidly progressive feline methemoglobinemia, Heinz-body oxidative hemolytic anemia, icterus, and death in cats (Harvey & Kornick 1976 PMID:956020) due to reactive azo/arylamine metabolites + absent feline UGT1A6/NAT2 and oxidant-vulnerable feline hemoglobin (8-10 reactive sulfhydryls per tetramer)."
+      },
+      {
+        "id": "methylene_blue",
+        "name": "Methylene blue (cation)",
+        "existing_source_panel": "v0_ground_truth",
+        "formula": "C16H18N3S",
+        "fic_role": "CONTRAINDICATED in human urinary antiseptic combinations (Heinz-body hemolytic anemia hazard)",
+        "clinical_and_feline_adme_summary": "Already in v0_ground_truth (phenothiazinium cation composition C16H18N3S+; stored in frozen-v0 table without formal '+' suffix). Urinary antiseptics containing methylene blue cause severe, potentially fatal Heinz-body hemolytic anemia in cats (Schechter et al. 1973 PMID:4683541). Toxicologic nuance: controlled single IV dose reversal of experimental nitrite-induced methemoglobinemia without acute Heinz-body crisis has been reported (Rumbeiha & Oehme 1992 PMID:1509670), underscoring dose/regimen-dependent cumulative erythrocyte oxidative toxicity that strictly contraindicates urinary-antiseptic use."
+      }
+    ],
+    "macromolecular_polymer_boundaries": [
+      {
+        "id": "pentosan_polysulfate",
+        "name": "Pentosan polysulfate sodium (PPS / Elmiron / Cartrophen)",
+        "chemical_form": "Semisynthetic sulfated beta-D-xylopyranose polysaccharide polymer (MW 4,000-6,000 Da per human DailyMed ELMIRON label)",
+        "feline_status": "POLYMER_OUTSIDE_SMALL_MOLECULE_SMILES_SCOPE_AND_NULL_FELINE_CLINICAL_TRIALS",
+        "route_specific_feline_evidence": "Excluded from organic single-molecule SMILES scoring due to polydisperse 4,000-6,000 Da sulfated xylan chain distribution. Route-specific controlled feline trials have not demonstrated clinical superiority over placebo: (1) subcutaneous PPS vs placebo in 18 cats with non-obstructive idiopathic FLUTD showed no significant difference between groups (Wallius & Tidholm 2009 PMID:18996037); and (2) intravesical PPS instillation vs placebo in cats with obstructive FLUTD yielded statistically indistinguishable recurrent urethral obstruction rates (3/18 [16.7%] PPS vs 3/17 [17.6%] placebo, P = 1.000; Delille et al. 2016 PMID:26116618). Evidence-based FIC management instead centers on Multimodal Environmental Modification (MEMO, Buffington et al. 2006 PMID:16616567; Westropp et al. 2019 PMID:30736893), wet-diet urinary dilution, and opioid analgesia."
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Unified Feline Immunoinformatics & Vaccine-Cassette Audit CLI (Project 2 v2).
+Unified Feline Immunoinformatics & Vaccine-Cassette Audit CLI (Project 2 v4).
 
 Strictly non-extrapolated command-line and library interface honoring BOTH
 pre-registered pan-HLA Transfer Gate FAIL verdicts:
@@ -9,16 +9,17 @@ pre-registered pan-HLA Transfer Gate FAIL verdicts:
   - Class II FLA-DRB gate FAIL: median 21-pos identity 0.6000 < HLA-DRB P10 0.9524
     (`docs/fla-class2-transfer-gate.md`, `data/fla-class2-transfer-gate-result.json`).
 
-Integrates all Project 2 v0-v2 empirical resources offline:
+Integrates all Project 2 v0-v4 empirical resources offline:
   1. Empirically crystal-solved FLA Class I motifs ONLY (`FLAI-E*01801` [5XMF],
      `FLAI-E*00301` [7XQU], `FLAI-K*00701` [7XQS/7XQT]) — zero NetMHCpan, DLA-88,
      or HLA-DRB1 extrapolation.
   2. Ungated-predictor artifact auditing (flags Chawla 2023-style non-basic P9
      claimed for `FLAI-E*01801` and Buonocore 2024-style `Pro@P2` hallucinated
      onto `FLA-K`).
-  3. Cross-referencing against 20 clinical `FCoV-23` Cyprus outbreak genomes,
-     367 field sequences across 4 feline pathogens (`FCoV`, `FeLV`, `FIV`, `FCV`),
-     and IEDB feline T-cell peptide overlaps.
+  3. Cross-referencing against 20 clinical `FCoV-23` Cyprus outbreak records,
+     stored `v1`-`v3a` top-candidate indexes (`689` historical records / `683` full-span),
+     and `v4` 1,015-record / 657-unique-variant HiGHS MILP reference panels
+     (`--recommend-cassette`), plus IEDB feline T-cell assayed-region containment.
   4. Diploid polygenic cat carrier coverage across Holmes et al. 2013 (`n = 12`
      typed cats) with exact Wilson 95% confidence intervals, plus the 3-allele
      wet-lab structural priority ranking (`K*00302`, `K*00501`, `H*00601`).
@@ -140,6 +141,26 @@ class FelineVaccineAuditEngine:
         self.flapop = json.loads((data_dir / "fla-population-frequency-coverage.json").read_text(encoding="utf-8"))
         fhv_fpv_p = data_dir / "feline-fhv-fpv-epitope-atlas.json"
         self.fhv_fpv = json.loads(fhv_fpv_p.read_text(encoding="utf-8")) if fhv_fpv_p.exists() else None
+        v4_cas_p = data_dir / "feline-empirical-cassette-designs.json"
+        self.v4_cassettes = json.loads(v4_cas_p.read_text(encoding="utf-8")) if v4_cas_p.exists() else None
+        self.v4_panel_index: dict[str, list[dict]] = {}
+        if self.v4_cassettes:
+            seen_v4 = set()
+            for pname, ppanel in self.v4_cassettes.get("pan_feline_6pathogen_reference_panels", {}).items():
+                for rec in ppanel.get("peptides", []):
+                    key = (rec["peptide"], rec["antigen_id"])
+                    if key in seen_v4:
+                        continue
+                    seen_v4.add(key)
+                    self.v4_panel_index.setdefault(rec["peptide"], []).append({
+                        "antigen_id": rec["antigen_id"],
+                        "pathogen": rec["pathogen"],
+                        "ref_pos_1based": rec["ref_pos_1based"],
+                        "unique_variants_matching": rec["unique_variants_matching"],
+                        "unique_variants_total": rec["unique_variants_total"],
+                        "raw_accessions_matching": rec["raw_accessions_matching"],
+                        "raw_accessions_total": rec["raw_accessions_total"],
+                    })
 
         # Build fast lookup maps across FCoV-23 spotlight/surviving sets, 367-seq field top lists, and v1 4-pathogen atlas
         self.spotlight = self.fcov23["fcov23_cyprus_outbreak_analysis"]["spotlight_epitope_trajectories"]
@@ -256,6 +277,11 @@ class FelineVaccineAuditEngine:
                 {"target": h["target"], "ref_pos_1based": h["ref_pos_1based"], "mean_shannon_entropy_bits": h["mean_shannon_entropy_bits"]}
                 for h in v1_hits
             ],
+            "v4_reference_panel_hits": self.v4_panel_index.get(pep, []),
+            "lookup_index_scope_note": (
+                "Single-peptide offline lookup searches exported v1-v3a top-candidate indexes and v4 selected reference panels "
+                "(not unexported raw cache FASTAs)."
+            ),
             "iedb_feline_tcell_overlaps": iedb_hits,
         }
 
@@ -272,7 +298,7 @@ class FelineVaccineAuditEngine:
             "cassette_diploid_coverage": cov,
             "transfer_gate_compliance": {
                 "class1_pan_hla_gate": self.gate1["result"],
-                "class2_pan_hla_gate": self.gate2["gate_verdict"] if "gate_verdict" in self.gate2 else "FAIL",
+                "class2_pan_hla_gate": self.gate2["verdict"],
                 "policy": "Zero NetMHCpan / DLA-88 / HLA-DRB1 extrapolation; empirical crystal motifs (5XMF, 7XQT, 7XQU) only.",
             },
             "caveat": (
@@ -311,7 +337,7 @@ class FelineVaccineAuditEngine:
     def executive_summary(self) -> dict:
         cov = self.flapop["polygenic_diploid_carrier_vs_unweighted_allele_coverage"]
         return {
-            "project": "Project 2 — Feline Immunoinformatics for Defensive Vaccines (v0-v2)",
+            "project": "Project 2 — Feline Immunoinformatics for Preventive Veterinary Vaccines (v0-v4)",
             "transfer_gates": {
                 "class1_fla_to_hla_34pos": {
                     "result": self.gate1["result"],
@@ -320,7 +346,7 @@ class FelineVaccineAuditEngine:
                     "fla_passing_p10": f"{self.gate1['identity']['fla_at_or_above_hla_p10']}/{self.gate1['fla_unique_pseudosequences']}",
                 },
                 "class2_fla_drb_to_hla_21pos": {
-                    "result": "FAIL",
+                    "result": self.gate2["verdict"],
                     "fla_drb_median": self.gate2["gate_evaluation"]["exact_20pos_matched_9_to_86_fla_to_hla_identity"]["median"]
                     if "gate_evaluation" in self.gate2 else 0.6,
                     "hla_drb_p10_threshold": 0.9524,
@@ -336,8 +362,15 @@ class FelineVaccineAuditEngine:
             },
             "field_atlas_4_pathogens_total_sequences": self.fcov23["metadata"]["total_viral_protein_sequences_analyzed"],
             "field_atlas_6_pathogens_total_sequences": (
-                self.fcov23["metadata"]["total_viral_protein_sequences_analyzed"]
-                + (self.fhv_fpv["metadata"]["total_field_sequences_analyzed"] if self.fhv_fpv else 0)
+                self.v4_cassettes["expanded_6pathogen_cohort"]["v4_qc_passed_sequences_total"]
+                if self.v4_cassettes else (
+                    self.fcov23["metadata"]["total_viral_protein_sequences_analyzed"]
+                    + (self.fhv_fpv["metadata"]["total_field_sequences_analyzed"] if self.fhv_fpv else 0)
+                )
+            ),
+            "field_atlas_6_pathogens_unique_variants": (
+                self.v4_cassettes["expanded_6pathogen_cohort"]["v4_unique_variants_total"]
+                if self.v4_cassettes else None
             ),
             "diploid_fla_coverage": {
                 "current_3_crystal_motifs_holmes2013": f"{cov['cats_carrying_exact_34pos_solved_crystal_groove']}/{cov['holmes_2013_typed_cats_n']} ({cov['exact_34pos_diploid_carrier_fraction']*100:.1f}%)",
@@ -353,6 +386,25 @@ class FelineVaccineAuditEngine:
                 "projected_coverage_after_top3": "11/12 (91.7%)",
             },
         }
+
+    def recommend_v4_cassette(self, target: str = "pan6", budget: int = 6) -> dict:
+        """Return pre-computed Project 2 v4 HiGHS MILP reference panel for a pathogen or pan6."""
+        if not self.v4_cassettes:
+            raise FileNotFoundError("data/feline-empirical-cassette-designs.json not found.")
+        key_norm = target.strip().upper()
+        if key_norm in ("PAN6", "ALL", "PAN-FELINE"):
+            if budget == 3:
+                return self.v4_cassettes["pan_feline_6pathogen_reference_panels"]["compact_18peptide_B3_strict_locus_disjoint"]
+            if budget == 6:
+                return self.v4_cassettes["pan_feline_6pathogen_reference_panels"]["buffered_36peptide_B6_strict_locus_disjoint"]
+            raise ValueError("pan6 reference panels are pre-computed at --budget 3 (18 peptides) or --budget 6 (36 peptides).")
+        canon_map = {"FCOV": "FCoV", "FIPV": "FCoV", "FELV": "FeLV", "FIV": "FIV", "FCV": "FCV", "FHV-1": "FHV-1", "FHV1": "FHV-1", "FPV": "FPV"}
+        if key_norm not in canon_map:
+            raise ValueError(f"Unknown pathogen '{target}'; choose from FCoV, FeLV, FIV, FCV, FHV-1, FPV, or pan6.")
+        if budget not in (3, 6, 9):
+            raise ValueError("--budget must be 3, 6, or 9.")
+        pkey = canon_map[key_norm]
+        return self.v4_cassettes["pathogen_milp_benchmarks"][pkey]["designs_by_budget"][f"B{budget}"]["mode_a_strict_locus_disjoint"]
 
 
 def parse_fasta_text(text: str) -> list[tuple[str, str]]:
@@ -445,7 +497,7 @@ def selftest() -> int:
     check("9. Top-3 wet-lab crystal/elution priority list verified as K*00302, K*00501, H*00601",
           top3 == ["FLAI-K*00302", "FLAI-K*00501", "FLAI-H*00601"], str(top3))
 
-    # 10. Project 2 v3a FHV-1 & FPV integration (6 pathogens, 689 total field sequences)
+    # 10. Project 2 v3a FHV-1 & FPV integration (6 pathogens, 689+ total field sequences)
     r_fhv = eng.audit_peptide("TVVRLEPPR")
     r_fpv = eng.audit_peptide("EASTQGPFK")
     check("10. v3a FHV-1 (TVVRLEPPR) & FPV (EASTQGPFK) conserved candidates resolve in unified 6-pathogen CLI",
@@ -453,17 +505,34 @@ def selftest() -> int:
           and any(h["target"] == "FHV1_gB" for h in r_fhv["expanded_367seq_field_top_hits"])
           and any(h["target"] == "FPV_VP2" for h in r_fpv["expanded_367seq_field_top_hits"]))
 
+    # 11. Project 2 v4 1,015-sequence / 657-unique-variant MILP reference panel lookup (if artifact present)
+    if eng.v4_cassettes is not None:
+        pan18 = eng.recommend_v4_cassette("pan6", budget=3)
+        pan36 = eng.recommend_v4_cassette("pan6", budget=6)
+        felv6 = eng.recommend_v4_cassette("FeLV", budget=6)
+        check(
+            "11. v4 1,015-seq / 657-variant HiGHS MILP reference panels resolve via recommend_v4_cassette",
+            summ["field_atlas_6_pathogens_total_sequences"] == 1015
+            and summ["field_atlas_6_pathogens_unique_variants"] == 657
+            and pan18["selected_peptide_count_total"] == 18
+            and pan36["selected_peptide_count_total"] == 36
+            and felv6["selected_peptide_count"] == 6,
+        )
+
     if errors:
         print(f"\nSELFTEST FAILED ({len(errors)} errors)")
         return 1
-    print("\nSELFTEST PASSED (10/10)")
+    n_tot = 11 if eng.v4_cassettes is not None else 10
+    print(f"\nSELFTEST PASSED ({n_tot}/{n_tot})")
     return 0
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Unified Feline Immunoinformatics & Vaccine-Cassette Audit CLI (Project 2 v2)")
+    ap = argparse.ArgumentParser(description="Unified Feline Immunoinformatics & Vaccine-Cassette Audit CLI (Project 2 v4)")
     ap.add_argument("--selftest", action="store_true", help="Run offline verification suite")
     ap.add_argument("--summary", action="store_true", help="Print Project 2 executive summary JSON")
+    ap.add_argument("--recommend-cassette", type=str, default=None, help="Lookup v4 MILP reference panel (FCoV, FeLV, FIV, FCV, FHV-1, FPV, or pan6)")
+    ap.add_argument("--budget", type=int, default=6, help="Peptide budget per pathogen for --recommend-cassette (3, 6, or 9)")
     ap.add_argument("--peptide", type=str, help="Single 9-mer peptide to audit")
     ap.add_argument("--peptides", type=str, help="Comma-separated list of 9-mer peptides (vaccine cassette audit)")
     ap.add_argument("--claimed-allele", type=str, default=None, help="Optional claimed MHC allele to audit for surrogate mismatch")
@@ -476,7 +545,9 @@ def main() -> int:
         return selftest()
 
     eng = FelineVaccineAuditEngine()
-    if args.peptide:
+    if args.recommend_cassette:
+        res = eng.recommend_v4_cassette(args.recommend_cassette, budget=args.budget)
+    elif args.peptide:
         res = eng.audit_peptide(args.peptide, claimed_allele=args.claimed_allele)
     elif args.peptides:
         peps = [p.strip() for p in args.peptides.split(",") if p.strip()]

@@ -220,7 +220,7 @@ def _canonical_mol_wl_hash(mol: MolGraph, rounds: int = 6) -> str:
             next_labels.append(hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16])
         labels = next_labels
     canon = "|".join(sorted(labels))
-    return hashlib.sha256(canon.encode("utf-8")).hexdigest()[:24]
+    return hashlib.sha256(canon.encode("utf-8")).hexdigest()
 
 
 def _bond_in_ring(mol: MolGraph, u: int, v: int) -> bool:
@@ -269,8 +269,10 @@ def generate_aryl_o_dealkylation_metabolites(mol: MolGraph) -> list[dict]:
             continue
         rxn_name = "aryl_O_demethylation" if is_methyl else "aryl_O_deethylation"
         atoms_spec, bonds_spec = _clone_graph_spec(mol)
-        # Ensure phenolic O is unbracketed so MolGraph recomputes implicit_h=1
+        # Ensure phenolic O and cleaved alkyl C (if uncharged bracketed) recompute implicit H
         atoms_spec[o_idx] = ("O", False, 0, 0, False)
+        if atoms[alk_c].charge == 0:
+            atoms_spec[alk_c] = (atoms[alk_c].elem, bool(atoms[alk_c].input_aromatic), 0, 0, False)
         new_bonds = [b for b in bonds_spec if not ((b[0] == o_idx and b[1] == alk_c) or (b[0] == alk_c and b[1] == o_idx))]
         all_comps = _rebuild_components(atoms_spec, new_bonds, min_heavy_atoms=1)
         _assert_closed_shell_stoichiometry(all_comps, parent_counts + Counter({"H": 2}), rxn_name)
@@ -407,6 +409,8 @@ def generate_para_hydroxylation_metabolites(mol: MolGraph) -> list[dict]:
             continue
         p_idx = para_atoms[0]
         atoms_spec, bonds_spec = _clone_graph_spec(mol)
+        if atoms[p_idx].charge == 0:
+            atoms_spec[p_idx] = (atoms[p_idx].elem, bool(atoms[p_idx].input_aromatic), 0, 0, False)
         oh_idx = len(atoms_spec)
         atoms_spec.append(("O", False, 0, 0, False))
         bonds_spec.append((p_idx, oh_idx, 1.0, False))
@@ -466,6 +470,8 @@ def generate_aryl_branched_or_cyclic_ether_watch_metabolites(mol: MolGraph) -> l
             continue
         atoms_spec, bonds_spec = _clone_graph_spec(mol)
         atoms_spec[o_idx] = ("O", False, 0, 0, False)
+        if atoms[alk_c].charge == 0:
+            atoms_spec[alk_c] = (atoms[alk_c].elem, bool(atoms[alk_c].input_aromatic), 0, 0, False)
         new_bonds = [b for b in bonds_spec if not ((b[0] == o_idx and b[1] == alk_c) or (b[0] == alk_c and b[1] == o_idx))]
         all_comps = _rebuild_components(atoms_spec, new_bonds, min_heavy_atoms=1)
         # Only retain if cleavage cleanly disconnects the alkyl/THF substituent into 2 components
@@ -876,10 +882,23 @@ def selftest() -> int:
         f"n={live_doc['metadata']['n_unique_compounds_scanned']}, clean={len(clean_ids)}",
     )
 
+    # 11. Stereochemical bracketed-ether invariance (`afatinib` chiral [C@H] THF IsomericSMILES vs ConnectivitySMILES)
+    afat_iso = "CN(C)C/C=C/C(=O)NC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)F)Cl)O[C@H]4CCOC4"
+    afat_con = "CN(C)CC=CC(=O)NC1=C(C=C2C(=C1)C(=NC=N2)NC3=CC(=C(C=C3)F)Cl)OC4CCOC4"
+    rep_iso = scan_compound_prometabolites(afat_iso, "Afatinib (isomeric)", engine)
+    rep_con = scan_compound_prometabolites(afat_con, "Afatinib (connectivity)", engine)
+    check(
+        "11. Bracketed chiral aryl-ether cleavage (`afatinib` [C@H] THF) conserves closed-shell stoichiometry & matches connectivity SMILES",
+        rep_iso["parent_formula"] == "C24H25ClFN5O3"
+        and rep_iso["n_tier2_para_hydroxylation_watches"] == 1
+        and [m["metabolite_graph_wl_hash"] for m in rep_iso["tier2_oxidative_watch_metabolites"]]
+        == [m["metabolite_graph_wl_hash"] for m in rep_con["tier2_oxidative_watch_metabolites"]],
+    )
+
     if errors:
         print(f"\nSELFTEST FAILED ({len(errors)} errors)")
         return 1
-    print("\nSELFTEST PASSED (10/10)")
+    print("\nSELFTEST PASSED (11/11)")
     return 0
 
 
